@@ -19,6 +19,11 @@ test.beforeEach(async ({ page, context }) => {
     });
 });
 
+test.afterEach(async ({ page, context }) => {
+    await page.goto('about:blank');
+    await context.unrouteAll({ behavior: 'ignoreErrors' });
+});
+
 test('consulta mide apertura sin enviar respuestas ni destino de WhatsApp', async ({ page }) => {
     const posthogScripts: string[] = [];
     const posthogEvents: CaptureResult[] = [];
