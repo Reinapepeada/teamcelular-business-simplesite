@@ -59,7 +59,8 @@ la apertura de WhatsApp desde el presupuesto; no acredita un mensaje entregado.
 `purchase` requiere una confirmación de la API al regresar del pago. Se excluyen
 respuestas, contactos, direcciones, URLs completas, perfiles personales,
 grabaciones, autocaptura, logs y flags. `/checkout` sólo permite resultados de
-pago y errores controlados; `/admin` y `/api` quedan fuera. Se respeta Do Not Track.
+pago y errores controlados. `/api` queda fuera de la medición y las rutas del
+antiguo panel `/admin` devuelven 404. Se respeta Do Not Track.
 Pruebas: `npm test` y `npm run test:browser`. Instalación según la
 [guía oficial de Next.js](https://posthog.com/docs/libraries/next-js).
 

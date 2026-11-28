@@ -21,6 +21,9 @@ export default function SiteDocument({ children, head }: {
         <html lang="es" className="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
             {/* eslint-disable-next-line @next/next/no-head-element -- Documento raíz compartido del App Router. */}
             <head>
+                <script id="clear-legacy-admin-session" dangerouslySetInnerHTML={{
+                    __html: 'try { localStorage.removeItem("admin_auth_session"); } catch {}',
+                }} />
                 <link rel="preload" href="/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" fetchPriority="high" />
                 {head}
             </head>
