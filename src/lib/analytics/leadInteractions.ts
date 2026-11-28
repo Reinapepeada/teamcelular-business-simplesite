@@ -63,7 +63,7 @@ function buildPayload(payload: LeadInteractionPayload) {
 declare global {
   interface Window {
     gtag?: (command: string, eventName: string, params?: Record<string, unknown>) => void;
-    /** Tag de Microsoft Clarity; se carga en el layout raiz. */
+    /** Tag de Microsoft Clarity en el sitio público. */
     clarity?: (command: string, ...args: unknown[]) => void;
   }
 }
