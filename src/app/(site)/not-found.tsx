@@ -1,4 +1,4 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import NotFoundPage from "@/components/outFlow/NotFoundPage";
 
 export const metadata: Metadata = {

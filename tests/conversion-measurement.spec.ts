@@ -123,3 +123,43 @@ test('compra exige API confirmada y no se duplica al recargar', async ({ page })
     expect(await purchases()).toHaveLength(0);
     expect(mutations).toBe(0);
 });
+
+test('GA4 y Clarity se cargan en el sitio público y quedan fuera de admin y del retorno de pago', async ({ page }) => {
+    const trackers: string[] = [];
+    await page.context().route('**/*', async route => {
+        const request = route.request();
+        const url = new URL(request.url());
+        if (url.hostname === 'www.googletagmanager.com' || url.hostname === 'www.clarity.ms') {
+            trackers.push(url.hostname);
+            return route.fulfill({ contentType: 'application/javascript', body: '' });
+        }
+        if (url.pathname.startsWith('/store/orders/by-key/')) return route.fulfill({ headers: cors, json: {
+            commerce_key: 'TC-PRUEBA', status: 'paid', paid: true, payment_result: 'approved',
+            total_amount: 120, currency: 'ARS', fulfillment_status: 'pending', tracking_ref: null, can_retry: false,
+        } });
+        if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+        if (url.origin === origin) {
+            const response = await route.fetch({ url: `http://127.0.0.1:3100${url.pathname}${url.search}`,
+                headers: { ...request.headers(), origin: 'http://127.0.0.1:3100', referer: 'http://127.0.0.1:3100/', 'sec-fetch-site': 'same-origin' } });
+            return route.fulfill({ response });
+        }
+        if (['127.0.0.1', 'localhost'].includes(url.hostname)) return route.continue();
+        return route.abort();
+    });
+
+    await page.goto(`${origin}/admin/login`);
+    await expect(page.getByText('Panel de Administración', { exact: true })).toBeVisible();
+    expect(await page.evaluate(() => [typeof window.gtag, typeof window.clarity])).toEqual(['undefined', 'undefined']);
+
+    const response = await page.goto(`${origin}/checkout/exito?external_reference=TC-PRUEBA`);
+    await expect(page.getByRole('heading', { name: '¡Listo! Tu pago entró' })).toBeVisible();
+    expect(await response?.headerValue('referrer-policy')).toBe('no-referrer');
+    expect(await page.evaluate(() => [typeof window.gtag, typeof window.clarity])).toEqual(['undefined', 'undefined']);
+    expect(trackers).toEqual([]);
+
+    await page.evaluate(() => { document.documentElement.dataset.testCheckoutDocument = 'true'; });
+    await page.getByRole('link', { name: 'Seguir comprando' }).click();
+    await expect(page).toHaveURL(`${origin}/tienda`);
+    await expect.poll(() => [...new Set(trackers)].sort()).toEqual(['www.clarity.ms', 'www.googletagmanager.com']);
+    expect(await page.evaluate(() => document.documentElement.dataset.testCheckoutDocument)).toBeUndefined();
+});

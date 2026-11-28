@@ -31,6 +31,7 @@ module.exports = {
   poweredByHeader: false,
   outputFileTracingRoot: __dirname,
   experimental: {
+    globalNotFound: true,
     optimizePackageImports: [
       "react-icons",
       "framer-motion",
@@ -120,6 +121,10 @@ module.exports = {
       {
         source: "/:section(admin|checkout)/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/checkout/:path*",
+        headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
       },
       {
         source: "/images/:path*",
