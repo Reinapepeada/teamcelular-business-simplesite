@@ -9,7 +9,6 @@ import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 export default function StickyRepairCta() {
   const pathname = usePathname();
   const shouldHide =
-    pathname?.startsWith("/admin") ||
     pathname?.startsWith("/tienda") ||
     pathname?.startsWith("/productos");
 

@@ -129,8 +129,13 @@ test('compra exige API confirmada y no se duplica al recargar', async ({ page })
     expect(mutations).toBe(0);
 });
 
-test('GA4 y Clarity se cargan en el sitio público y quedan fuera de admin y del retorno de pago', async ({ page }) => {
+test('el panel retirado devuelve 404 y el retorno de pago queda fuera de GA4 y Clarity', async ({ page }) => {
     const trackers: string[] = [];
+    await page.addInitScript((fixtureOrigin) => {
+        if (location.origin !== fixtureOrigin || localStorage.getItem('tc.fixture-retired-admin')) return;
+        localStorage.setItem('tc.fixture-retired-admin', 'preservado');
+        localStorage.setItem('admin_auth_session', 'sesion-ficticia');
+    }, origin);
     await page.context().route('**/*', async route => {
         const request = route.request();
         const url = new URL(request.url());
@@ -152,8 +157,12 @@ test('GA4 y Clarity se cargan en el sitio público y quedan fuera de admin y del
         return route.abort();
     });
 
-    await page.goto(`${origin}/admin/login`);
-    await expect(page.getByText('Panel de Administración', { exact: true })).toBeVisible();
+    for (const path of ['/admin', '/admin/login']) {
+        const retired = await page.goto(`${origin}${path}`);
+        expect(retired?.status()).toBe(404);
+    }
+    expect(await page.evaluate(() => [localStorage.getItem('admin_auth_session'), localStorage.getItem('tc.fixture-retired-admin')]))
+        .toEqual([null, 'preservado']);
     expect(await page.evaluate(() => [typeof window.gtag, typeof window.clarity])).toEqual(['undefined', 'undefined']);
 
     const response = await page.goto(`${origin}/checkout/exito?external_reference=TC-PRUEBA`);
@@ -162,9 +171,13 @@ test('GA4 y Clarity se cargan en el sitio público y quedan fuera de admin y del
     expect(await page.evaluate(() => [typeof window.gtag, typeof window.clarity])).toEqual(['undefined', 'undefined']);
     expect(trackers).toEqual([]);
 
-    await page.evaluate(() => { document.documentElement.dataset.testCheckoutDocument = 'true'; });
+    await page.evaluate(() => {
+        document.documentElement.dataset.testCheckoutDocument = 'true';
+        localStorage.setItem('admin_auth_session', 'sesion-ficticia');
+    });
     await page.getByRole('link', { name: 'Seguir comprando' }).click();
     await expect(page).toHaveURL(`${origin}/tienda`);
     await expect.poll(() => [...new Set(trackers)].sort()).toEqual(['www.clarity.ms', 'www.googletagmanager.com']);
     expect(await page.evaluate(() => document.documentElement.dataset.testCheckoutDocument)).toBeUndefined();
+    expect(await page.evaluate(() => localStorage.getItem('admin_auth_session'))).toBeNull();
 });
