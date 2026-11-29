@@ -221,7 +221,7 @@ export class ErrorDeCompra extends Error {
 // de pedido nunca se usan como etiquetas de analítica.
 const codigosMedibles = new Set([
     "PICKUP_ONLY", "PRODUCT_UNAVAILABLE", "PRODUCT_NOT_FOUND", "INSUFFICIENT_STOCK", "OUT_OF_STOCK",
-    "STOCK_REQUIRES_CONSOLIDATION", "SHIPPING_CONFIGURATION_REQUIRED", "SHIPPING_PACKAGE_REVIEW_REQUIRED",
+    "STOCK_REQUIRES_CONSOLIDATION", "SHIPPING_CONFIGURATION_REQUIRED", "SHIPPING_PACKAGE_REVIEW_REQUIRED", "SHIPPING_COST_REVIEW_REQUIRED",
     "SHIPPING_QUOTE_REQUIRED", "SHIPPING_QUOTE_EXPIRED", "SHIPPING_QUOTE_CHANGED", "SHIPPING_UNAVAILABLE",
     "SHIPPING_FIELD_TOO_LONG", "VALIDATION_ERROR", "STOREFRONT_PAUSED", "ORDER_NOT_PAYABLE",
 ]);
@@ -385,6 +385,9 @@ export const problemaDeCheckout = (causa: unknown, items: ItemComprable[] = []):
         }
         if (code === "SHIPPING_PACKAGE_REVIEW_REQUIRED") {
             return { mensaje: "Necesitamos revisar el paquete antes de cotizar este envío. Consultanos; tu carrito queda guardado.", consultarEnvio: true };
+        }
+        if (code === "SHIPPING_COST_REVIEW_REQUIRED") {
+            return { mensaje: "Necesitamos confirmar el costo del envío antes de que pagues. Tu carrito queda guardado.", consultarEnvio: true, ofrecerRetiro: true };
         }
         if (["SHIPPING_QUOTE_REQUIRED", "SHIPPING_QUOTE_EXPIRED", "SHIPPING_QUOTE_CHANGED"].includes(code)) {
             return { mensaje: "Necesitamos actualizar el envío. Volvé a calcular y revisá el total antes de confirmar.", recalcularEnvio: true };

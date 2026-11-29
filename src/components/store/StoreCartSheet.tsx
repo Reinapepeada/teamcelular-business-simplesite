@@ -90,8 +90,8 @@ export default function StoreCartSheet() {
 
     const { state: retiro, retry: reintentarRetiro } = usePickupPoint(open);
 
-    function abrirCheckout() {
-        measure("begin_checkout", { ...cartMeasurement(cart), shipping_tier: entrega === "envio" ? "shipping" : "pickup" });
+    function abrirCheckout(modalidad: Entrega) {
+        measure("begin_checkout", { ...cartMeasurement(cart), shipping_tier: modalidad === "envio" ? "shipping" : "pickup" });
         setCheckoutSolicitado(true);
         closeCart();
         setComprando(true);
@@ -101,7 +101,7 @@ export default function StoreCartSheet() {
     // esto es un estimado: los precios salen de lo que el navegador guardo.
     const { unidades: totalItems, productos: totalPrice } = totalesDelCarrito(cart);
     const [cotizacion, setCotizacion] = useState<{ clave: string; opcion: ShippingQuote["cheapest"]; plazo: string | null } | null>(null);
-    const [falloEnvio, setFalloEnvio] = useState<{ clave: string; mensaje: string; soloRetiro?: boolean; consultar?: boolean } | null>(null);
+    const [falloEnvio, setFalloEnvio] = useState<{ clave: string; mensaje: string; soloRetiro?: boolean; ofrecerRetiro?: boolean; consultar?: boolean } | null>(null);
     const [calculando, setCalculando] = useState(false);
     const solicitudEnvio = useRef(0);
     const items = cart.map(item => ({ slug: item.storeSlug, quantity: item.quantity, nombre: item.product.name, shipping_enabled: item.shipping_enabled }));
@@ -151,7 +151,7 @@ export default function StoreCartSheet() {
                 : error instanceof StoreApiError && error.code === "PRODUCT_NOT_FOUND"
                   ? "Un producto ya no está disponible. Revisá el carrito."
                   : "No pudimos calcular el envío en este momento. Reintentá sin cambiar tus datos.";
-            setFalloEnvio({ clave: claveEnvio, mensaje, consultar: problema.consultarEnvio });
+            setFalloEnvio({ clave: claveEnvio, mensaje, consultar: problema.consultarEnvio, ofrecerRetiro: problema.ofrecerRetiro });
         } finally {
             if (solicitud === solicitudEnvio.current) setCalculando(false);
         }
@@ -454,7 +454,7 @@ export default function StoreCartSheet() {
                                         <div className="text-rose-600 dark:text-rose-300">
                                             <p>{falloEnvio.mensaje}</p>
                                             {falloEnvio.consultar && <a className="inline-flex min-h-11 items-center underline" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`} target="_blank" rel="noopener noreferrer">Consultar por este envío</a>}
-                                            {falloEnvio.soloRetiro && <button type="button" className="min-h-11 underline" onClick={() => { setEntrega("retiro"); setRetiroSolicitado(value => value + 1); abrirCheckout(); }}>Retirar en el local</button>}
+                                            {retiro.status === "ready" && (falloEnvio.soloRetiro || falloEnvio.ofrecerRetiro) && <button type="button" className="min-h-11 underline" onClick={() => { setEntrega("retiro"); setRetiroSolicitado(value => value + 1); abrirCheckout("retiro"); }}>Retirar en el local</button>}
                                         </div>
                                     )}
                                 </div>
@@ -483,7 +483,7 @@ export default function StoreCartSheet() {
                             y a pagar. WhatsApp queda arriba como consulta. */}
                         <button
                             type="button"
-                            onClick={abrirCheckout}
+                            onClick={() => abrirCheckout(eligeEnvio ? "envio" : "retiro")}
                             disabled={vacio}
                             className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-base font-semibold text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
                         >

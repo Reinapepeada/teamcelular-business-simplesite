@@ -606,6 +606,7 @@ for (const [width, height] of [[320, 568], [375, 667], [1280, 900]]) {
 for (const [code, text] of [
     ['shipping_configuration_required', 'Estamos preparando los envíos'],
     ['shipping_package_review_required', 'Necesitamos revisar el paquete'],
+    ['shipping_cost_review_required', 'Necesitamos confirmar el costo del envío'],
 ]) {
     test(`${code} preserva datos y sólo retiro elegido explícitamente sigue disponible`, async ({ page }, testInfo) => {
         await page.setViewportSize({ width: 375, height: 667 });
@@ -620,7 +621,12 @@ for (const [code, text] of [
         await expect(checkout.getByRole('button', { name: 'Confirmar y pagar' })).toHaveCount(0);
         await checkout.getByRole('alert').scrollIntoViewIfNeeded();
         await page.screenshot({ path: testInfo.outputPath(`${code}.png`) });
-        await checkout.getByRole('radio', { name: /Retiro en el local/ }).check();
+        if (code === 'shipping_cost_review_required') {
+            await expect(checkout.getByRole('link', { name: 'Consultar por este envío' })).toBeVisible();
+            await checkout.getByRole('button', { name: 'Retirar en el local', exact: true }).click();
+        } else {
+            await checkout.getByRole('radio', { name: /Retiro en el local/ }).check();
+        }
         await checkout.getByRole('button', { name: 'Revisar pedido', exact: true }).click();
         await expect(checkout.getByRole('heading', { name: 'Revisá tu pedido' })).toBeVisible();
         await expect(checkout.getByText('Local de prueba · Dirección ficticia 123 · Lunes 10 a 18')).toBeVisible();
