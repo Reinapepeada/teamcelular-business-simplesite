@@ -1,34 +1,70 @@
 /**
  * Datos para el opt-in de Reseñas de Clientes en Google.
  *
- * **El mail se queda en el navegador del comprador.** La consulta del pedido
- * por clave es pública y no lo devuelve; acá se anota al crear el pedido y la
- * pantalla de éxito lo lee solo si la clave coincide, o sea, si el pedido es
- * de este navegador.
+ * El auxiliar de reseñas guarda el correo por un tiempo limitado y lo vincula
+ * con un ID distinto de la clave que autoriza consultar el pedido.
  */
 const ESPACIO = "tc:resenas-google";
+const VIGENCIA_MS = 7 * 24 * 60 * 60 * 1000;
 const DIAS_DE_ENVIO = 3;
 
-type Almacen = Pick<Storage, "getItem" | "setItem">;
+type Almacen = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 export interface DatosParaResenas {
-    clave: string;
+    idPedido: string;
     email: string;
     envio: boolean;
 }
 
-export const anotarParaResenas = (almacen: Almacen, datos: DatosParaResenas): void => {
+type Registro = DatosParaResenas & { venceEn: number };
+
+const idDeResena = async (clave: string): Promise<string> => {
+    const contenido = new TextEncoder().encode(`tc.google-customer-reviews:v1:${clave}`);
+    const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", contenido));
+    return Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+};
+
+export const anotarParaResenas = async (
+    almacen: Almacen,
+    { clave, email, envio }: { clave: string; email: string; envio: boolean },
+    ahora = Date.now(),
+): Promise<void> => {
     try {
-        almacen.setItem(ESPACIO, JSON.stringify(datos));
+        const registro: Registro = { idPedido: await idDeResena(clave), email, envio, venceEn: ahora + VIGENCIA_MS };
+        almacen.setItem(ESPACIO, JSON.stringify(registro));
     } catch {
         // Sin almacenamiento no hay encuesta; la compra sigue igual.
     }
 };
 
-export const datosParaResenas = (almacen: Almacen | null, clave: string): DatosParaResenas | null => {
+export const datosParaResenas = async (
+    almacen: Almacen | null,
+    clave: string,
+    ahora = Date.now(),
+): Promise<DatosParaResenas | null> => {
+    if (!almacen) return null;
     try {
-        const dato = JSON.parse(almacen?.getItem(ESPACIO) || "null");
-        return dato?.clave === clave && typeof dato.email === "string" && dato.email ? dato : null;
+        const original = almacen.getItem(ESPACIO);
+        if (!original) return null;
+        const dato = JSON.parse(original) as Partial<Registro & { clave: string }> | null;
+        if (!dato || typeof dato.email !== "string" || !dato.email || typeof dato.envio !== "boolean") return null;
+        const { email, envio } = dato;
+
+        if (typeof dato.clave === "string" && !dato.idPedido) {
+            // Los registros anteriores no tienen fecha. Se les da el mismo plazo a partir de esta lectura.
+            const idPedido = await idDeResena(dato.clave);
+            if (almacen.getItem(ESPACIO) !== original) return null;
+            const registro: Registro = { idPedido, email, envio, venceEn: ahora + VIGENCIA_MS };
+            almacen.setItem(ESPACIO, JSON.stringify(registro));
+            return dato.clave === clave ? { idPedido, email, envio } : null;
+        }
+
+        if (typeof dato.venceEn !== "number" || !Number.isFinite(dato.venceEn) || dato.venceEn <= ahora) {
+            if (almacen.getItem(ESPACIO) === original) almacen.removeItem(ESPACIO);
+            return null;
+        }
+        const idPedido = await idDeResena(clave);
+        return dato.idPedido === idPedido && almacen.getItem(ESPACIO) === original ? { idPedido, email, envio } : null;
     } catch {
         return null;
     }

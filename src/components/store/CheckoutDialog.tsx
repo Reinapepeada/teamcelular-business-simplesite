@@ -271,7 +271,7 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
                     huella: huellaDelCarrito(payload.items),
                     reserva: { reservation_expires_at: pedido.reservation_expires_at, created_at: pedido.created_at, expires_at: pedido.expires_at, reserved_until: pedido.reserved_until },
                 });
-                anotarParaResenas(window.localStorage, { clave: pedido.commerce_key, email: payload.customer_email, envio: !!payload.shipping_address });
+                await anotarParaResenas(window.localStorage, { clave: pedido.commerce_key, email: payload.customer_email, envio: !!payload.shipping_address });
             },
         });
         if (!pedido) return false;
@@ -414,7 +414,7 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
                         });
                         setPedidoPendiente(pedido);
                         setHuellaPendiente(huellaDelCarrito(payload.items));
-                        anotarParaResenas(window.localStorage, { clave: pedido.commerce_key, email: payload.customer_email, envio: !!payload.shipping_address });
+                        await anotarParaResenas(window.localStorage, { clave: pedido.commerce_key, email: payload.customer_email, envio: !!payload.shipping_address });
                     },
                 },
                 payload, revision.productos, revision.envio, recuperado
