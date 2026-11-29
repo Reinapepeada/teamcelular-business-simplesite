@@ -32,21 +32,38 @@ type Gapi = { load(m: string, cb: () => void): void; surveyoptin: { render(o: Re
 /** Opt-in de Reseñas de Clientes en Google; Google dibuja su propio cartel. */
 function OptInResenasGoogle({ clave }: { clave: string }) {
     useEffect(() => {
-        const datos = datosParaResenas(almacen(), clave);
-        if (!datos) return;
         const w = window as unknown as { renderOptIn?: () => void; gapi?: Gapi };
-        w.renderOptIn = () => w.gapi?.load("surveyoptin", () => w.gapi?.surveyoptin.render({
-            merchant_id: MERCHANT_ID,
-            order_id: clave,
-            email: datos.email,
-            delivery_country: "AR",
-            estimated_delivery_date: entregaEstimada(datos.envio),
-        }));
-        if (w.gapi) return w.renderOptIn();
-        const s = document.createElement("script");
-        s.src = "https://apis.google.com/js/platform.js?onload=renderOptIn";
-        s.async = true;
-        document.body.appendChild(s);
+        let activo = true;
+        let render: (() => void) | undefined;
+        let script: HTMLScriptElement | undefined;
+        void datosParaResenas(almacen(), clave).then(datos => {
+            if (!activo || !datos) return;
+            // El SDK comparte el origen de la confirmación. El payload usa el ID de reseña.
+            render = () => w.gapi?.load("surveyoptin", () => {
+                if (!activo) return;
+                w.gapi?.surveyoptin.render({
+                    merchant_id: MERCHANT_ID,
+                    order_id: datos.idPedido,
+                    email: datos.email,
+                    delivery_country: "AR",
+                    estimated_delivery_date: entregaEstimada(datos.envio),
+                });
+            });
+            w.renderOptIn = render;
+            if (w.gapi) {
+                render();
+            } else {
+                script = document.createElement("script");
+                script.src = "https://apis.google.com/js/platform.js?onload=renderOptIn";
+                script.async = true;
+                document.body.appendChild(script);
+            }
+        });
+        return () => {
+            activo = false;
+            if (w.renderOptIn === render) delete w.renderOptIn;
+            script?.remove();
+        };
     }, [clave]);
     return null;
 }

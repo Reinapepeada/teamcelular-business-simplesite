@@ -79,6 +79,8 @@ test('consulta mide apertura sin enviar respuestas ni destino de WhatsApp', asyn
 test('compra exige API confirmada y no se duplica al recargar', async ({ page }) => {
     let paid = false;
     let mutations = 0;
+    const optIns: Array<Record<string, unknown>> = [];
+    await page.exposeFunction('fixtureReviewOptIn', (payload: Record<string, unknown>) => optIns.push(payload));
     await page.addInitScript(() => {
         const events: unknown[] = [];
         Object.assign(window, { fixtureEvents: events });
@@ -88,11 +90,19 @@ test('compra exige API confirmada y no se duplica al recargar', async ({ page })
             localStorage.setItem('fixture-seeded', 'true');
             localStorage.setItem('tc.pedido', JSON.stringify({ clave: 'TC-PRUEBA', token: 'private-token', total: 120, moneda: 'ARS', huella: 'fixture' }));
             localStorage.setItem('tc.analytics.order.TC-PRUEBA', JSON.stringify({ saved_at: Date.now(), shipping: 20, items: [{ item_id: 'product-5', price: 50, quantity: 2 }] }));
+            localStorage.setItem('tc:resenas-google', JSON.stringify({ clave: 'TC-PRUEBA', email: 'comercio@example.test', envio: true }));
         }
     });
     await page.context().route('**/*', async route => {
         const request = route.request();
         const url = new URL(request.url());
+        if (url.origin === 'https://apis.google.com' && url.pathname === '/js/platform.js') {
+            return route.fulfill({ contentType: 'application/javascript', body: `
+                window.gapi = { load(_, callback) { callback(); },
+                    surveyoptin: { render(config) { void window.fixtureReviewOptIn(config); } } };
+                window.renderOptIn?.();
+            ` });
+        }
         if (url.pathname.startsWith('/store/orders/by-key/')) return route.fulfill({ headers: cors, json: {
             commerce_key: 'TC-PRUEBA', status: paid ? 'paid' : 'pending_payment', paid,
             payment_result: paid ? 'approved' : 'pending', total_amount: 120, currency: 'ARS',
@@ -115,6 +125,7 @@ test('compra exige API confirmada y no se duplica al recargar', async ({ page })
     await page.goto(`${origin}/checkout/exito?status=approved&token=private-token`);
     await expect(page.getByRole('heading', { name: 'Tu pago sigue pendiente' })).toBeVisible();
     expect(await purchases()).toHaveLength(0);
+    expect(optIns).toHaveLength(0);
     paid = true;
     await page.getByRole('button', { name: 'Actualizar estado' }).click();
     await expect(page.getByRole('heading', { name: '¡Listo! Tu pago entró' })).toBeVisible();
@@ -123,9 +134,15 @@ test('compra exige API confirmada y no se duplica al recargar', async ({ page })
     expect(events[0].props).toMatchObject({ value: 100, shipping: 20, order_total: 120, currency: 'ARS' });
     expect(events[0].props.transaction_id).toMatch(/^tc_[a-f0-9]{64}$/);
     expect(JSON.stringify(events)).not.toMatch(/private-token|TC-PRUEBA/);
+    await expect.poll(() => optIns.length).toBe(1);
+    expect(optIns[0]).toMatchObject({ order_id: expect.stringMatching(/^[a-f0-9]{64}$/), email: 'comercio@example.test', delivery_country: 'AR' });
+    expect(JSON.stringify(optIns)).not.toMatch(/private-token|TC-PRUEBA/);
+    expect(new URL(page.url()).searchParams.get('external_reference')).toBe('TC-PRUEBA');
     await page.reload();
     await expect(page.getByRole('heading', { name: '¡Listo! Tu pago entró' })).toBeVisible();
     expect(await purchases()).toHaveLength(0);
+    await expect.poll(() => optIns.length).toBe(2);
+    expect(optIns[1].order_id).toBe(optIns[0].order_id);
     expect(mutations).toBe(0);
 });
 
