@@ -47,6 +47,18 @@ test("compatibilidad con un checkout anterior todavía pendiente de confirmar", 
     assert.equal(JSON.parse(guardado).venceEn, AHORA + PLAZO);
 });
 
+test("dos lecturas simultáneas del auxiliar anterior recuperan los mismos datos", async () => {
+    const almacen = memoria();
+    almacen.setItem(ESPACIO, JSON.stringify(DATOS));
+    const datos = { idPedido: ID, email: DATOS.email, envio: DATOS.envio };
+
+    assert.deepEqual(await Promise.all([
+        datosParaResenas(almacen, DATOS.clave, AHORA),
+        datosParaResenas(almacen, DATOS.clave, AHORA),
+    ]), [datos, datos]);
+    assert.deepEqual(JSON.parse(almacen.getItem(ESPACIO)!), { ...datos, venceEn: AHORA + PLAZO });
+});
+
 test("el opt-in no usa ni modifica la anotación de otro pedido tras una lectura anterior", async () => {
     const almacen = memoria();
     almacen.setItem(ESPACIO, JSON.stringify(DATOS));

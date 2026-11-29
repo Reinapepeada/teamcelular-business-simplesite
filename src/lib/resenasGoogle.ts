@@ -44,27 +44,27 @@ export const datosParaResenas = async (
 ): Promise<DatosParaResenas | null> => {
     if (!almacen) return null;
     try {
+        // Resolver el ID antes de leer para que ambas lecturas vean la misma migración.
+        const idPedido = await idDeResena(clave);
         const original = almacen.getItem(ESPACIO);
         if (!original) return null;
         const dato = JSON.parse(original) as Partial<Registro & { clave: string }> | null;
         if (!dato || typeof dato.email !== "string" || !dato.email || typeof dato.envio !== "boolean") return null;
-        const { email, envio } = dato;
+        const datos = { idPedido, email: dato.email, envio: dato.envio };
 
         if (typeof dato.clave === "string" && !dato.idPedido) {
+            if (dato.clave !== clave || almacen.getItem(ESPACIO) !== original) return null;
             // Los registros anteriores no tienen fecha. Se les da el mismo plazo a partir de esta lectura.
-            const idPedido = await idDeResena(dato.clave);
-            if (almacen.getItem(ESPACIO) !== original) return null;
-            const registro: Registro = { idPedido, email, envio, venceEn: ahora + VIGENCIA_MS };
+            const registro: Registro = { ...datos, venceEn: ahora + VIGENCIA_MS };
             almacen.setItem(ESPACIO, JSON.stringify(registro));
-            return dato.clave === clave ? { idPedido, email, envio } : null;
+            return datos;
         }
 
         if (typeof dato.venceEn !== "number" || !Number.isFinite(dato.venceEn) || dato.venceEn <= ahora) {
             if (almacen.getItem(ESPACIO) === original) almacen.removeItem(ESPACIO);
             return null;
         }
-        const idPedido = await idDeResena(clave);
-        return dato.idPedido === idPedido && almacen.getItem(ESPACIO) === original ? { idPedido, email, envio } : null;
+        return dato.idPedido === idPedido && almacen.getItem(ESPACIO) === original ? datos : null;
     } catch {
         return null;
     }
