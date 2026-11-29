@@ -217,6 +217,20 @@ export class ErrorDeCompra extends Error {
     }
 }
 
+// Sólo salen códigos públicos conocidos. Mensajes, direcciones y referencias
+// de pedido nunca se usan como etiquetas de analítica.
+const codigosMedibles = new Set([
+    "PICKUP_ONLY", "PRODUCT_UNAVAILABLE", "PRODUCT_NOT_FOUND", "INSUFFICIENT_STOCK", "OUT_OF_STOCK",
+    "STOCK_REQUIRES_CONSOLIDATION", "SHIPPING_CONFIGURATION_REQUIRED", "SHIPPING_PACKAGE_REVIEW_REQUIRED",
+    "SHIPPING_QUOTE_REQUIRED", "SHIPPING_QUOTE_EXPIRED", "SHIPPING_QUOTE_CHANGED", "SHIPPING_UNAVAILABLE",
+    "SHIPPING_FIELD_TOO_LONG", "VALIDATION_ERROR", "STOREFRONT_PAUSED", "ORDER_NOT_PAYABLE",
+]);
+
+export const codigoDeFalloDeCheckout = (causa: unknown): string => {
+    const error = causa instanceof ErrorDeCompra ? causa.causa : causa;
+    return error instanceof StoreApiError && codigosMedibles.has(error.code) ? error.code.toLowerCase() : "unknown";
+};
+
 export const mensajePedidoTerminado = (pedido: StoreOrder): string | null => {
     if (pedido.status === "paid" || pedido.status === "paid_pending_stock_commit") {
         return `El pedido ${pedido.commerce_key} ya recibió el pago. No vuelvas a pagarlo.`;

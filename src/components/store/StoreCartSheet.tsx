@@ -21,7 +21,7 @@ import { cartMeasurement } from "@/lib/analytics/storeMeasurement";
 import useCartStore, { type CartItem } from "@/store/cartStore";
 import { codigoPostalValido, errorDeCantidades, errorDeDestino, normalizarCodigoPostal } from "@/lib/commerceValidation";
 import { exigirCotizacionLista, plazoDeTransporte } from "@/lib/shippingQuote";
-import { problemaDeCheckout } from "@/lib/checkoutFlow";
+import { codigoDeFalloDeCheckout, problemaDeCheckout } from "@/lib/checkoutFlow";
 import { usePickupPoint } from "@/hooks/usePickupPoint";
 import { PickupDetails } from "./PickupDetails";
 import ProductCondition from "./ProductCondition";
@@ -140,6 +140,7 @@ export default function StoreCartSheet() {
             setCotizacion({ clave: claveEnvio, opcion: resultado.cheapest, plazo: plazoDeTransporte(resultado) });
         } catch (error) {
             if (solicitud !== solicitudEnvio.current || claveActual.current !== claveEnvio) return;
+            measure("checkout_error", { step_id: "cart_quote", shipping_tier: "shipping", error_code: codigoDeFalloDeCheckout(error) });
             if (error instanceof StoreApiError && error.code === "PICKUP_ONLY") {
                 setFalloEnvio({ clave: claveEnvio, mensaje: problemaDeCheckout(error, items).mensaje, soloRetiro: true });
                 return;
@@ -409,8 +410,10 @@ export default function StoreCartSheet() {
                             </div>
                         </fieldset>
 
-                        {soloRetiro.length > 0 && <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">Solo retiro en el local: {soloRetiro.join(", ")}. Podés retirar tu compra en el local.</p>}
-                        {!eligeEnvio && <PickupDetails state={retiro} retry={reintentarRetiro} />}
+                        {soloRetiro.length > 0 && <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">Solo retiro en el local: {soloRetiro.join(", ")}.</p>}
+                        {open && !eligeEnvio && <PickupDetails state={retiro} retry={reintentarRetiro} step="cart"
+                            chooseShipping={soloRetiro.length || falloEnvio?.clave === claveEnvio && falloEnvio.soloRetiro ? undefined : () => setEntrega("envio")}
+                            contactHref={`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`} />}
 
                         {cart.length > 0 && soloRetiro.length === 0 && eligeEnvio && (
                             <form className="mt-3" onSubmit={event => { event.preventDefault(); void calcularEnvio(); }}>

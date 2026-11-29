@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parseStoreError, StoreApiError, type StoreOrderStatus } from "./storeApi.ts";
-import { armarPedido, crearPedidoConRecuperacion, ErrorDeCompra, problemaDeCheckout, recuperarIntento, rechazoDefinitivo } from "./checkoutFlow.ts";
+import { armarPedido, codigoDeFalloDeCheckout, crearPedidoConRecuperacion, ErrorDeCompra, problemaDeCheckout, recuperarIntento, rechazoDefinitivo } from "./checkoutFlow.ts";
 import { intentoDeCheckout, prepararIntento } from "./checkoutKey.ts";
 import { vencimientoReserva } from "./resumenDelPedido.ts";
 import { estadoDeEntrega, pedidoGuardado, recordarPedido } from "./vueltaDelPago.ts";
@@ -17,6 +17,14 @@ const almacenNuevo = () => {
 };
 const rechazo = (code: string, status = 422, details = {}) => parseStoreError(status, { error: { code, message: "Revisá tu compra", details } });
 const fuente = leerConPartes("src/components/store/CheckoutDialog.tsx", "src/components/store/checkout");
+
+test("la medición distingue una configuración pendiente sin exponer el contenido de un error", () => {
+    const error = rechazo("SHIPPING_CONFIGURATION_REQUIRED");
+    assert.equal(codigoDeFalloDeCheckout(error), "shipping_configuration_required");
+    assert.equal(codigoDeFalloDeCheckout(new ErrorDeCompra("Pedido de Ana", null, error)), "shipping_configuration_required");
+    assert.equal(codigoDeFalloDeCheckout(rechazo("ANA_PRIVADO")), "unknown");
+    assert.equal(codigoDeFalloDeCheckout(new Error("private@example.test")), "unknown");
+});
 
 test("F1 conserva mensaje, slug, slugs y todos los campos del sobre público", () => {
     const error = rechazo("validation_error", 422, { field: "postal_code", fields: ["postal_code", "street_name", 1], slugs: ["equipo", null], slug: "equipo" });
