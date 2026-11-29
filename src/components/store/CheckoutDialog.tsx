@@ -18,6 +18,7 @@ import {
     abrirElPago,
     armarPedido,
     crearPedidoConRecuperacion,
+    codigoDeFalloDeCheckout,
     rechazoDefinitivo,
     reservarYPagarSiCoincide,
     recuperarIntento,
@@ -292,6 +293,7 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
         try {
             await recuperarCompra();
         } catch (error) {
+            measure("checkout_error", { step_id: "recovery", error_code: codigoDeFalloDeCheckout(error) });
             if (rechazoDefinitivo(error)) {
                 const p = problemaDeCheckout(error, items);
                 setProblema(p);
@@ -361,7 +363,7 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
                 return;
             }
             const p = problemaDeCheckout(error, items);
-            measure("checkout_error", { error_code: "checkout_review_failed" });
+            measure("checkout_error", { step_id: "review", shipping_tier: datos.entrega === "envio" ? "shipping" : "pickup", error_code: codigoDeFalloDeCheckout(error) });
             setErrores(p.campos ?? {});
             setProblema(p);
             setFallo(p.mensaje);
@@ -380,6 +382,7 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
             return;
         }
         if (!window.navigator.locks) {
+            measure("checkout_error", { step_id: "confirmation", error_code: "browser_locks_unavailable" });
             setFallo("Para comprar, abrí la tienda con HTTPS en un navegador actualizado.");
             return;
         }
@@ -425,6 +428,7 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
             setHuellaPendiente(huellaDelCarrito(payload.items));
             setEnviando(false);
         } catch (error) {
+            measure("checkout_error", { step_id: "confirmation", error_code: codigoDeFalloDeCheckout(error) });
             if (error instanceof ErrorDeCompra) {
                 const p = problemaDeCheckout(error, items);
                 setProblema(p);
@@ -474,6 +478,7 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
             // servir para recuperar el mismo pedido.
             irAPagar(url);
         } catch (error) {
+            measure("checkout_error", { step_id: "payment", error_code: codigoDeFalloDeCheckout(error) });
             const p = problemaDeCheckout(error, items);
             setProblema(p);
             setFallo(p.mensaje);
@@ -523,6 +528,14 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
 
     const paso: 1 | 2 | 3 = aConfirmar ? 3 : revision ? 2 : 1;
     const cantidadDeProductos = cart.reduce((suma, item) => suma + item.quantity, 0);
+    const datosRetiro = <PickupDetails state={retiro} retry={reintentarRetiro} step={revision ? "review" : "details"}
+        chooseShipping={soloRetiro.length || problema?.ofrecerRetiro ? undefined : () => {
+            cambiarEntrega("envio");
+            setRevision(null);
+            setFallo(null);
+            setErrores({});
+        }}
+        contactHref={whatsappUrl("Hola, necesito confirmar el retiro de mi compra en la tienda.")} />;
 
     return (
             <dialog
@@ -620,7 +633,7 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
                                         revision.datos.direccion?.city,
                                         PROVINCIAS.find(([codigo]) => codigo === revision.datos.direccion?.province)?.[1] ?? revision.datos.direccion?.province,
                                         "CP " + revision.datos.direccion?.postal_code].filter(Boolean).join(" · ")}</p>
-                                {revision.datos.entrega === "retiro" && <PickupDetails state={retiro} retry={reintentarRetiro} />}
+                                {revision.datos.entrega === "retiro" && datosRetiro}
                             </div>
                             <div>
                                 <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Contacto</h3>
@@ -672,7 +685,7 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
                             </span>
                         </label>
                     </fieldset>
-                    {!esEnvio && <PickupDetails state={retiro} retry={reintentarRetiro} />}
+                    {!esEnvio && datosRetiro}
 
                     <section className="flex flex-col gap-3">
                         <div>
@@ -805,7 +818,7 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
                     {fallo && (
                         <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-500/10 dark:text-red-300">
                             <p role="alert">{fallo}</p>
-                            {!pedidoPendiente && problema?.ofrecerRetiro && <button type="button" className="min-h-11 underline" onClick={() => { cambiarEntrega("retiro"); setErrores({}); setRevision(null); setFallo(null); setProblema(null); }}>Retirar en el local</button>}
+                            {!pedidoPendiente && retiro.status === "ready" && problema?.ofrecerRetiro && <button type="button" className="min-h-11 underline" onClick={() => { cambiarEntrega("retiro"); setErrores({}); setRevision(null); setFallo(null); setProblema(null); }}>Retirar en el local</button>}
                             {!pedidoPendiente && problema?.quitarSlug && <button type="button" className="min-h-11 underline" onClick={() => { cart.filter(i => i.storeSlug === problema.quitarSlug).forEach(i => removeFromCart(i.cartKey)); setFallo(null); setProblema(null); }}>Quitar del carrito</button>}
                             {pedidoPendiente && (
                                 <>

@@ -21,7 +21,7 @@ import { cartMeasurement } from "@/lib/analytics/storeMeasurement";
 import useCartStore, { type CartItem } from "@/store/cartStore";
 import { codigoPostalValido, errorDeCantidades, errorDeDestino, normalizarCodigoPostal } from "@/lib/commerceValidation";
 import { exigirCotizacionLista, plazoDeTransporte } from "@/lib/shippingQuote";
-import { problemaDeCheckout } from "@/lib/checkoutFlow";
+import { codigoDeFalloDeCheckout, problemaDeCheckout } from "@/lib/checkoutFlow";
 import { usePickupPoint } from "@/hooks/usePickupPoint";
 import { PickupDetails } from "./PickupDetails";
 import ProductCondition from "./ProductCondition";
@@ -90,8 +90,8 @@ export default function StoreCartSheet() {
 
     const { state: retiro, retry: reintentarRetiro } = usePickupPoint(open);
 
-    function abrirCheckout() {
-        measure("begin_checkout", { ...cartMeasurement(cart), shipping_tier: entrega === "envio" ? "shipping" : "pickup" });
+    function abrirCheckout(modalidad: Entrega) {
+        measure("begin_checkout", { ...cartMeasurement(cart), shipping_tier: modalidad === "envio" ? "shipping" : "pickup" });
         setCheckoutSolicitado(true);
         closeCart();
         setComprando(true);
@@ -101,7 +101,7 @@ export default function StoreCartSheet() {
     // esto es un estimado: los precios salen de lo que el navegador guardo.
     const { unidades: totalItems, productos: totalPrice } = totalesDelCarrito(cart);
     const [cotizacion, setCotizacion] = useState<{ clave: string; opcion: ShippingQuote["cheapest"]; plazo: string | null } | null>(null);
-    const [falloEnvio, setFalloEnvio] = useState<{ clave: string; mensaje: string; soloRetiro?: boolean; consultar?: boolean } | null>(null);
+    const [falloEnvio, setFalloEnvio] = useState<{ clave: string; mensaje: string; soloRetiro?: boolean; ofrecerRetiro?: boolean; consultar?: boolean } | null>(null);
     const [calculando, setCalculando] = useState(false);
     const solicitudEnvio = useRef(0);
     const items = cart.map(item => ({ slug: item.storeSlug, quantity: item.quantity, nombre: item.product.name, shipping_enabled: item.shipping_enabled }));
@@ -140,6 +140,7 @@ export default function StoreCartSheet() {
             setCotizacion({ clave: claveEnvio, opcion: resultado.cheapest, plazo: plazoDeTransporte(resultado) });
         } catch (error) {
             if (solicitud !== solicitudEnvio.current || claveActual.current !== claveEnvio) return;
+            measure("checkout_error", { step_id: "cart_quote", shipping_tier: "shipping", error_code: codigoDeFalloDeCheckout(error) });
             if (error instanceof StoreApiError && error.code === "PICKUP_ONLY") {
                 setFalloEnvio({ clave: claveEnvio, mensaje: problemaDeCheckout(error, items).mensaje, soloRetiro: true });
                 return;
@@ -150,7 +151,7 @@ export default function StoreCartSheet() {
                 : error instanceof StoreApiError && error.code === "PRODUCT_NOT_FOUND"
                   ? "Un producto ya no está disponible. Revisá el carrito."
                   : "No pudimos calcular el envío en este momento. Reintentá sin cambiar tus datos.";
-            setFalloEnvio({ clave: claveEnvio, mensaje, consultar: problema.consultarEnvio });
+            setFalloEnvio({ clave: claveEnvio, mensaje, consultar: problema.consultarEnvio, ofrecerRetiro: problema.ofrecerRetiro });
         } finally {
             if (solicitud === solicitudEnvio.current) setCalculando(false);
         }
@@ -409,8 +410,10 @@ export default function StoreCartSheet() {
                             </div>
                         </fieldset>
 
-                        {soloRetiro.length > 0 && <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">Solo retiro en el local: {soloRetiro.join(", ")}. Podés retirar tu compra en el local.</p>}
-                        {!eligeEnvio && <PickupDetails state={retiro} retry={reintentarRetiro} />}
+                        {soloRetiro.length > 0 && <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">Solo retiro en el local: {soloRetiro.join(", ")}.</p>}
+                        {open && !eligeEnvio && <PickupDetails state={retiro} retry={reintentarRetiro} step="cart"
+                            chooseShipping={soloRetiro.length || falloEnvio?.clave === claveEnvio && falloEnvio.soloRetiro ? undefined : () => setEntrega("envio")}
+                            contactHref={`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`} />}
 
                         {cart.length > 0 && soloRetiro.length === 0 && eligeEnvio && (
                             <form className="mt-3" onSubmit={event => { event.preventDefault(); void calcularEnvio(); }}>
@@ -451,7 +454,7 @@ export default function StoreCartSheet() {
                                         <div className="text-rose-600 dark:text-rose-300">
                                             <p>{falloEnvio.mensaje}</p>
                                             {falloEnvio.consultar && <a className="inline-flex min-h-11 items-center underline" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`} target="_blank" rel="noopener noreferrer">Consultar por este envío</a>}
-                                            {falloEnvio.soloRetiro && <button type="button" className="min-h-11 underline" onClick={() => { setEntrega("retiro"); setRetiroSolicitado(value => value + 1); abrirCheckout(); }}>Retirar en el local</button>}
+                                            {retiro.status === "ready" && (falloEnvio.soloRetiro || falloEnvio.ofrecerRetiro) && <button type="button" className="min-h-11 underline" onClick={() => { setEntrega("retiro"); setRetiroSolicitado(value => value + 1); abrirCheckout("retiro"); }}>Retirar en el local</button>}
                                         </div>
                                     )}
                                 </div>
@@ -480,7 +483,7 @@ export default function StoreCartSheet() {
                             y a pagar. WhatsApp queda arriba como consulta. */}
                         <button
                             type="button"
-                            onClick={abrirCheckout}
+                            onClick={() => abrirCheckout(eligeEnvio ? "envio" : "retiro")}
                             disabled={vacio}
                             className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-base font-semibold text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
                         >
