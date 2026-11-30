@@ -42,7 +42,7 @@ export default function StockAlertForm({ slug, productName }: { slug: string; pr
 
     if (estado === "listo") {
         return (
-            <div role="status" className="tc-card flex items-start gap-3 p-4 text-sm">
+            <div id="aviso-stock" role="status" className="tc-card flex scroll-mt-24 items-start gap-3 p-4 text-sm">
                 <BsCheckCircle aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
                 <p>
                     Listo. Te escribimos a <strong className="font-semibold">{cuentaEmail ?? email}</strong> cuando
@@ -53,7 +53,7 @@ export default function StockAlertForm({ slug, productName }: { slug: string; pr
     }
 
     return (
-        <form onSubmit={enviar} noValidate className="tc-card space-y-3 p-4" aria-labelledby="aviso-stock-titulo">
+        <form id="aviso-stock" onSubmit={enviar} noValidate className="tc-card scroll-mt-24 space-y-3 p-4" aria-labelledby="aviso-stock-titulo">
             <p id="aviso-stock-titulo" className="flex items-center gap-2 font-semibold">
                 <BsBell aria-hidden className="h-4 w-4" /> Avisame cuando haya stock
             </p>

@@ -118,6 +118,19 @@ body:has(dialog[open]) .tc-glass {
 	}
 }
 
+/* Skeleton de las fotos de la tienda: una franja de luz cruza el hueco mientras
+   la foto carga. Sin animación para quien pidió menos movimiento. */
+.tc-skeleton {
+	background-color: #1d1d1f;
+	background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+	background-size: 200% 100%;
+	background-position: 150% 0;
+}
+@keyframes tc-shimmer { to { background-position: -50% 0; } }
+@media (prefers-reduced-motion: no-preference) {
+	.tc-skeleton { animation: tc-shimmer 1.4s ease-in-out infinite; }
+}
+
 /* La ficha de producto fija precio y compra abajo en mobile y tablet
    (.tc-buy-bar): el botón del carrito sube para no taparla y el footer reserva
    su alto. */
