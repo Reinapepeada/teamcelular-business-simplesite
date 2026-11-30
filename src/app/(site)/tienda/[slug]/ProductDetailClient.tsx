@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import StoreImage from '@/components/store/StoreImage';
 import Link from 'next/link';
 import {
@@ -110,14 +110,23 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
     const images = product ? getAllProductImages(product) : ['/placeholder.jpg'];
     const totalStock = product ? calculateTotalStock(product.variants) : 0;
 
-    // Handle image navigation
-    const nextImage = () => {
-        setSelectedImageIndex((prev) => (prev + 1) % images.length);
+    // La galería es un carrusel con scroll nativo: deslizar con el dedo funciona
+    // solo, y las flechas y miniaturas mueven ese mismo scroll.
+    const galleryRef = useRef<HTMLDivElement>(null);
+    const goToImage = (index: number) => {
+        const gallery = galleryRef.current;
+        if (!gallery) return;
+        const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        gallery.scrollTo({ left: index * gallery.clientWidth, behavior: suave ? 'smooth' : 'auto' });
     };
-
-    const prevImage = () => {
-        setSelectedImageIndex((prev) => (prev - 1 + images.length) % images.length);
+    const onGalleryScroll = () => {
+        const gallery = galleryRef.current;
+        if (!gallery || gallery.clientWidth === 0) return;
+        const index = Math.round(gallery.scrollLeft / gallery.clientWidth);
+        if (index !== selectedImageIndex) setSelectedImageIndex(index);
     };
+    const nextImage = () => goToImage((selectedImageIndex + 1) % images.length);
+    const prevImage = () => goToImage((selectedImageIndex - 1 + images.length) % images.length);
 
     // Handle quantity
     const incrementQuantity = () => {
@@ -204,19 +213,30 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                 {/* Image Gallery */}
                 <div className="space-y-4 lg:row-span-2 xl:row-span-1">
                     <div className="relative aspect-square rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800">
-                            <div
-                                key={selectedImageIndex}
-                                className="absolute inset-0"
-                            >
-                                <StoreImage
-                                    src={images[selectedImageIndex]}
-                                    alt={product.name}
-                                    fill
-                                    className="object-contain p-4"
-                                    priority
-                                    sizes="(max-width: 1024px) 100vw, 50vw"
-                                />
-                            </div>
+                        <div
+                            ref={galleryRef}
+                            onScroll={onGalleryScroll}
+                            aria-label={`Fotos de ${product.name}`}
+                            className="flex h-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                        >
+                            {images.map((img, index) => (
+                                <div key={index} className="relative h-full w-full shrink-0 snap-center">
+                                    <StoreImage
+                                        src={img}
+                                        alt={index === 0 ? product.name : `${product.name} - foto ${index + 1}`}
+                                        fill
+                                        className="object-contain p-4"
+                                        priority={index === 0}
+                                        sizes="(max-width: 1024px) 100vw, 50vw"
+                                    />
+                                </div>
+                            ))}
+                        </div>
+                        {images.length > 1 && (
+                            <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/60 px-2.5 py-0.5 text-xs tabular-nums text-white">
+                                {selectedImageIndex + 1} / {images.length}
+                            </span>
+                        )}
 
                         {/* Navigation arrows */}
                         {images.length > 1 && (
@@ -252,7 +272,7 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                             {images.map((img, index) => (
                                 <button
                                     key={index}
-                                    onClick={() => setSelectedImageIndex(index)}
+                                    onClick={() => goToImage(index)}
                                     aria-label={`Ver foto ${index + 1}`}
                                     aria-pressed={selectedImageIndex === index}
                                     className={`relative w-20 h-20 rounded-lg overflow-hidden flex-shrink-0 border-2 transition-colors ${
@@ -261,9 +281,10 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                                             : 'border-transparent hover:border-gray-300'
                                     }`}
                                 >
+                                    {/* alt vacío: el botón ya dice "Ver foto N" y la foto grande lleva el texto. */}
                                     <StoreImage
                                         src={img}
-                                        alt={`${product.name} - ${index + 1}`}
+                                        alt=""
                                         fill
                                         className="object-cover"
                                         sizes="80px"
