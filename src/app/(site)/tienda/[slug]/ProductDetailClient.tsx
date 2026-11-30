@@ -27,6 +27,7 @@ import { getProductWarranty, type Product } from '@/app/tienda/product';
 import useCartStore from '@/store/cartStore';
 import TrackView from '@/components/analytics/TrackView';
 import ProductCondition from '@/components/store/ProductCondition';
+import RecentlyViewed from '@/components/store/RecentlyViewed';
 import { buildProductFacts } from '@/lib/productSeo';
 import { BUSINESS_PROFILE } from '@/lib/businessProfile';
 import { STORE_SHIPPING_MESSAGE, STORE_SHIPPING_SUMMARY } from '@/lib/storeShipping';
@@ -77,10 +78,12 @@ interface Props {
      * es quien pregunto por el.
      */
     storeSlugProp?: string | null;
+    /** Sugerencias que arma el server component; van al pie de la ficha. */
+    children?: React.ReactNode;
 }
 
 const CHIP = "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium";
-export default function ProductDetailClient({ productProp, storeSlugProp }: Props) {
+export default function ProductDetailClient({ productProp, storeSlugProp, children }: Props) {
 
     // El producto llega resuelto del server, que hace `notFound()` si no
     // existe: no hay estado que actualizar ni error que mostrar acá.
@@ -167,6 +170,9 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
     const originalPrice = product.retail_price;
     const discountedPrice = originalPrice * (1 - discount / 100);
     const warranty = getProductWarranty(product);
+    const stockVisible = stockQueManda(selectedVariant, totalStock);
+    const sePuedeComprar = hayParaComprar(selectedVariant, totalStock);
+    const avisoDeStock = `${BUSINESS_PROFILE.whatsapp}?text=${encodeURIComponent(`Hola Team Celular, quiero que me avisen cuando vuelva a haber stock de ${product.name}.`)}`;
 
     return (
         <div className="max-w-screen-xl mx-auto px-4 sm:px-6 pt-4 pb-28 sm:py-8">
@@ -381,15 +387,18 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                 <div className="space-y-5 lg:col-start-2 lg:border-t lg:border-white/15 lg:pt-6 xl:col-start-3 xl:row-start-1 xl:self-start xl:rounded-2xl xl:border xl:border-white/15 xl:p-5">
                     {/* Stock Info */}
                     <div className="flex items-center gap-2">
-                        {hayParaComprar(selectedVariant, totalStock) ? (
+                        {!sePuedeComprar ? (
+                            <span className="text-red-500 font-medium">Sin stock</span>
+                        ) : stockVisible < 10 ? (
+                            // Mismo umbral que el listado: con pocas unidades se avisa, como en MercadoLibre.
+                            <span className="font-medium text-amber-500">
+                                {stockVisible === 1 ? 'Última unidad' : `Últimas ${stockVisible} unidades`}
+                            </span>
+                        ) : (
                             <>
                                 <Check className="w-5 h-5 text-green-500" />
-                                <span className="text-green-600 font-medium">
-                                    {stockQueManda(selectedVariant, totalStock)} {stockQueManda(selectedVariant, totalStock) === 1 ? 'unidad disponible' : 'unidades disponibles'}
-                                </span>
+                                <span className="text-green-600 font-medium">{stockVisible} unidades disponibles</span>
                             </>
-                        ) : (
-                            <span className="text-red-500 font-medium">Sin stock</span>
                         )}
                     </div>
 
@@ -420,24 +429,23 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                         ocupa la primera pantalla y la compra quedaba fuera de vista. */}
                     <div className="tc-buy-bar flex items-center gap-3 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:border-t max-lg:border-white/10 max-lg:bg-black max-lg:px-4 max-lg:pt-3 max-lg:pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
                         <p className="text-xl font-bold tabular-nums lg:hidden">${formatPrice(discountedPrice)}</p>
-                        <button
-                            type="button"
-                            onClick={handleBuyNow}
-                            disabled={!hayParaComprar(selectedVariant, totalStock)}
-                            className="tc-btn tc-btn-primary h-12 flex-1 disabled:cursor-not-allowed disabled:opacity-50"
-                        >
-                            Comprar ahora
-                        </button>
+                        {sePuedeComprar ? (
+                            <button type="button" onClick={handleBuyNow} className="tc-btn tc-btn-primary h-12 flex-1">
+                                Comprar ahora
+                            </button>
+                        ) : (
+                            // Agotado: en vez de un botón apagado, una forma de enterarse cuando vuelva.
+                            <a href={avisoDeStock} target="_blank" rel="noopener noreferrer" className="tc-btn tc-btn-primary h-12 flex-1">
+                                Avisame cuando vuelva
+                            </a>
+                        )}
                     </div>
-                    <button
-                        type="button"
-                        onClick={handleAddToCart}
-                        disabled={!hayParaComprar(selectedVariant, totalStock)}
-                        className="tc-btn tc-btn-ghost h-12 w-full disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                        <ShoppingCart className="w-5 h-5" />
-                        Agregar al carrito
-                    </button>
+                    {sePuedeComprar && (
+                        <button type="button" onClick={handleAddToCart} className="tc-btn tc-btn-ghost h-12 w-full">
+                            <ShoppingCart className="w-5 h-5" />
+                            Agregar al carrito
+                        </button>
+                    )}
 
                     {/* Quick Actions */}
                     <div className="flex gap-4">
@@ -560,6 +568,9 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                     </div>
                 </div>
             )}
+
+            {children}
+            {storeSlugProp && <RecentlyViewed slug={storeSlugProp} name={product.name} image={images[0]} />}
         </div>
     );
 }

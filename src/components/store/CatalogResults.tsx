@@ -150,7 +150,7 @@ function CatalogPagination({
 // En móvil la primera fila tiene dos tarjetas: son las que compiten por prioridad de carga.
 const FOTOS_PRIORITARIAS = 2;
 
-function ProductCard({ product, prioridad = false }: { product: VidrieraProduct; prioridad?: boolean }) {
+export function ProductCard({ product, prioridad = false }: { product: VidrieraProduct; prioridad?: boolean }) {
     const productImage = getProductImage(product);
     const stock = getProductStock(product);
     const productHref = `/tienda/${buildProductSlug(product)}`;
