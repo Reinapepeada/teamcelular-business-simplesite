@@ -21,6 +21,17 @@ export function isPostHogPublicPage(hostname: string, pathname: string): boolean
   return isGa4ProductionHost(hostname) && !/^\/(admin|api)(\/|$)/i.test(pathname);
 }
 
+// Pantallas con datos del comprador: sólo eventos de resultado, nunca autocapture.
+const RESTRICTED_EVENTS: Record<string, string[]> = {
+  "/checkout": ["purchase", "payment_result", "checkout_error"],
+  "/cuenta": ["account_code_request", "account_login", "account_logout"],
+};
+
+export function blockedOnPrivatePage(pathname: string, eventName: string): boolean {
+  const prefix = Object.keys(RESTRICTED_EVENTS).find(p => pathname === p || pathname.startsWith(`${p}/`));
+  return prefix !== undefined && !RESTRICTED_EVENTS[prefix].includes(eventName);
+}
+
 export function isPostHogErrorPage(hostname: string, pathname: string): boolean {
   return isPostHogPublicPage(hostname, pathname) && !/^\/checkout(\/|$)/i.test(pathname);
 }
@@ -37,7 +48,7 @@ export function sanitizePostHogEvent(event: CaptureResult | null): CaptureResult
     return null;
   }
   if (!isPostHogPublicPage(url.hostname, url.pathname)) return null;
-  if (url.pathname.startsWith("/checkout") && !["purchase", "payment_result", "checkout_error"].includes(event.event)) return null;
+  if (blockedOnPrivatePage(url.pathname, event.event)) return null;
   if (event.event === "page_engagement" && typeof event.properties.content_path === "string"
     && /^\/(?!\/)[^?#]*$/.test(event.properties.content_path)) {
     url = new URL(event.properties.content_path, url.origin);
@@ -57,7 +68,7 @@ export function sanitizePostHogEvent(event: CaptureResult | null): CaptureResult
   const previousPath = event.properties.$prev_pageview_pathname;
   if (["$pageview", "$pageleave"].includes(event.event) && typeof previousPath === "string" && /^\/(?!\/)/.test(previousPath)) {
     const previous = new URL(previousPath, url.origin);
-    if (isPostHogPublicPage(previous.hostname, previous.pathname) && !previous.pathname.startsWith("/checkout")) {
+    if (isPostHogPublicPage(previous.hostname, previous.pathname) && !/^\/(checkout|cuenta)(\/|$)/.test(previous.pathname)) {
       metadata.$prev_pageview_pathname = previous.pathname;
       for (const key of ["$prev_pageview_duration", "$prev_pageview_max_scroll_percentage", "$prev_pageview_last_scroll_percentage"]) {
         const value = event.properties[key];
@@ -88,7 +99,7 @@ export function capturePostHogEvent(eventName: string, properties: Record<string
 export function measure(eventName: string, properties: Record<string, unknown> = {}) {
   if (typeof window === "undefined" || !window.location || !isPostHogPublicPage(window.location.hostname, window.location.pathname)
     || !MEASUREMENT_EVENTS.has(eventName) || window.navigator?.doNotTrack === "1") return;
-  if (window.location.pathname?.startsWith("/checkout") && !["purchase", "payment_result", "checkout_error"].includes(eventName)) return;
+  if (blockedOnPrivatePage(window.location.pathname || "/", eventName)) return;
   const safe = { ...sanitizeMeasurementProperties({ ...browserAttribution(), ...properties }),
     measurement_version: MEASUREMENT_VERSION, page_type: pageType(eventName === "page_engagement" && typeof properties.content_path === "string"
       ? properties.content_path : window.location.pathname || "/") };

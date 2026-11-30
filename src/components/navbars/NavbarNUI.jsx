@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { BsChevronDown, BsList, BsWhatsapp, BsX } from "react-icons/bs";
+import { BsChevronDown, BsList, BsPerson, BsWhatsapp, BsX } from "react-icons/bs";
 import { track } from "@vercel/analytics";
 import Image from "next/image";
 import Link from "next/link";
@@ -239,6 +239,15 @@ export default function NavbarNUI() {
                         <BsWhatsapp className="text-sm" aria-hidden />
                         WhatsApp
                     </BranchWhatsAppButton>
+                    <Link
+                        href="/cuenta"
+                        prefetch={false}
+                        aria-label="Mi cuenta"
+                        title="Mi cuenta"
+                        className="inline-flex min-h-8 min-w-8 items-center justify-center rounded-full text-base text-[#cccccc]/80 transition hover:text-white"
+                    >
+                        <BsPerson aria-hidden />
+                    </Link>
                 </div>
 
                 <button
@@ -283,6 +292,15 @@ export default function NavbarNUI() {
                                 );
                             })}
                         </ul>
+
+                        <Link
+                            href="/cuenta"
+                            prefetch={false}
+                            onClick={closeMobileMenu}
+                            className="flex min-h-12 items-center gap-3 text-lg text-[#d2d2d7] hover:text-white"
+                        >
+                            <BsPerson aria-hidden /> Mi cuenta
+                        </Link>
 
                         <div className="grid gap-2 pt-2">
                             <Link

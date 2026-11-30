@@ -12,6 +12,7 @@ export const MEASUREMENT_EVENTS = new Set([
   "begin_checkout", "checkout_step_view", "checkout_validation_error", "checkout_error",
   "add_shipping_info", "add_payment_info", "payment_result", "purchase",
   "catalog_error", "catalog_no_results",
+  "stock_alert_submit", "account_code_request", "account_login", "account_logout",
 ]);
 
 const LABELS = new Set([
@@ -72,6 +73,7 @@ export function sanitizeMeasurementProperties(input: Record<string, unknown>): R
 export function pageType(path: string): string {
   if (path === "/") return "home";
   if (path.startsWith("/checkout")) return "checkout";
+  if (path.startsWith("/cuenta")) return "account";
   if (path === "/tienda" || path.startsWith("/tienda/categoria")) return "catalog";
   if (path.startsWith("/tienda/")) return "product";
   if (path.startsWith("/guias")) return "guide";

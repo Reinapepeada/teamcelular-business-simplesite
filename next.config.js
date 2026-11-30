@@ -119,7 +119,7 @@ module.exports = {
         headers: securityHeaders,
       },
       {
-        source: "/:section(admin|checkout)/:path*",
+        source: "/:section(admin|checkout|cuenta)/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {

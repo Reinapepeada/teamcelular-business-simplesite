@@ -27,6 +27,7 @@ import { getProductWarranty, type Product } from '@/app/tienda/product';
 import useCartStore from '@/store/cartStore';
 import TrackView from '@/components/analytics/TrackView';
 import ProductCondition from '@/components/store/ProductCondition';
+import StockAlertForm from '@/components/store/StockAlertForm';
 import { buildProductFacts } from '@/lib/productSeo';
 import { BUSINESS_PROFILE } from '@/lib/businessProfile';
 import { STORE_SHIPPING_MESSAGE, STORE_SHIPPING_SUMMARY } from '@/lib/storeShipping';
@@ -382,8 +383,13 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                         )}
                     </div>
 
+                    {/* Sin stock: aviso de reposición en lugar de un botón deshabilitado. */}
+                    {!hayParaComprar(selectedVariant, totalStock) && storeSlugProp && (
+                        <StockAlertForm slug={storeSlugProp} productName={product.name} />
+                    )}
+
                     {/* Quantity & Add to Cart */}
-                    <div className="flex flex-col sm:flex-row gap-4">
+                    <div className={`flex flex-col sm:flex-row gap-4 ${!hayParaComprar(selectedVariant, totalStock) && storeSlugProp ? 'hidden' : ''}`}>
                         {/* Quantity Selector */}
                         <div className="flex items-center border rounded-lg">
                             <button
