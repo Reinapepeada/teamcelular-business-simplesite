@@ -213,7 +213,7 @@ export function ProductCard({ product, prioridad = false }: { product: VidrieraP
 
                 {stock > 0 && stock < 10 ? (
                     <p className="mt-2 text-xs font-medium text-amber-700 sm:text-sm">
-                        Ultimas {stock} unidades
+                        {stock === 1 ? "Última unidad" : `Últimas ${stock} unidades`}
                     </p>
                 ) : stock > 0 ? (
                     <p className="mt-2 text-xs text-emerald-700 sm:text-sm">Stock disponible</p>
