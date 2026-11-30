@@ -22,7 +22,7 @@ export default function StoreCartButton({ triggerRef, loading = false }: {
             aria-controls={open ? "store-cart-sheet" : undefined}
             aria-haspopup="dialog"
             aria-label={loading ? "Preparando carrito…" : `Abrir carrito, ${unidades} artículo${unidades === 1 ? "" : "s"}`}
-            className="fixed bottom-5 right-5 z-40 inline-flex min-h-14 items-center gap-3 rounded-full bg-slate-950 pl-5 pr-2 text-sm font-semibold text-white shadow-xl ring-1 ring-white/10 transition hover:bg-slate-800"
+            className="tc-store-cart-launcher fixed bottom-5 right-5 z-40 inline-flex min-h-14 items-center gap-3 rounded-full bg-slate-950 pl-5 pr-2 text-sm font-semibold text-white shadow-xl ring-1 ring-white/10 transition hover:bg-slate-800"
         >
             <BsBag aria-hidden="true" className="h-5 w-5" />
             <span>{loading ? "Preparando…" : "Carrito"}</span>

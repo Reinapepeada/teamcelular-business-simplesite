@@ -118,6 +118,18 @@ body:has(dialog[open]) .tc-glass {
 	}
 }
 
+/* La ficha de producto fija precio y compra abajo en mobile y tablet
+   (.tc-buy-bar): el botón del carrito sube para no taparla y el footer reserva
+   su alto. */
+@media (max-width: 1023.98px) {
+	body:has(.tc-buy-bar) .tc-store-cart-launcher {
+		bottom: calc(5.5rem + env(safe-area-inset-bottom));
+	}
+	body:has(.tc-buy-bar) footer {
+		padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+	}
+}
+
 /* En escritorio CatalogFilters abre el details. Sin JavaScript, la cabecera
    queda disponible para abrirlo manualmente. */
 @media (min-width: 1024px) {

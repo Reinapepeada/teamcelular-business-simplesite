@@ -314,13 +314,6 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                         </p>
                     </div>
 
-                    {/* Description */}
-                    {product.description && (
-                        <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
-                            {product.description}
-                        </p>
-                    )}
-
                     <hr className="border-white/15" />
 
                     {/* Color Selection */}
@@ -414,16 +407,20 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                             </button>
                         </div>
 
-                        {/* Add to Cart Button */}
-                        <button
-                            type="button"
-                            onClick={handleAddToCart}
-                            disabled={!hayParaComprar(selectedVariant, totalStock)}
-                            className="tc-btn tc-btn-primary h-12 flex-1 disabled:cursor-not-allowed disabled:opacity-50"
-                        >
-                            <ShoppingCart className="w-5 h-5" />
-                            Agregar al carrito
-                        </button>
+                        {/* Add to Cart Button. Debajo de lg queda fijo abajo junto al precio: la galería
+                            ocupa la primera pantalla y la compra quedaba fuera de vista. */}
+                        <div className="tc-buy-bar flex items-center gap-3 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:border-t max-lg:border-white/10 max-lg:bg-black max-lg:px-4 max-lg:pt-3 max-lg:pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:flex-1">
+                            <p className="text-xl font-bold tabular-nums lg:hidden">${formatPrice(discountedPrice)}</p>
+                            <button
+                                type="button"
+                                onClick={handleAddToCart}
+                                disabled={!hayParaComprar(selectedVariant, totalStock)}
+                                className="tc-btn tc-btn-primary h-12 flex-1 disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                                <ShoppingCart className="w-5 h-5" />
+                                Agregar al carrito
+                            </button>
+                        </div>
                     </div>
 
                     {/* Quick Actions */}
@@ -440,6 +437,16 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                     <p role="status" aria-live="polite" className="text-sm text-emerald-700 dark:text-emerald-300">
                         {feedback}
                     </p>
+
+                    {/* Description: va después de la compra. Antes empujaba el botón fuera de la primera pantalla. */}
+                    {product.description && (
+                        <>
+                            <hr className="border-white/15" />
+                            <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
+                                {product.description}
+                            </p>
+                        </>
+                    )}
 
                     <hr className="border-white/15" />
 
