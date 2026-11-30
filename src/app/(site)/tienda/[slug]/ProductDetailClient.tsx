@@ -233,7 +233,7 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                             ))}
                         </div>
                         {images.length > 1 && (
-                            <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/60 px-2.5 py-0.5 text-xs tabular-nums text-white">
+                            <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-black/60 px-2.5 py-0.5 text-xs tabular-nums text-white">
                                 {selectedImageIndex + 1} / {images.length}
                             </span>
                         )}
