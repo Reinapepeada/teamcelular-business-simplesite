@@ -30,7 +30,10 @@ export default defineConfig({
                 NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: 'fixture-project-token',
                 NEXT_PUBLIC_POSTHOG_HOST: 'https://us.i.posthog.com',
                 NEXT_ANALYTICS_TEST_ORIGIN: '1',
-                NODE_OPTIONS: `--import ${pathToFileURL(path.resolve('tests/fixtures/local-network-only.mjs')).href}`,
+                // La compilación de las familias del sitio superó el heap de next dev
+                // y reinició el servidor a mitad del recorrido. Limitarlo a 4 GiB
+                // mantiene margen en el runner sin desactivar su protección de memoria.
+                NODE_OPTIONS: `--max-old-space-size=4096 --import ${pathToFileURL(path.resolve('tests/fixtures/local-network-only.mjs')).href}`,
             },
         },
     ],
