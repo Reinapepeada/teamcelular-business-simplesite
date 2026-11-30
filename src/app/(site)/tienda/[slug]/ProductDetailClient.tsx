@@ -175,7 +175,7 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
     const avisoDeStock = `${BUSINESS_PROFILE.whatsapp}?text=${encodeURIComponent(`Hola Team Celular, quiero que me avisen cuando vuelva a haber stock de ${product.name}.`)}`;
 
     return (
-        <div className="max-w-screen-xl mx-auto px-4 sm:px-6 pt-4 pb-28 sm:py-8">
+        <div className="mx-auto w-full max-w-screen-xl px-4 sm:px-6 pt-4 pb-28 sm:py-8">
             <TrackView eventName="view_item" properties={{ currency: "ARS", value: product.retail_price,
                 items: [{ item_id: storeSlugProp || `product-${product.id}`, item_name: product.name, price: product.retail_price, quantity: 1 }] }} />
             {/* Breadcrumb */}
