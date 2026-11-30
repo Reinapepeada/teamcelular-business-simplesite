@@ -64,6 +64,19 @@ test('categoría y producto realmente inexistentes siguen respondiendo 404', asy
     }
 });
 
+test('paginación: fuera de rango responde 404 y cada página lleva title y canónica propios', async ({ request }) => {
+    for (const path of ['/tienda?page=3', '/tienda/categoria/accesorios?page=3']) {
+        expect((await request.get(path, { headers: googlebot })).status()).toBe(404);
+    }
+    const segunda = await (await request.get('/tienda?page=2', { headers: googlebot })).text();
+    expect(segunda).toContain('- Página 2 | Team Celular</title>');
+    expect(segunda).toMatch(/rel="canonical" href="[^"]*\/tienda\?page=2"/);
+    // Un filtro no es la página 2 del catálogo: noindex y canónica a la base.
+    const filtrada = await (await request.get('/tienda?brands=Prueba&page=2', { headers: googlebot })).text();
+    expect(filtrada).toMatch(/rel="canonical" href="[^"]*\/tienda"/);
+    expect(filtrada).toContain('noindex');
+});
+
 test('la pantalla de falla permite reintentar sin crear pedidos ni cambiar catálogo', async ({ page, request }) => {
     await page.route('**/*', route => ['127.0.0.1', 'localhost'].includes(new URL(route.request().url()).hostname) ? route.continue() : route.abort());
     await request.get(fixture('listing'));
