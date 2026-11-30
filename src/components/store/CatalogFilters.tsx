@@ -62,17 +62,20 @@ export default function CatalogFilters({
                     >
                         Buscar producto
                     </label>
-                    <input
-                        id="catalog-search"
-                        name="search"
-                        type="search"
-                        defaultValue={filters.search}
-                        placeholder="Ej: cargador iPhone, modulo Samsung"
-                        className="min-h-12 w-full rounded-2xl border border-slate-300 dark:border-slate-600 px-4 text-base text-slate-900 dark:text-slate-100 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
-                    />
-                    <button type="submit" className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-white hover:bg-primary/90">
-                        Buscar
-                    </button>
+                    {/* Debajo de lg van en una fila: apilados, el buscador dejaba el primer producto fuera de la pantalla. */}
+                    <div className="flex flex-col items-start gap-2 max-lg:flex-row max-lg:items-center">
+                        <input
+                            id="catalog-search"
+                            name="search"
+                            type="search"
+                            defaultValue={filters.search}
+                            placeholder="Ej: cargador iPhone, modulo Samsung"
+                            className="min-h-12 w-full min-w-0 rounded-2xl border border-slate-300 dark:border-slate-600 px-4 text-base text-slate-900 dark:text-slate-100 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                        />
+                        <button type="submit" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-white hover:bg-primary/90">
+                            Buscar
+                        </button>
+                    </div>
                 </div>
 
         <details
