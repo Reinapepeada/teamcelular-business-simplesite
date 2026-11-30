@@ -199,7 +199,7 @@ function ProductCard({ product, prioridad = false }: { product: VidrieraProduct;
                     href={productHref}
                     data-product-slug={product.storeSlug}
                     prefetch={false}
-                    className="block text-sm font-medium leading-snug text-slate-950 line-clamp-2 dark:text-slate-50 transition hover:text-primary dark:hover:text-secondary sm:mt-3 sm:text-lg sm:font-semibold sm:line-clamp-none"
+                    className="text-sm font-medium leading-snug text-slate-950 line-clamp-2 dark:text-slate-50 transition hover:text-primary dark:hover:text-secondary sm:mt-3 sm:text-lg sm:font-semibold sm:line-clamp-none"
                 >
                     {product.name}
                 </Link>
