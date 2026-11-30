@@ -18,9 +18,13 @@ export default defineConfig({
     webServer: [
         { command: 'node tests/fixtures/commerce-api.mjs', url: 'http://127.0.0.1:3101/health', reuseExistingServer: false },
         {
-            command: 'npm run dev -- --hostname 127.0.0.1 --port 3100',
-            url: 'http://127.0.0.1:3100/checkout/exito', timeout: 120_000, reuseExistingServer: false,
+            // El recorrido completo agotaba next dev y reiniciaba el servidor
+            // entre las lecturas de HTML y sus chunks. Usar el build aislado.
+            command: 'npm run build && npm run start -- --hostname 127.0.0.1 --port 3100',
+            url: 'http://127.0.0.1:3100/checkout/exito', timeout: 240_000, reuseExistingServer: false,
             env: {
+                NODE_ENV: 'production',
+                COMMERCE_PREFLIGHT_ALLOW_LOOPBACK: '1',
                 NEXT_PUBLIC_BASE_URL: 'http://127.0.0.1:3100',
                 NEXT_PUBLIC_STORE_API_URL: 'http://127.0.0.1:3101',
                 NEXT_PUBLIC_API_URL: 'http://127.0.0.1:3101',
