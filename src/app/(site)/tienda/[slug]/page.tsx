@@ -1,4 +1,6 @@
+import { Suspense } from 'react';
 import ProductDetailClient from './ProductDetailClient';
+import RelatedProducts from '@/components/store/RelatedProducts';
 import { getAllProductImages, getPrimaryImage } from '@/services/products';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 import ProductStructuredData from '@/components/seo/ProductStructuredData';
@@ -208,7 +210,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         key={encontrado.slug}
         productProp={product}
         storeSlugProp={encontrado.slug}
-    />
+    >
+        {/* Suspense: las sugerencias piden el catálogo y no deben demorar la ficha. */}
+        <Suspense fallback={null}>
+            <RelatedProducts product={product} slug={encontrado.slug} />
+        </Suspense>
+    </ProductDetailClient>
         </>
     );
 }

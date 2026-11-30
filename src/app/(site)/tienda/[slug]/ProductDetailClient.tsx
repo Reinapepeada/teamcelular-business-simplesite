@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import StoreImage from '@/components/store/StoreImage';
 import Link from 'next/link';
 import {
@@ -27,6 +27,7 @@ import { getProductWarranty, type Product } from '@/app/tienda/product';
 import useCartStore from '@/store/cartStore';
 import TrackView from '@/components/analytics/TrackView';
 import ProductCondition from '@/components/store/ProductCondition';
+import RecentlyViewed from '@/components/store/RecentlyViewed';
 import { buildProductFacts } from '@/lib/productSeo';
 import { BUSINESS_PROFILE } from '@/lib/businessProfile';
 import { STORE_SHIPPING_MESSAGE, STORE_SHIPPING_SUMMARY } from '@/lib/storeShipping';
@@ -77,18 +78,18 @@ interface Props {
      * es quien pregunto por el.
      */
     storeSlugProp?: string | null;
+    /** Sugerencias que arma el server component; van al pie de la ficha. */
+    children?: React.ReactNode;
 }
 
-
 const CHIP = "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium";
-export default function ProductDetailClient({ productProp, storeSlugProp }: Props) {
+export default function ProductDetailClient({ productProp, storeSlugProp, children }: Props) {
 
     // El producto llega resuelto del server, que hace `notFound()` si no
     // existe: no hay estado que actualizar ni error que mostrar acá.
     const product: Product | null = productProp ?? null;
     const availableColors = product ? getAvailableColors(product.variants) : [];
     const availableSizes = product ? getAvailableSizes(product.variants) : [];
-
 
     // UI States
     const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -109,14 +110,23 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
     const images = product ? getAllProductImages(product) : ['/placeholder.jpg'];
     const totalStock = product ? calculateTotalStock(product.variants) : 0;
 
-    // Handle image navigation
-    const nextImage = () => {
-        setSelectedImageIndex((prev) => (prev + 1) % images.length);
+    // La galería es un carrusel con scroll nativo: deslizar con el dedo funciona
+    // solo, y las flechas y miniaturas mueven ese mismo scroll.
+    const galleryRef = useRef<HTMLDivElement>(null);
+    const goToImage = (index: number) => {
+        const gallery = galleryRef.current;
+        if (!gallery) return;
+        const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        gallery.scrollTo({ left: index * gallery.clientWidth, behavior: suave ? 'smooth' : 'auto' });
     };
-
-    const prevImage = () => {
-        setSelectedImageIndex((prev) => (prev - 1 + images.length) % images.length);
+    const onGalleryScroll = () => {
+        const gallery = galleryRef.current;
+        if (!gallery || gallery.clientWidth === 0) return;
+        const index = Math.round(gallery.scrollLeft / gallery.clientWidth);
+        if (index !== selectedImageIndex) setSelectedImageIndex(index);
     };
+    const nextImage = () => goToImage((selectedImageIndex + 1) % images.length);
+    const prevImage = () => goToImage((selectedImageIndex - 1 + images.length) % images.length);
 
     // Handle quantity
     const incrementQuantity = () => {
@@ -127,11 +137,18 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
         if (sePuedeRestar(quantity)) setQuantity(q => q - 1);
     };
 
-    // Handle add to cart
-    const handleAddToCart = () => {
+    // "Comprar ahora" abre el carrito para seguir la compra; "Agregar al carrito"
+    // suma y deja seguir mirando, como en MercadoLibre y Amazon.
+    const handleBuyNow = () => {
         if (product) {
             addToCart(product, selectedVariant, quantity, storeSlugProp ?? null);
             openCart();
+        }
+    };
+    const handleAddToCart = () => {
+        if (product) {
+            addToCart(product, selectedVariant, quantity, storeSlugProp ?? null);
+            setFeedback('Agregado al carrito.');
         }
     };
 
@@ -162,9 +179,12 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
     const originalPrice = product.retail_price;
     const discountedPrice = originalPrice * (1 - discount / 100);
     const warranty = getProductWarranty(product);
+    const stockVisible = stockQueManda(selectedVariant, totalStock);
+    const sePuedeComprar = hayParaComprar(selectedVariant, totalStock);
+    const avisoDeStock = `${BUSINESS_PROFILE.whatsapp}?text=${encodeURIComponent(`Hola Team Celular, quiero que me avisen cuando vuelva a haber stock de ${product.name}.`)}`;
 
     return (
-        <div className="max-w-screen-xl mx-auto px-4 sm:px-6 pt-4 pb-28 sm:py-8">
+        <div className="mx-auto w-full max-w-screen-xl px-4 sm:px-6 pt-4 pb-28 sm:py-8">
             <TrackView eventName="view_item" properties={{ currency: "ARS", value: product.retail_price,
                 items: [{ item_id: storeSlugProp || `product-${product.id}`, item_name: product.name, price: product.retail_price, quantity: 1 }] }} />
             {/* Breadcrumb */}
@@ -187,23 +207,36 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                 <span className="font-medium">{product?.name}</span>
             </nav>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12">
+            {/* Tres zonas, como en MercadoLibre y Amazon: galería, datos y caja de compra.
+                En lg la caja va debajo de los datos; debajo de lg todo queda en una columna. */}
+            <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-x-12 xl:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,3fr)] xl:gap-x-8">
                 {/* Image Gallery */}
-                <div className="space-y-4">
+                <div className="space-y-4 lg:row-span-2 xl:row-span-1">
                     <div className="relative aspect-square rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800">
-                            <div
-                                key={selectedImageIndex}
-                                className="absolute inset-0"
-                            >
-                                <StoreImage
-                                    src={images[selectedImageIndex]}
-                                    alt={product.name}
-                                    fill
-                                    className="object-contain p-4"
-                                    priority
-                                    sizes="(max-width: 1024px) 100vw, 50vw"
-                                />
-                            </div>
+                        <div
+                            ref={galleryRef}
+                            onScroll={onGalleryScroll}
+                            aria-label={`Fotos de ${product.name}`}
+                            className="flex h-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                        >
+                            {images.map((img, index) => (
+                                <div key={index} className="relative h-full w-full shrink-0 snap-center">
+                                    <StoreImage
+                                        src={img}
+                                        alt={index === 0 ? product.name : `${product.name} - foto ${index + 1}`}
+                                        fill
+                                        className="object-contain p-4"
+                                        priority={index === 0}
+                                        sizes="(max-width: 1024px) 100vw, 50vw"
+                                    />
+                                </div>
+                            ))}
+                        </div>
+                        {images.length > 1 && (
+                            <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-black/60 px-2.5 py-0.5 text-xs tabular-nums text-white">
+                                {selectedImageIndex + 1} / {images.length}
+                            </span>
+                        )}
 
                         {/* Navigation arrows */}
                         {images.length > 1 && (
@@ -239,7 +272,7 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                             {images.map((img, index) => (
                                 <button
                                     key={index}
-                                    onClick={() => setSelectedImageIndex(index)}
+                                    onClick={() => goToImage(index)}
                                     aria-label={`Ver foto ${index + 1}`}
                                     aria-pressed={selectedImageIndex === index}
                                     className={`relative w-20 h-20 rounded-lg overflow-hidden flex-shrink-0 border-2 transition-colors ${
@@ -248,9 +281,10 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                                             : 'border-transparent hover:border-gray-300'
                                     }`}
                                 >
+                                    {/* alt vacío: el botón ya dice "Ver foto N" y la foto grande lleva el texto. */}
                                     <StoreImage
                                         src={img}
-                                        alt={`${product.name} - ${index + 1}`}
+                                        alt=""
                                         fill
                                         className="object-cover"
                                         sizes="80px"
@@ -261,31 +295,34 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                     )}
                 </div>
 
-                {/* Product Info */}
-                <div className="space-y-6">
-                    {/* Brand & Category */}
-                    <div className="flex flex-wrap gap-2">
-                        {product.brand && (
-                            <span className={`${CHIP} bg-warning/20 text-warning`}>{product.brand.name}</span>
-                        )}
-                        {product.category && (
-                            <span className={`${CHIP} border border-white/15 text-[#f5f5f7]`}>
-                                <span aria-hidden className="h-2 w-2 rounded-full bg-secondary" />
-                                {product.category.name}
+                {/* Product Info. Debajo de lg sus bloques pasan a ser hijos de la grilla
+                    (contents) para que el título suba sobre la galería. */}
+                <div className="max-lg:contents lg:space-y-6">
+                    <div className="space-y-3 max-lg:order-first">
+                        {/* Brand & Category */}
+                        <div className="flex flex-wrap gap-2">
+                            {product.brand && (
+                                <span className={`${CHIP} bg-warning/20 text-warning`}>{product.brand.name}</span>
+                            )}
+                            {product.category && (
+                                <span className={`${CHIP} border border-white/15 text-[#f5f5f7]`}>
+                                    <span aria-hidden className="h-2 w-2 rounded-full bg-secondary" />
+                                    {product.category.name}
+                                </span>
+                            )}
+                            <span className={`${CHIP} ${totalStock > 0 ? 'bg-success/20 text-success' : 'bg-white/10 text-slate-300'}`}>
+                                {totalStock > 0 ? 'Disponible' : 'Agotado'}
                             </span>
-                        )}
-                        <span className={`${CHIP} ${totalStock > 0 ? 'bg-success/20 text-success' : 'bg-white/10 text-slate-300'}`}>
-                            {totalStock > 0 ? 'Disponible' : 'Agotado'}
-                        </span>
+                        </div>
+
+                        {/* Title */}
+                        <h1 className="text-xl font-bold sm:text-2xl lg:text-3xl">{product.name}</h1>
+
+                        {/* SKU */}
+                        {product.serial_number && <p className="text-sm text-muted-foreground">
+                            SKU: {product.serial_number}
+                        </p>}
                     </div>
-
-                    {/* Title */}
-                    <h1 className="text-3xl font-bold">{product.name}</h1>
-
-                    {/* SKU */}
-                    {product.serial_number && <p className="text-sm text-muted-foreground">
-                        SKU: {product.serial_number}
-                    </p>}
 
                     {/* Price */}
                     <div className="space-y-2">
@@ -313,8 +350,6 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                             Pagás con Mercado Pago: tarjeta, débito o dinero en cuenta. Las cuotas las ves al pagar.
                         </p>
                     </div>
-
-                    <hr className="border-white/15" />
 
                     {/* Color Selection */}
                     {availableColors.length > 0 && (
@@ -367,61 +402,71 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                             </div>
                         </div>
                     )}
+                </div>
 
+                {/* Caja de compra */}
+                <div className="space-y-5 lg:col-start-2 lg:border-t lg:border-white/15 lg:pt-6 xl:col-start-3 xl:row-start-1 xl:self-start xl:rounded-2xl xl:border xl:border-white/15 xl:p-5">
                     {/* Stock Info */}
                     <div className="flex items-center gap-2">
-                        {hayParaComprar(selectedVariant, totalStock) ? (
+                        {!sePuedeComprar ? (
+                            <span className="text-red-500 font-medium">Sin stock</span>
+                        ) : stockVisible < 10 ? (
+                            // Mismo umbral que el listado: con pocas unidades se avisa, como en MercadoLibre.
+                            <span className="font-medium text-amber-500">
+                                {stockVisible === 1 ? 'Última unidad' : `Últimas ${stockVisible} unidades`}
+                            </span>
+                        ) : (
                             <>
                                 <Check className="w-5 h-5 text-green-500" />
-                                <span className="text-green-600 font-medium">
-                                    {stockQueManda(selectedVariant, totalStock)} {stockQueManda(selectedVariant, totalStock) === 1 ? 'unidad disponible' : 'unidades disponibles'}
-                                </span>
+                                <span className="text-green-600 font-medium">{stockVisible} unidades disponibles</span>
                             </>
-                        ) : (
-                            <span className="text-red-500 font-medium">Sin stock</span>
                         )}
                     </div>
 
-                    {/* Quantity & Add to Cart */}
-                    <div className="flex flex-col sm:flex-row gap-4">
-                        {/* Quantity Selector */}
-                        <div className="flex items-center border rounded-lg">
-                            <button
-                                onClick={decrementQuantity}
-                                aria-label="Reducir cantidad"
-                                disabled={quantity <= 1}
-                                className="p-3 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-50"
-                            >
-                                <Minus className="w-4 h-4" />
-                            </button>
-                            <span className="px-6 py-3 font-medium min-w-[60px] text-center">
-                                {quantity}
-                            </span>
-                            <button
-                                onClick={incrementQuantity}
-                                aria-label="Aumentar cantidad"
-                                disabled={!sePuedeSumar(quantity, selectedVariant, totalStock)}
-                                className="p-3 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-50"
-                            >
-                                <Plus className="w-4 h-4" />
-                            </button>
-                        </div>
-
-                        {/* Add to Cart Button. Debajo de lg queda fijo abajo junto al precio: la galería
-                            ocupa la primera pantalla y la compra quedaba fuera de vista. */}
-                        <div className="tc-buy-bar flex items-center gap-3 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:border-t max-lg:border-white/10 max-lg:bg-black max-lg:px-4 max-lg:pt-3 max-lg:pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:flex-1">
-                            <p className="text-xl font-bold tabular-nums lg:hidden">${formatPrice(discountedPrice)}</p>
-                            <button
-                                type="button"
-                                onClick={handleAddToCart}
-                                disabled={!hayParaComprar(selectedVariant, totalStock)}
-                                className="tc-btn tc-btn-primary h-12 flex-1 disabled:cursor-not-allowed disabled:opacity-50"
-                            >
-                                <ShoppingCart className="w-5 h-5" />
-                                Agregar al carrito
-                            </button>
-                        </div>
+                    {/* Quantity Selector */}
+                    <div className="flex w-fit items-center border rounded-lg">
+                        <button
+                            onClick={decrementQuantity}
+                            aria-label="Reducir cantidad"
+                            disabled={quantity <= 1}
+                            className="p-3 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-50"
+                        >
+                            <Minus className="w-4 h-4" />
+                        </button>
+                        <span className="px-6 py-3 font-medium min-w-[60px] text-center">
+                            {quantity}
+                        </span>
+                        <button
+                            onClick={incrementQuantity}
+                            aria-label="Aumentar cantidad"
+                            disabled={!sePuedeSumar(quantity, selectedVariant, totalStock)}
+                            className="p-3 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-50"
+                        >
+                            <Plus className="w-4 h-4" />
+                        </button>
                     </div>
+
+                    {/* Comprar ahora. Debajo de lg queda fijo abajo junto al precio: la galería
+                        ocupa la primera pantalla y la compra quedaba fuera de vista. */}
+                    <div className="tc-buy-bar flex items-center gap-3 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:border-t max-lg:border-white/10 max-lg:bg-black max-lg:px-4 max-lg:pt-3 max-lg:pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+                        <p className="text-xl font-bold tabular-nums lg:hidden">${formatPrice(discountedPrice)}</p>
+                        {sePuedeComprar ? (
+                            <button type="button" onClick={handleBuyNow} className="tc-btn tc-btn-primary h-12 flex-1">
+                                Comprar ahora
+                            </button>
+                        ) : (
+                            // Agotado: en vez de un botón apagado, una forma de enterarse cuando vuelva.
+                            <a href={avisoDeStock} target="_blank" rel="noopener noreferrer" className="tc-btn tc-btn-primary h-12 flex-1">
+                                Avisame cuando vuelva
+                            </a>
+                        )}
+                    </div>
+                    {sePuedeComprar && (
+                        <button type="button" onClick={handleAddToCart} className="tc-btn tc-btn-ghost h-12 w-full">
+                            <ShoppingCart className="w-5 h-5" />
+                            Agregar al carrito
+                        </button>
+                    )}
 
                     {/* Quick Actions */}
                     <div className="flex gap-4">
@@ -438,20 +483,10 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                         {feedback}
                     </p>
 
-                    {/* Description: va después de la compra. Antes empujaba el botón fuera de la primera pantalla. */}
-                    {product.description && (
-                        <>
-                            <hr className="border-white/15" />
-                            <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
-                                {product.description}
-                            </p>
-                        </>
-                    )}
-
                     <hr className="border-white/15" />
 
                     {/* Benefits */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 gap-3">
                         <div className="flex items-center gap-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-800/50">
                             <Truck className="w-6 h-6 text-primary dark:text-secondary" />
                                 <div>
@@ -482,7 +517,16 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                 </div>
             </div>
 
-            <section aria-labelledby="product-facts" className="mt-10 rounded-2xl border border-default-200 bg-white/80 p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900/60 sm:p-6">
+            {product.description && (
+                <section aria-labelledby="product-description" className="mt-10 rounded-2xl border border-default-200 bg-white/80 p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900/60 sm:p-6">
+                    <h2 id="product-description" className="text-xl font-bold">Descripción</h2>
+                    <p className="mt-3 text-muted-foreground leading-relaxed whitespace-pre-line">
+                        {product.description}
+                    </p>
+                </section>
+            )}
+
+            <section aria-labelledby="product-facts" className={`${product.description ? "mt-6" : "mt-10"} rounded-2xl border border-default-200 bg-white/80 p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900/60 sm:p-6`}>
                 <h2 id="product-facts" className="text-xl font-bold">Ficha del producto</h2>
                 <table className="mt-4 w-full text-left text-sm">
                     <caption className="sr-only">Datos publicados de {product.name}</caption>
@@ -545,6 +589,9 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                     </div>
                 </div>
             )}
+
+            {children}
+            {storeSlugProp && <RecentlyViewed slug={storeSlugProp} name={product.name} image={images[0]} />}
         </div>
     );
 }

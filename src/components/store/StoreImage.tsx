@@ -29,10 +29,7 @@ export default function StoreImage({ src, alt, className = "", onLoad, onError, 
     return (
         <>
             {!lista && (
-                <span
-                    aria-hidden="true"
-                    className="absolute inset-0 animate-pulse bg-gradient-to-br from-slate-800 via-slate-700/60 to-slate-800"
-                />
+                <span aria-hidden="true" className="tc-skeleton absolute inset-0" />
             )}
             <Image
                 {...props}
