@@ -220,6 +220,7 @@ const mainPages = [
     changeFreq: "monthly" as const,
   },
   { path: "sobrenosotros", priority: 0.7, changeFreq: "monthly" as const },
+  { path: "envios", priority: 0.3, changeFreq: "yearly" as const },
   { path: "devoluciones", priority: 0.3, changeFreq: "yearly" as const },
   { path: "terminos", priority: 0.3, changeFreq: "yearly" as const },
   { path: "privacidad", priority: 0.3, changeFreq: "yearly" as const },

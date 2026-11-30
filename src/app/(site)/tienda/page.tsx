@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import CatalogFilters from "@/components/store/CatalogFilters";
@@ -49,16 +50,17 @@ export async function generateMetadata({
   searchParams?: Promise<CatalogSearchParams>;
 }): Promise<Metadata> {
   const filters = normalizeCatalogFilters((await searchParams) ?? {});
-  const shouldIndex = isCatalogIndexable(filters) && (
-    filters.page === 1 || (await getCatalogPage(filters)).products.length > 0
-  );
-  const canonicalPath = buildPageHref("/tienda", normalizeCatalogFilters({}), filters.page);
+  // Una página vacía ya responde 404 en el cuerpo: no hace falta leer el catálogo acá.
+  const shouldIndex = isCatalogIndexable(filters);
+  // Un filtro apunta al catálogo base: su `?page=2` no es la página 2 del catálogo.
+  const canonicalPath = buildPageHref("/tienda", normalizeCatalogFilters({}), shouldIndex ? filters.page : 1);
+  // Sin esto cada página repite el title y la description de la primera.
+  const pagina = filters.page > 1 ? `Página ${filters.page}` : "";
 
   return buildWebsiteMetadata({
     path: canonicalPath,
-    title: "Repuestos y Accesorios para Celulares en CABA | Team Celular",
-    description:
-      "Repuestos, fundas y cargadores para celular. Retiro en el local o envío a domicilio. Consultanos por compatibilidad antes de comprar.",
+    title: `Repuestos y Accesorios para Celulares en CABA${pagina && ` - ${pagina}`} | Team Celular`,
+    description: `${pagina && `${pagina}. `}Repuestos, fundas y cargadores para celular. Retiro en el local o envío a domicilio. Consultanos por compatibilidad antes de comprar.`,
     robots: {
       index: shouldIndex,
       follow: true,
@@ -84,7 +86,9 @@ export default async function TiendaPage({
   // La primera foto debe precargarse en el head, antes de emitir el catálogo.
   // Ambas lecturas siguen en paralelo y conservan precio/stock sin caché.
   const catalogPage = getCatalogPage(filters);
-  const [filterOptions] = await Promise.all([getCatalogFilters(), catalogPage]);
+  const [filterOptions, { products }] = await Promise.all([getCatalogFilters(), catalogPage]);
+  // Más allá de la última página no hay catálogo: 404, no un 200 vacío.
+  if (filters.page > 1 && products.length === 0) notFound();
 
   return (
     <div className="w-full bg-slate-50 dark:bg-slate-800/70 pb-16">

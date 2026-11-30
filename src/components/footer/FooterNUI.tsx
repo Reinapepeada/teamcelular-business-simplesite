@@ -281,6 +281,13 @@ export default function FooterNUI() {
                 Términos
               </Link>
               <Link
+                href="/envios"
+                prefetch={false}
+                className="inline-flex min-h-11 items-center transition-colors hover:text-white"
+              >
+                Envíos
+              </Link>
+              <Link
                 href="/devoluciones"
                 prefetch={false}
                 className="inline-flex min-h-11 items-center transition-colors hover:text-white"

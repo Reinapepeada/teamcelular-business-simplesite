@@ -547,7 +547,8 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                     ¿Tenés dudas sobre compatibilidad? <a href={BUSINESS_PROFILE.whatsapp} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Consultanos por WhatsApp</a> con el modelo de tu equipo.
                 </p>
                 <p className="mt-2 text-sm text-muted-foreground">
-                    {product.shipping_enabled === false ? "Solo retiro en el local" : `Retiro en el local o envío a domicilio. ${STORE_SHIPPING_MESSAGE}`}
+                    {product.shipping_enabled === false ? "Solo retiro en el local" : `Retiro en el local o envío a domicilio. ${STORE_SHIPPING_MESSAGE}`}{" "}
+                    <Link href="/envios" prefetch={false} className="underline underline-offset-4">Ver envíos y retiro</Link>
                 </p>
             </section>
 

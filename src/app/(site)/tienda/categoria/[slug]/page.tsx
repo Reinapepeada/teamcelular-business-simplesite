@@ -41,11 +41,14 @@ export async function generateMetadata({
 
   const canonicalSlug = slugify(category.name);
   const filters = normalizeCatalogFilters((await searchParams) ?? {});
+  // Un filtro apunta a la categoría base: su `?page=2` no es la página 2 de la categoría.
   const canonicalPath = buildPageHref(
     `/tienda/categoria/${canonicalSlug}`,
     normalizeCatalogFilters({}),
-    filters.page,
+    isCatalogIndexable(filters) ? filters.page : 1,
   );
+  // Sin esto cada página repite el title y la description de la primera.
+  const pagina = filters.page > 1 ? `Página ${filters.page}` : "";
   const categoryPage = await getCatalogPage(
     {
       ...filters,
@@ -62,11 +65,11 @@ export async function generateMetadata({
   const categoryName = content.title;
   const productCount = categoryPage.total;
 
-  const snippetTitle = `${categoryName} en CABA | Team Celular`;
+  const snippetTitle = `${categoryName} en CABA${pagina && ` - ${pagina}`} | Team Celular`;
   // The count keeps each category's snippet distinct instead of shipping one
   // identical description across every category page.
   const stockText = productCount > 0 ? `${productCount} productos publicados. ` : '';
-  const rawCatDesc = `${categoryName} en Team Celular. ${stockText}Retiro en Recoleta o envío según producto. Consultá compatibilidad antes de comprar.`;
+  const rawCatDesc = `${pagina && `${pagina}. `}${categoryName} en Team Celular. ${stockText}Retiro en Recoleta o envío según producto. Consultá compatibilidad antes de comprar.`;
   const snippetDescription = rawCatDesc.length > 155 ? rawCatDesc.slice(0, 152) + '...' : rawCatDesc;
 
   return buildWebsiteMetadata({
@@ -116,7 +119,8 @@ export default async function CategoryPage({
 
   // Resolver antes de emitir HTML evita enviar 200 si luego falla el catálogo.
   const catalogPage = getCatalogPage({ ...filters, categories: [] }, category.name);
-  await catalogPage;
+  // Más allá de la última página no hay catálogo: 404, no un 200 vacío.
+  if (filters.page > 1 && (await catalogPage).products.length === 0) notFound();
 
   const categoryUrl = `${SITE_URL}/tienda/categoria/${canonicalSlug}`;
   const content = getCategoryContent(category.name);

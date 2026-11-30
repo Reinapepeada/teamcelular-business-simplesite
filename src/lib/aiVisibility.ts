@@ -28,6 +28,7 @@ export const AI_PAGES = [
   ["/presupuesto-reparacion", "Solicitar presupuesto"],
   ["/tienda", "Tienda de repuestos y accesorios"],
   ["/terminos", "Términos y garantía"],
+  ["/envios", "Envíos y retiro en el local"],
   ["/devoluciones", "Devoluciones"],
   ["/privacidad", "Privacidad"],
 ] as const;

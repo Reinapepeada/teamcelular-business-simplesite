@@ -66,7 +66,8 @@ http.createServer((request, response) => {
         return response.end(JSON.stringify({ error: { code: 'TEMPORARY_FAILURE' } }));
     }
     if (path === '/store/facets') return response.end(JSON.stringify({ categories: ['Accesorios'], brands: ['Prueba'], min_price: 100, max_price: 100 }));
-    if (path === '/store/products') return response.end(JSON.stringify({ items: [product], page: 1, size: 12, total: 1 }));
+    // Como la vidriera real, más allá de la última página no vienen productos. El corte está en 2 porque otras pruebas leen `?page=2` con contenido.
+    if (path === '/store/products') return response.end(JSON.stringify({ items: Number(url.searchParams.get('page')) > 2 ? [] : [product], page: 1, size: 12, total: 1 }));
     if (path === '/store/products/funda-prueba') return response.end(JSON.stringify(product));
     if (path === '/store/pickup-point') return response.end(JSON.stringify({ name: 'Local de prueba', address: 'Dirección ficticia 123', hours: 'Lunes 10 a 18' }));
     response.writeHead(404); response.end('{}');
