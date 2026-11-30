@@ -29,7 +29,7 @@ test('producto sin stock ofrece avisar por mail en vez de un botón muerto', asy
     });
     await page.goto('/tienda/funda-agotada');
     await expect(page.getByText('Avisame cuando haya stock')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Agregar al carrito' })).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Agregar al carrito', exact: true })).toHaveCount(0);
     await page.getByRole('button', { name: 'Avisarme' }).click();
     await expect(page.getByText('Poné tu mail.')).toBeVisible();
     await page.getByLabel('Tu mail').fill('ana@example.test');
