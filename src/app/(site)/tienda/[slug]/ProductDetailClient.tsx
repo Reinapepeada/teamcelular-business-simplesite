@@ -79,7 +79,6 @@ interface Props {
     storeSlugProp?: string | null;
 }
 
-
 const CHIP = "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium";
 export default function ProductDetailClient({ productProp, storeSlugProp }: Props) {
 
@@ -88,7 +87,6 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
     const product: Product | null = productProp ?? null;
     const availableColors = product ? getAvailableColors(product.variants) : [];
     const availableSizes = product ? getAvailableSizes(product.variants) : [];
-
 
     // UI States
     const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -127,11 +125,18 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
         if (sePuedeRestar(quantity)) setQuantity(q => q - 1);
     };
 
-    // Handle add to cart
-    const handleAddToCart = () => {
+    // "Comprar ahora" abre el carrito para seguir la compra; "Agregar al carrito"
+    // suma y deja seguir mirando, como en MercadoLibre y Amazon.
+    const handleBuyNow = () => {
         if (product) {
             addToCart(product, selectedVariant, quantity, storeSlugProp ?? null);
             openCart();
+        }
+    };
+    const handleAddToCart = () => {
+        if (product) {
+            addToCart(product, selectedVariant, quantity, storeSlugProp ?? null);
+            setFeedback('Agregado al carrito.');
         }
     };
 
@@ -187,9 +192,11 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                 <span className="font-medium">{product?.name}</span>
             </nav>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12">
+            {/* Tres zonas, como en MercadoLibre y Amazon: galería, datos y caja de compra.
+                En lg la caja va debajo de los datos; debajo de lg todo queda en una columna. */}
+            <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-x-12 xl:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,3fr)] xl:gap-x-8">
                 {/* Image Gallery */}
-                <div className="space-y-4">
+                <div className="space-y-4 lg:row-span-2 xl:row-span-1">
                     <div className="relative aspect-square rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800">
                             <div
                                 key={selectedImageIndex}
@@ -261,31 +268,34 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                     )}
                 </div>
 
-                {/* Product Info */}
-                <div className="space-y-6">
-                    {/* Brand & Category */}
-                    <div className="flex flex-wrap gap-2">
-                        {product.brand && (
-                            <span className={`${CHIP} bg-warning/20 text-warning`}>{product.brand.name}</span>
-                        )}
-                        {product.category && (
-                            <span className={`${CHIP} border border-white/15 text-[#f5f5f7]`}>
-                                <span aria-hidden className="h-2 w-2 rounded-full bg-secondary" />
-                                {product.category.name}
+                {/* Product Info. Debajo de lg sus bloques pasan a ser hijos de la grilla
+                    (contents) para que el título suba sobre la galería. */}
+                <div className="max-lg:contents lg:space-y-6">
+                    <div className="space-y-3 max-lg:order-first">
+                        {/* Brand & Category */}
+                        <div className="flex flex-wrap gap-2">
+                            {product.brand && (
+                                <span className={`${CHIP} bg-warning/20 text-warning`}>{product.brand.name}</span>
+                            )}
+                            {product.category && (
+                                <span className={`${CHIP} border border-white/15 text-[#f5f5f7]`}>
+                                    <span aria-hidden className="h-2 w-2 rounded-full bg-secondary" />
+                                    {product.category.name}
+                                </span>
+                            )}
+                            <span className={`${CHIP} ${totalStock > 0 ? 'bg-success/20 text-success' : 'bg-white/10 text-slate-300'}`}>
+                                {totalStock > 0 ? 'Disponible' : 'Agotado'}
                             </span>
-                        )}
-                        <span className={`${CHIP} ${totalStock > 0 ? 'bg-success/20 text-success' : 'bg-white/10 text-slate-300'}`}>
-                            {totalStock > 0 ? 'Disponible' : 'Agotado'}
-                        </span>
+                        </div>
+
+                        {/* Title */}
+                        <h1 className="text-xl font-bold sm:text-2xl lg:text-3xl">{product.name}</h1>
+
+                        {/* SKU */}
+                        {product.serial_number && <p className="text-sm text-muted-foreground">
+                            SKU: {product.serial_number}
+                        </p>}
                     </div>
-
-                    {/* Title */}
-                    <h1 className="text-3xl font-bold">{product.name}</h1>
-
-                    {/* SKU */}
-                    {product.serial_number && <p className="text-sm text-muted-foreground">
-                        SKU: {product.serial_number}
-                    </p>}
 
                     {/* Price */}
                     <div className="space-y-2">
@@ -313,8 +323,6 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                             Pagás con Mercado Pago: tarjeta, débito o dinero en cuenta. Las cuotas las ves al pagar.
                         </p>
                     </div>
-
-                    <hr className="border-white/15" />
 
                     {/* Color Selection */}
                     {availableColors.length > 0 && (
@@ -367,7 +375,10 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                             </div>
                         </div>
                     )}
+                </div>
 
+                {/* Caja de compra */}
+                <div className="space-y-5 lg:col-start-2 lg:border-t lg:border-white/15 lg:pt-6 xl:col-start-3 xl:row-start-1 xl:self-start xl:rounded-2xl xl:border xl:border-white/15 xl:p-5">
                     {/* Stock Info */}
                     <div className="flex items-center gap-2">
                         {hayParaComprar(selectedVariant, totalStock) ? (
@@ -382,46 +393,51 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                         )}
                     </div>
 
-                    {/* Quantity & Add to Cart */}
-                    <div className="flex flex-col sm:flex-row gap-4">
-                        {/* Quantity Selector */}
-                        <div className="flex items-center border rounded-lg">
-                            <button
-                                onClick={decrementQuantity}
-                                aria-label="Reducir cantidad"
-                                disabled={quantity <= 1}
-                                className="p-3 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-50"
-                            >
-                                <Minus className="w-4 h-4" />
-                            </button>
-                            <span className="px-6 py-3 font-medium min-w-[60px] text-center">
-                                {quantity}
-                            </span>
-                            <button
-                                onClick={incrementQuantity}
-                                aria-label="Aumentar cantidad"
-                                disabled={!sePuedeSumar(quantity, selectedVariant, totalStock)}
-                                className="p-3 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-50"
-                            >
-                                <Plus className="w-4 h-4" />
-                            </button>
-                        </div>
-
-                        {/* Add to Cart Button. Debajo de lg queda fijo abajo junto al precio: la galería
-                            ocupa la primera pantalla y la compra quedaba fuera de vista. */}
-                        <div className="tc-buy-bar flex items-center gap-3 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:border-t max-lg:border-white/10 max-lg:bg-black max-lg:px-4 max-lg:pt-3 max-lg:pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:flex-1">
-                            <p className="text-xl font-bold tabular-nums lg:hidden">${formatPrice(discountedPrice)}</p>
-                            <button
-                                type="button"
-                                onClick={handleAddToCart}
-                                disabled={!hayParaComprar(selectedVariant, totalStock)}
-                                className="tc-btn tc-btn-primary h-12 flex-1 disabled:cursor-not-allowed disabled:opacity-50"
-                            >
-                                <ShoppingCart className="w-5 h-5" />
-                                Agregar al carrito
-                            </button>
-                        </div>
+                    {/* Quantity Selector */}
+                    <div className="flex w-fit items-center border rounded-lg">
+                        <button
+                            onClick={decrementQuantity}
+                            aria-label="Reducir cantidad"
+                            disabled={quantity <= 1}
+                            className="p-3 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-50"
+                        >
+                            <Minus className="w-4 h-4" />
+                        </button>
+                        <span className="px-6 py-3 font-medium min-w-[60px] text-center">
+                            {quantity}
+                        </span>
+                        <button
+                            onClick={incrementQuantity}
+                            aria-label="Aumentar cantidad"
+                            disabled={!sePuedeSumar(quantity, selectedVariant, totalStock)}
+                            className="p-3 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-50"
+                        >
+                            <Plus className="w-4 h-4" />
+                        </button>
                     </div>
+
+                    {/* Comprar ahora. Debajo de lg queda fijo abajo junto al precio: la galería
+                        ocupa la primera pantalla y la compra quedaba fuera de vista. */}
+                    <div className="tc-buy-bar flex items-center gap-3 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:border-t max-lg:border-white/10 max-lg:bg-black max-lg:px-4 max-lg:pt-3 max-lg:pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+                        <p className="text-xl font-bold tabular-nums lg:hidden">${formatPrice(discountedPrice)}</p>
+                        <button
+                            type="button"
+                            onClick={handleBuyNow}
+                            disabled={!hayParaComprar(selectedVariant, totalStock)}
+                            className="tc-btn tc-btn-primary h-12 flex-1 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                            Comprar ahora
+                        </button>
+                    </div>
+                    <button
+                        type="button"
+                        onClick={handleAddToCart}
+                        disabled={!hayParaComprar(selectedVariant, totalStock)}
+                        className="tc-btn tc-btn-ghost h-12 w-full disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        <ShoppingCart className="w-5 h-5" />
+                        Agregar al carrito
+                    </button>
 
                     {/* Quick Actions */}
                     <div className="flex gap-4">
@@ -438,20 +454,10 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                         {feedback}
                     </p>
 
-                    {/* Description: va después de la compra. Antes empujaba el botón fuera de la primera pantalla. */}
-                    {product.description && (
-                        <>
-                            <hr className="border-white/15" />
-                            <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
-                                {product.description}
-                            </p>
-                        </>
-                    )}
-
                     <hr className="border-white/15" />
 
                     {/* Benefits */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 gap-3">
                         <div className="flex items-center gap-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-800/50">
                             <Truck className="w-6 h-6 text-primary dark:text-secondary" />
                                 <div>
@@ -482,7 +488,16 @@ export default function ProductDetailClient({ productProp, storeSlugProp }: Prop
                 </div>
             </div>
 
-            <section aria-labelledby="product-facts" className="mt-10 rounded-2xl border border-default-200 bg-white/80 p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900/60 sm:p-6">
+            {product.description && (
+                <section aria-labelledby="product-description" className="mt-10 rounded-2xl border border-default-200 bg-white/80 p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900/60 sm:p-6">
+                    <h2 id="product-description" className="text-xl font-bold">Descripción</h2>
+                    <p className="mt-3 text-muted-foreground leading-relaxed whitespace-pre-line">
+                        {product.description}
+                    </p>
+                </section>
+            )}
+
+            <section aria-labelledby="product-facts" className={`${product.description ? "mt-6" : "mt-10"} rounded-2xl border border-default-200 bg-white/80 p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900/60 sm:p-6`}>
                 <h2 id="product-facts" className="text-xl font-bold">Ficha del producto</h2>
                 <table className="mt-4 w-full text-left text-sm">
                     <caption className="sr-only">Datos publicados de {product.name}</caption>
