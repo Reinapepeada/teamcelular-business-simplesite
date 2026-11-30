@@ -32,6 +32,9 @@ module.exports = {
   outputFileTracingRoot: __dirname,
   experimental: {
     globalNotFound: true,
+    // Reducir la memoria de Webpack durante el recorrido completo de Playwright.
+    webpackMemoryOptimizations: process.env.NODE_ENV === "development"
+      && process.env.NEXT_ANALYTICS_TEST_ORIGIN === "1",
     optimizePackageImports: [
       "react-icons",
       "framer-motion",
