@@ -1,4 +1,5 @@
 import {
+  MODEL_PRICES_CONFIRMED_ON,
   MODEL_SCREEN_PRICES_PERIOD,
   formatPriceMonth,
   type ModelPriceService,
@@ -38,7 +39,8 @@ export default function ModelScreenPriceTable({ id, brand, prices, service = "pa
           Último precio cobrado en Team Celular por cambio de {service}, por modelo, en
           reparaciones terminadas entre {MODEL_SCREEN_PRICES_PERIOD}. Es un valor de
           referencia &quot;desde&quot;: la calidad {copy.part} y el stock pueden cambiarlo,
-          y te confirmamos el número antes de reparar.
+          y te confirmamos el número antes de reparar. Precios vigentes, confirmados por el
+          taller el {MODEL_PRICES_CONFIRMED_ON}.
         </p>
       </div>
       <div className="overflow-x-auto px-6 py-2">

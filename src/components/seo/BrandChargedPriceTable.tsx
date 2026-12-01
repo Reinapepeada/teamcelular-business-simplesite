@@ -1,5 +1,6 @@
 import { CHARGING_PORT_WARRANTY_MESSAGE } from "@/lib/copyStandards";
 import {
+  MODEL_PRICES_CONFIRMED_ON,
   MODEL_SCREEN_PRICES_PERIOD,
   formatPriceMonth,
   type BrandChargedPrice,
@@ -21,7 +22,8 @@ export default function BrandChargedPriceTable({ brand, prices }: { brand: strin
         <p className="mt-1 text-[0.95rem] text-[#86868b]">
           Último precio cobrado en Team Celular por modelo y reparación, en trabajos terminados
           entre {MODEL_SCREEN_PRICES_PERIOD}. Es un valor de referencia &quot;desde&quot;: la calidad
-          del repuesto y el stock pueden cambiarlo, y te confirmamos el número antes de reparar.
+          del repuesto y el stock pueden cambiarlo, y te confirmamos el número antes de reparar. Precios vigentes, confirmados por el
+          taller el {MODEL_PRICES_CONFIRMED_ON}.
         </p>
       </div>
       <div className="overflow-x-auto px-6 py-2">
