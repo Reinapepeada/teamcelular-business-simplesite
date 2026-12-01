@@ -1,0 +1,104 @@
+import type { ReactNode } from "react";
+import Link from "next/link";
+import ArticleSchema from "@/components/seo/ArticleSchema";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import GuideByline from "@/components/seo/GuideByline";
+import RepairFaqList from "@/components/repairs/RepairFaqList";
+import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
+import BranchWhatsAppButton from "@/components/cro/BranchSelector";
+import { getSiteUrl } from "@/lib/seoMetadata";
+import type { InfoGuide } from "@/lib/infoGuides";
+
+/** Sección con ancla: el índice de la guía enlaza a cada `id`. */
+export function GuideSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-24 space-y-5">
+      <h2 className="tc-heading !text-2xl text-[#f5f5f7]">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+/** Banda clara para datos duros: una por guía, como pide DESIGN.md. */
+export function DataBand({ label, title, children }: { label: string; title: string; children: ReactNode }) {
+  return (
+    <div className="space-y-4 rounded-[28px] bg-[#f5f5f7] p-5 text-[#1d1d1f] sm:p-7 [&_a]:!text-[#0066CC]">
+      <p className="text-xs uppercase tracking-[0.12em]">{label}</p>
+      <h3 className="text-xl font-semibold leading-tight">{title}</h3>
+      {children}
+    </div>
+  );
+}
+
+/** Mención del servicio o de la tienda dentro del texto, sin botón relleno. */
+export function ShopNote({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <aside className="rounded-[28px] bg-[#1d1d1f] p-5 sm:p-6">
+      <p className="font-semibold text-[#f5f5f7]">{title}</p>
+      <div className="mt-2 space-y-3 text-[15px]">{children}</div>
+    </aside>
+  );
+}
+
+export default function InfoGuidePage({ guide, eyebrow, lead, keyPoints, toc, faq, sources, related, children }: {
+  guide: InfoGuide;
+  eyebrow: string;
+  lead: ReactNode;
+  keyPoints: string[];
+  toc: { href: string; label: string }[];
+  faq: { question: string; answer: string }[];
+  sources: { href: string; label: string }[];
+  related: { href: string; label: string }[];
+  children: ReactNode;
+}) {
+  const siteUrl = getSiteUrl();
+  const url = `${siteUrl}${guide.path}`;
+  const guideKey = guide.path.split("/").at(-1)!.replaceAll("-", "_");
+  return (
+    <article className="mx-auto w-full max-w-[808px] space-y-10 bg-black px-4 py-8 text-[#c7c7cc] sm:px-6 sm:py-12 [&_p]:leading-7 [&_li]:leading-7 [&_a:not(.tc-btn)]:text-[#6aa6ff] [&_a:not(.tc-btn)]:underline [&_a:not(.tc-btn)]:underline-offset-4">
+      <ArticleSchema title={guide.title} description={guide.description} publishedTime={guide.publishedTime} modifiedTime={guide.publishedTime} image={`${siteUrl}/opengraph-image.png`} url={url} about={[...guide.about]} />
+      <BreadcrumbJsonLd items={[{ name: "Inicio", url: `${siteUrl}/` }, { name: "Guías", url: `${siteUrl}/guias` }, { name: guide.label, url }]} />
+      <nav aria-label="Ruta de navegación" className="flex flex-wrap items-center gap-2 text-sm text-[#a1a1a6]">
+        <Link href="/guias" className="inline-flex min-h-11 items-center">Guías</Link>
+        <span aria-hidden>/</span><span aria-current="page">{guide.label}</span>
+      </nav>
+      <header className="space-y-5">
+        <p className="tc-eyebrow">{eyebrow}</p>
+        <h1 className="text-balance text-[clamp(1.75rem,4.5vw,3rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-[#f5f5f7]">{guide.title}</h1>
+        <div className="space-y-4 text-[17px] text-[#f5f5f7]">{lead}</div>
+        <div><GuideByline modifiedTime={guide.publishedTime} /><p className="mt-1 text-xs text-[#a1a1a6]">Lectura de {guide.readingTime}</p></div>
+      </header>
+      <div className="rounded-[28px] bg-[#1d1d1f] p-5 sm:p-6">
+        <h2 className="text-sm font-semibold text-[#f5f5f7]">Si tenés un minuto</h2>
+        <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-[#6aa6ff]">
+          {keyPoints.map((point) => <li key={point}>{point}</li>)}
+        </ul>
+        <nav aria-label="En esta guía" className="mt-4 flex flex-wrap gap-x-6 gap-y-1 border-t border-[#333336] pt-3">
+          {toc.map((item) => <a key={item.href} href={item.href} className="inline-flex min-h-11 items-center">{item.label}</a>)}
+        </nav>
+      </div>
+      {children}
+      <section id="preguntas" className="scroll-mt-24">
+        <h2 className="tc-heading !text-2xl text-[#f5f5f7]">Preguntas que nos hacen en el mostrador</h2>
+        <div className="mt-5"><RepairFaqList items={faq} /></div>
+      </section>
+      <section className="space-y-3 border-t border-[#333336] pt-6 text-sm">
+        <h2 className="font-semibold text-[#f5f5f7]">De dónde salen los datos</h2>
+        <ul className="list-disc space-y-1 pl-5">
+          {sources.map((source) => <li key={source.href}><a href={source.href} rel="noopener noreferrer">{source.label}</a></li>)}
+        </ul>
+      </section>
+      <footer className="space-y-4 border-t border-[#333336] pt-6">
+        <h2 className="text-xl font-semibold text-[#f5f5f7]">¿Tu celular ya tiene un problema?</h2>
+        <p>Contanos marca, modelo y qué le pasa. Atendemos en Paraguay 2451, Recoleta, y Amenábar 2032, Belgrano, de lunes a viernes de 10:30 a 18:00.</p>
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName={`info_guide_budget_${guideKey}`} ctaLocation="info_guide_footer" ctaVariant="primary" className="tc-btn tc-btn-primary">Pedir presupuesto</TrackedCtaLink>
+          <BranchWhatsAppButton ctaName={`info_guide_whatsapp_${guideKey}`} ctaLocation="info_guide_footer" message={`Hola Team Celular, leí la guía «${guide.label}» y tengo una consulta. Marca y modelo: __.`} className="tc-btn tc-btn-ghost">Consultar por WhatsApp</BranchWhatsAppButton>
+        </div>
+        <ul className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
+          {related.map((item) => <li key={item.href}><Link href={item.href} prefetch={false} className="inline-flex min-h-11 items-center">{item.label}</Link></li>)}
+        </ul>
+      </footer>
+    </article>
+  );
+}
