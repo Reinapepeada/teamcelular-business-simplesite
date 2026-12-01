@@ -211,7 +211,8 @@ const ARTICLES = [
     title: item.title,
     description: item.description,
     href: item.path,
-    category: INFO_CATEGORY,
+    // Las guías de cómo se hace un arreglo van con las de fallas, no con accesorios.
+    category: "hubCategory" in item ? item.hubCategory : INFO_CATEGORY,
     readingTime: item.readingTime,
     Icon: FaBookOpen,
     datePublished: item.publishedTime.slice(0, 10),

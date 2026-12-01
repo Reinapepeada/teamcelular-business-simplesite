@@ -43,6 +43,26 @@ export const INFO_GUIDES = {
     about: ["Baterías de celulares", "Reglamento europeo de baterías", "Cambio de batería"],
     keywords: ["baterias reemplazables 2027", "bateria extraible celular", "ciclos de carga bateria", "cuando cambiar la bateria"],
   },
+  huellaPixel: {
+    path: "/guias/calibrar-huella-google-pixel",
+    label: "Calibrar la huella de un Pixel",
+    title: "Cómo calibrar el sensor de huella de un Google Pixel",
+    description: "Después de cambiar la pantalla de un Pixel 6 a 8a, 9a o 10a hay que calibrar la huella con la herramienta de Google. Pasos, requisitos y errores.",
+    readingTime: "6 min",
+    hubCategory: "Fallas frecuentes",
+    about: ["Sensor de huella de Google Pixel", "Cambio de pantalla de Google Pixel", "Calibración de huella bajo pantalla"],
+    keywords: ["calibrar huella pixel", "huella pixel no funciona despues de cambiar pantalla", "pixel fingerprint calibration", "no se puede usar el sensor de huellas dactilares"],
+  },
+  sacarBateria: {
+    path: "/guias/como-se-saca-la-bateria-del-celular-2027",
+    label: "Cómo se saca la batería",
+    title: "¿Cómo se saca hoy la batería de un celular?",
+    description: "En un iPhone 17 se suelta con una pila de 9 voltios, en un 18 Pro va con tornillos y en un Galaxy S25 sale con lengüetas. Qué método usa cada modelo.",
+    readingTime: "7 min",
+    hubCategory: "Reparaciones",
+    about: ["Cambio de batería de celulares", "Adhesivo de liberación eléctrica", "Reparabilidad de celulares"],
+    keywords: ["como se saca la bateria de un celular", "bateria iphone 17 adhesivo 9 voltios", "cambiar bateria iphone 16", "bateria con tornillos iphone 17 pro"],
+  },
 } as const;
 
 export type InfoGuide = (typeof INFO_GUIDES)[keyof typeof INFO_GUIDES] & { publishedTime: string };
