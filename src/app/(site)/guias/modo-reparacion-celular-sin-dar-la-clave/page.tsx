@@ -24,11 +24,11 @@ const BRANDS: AdvisorOption[] = [
   { label: "Google Pixel", heading: "Modo de reparación", body: "Está en Configuración > Sistema > Modo de reparación, desde Android 14. Necesita 2 GB libres. Para salir pide tu PIN, patrón o contraseña, y Google indica no dárselo al técnico." },
   { label: "Samsung Galaxy", heading: "Modo mantenimiento", body: "Está en Ajustes > Cuidado del dispositivo > Modo mantenimiento, en la línea S20 y posteriores con Android 13 o superior. Esconde fotos, videos, contactos, llamadas, mensajes y chats." },
   { label: "iPhone", heading: "No tiene un modo que esconda datos", body: "Apple pide hacer una copia, quitar las tarjetas de Wallet y preparar la función Encontrar. En iOS 27 eso se hace desde la app Encontrar, con la opción para reparar o canjear." },
-  { label: "Motorola y Xiaomi", heading: "Sin página oficial", body: "No encontramos un modo de reparación documentado por Motorola. De Xiaomi hay notas de prensa sobre uno en HyperOS 3, sin página oficial. Hacé la copia y preguntá en el taller qué pruebas necesitan." },
+  { label: "Motorola y Xiaomi", heading: "Sin página oficial", body: "No encontramos un modo de reparación documentado por Motorola. De Xiaomi hay notas de prensa sobre uno en HyperOS 3, sin página oficial. Hacé la copia antes de entregarlo." },
 ];
 
 const faq = [
-  { question: "¿Tengo que dar la clave del celular al dejarlo en un servicio técnico?", answer: "En un Pixel o un Samsung no hace falta si activás el modo de reparación o el modo mantenimiento: el técnico prueba el equipo sin ver tus fotos ni tus chats. Google indica expresamente no compartir el PIN. En otros equipos, preguntá qué pruebas se van a hacer y quedate presente si hay que desbloquearlo." },
+  { question: "¿Tengo que dar la clave del celular al dejarlo en un servicio técnico?", answer: "En Team Celular pedimos el PIN para probar todas las funciones antes de devolver el equipo: táctil, parlantes, colores de la pantalla, micrófonos, señal y carga. En un Pixel o un Samsung podés activar antes el modo de reparación o el modo mantenimiento, pensados para que el técnico pruebe las funciones principales sin ver tus fotos ni tus chats." },
   { question: "¿El modo mantenimiento de Samsung borra mis datos?", answer: "No. Los esconde mientras está activo y vuelven al salir. Igual Samsung pide hacer una copia antes, porque el servicio técnico podría tener que borrar el equipo durante la reparación." },
   { question: "¿Qué tengo que hacer en un iPhone antes de llevarlo a reparar?", answer: "Hacer una copia de seguridad, quitar las tarjetas de Wallet y dejar lista la función Encontrar. Con iOS 27 se activa la opción de reparación desde la app Encontrar. Con iOS 26 o anterior, Apple pide desactivar Encontrar." },
   { question: "¿Por qué mi iPhone no me deja desactivar Encontrar?", answer: "Porque tiene activa la Protección del dispositivo en caso de robo. Fuera de una ubicación conocida, desactivarla exige una espera de seguridad de una hora. Hacelo en tu casa antes de salir." },
@@ -54,6 +54,7 @@ export default function RepairModeGuide() {
         { href: "#activar", label: "Cómo se activa" },
         { href: "#iphone", label: "En iPhone" },
         { href: "#lista", label: "Lista antes de salir" },
+        { href: "#pin", label: "Por qué se pide el PIN" },
         { href: "#limites", label: "Qué no cubre" },
       ]}
       faq={faq}
@@ -109,7 +110,7 @@ export default function RepairModeGuide() {
 
       <GuideSection id="iphone" title="¿Y en iPhone?" icon={<BsApple />}>
         <p>Apple no ofrece un modo que esconda tus datos. Lo que pide es dejar el equipo listo para que se pueda reparar.</p>
-        <p>Con iOS 27 se hace desde la app Encontrar: elegís el dispositivo, tocás «Más» y activás la opción de reparación o canje. Pide la contraseña de tu cuenta de Apple. Se desactiva sola cuando el servicio marca la reparación como terminada.</p>
+        <p>Con iOS 27, según la página de soporte de Apple, se hace desde la app Encontrar: elegís el dispositivo, tocás «Más» y activás «Listo para repararse o canjearse». Pide la contraseña de tu cuenta de Apple. Se desactiva sola cuando el servicio marca la reparación como terminada.</p>
         <p>Con iOS 26 o anterior, el paso es desactivar Encontrar en Configuración &gt; [tu nombre] &gt; Encontrar. Apple avisa que quizá no pueda reparar un equipo que la tenga activa.</p>
         <p>Acá aparece una traba que conviene resolver antes de salir. Con la Protección del dispositivo en caso de robo activada, Encontrar no se puede apagar. Y desactivar esa protección fuera de una ubicación conocida exige una espera de una hora. Hacelo en tu casa: Configuración &gt; Face ID y código &gt; Protección del dispositivo en caso de robo.</p>
         <p>Si hay que desbloquear el iPhone para probarlo, Apple recomienda quedarte presente mientras el técnico tenga acceso al equipo.</p>
@@ -129,6 +130,12 @@ export default function RepairModeGuide() {
         />
       </GuideSection>
 
+      <GuideSection id="pin" title="¿Por qué un taller pide el PIN?" icon={<BsShieldLock />}>
+        <p>Para probar el equipo antes de devolverlo. En Team Celular lo pedimos para revisar todas las funciones: táctil, parlantes, colores de la pantalla, micrófonos, señal y carga. Es la forma de comprobar que todo funciona antes de entregártelo.</p>
+        <p>Si tu celular es un Pixel o un Samsung, activá el modo antes de traerlo. Google y Samsung lo pensaron para eso: el técnico usa las funciones principales y tus datos quedan fuera de la vista.</p>
+        <p>En iPhone y en las demás marcas no hay un modo equivalente. Ahí lo que te cubre es la copia de seguridad.</p>
+      </GuideSection>
+
       <GuideSection id="limites" title="¿Qué no cubre el modo de reparación?" icon={<BsEyeSlash />}>
         <p>No protege contra la pérdida de datos. Google lo dice así: si hay que reemplazar el almacenamiento, el técnico borra todo aunque el modo esté activo. Samsung avisa que el servicio técnico podría borrar los datos durante la reparación.</p>
         <p>Tampoco sirve si el teléfono no prende o la pantalla no responde: no hay forma de activarlo. En ese caso lo único que te cubre es la copia que ya tenías.</p>
@@ -138,7 +145,7 @@ export default function RepairModeGuide() {
         </figure>
         <ShopNote title="Antes de traerlo a Team Celular">
           <p>Contanos marca, modelo y falla. {BUDGET_RESPONSE_MESSAGE}</p>
-          <p>Preguntá qué pruebas vamos a hacer y si alguna necesita el equipo desbloqueado. Atendemos en Paraguay 2451, Recoleta, y Amenábar 2032, Belgrano. Pedí el <Link href="/presupuesto-reparacion#solicitar-presupuesto">presupuesto</Link> antes de venir.</p>
+          <p>Al recibirlo te pedimos el PIN para probar táctil, parlantes, pantalla, micrófonos, señal y carga. Atendemos en Paraguay 2451, Recoleta, y Amenábar 2032, Belgrano. Pedí el <Link href="/presupuesto-reparacion#solicitar-presupuesto">presupuesto</Link> antes de venir.</p>
         </ShopNote>
       </GuideSection>
     </InfoGuidePage>

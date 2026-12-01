@@ -18,7 +18,7 @@ export const metadata = infoGuideMetadata(guide);
 
 const CASES: AdvisorOption[] = [
   { label: "Cambio de celular y el viejo anda", heading: "Pedí la eSIM nueva antes de borrar el viejo", body: "Movistar valida el pedido con un enlace que llega por SMS a tu línea. Hacé el trámite con el celular viejo todavía encendido y borralo después." },
-  { label: "El viejo no prende", heading: "Trámite con el operador, con tu DNI", body: "No hay nada que pasar: la eSIM quedó en un equipo que no enciende. En Claro se pide por la app Mi Claro o en una sucursal. En Movistar, por la app Mi Movistar; si no podés validar por SMS, consultá en un local." },
+  { label: "El viejo no prende", heading: "Trámite con el operador, con tu DNI", body: "No hay nada que pasar: la eSIM quedó en un equipo que no enciende. En Claro se pide por la app Mi Claro o en una sucursal. En Movistar, por la app Mi Movistar; si no podés validar por SMS, consultá en un local. En Personal, en una oficina comercial." },
   { label: "Lo dejo en reparación", heading: "La línea se queda en el equipo", body: "Si necesitás el número esos días, tenés que pedir una eSIM para otro celular. Al recuperarlo vas a pedir otra: en Claro y Movistar cada cambio de equipo es un pedido nuevo." },
   { label: "iPhone comprado en EE. UU.", heading: "No tiene bandeja de chip", body: "Los iPhone 14 y posteriores vendidos en Estados Unidos son solo eSIM. Antes de comprar uno, confirmá que tu operador te da la eSIM. Claro, Movistar y Personal figuran con eSIM en la tabla de Apple." },
 ];
@@ -99,10 +99,10 @@ export default function EsimGuide() {
             rows={[
               ["Claro", "App Mi Claro > Mi SIM > eSIM, o sucursal", "IMEI del equipo, DNI y una selfie. Wifi y 50 % de batería"],
               ["Movistar", "App Mi Movistar > Cuenta > Línea Móvil > Pedido de eSIM", "Ser titular, DNI, validar un enlace por SMS y estar en Argentina"],
-              ["Personal", "No pudimos leer su sitio", "Consultá en la app o en una oficina comercial"],
+              ["Personal", "Oficina comercial o su app", "DNI del titular y el equipo liberado. Confirmá los pasos con el operador"],
             ]}
           />
-          <p className="text-sm">Ninguna de las páginas leídas informa un costo para la eSIM. Movistar aclara que el chip físico puede tenerlo.</p>
+          <p className="text-sm">Ninguna de las páginas leídas informa un costo para la eSIM. Movistar aclara que el chip físico puede tenerlo. El sitio de Personal no se pudo leer: su fila es genérica.</p>
         </DataBand>
         <p>En Claro el QR aparece en la pantalla y además llega por correo. En Movistar llega solo por correo, en menos de 24 horas hábiles. Si tu equipo ya tiene una eSIM asociada, Movistar pide borrarla antes de instalar la nueva.</p>
         <p>Por robo o pérdida cambia el camino. Claro manda a una sucursal cuando la línea está suspendida. Movistar indica bloquear la línea llamando al *611 y pedir la eSIM por la app.</p>

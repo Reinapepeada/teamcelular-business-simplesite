@@ -86,7 +86,7 @@ export default function IphoneRepairAssistantGuide() {
           { icon: <BsCloudArrowDown />, title: "Actualizá iOS", text: <p>Apple pide la última versión disponible para el modelo.</p> },
           { icon: <BsWifi />, title: "Conectalo a wifi, con más de 20 % de batería", text: <p>No sirve una red que pida iniciar sesión en una página, como la de un hotel.</p> },
           { icon: <BsGear />, title: "Abrí el historial", text: <p>Está en {HISTORY_PATH}, bajo «Historial de piezas y servicio».</p> },
-          { icon: <BsArrowRepeat />, title: "Reiniciá para completar la reparación", text: <p>Tocá la opción de reinicio que aparece junto al aviso y seguí las indicaciones de la pantalla.</p> },
+          { icon: <BsArrowRepeat />, title: "Reiniciá para completar la reparación", text: <p>Según la página de soporte de Apple, ahí aparece la opción para reiniciar y completar la reparación. Tocala y seguí las indicaciones.</p> },
           { icon: <BsCheck2Circle />, title: "Revisá la etiqueta", text: <p>La pieza tiene que figurar como «Original» o «Usada».</p> },
         ]} />
         <p>Si falla, Apple indica revisar el wifi, la batería y la versión de iOS, y reiniciar. Si sigue igual, hay que revisar cómo quedó instalada la pieza o probar con otra. También puede ser un bloqueo de activación.</p>
@@ -105,7 +105,7 @@ export default function IphoneRepairAssistantGuide() {
               ["«Finalizar reparación»", "Falta correr el Asistente de reparación."],
             ]}
           />
-          <p className="text-sm">Apple escribe «Desconocida» o «Desconocido» según la página. Es la misma etiqueta.</p>
+          <p className="text-sm">Los nombres son los de las páginas de soporte de Apple en español. Apple escribe «Desconocida» o «Desconocido» según la página: es la misma etiqueta. En tu iPhone pueden variar con la versión de iOS.</p>
         </DataBand>
         <p>El historial no muestra lo mismo en todos los modelos. Los iPhone XR, XS y SE informan solo la batería. El iPhone 11 suma la pantalla. Del iPhone 12 en adelante aparecen batería, pantalla, tarjeta lógica, cámara frontal y cámaras traseras.</p>
       </GuideSection>
