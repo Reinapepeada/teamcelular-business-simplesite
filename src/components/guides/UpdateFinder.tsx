@@ -29,7 +29,8 @@ export default function UpdateFinder() {
         Escribí tu modelo
         <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Por ejemplo: S22, A53, iPhone 11" className="mt-2 block min-h-11 w-full rounded-xl border border-[#86868b] bg-white px-3 text-base text-[#1d1d1f] placeholder:text-[#6e6e73] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066CC]" />
       </label>
-      <div aria-live="polite">
+      <p className="text-sm" aria-live="polite">{rows.length} {rows.length === 1 ? "resultado" : "resultados"}{rows.length > 6 ? ". Deslizá la lista para verlos todos." : "."}</p>
+      <div className="max-h-[26rem] overflow-y-auto">
         {rows.length
           ? <BandTable caption="Fin de los parches de seguridad por modelo" columns={["Modelo", "Parches de seguridad"]} rows={rows.map((row) => [row.model, <Status key="status" row={row} />])} />
           : <p>No tenemos una fecha publicada para ese modelo. Mirá más abajo cómo ver el último parche que recibió.</p>}

@@ -13,7 +13,7 @@ export const metadata = infoGuideMetadata(guide);
 const faq = [
   { question: "¿Hasta cuándo se actualiza el iPhone 11?", answer: "El iPhone 11 recibe iOS 27, que salió el 14 de septiembre de 2026. Apple no publica fechas de fin de soporte, así que no hay un mes confirmado. Las funciones de Apple Intelligence piden un iPhone 15 Pro o posterior." },
   { question: "¿Cuántos años de actualizaciones da Samsung?", answer: "Siete años en los Galaxy S desde el S24. En los Galaxy A37 y A57, seis versiones de Android y seis años de parches de seguridad. Los modelos anteriores tienen menos: el Galaxy S22 deja de recibir parches en febrero de 2027." },
-  { question: "¿Qué Samsung se quedan sin actualizaciones en 2027?", answer: "El Galaxy S21 FE en enero, la línea S22 en febrero, el A53 5G en abril, el A14 en mayo y los Z Fold4 y Z Flip4 en agosto. Son las fechas que publicó Engadget en julio de 2026 a partir de la política de Samsung." },
+  { question: "¿Qué Samsung se quedan sin actualizaciones en 2027?", answer: "El Galaxy S21 FE en enero, la línea S22 en febrero, los Z Fold4 y Z Flip4 en agosto y el A05s en octubre. El A14 y el A53 5G también terminan en 2027. Samsung cuenta el plazo desde el lanzamiento de cada modelo, y la fecha puede variar según el país." },
   { question: "¿Un celular sin actualizaciones deja de funcionar?", answer: "No. Sigue prendiendo y abre las apps que ya tenía. Deja de recibir parches de seguridad, y con el tiempo algunas apps suben la versión de sistema que piden y dejan de instalarse." },
   { question: "¿Cambiar la batería o la pantalla le agrega actualizaciones?", answer: "No. Una pieza nueva no cambia el calendario del fabricante. Por eso conviene mirar cuánto soporte le queda al equipo antes de pagar un arreglo caro." },
 ];
@@ -21,9 +21,9 @@ const faq = [
 const POLICIES = [
   ["Apple", "No publica fechas. iOS 27 funciona en el iPhone 11 y posteriores, y en los SE de 2020 y 2022. Es la misma lista que tenía iOS 26."],
   ["Samsung", "Siete años en los Galaxy S desde el S24. Seis versiones de Android y seis años de parches en los Galaxy A37 y A57."],
-  ["Google", "Siete años desde el Pixel 8."],
-  ["Xiaomi", "Cuatro versiones de Android y seis años de parches en los Redmi Note 14 y Note 15, según informó GSMArena."],
-  ["Motorola", "Dos versiones de Android y tres años de parches en los moto g 2026 y edge 2026, según Android Authority. Los razr 2026 tienen tres versiones y cuatro años."],
+  ["Google", "Siete años desde el Pixel 8 y cinco en los Pixel 6 y 7, contados desde que cada uno salió a la venta. Ya no publica la fecha de cada modelo."],
+  ["Xiaomi", "Publica la fecha de cada modelo en su centro de seguridad. Los Redmi Note 13 tienen parches hasta enero de 2028 y los Note 15, hasta enero de 2032."],
+  ["Motorola", "Las fichas de motorola.com.ar no informan años de parches. Para los moto g 2026 y edge 2026, Android Authority informó dos versiones de Android y tres años."],
 ];
 
 export default function UpdateSupportGuide() {
@@ -32,7 +32,7 @@ export default function UpdateSupportGuide() {
       guide={guide}
       eyebrow="Software · Antes de arreglar o de comprar un usado"
       lead={<>
-        <p>Un celular sin actualizaciones sigue andando, pero deja de recibir parches de seguridad. En 2027 les toca a los Galaxy S22, A53 5G y A14, y a los Pixel 6a y 7.</p>
+        <p>Un celular sin actualizaciones sigue andando, pero deja de recibir parches de seguridad. En 2027 les toca a los Galaxy S22, A53 5G y A14, al Redmi Note 12 y a los Pixel 6a y 7.</p>
         <p>El iPhone 11 sigue adentro: recibe iOS 27, igual que todos los modelos posteriores.</p>
       </>}
       keyPoints={[
@@ -53,8 +53,10 @@ export default function UpdateSupportGuide() {
         { href: "https://www.macrumors.com/2026/09/14/ios-27-compatible-iphones/", label: "MacRumors: equipos compatibles con iOS 27 (14 de septiembre de 2026)" },
         { href: "https://news.samsung.com/us/samsung-unveils-galaxy-a57-5g-and-galaxy-a37-5g-packing-pro-level-features-at-awesome-price/", label: "Samsung Newsroom: política de los Galaxy A57 y A37" },
         { href: "https://www.androidauthority.com/samsung-galaxy-s21-series-end-of-updates-3637553/", label: "Android Authority: fin de los parches del Galaxy S21 (3 de febrero de 2026)" },
-        { href: "https://www.engadget.com/2206707/these-popular-smartphones-are-in-their-last-year-of-software-support/", label: "Engadget: celulares en su último año de soporte (5 de julio de 2026)" },
-        { href: "https://www.gsmarena.com/redmi_note_14_gets_six_years_of_security_updates_four_major_android_updates-news-66574.php", label: "GSMArena: política del Redmi Note 14" },
+        { href: "https://security.samsungmobile.com/workScope.smsb", label: "Samsung Mobile Security: modelos con parches mensuales y trimestrales" },
+        { href: "https://www.samsung.com/ar/smartphones/galaxy-a/galaxy-a56-5g-awesome-pink-256gb-sm-a566elifaro/", label: "Samsung Argentina: período de actualizaciones del Galaxy A56 5G" },
+        { href: "https://trust.mi.com/misrc/updates/detail?tab=phone", label: "Xiaomi: fin de los parches de seguridad por modelo" },
+        { href: "https://support.google.com/pixelphone/answer/4457705", label: "Google: actualizaciones de los teléfonos Pixel" },
         { href: "https://www.androidauthority.com/motorola-edge-2026-software-update-policy-3701026/", label: "Android Authority: política del Motorola edge 2026" },
         { href: "https://www.marval.com/Publicacion/enacom-refuerza-el-control-de-imei-irregulares-17609", label: "Marval: resoluciones de ENACOM sobre IMEI de 2026" },
       ]}
@@ -69,7 +71,7 @@ export default function UpdateSupportGuide() {
         <p>La tabla reúne los modelos que tienen una fecha publicada o una promesa de años del fabricante. Si tu equipo no figura, más abajo explicamos cómo ver el último parche que recibió.</p>
         <DataBand label="Parches de seguridad · Al 1 de diciembre de 2026" title="Buscá tu celular">
           <UpdateFinder />
-          <p className="text-sm">Las fechas con mes salen de la lista de Engadget de julio de 2026. Las que tienen solo el año son el lanzamiento más los años que promete cada marca.</p>
+          <p className="text-sm">Las fechas salen de la ficha o la lista de seguridad de cada fabricante. Las de Samsung pueden variar según el país. Google dejó de publicar fechas: las de Pixel son el mes de salida más los años que promete.</p>
         </DataBand>
       </GuideSection>
 
