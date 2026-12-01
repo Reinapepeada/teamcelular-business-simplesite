@@ -283,7 +283,7 @@ export default function GuidesPage() {
   const groups = [
     { id: "por-marca", title: "Por marca", articles: ARTICLES.filter(item => item.category === "Landing por marca") },
     { id: "por-falla", title: "Por falla y tipo de servicio", articles: ARTICLES.filter(item => item.category !== "Landing por marca" && item.category !== INFO_CATEGORY) },
-    { id: "accesorios-y-cuidado", title: "Accesorios y cuidado en 2027", articles: ARTICLES.filter(item => item.category === INFO_CATEGORY) },
+    { id: "accesorios-y-cuidado", title: "Para comprar y cuidar en 2027", articles: ARTICLES.filter(item => item.category === INFO_CATEGORY) },
   ];
   return (
     <div className="mx-auto w-full max-w-[1100px] space-y-10 bg-black px-4 py-8 text-[#f5f5f7] sm:px-6 sm:py-12">
