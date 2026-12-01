@@ -25,6 +25,9 @@ export type ModelPriceService = "pantalla" | "batería" | "pin de carga";
 
 export const MODEL_SCREEN_PRICES_PERIOD = "agosto a noviembre de 2026";
 
+/** Fecha en que el negocio confirmó que los precios de las tablas siguen vigentes. */
+export const MODEL_PRICES_CONFIRMED_ON = "1 de diciembre de 2026";
+
 export const SAMSUNG_SCREEN_PRICES: ModelScreenPrice[] = [
   { model: "Galaxy A02", from: 87900, month: "2026-09" },
   { model: "Galaxy A03", from: 95000, month: "2026-10" },
