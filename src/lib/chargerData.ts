@@ -29,7 +29,11 @@ export const CHARGER_ROWS: ChargerRow[] = [
   { brand: "Samsung", model: "Galaxy S26+", watts: 45, label: "USB-C PD con PPS", box: SAMSUNG_BOX, included: false },
   { brand: "Samsung", model: "Galaxy S26 Ultra", watts: 60, label: "USB-C PD 3.1 con PPS", box: SAMSUNG_BOX, included: false },
   { brand: "Xiaomi", model: "Redmi Note 15 Pro 5G", watts: 45, label: "USB-C PD de 45 W", box: "con o sin cargador, según el país", included: false },
-  { brand: "Motorola", model: "Moto g67 y g77", watts: 33, label: "El de la caja", box: "cargador de 33 W USB-A y cable", included: true },
-  { brand: "Motorola", model: "Motorola edge 70", watts: 68, label: "El de la caja", box: "cargador de 68 W USB-A", included: true },
+  { brand: "Motorola", model: "Moto g05 y g06", watts: 10, label: "El de la caja", box: "cargador de 10 W USB-A", included: true },
+  { brand: "Motorola", model: "Moto g15, g17, g35 5G y g47", watts: 20, label: "El de la caja", box: "cargador de 20 W USB-A", included: true },
+  { brand: "Motorola", model: "Moto g56 5G, g67, g77, g85 5G y g86 5G", watts: 33, label: "El de la caja", box: "cargador de 33 W USB-A", included: true },
+  { brand: "Motorola", model: "Motorola edge 60 y edge 60 fusion", watts: 68, label: "El de la caja", box: "cargador de 68 W USB-C", included: true },
+  { brand: "Motorola", model: "Motorola edge 60 pro", watts: 90, label: "El de la caja", box: "cargador de 90 W USB-C", included: true },
+  { brand: "Motorola", model: "Motorola edge 70 y edge 70 fusion", watts: 68, label: "El de la caja", box: "cargador de 68 W USB-A", included: true },
   { brand: "Motorola", model: "Motorola edge 70 pro", watts: 90, label: "El de la caja", box: "cargador de 90 W USB-C", included: true },
 ];

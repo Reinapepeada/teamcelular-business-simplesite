@@ -5,6 +5,7 @@ import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import CatalogFilters from "@/components/store/CatalogFilters";
 import CatalogCategoryLinks from "@/components/store/CatalogCategoryLinks";
 import { getCategoryContent } from "@/lib/catalogCategories";
+import { INFO_GUIDES } from "@/lib/infoGuides";
 import CatalogResults from "@/components/store/CatalogResults";
 import {
   buildPageHref,
@@ -19,6 +20,14 @@ import { slugify } from "@/lib/productSlug";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 
 const SITE_URL = getSiteUrl();
+
+// Guía de compra de cada categoría de accesorios, por slug de categoría.
+const CATEGORY_GUIDE: Record<string, { path: string; title: string }> = {
+  cargador: INFO_GUIDES.cargador,
+  cable: INFO_GUIDES.cargador,
+  "power-bank": INFO_GUIDES.powerBank,
+  "cargador-portatil": INFO_GUIDES.powerBank,
+};
 
 export async function generateMetadata({
   params,
@@ -123,6 +132,7 @@ export default async function CategoryPage({
   if (filters.page > 1 && (await catalogPage).products.length === 0) notFound();
 
   const categoryUrl = `${SITE_URL}/tienda/categoria/${canonicalSlug}`;
+  const guide = Object.hasOwn(CATEGORY_GUIDE, canonicalSlug) ? CATEGORY_GUIDE[canonicalSlug] : undefined;
   const content = getCategoryContent(category.name);
   const relatedCategories = filterOptions.categories.filter((name) =>
     content.relatedSlugs.includes(slugify(name)),
@@ -205,6 +215,7 @@ export default async function CategoryPage({
               ))}.
             </p>
           ) : null}
+          {guide ? <p className="mt-3 text-sm">Guía de compra: <Link href={guide.path} className="underline underline-offset-4">{guide.title}</Link></p> : null}
           <p className="mt-3 text-sm"><Link href="/tienda" className="underline underline-offset-4">Ver todo el catálogo de accesorios y repuestos</Link></p>
         </div>
       </section>

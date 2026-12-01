@@ -3,6 +3,7 @@ import ComparisonGuidePage, { ComparisonCta, ComparisonTable } from "@/component
 import { buildWebsiteMetadata } from "@/lib/seoMetadata";
 import { REVIEW_COST_MESSAGE, WARRANTY_SCOPE_MESSAGE } from "@/lib/copyStandards";
 import { formatArsPrice, PLACA_REVISION_PRICE } from "@/lib/repairPrices";
+import { INFO_GUIDES } from "@/lib/infoGuides";
 
 const PATH = "/guias/reparar-celular-o-comprar-otro";
 const TITLE = "¿Conviene reparar el celular o comprar otro? Guía en CABA";
@@ -68,7 +69,7 @@ export default function RepairOrReplaceGuide() {
       <section>
         <h2>¿Qué otras preguntas ayudan a evitar una mala compra o reparación?</h2>
         <ul>
-          <li><strong>Soporte de software.</strong> Comprobá en el fabricante y en las apps que usás qué versiones requieren. Una reparación de hardware no agrega compatibilidad ni cambia el calendario de actualizaciones. Evaluá el modelo concreto, no una regla general por antigüedad.</li>
+          <li><strong>Soporte de software.</strong> Comprobá en el fabricante y en las apps que usás qué versiones requieren. Una reparación de hardware no agrega compatibilidad ni cambia el calendario de actualizaciones. Evaluá el modelo concreto, no una regla general por antigüedad. Reunimos las fechas publicadas en <Link href={INFO_GUIDES.actualizaciones.path}>hasta cuándo se actualiza cada celular</Link>.</li>
           <li><strong>Equipo de reemplazo.</strong> Si es usado, verificá almacenamiento, batería, funciones, bloqueo de cuentas y comprobante. Preguntá qué garantía te ofrece el vendedor. No tomes un precio bajo como prueba de que el equipo está en condiciones equivalentes al tuyo.</li>
           <li><strong>Uso durante la espera.</strong> Si necesitás el celular para trabajar, consultá el plazo de diagnóstico y el de reparación por separado. Considerá si disponés de un equipo temporal. El tiempo sin teléfono puede pesar tanto como una diferencia de precio.</li>
           <li><strong>Trabajo documentado.</strong> Conservá la orden de ingreso, lo autorizado y el comprobante final. {WARRANTY_SCOPE_MESSAGE} Preguntá qué problemas quedarían fuera del alcance si el celular presenta más de una falla.</li>

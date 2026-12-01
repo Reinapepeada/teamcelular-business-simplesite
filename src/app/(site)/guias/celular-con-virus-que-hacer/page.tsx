@@ -8,6 +8,7 @@ import HighIntentGuidePage, {
   type GuideRelatedLink,
 } from "@/components/seo/HighIntentGuidePage";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
+import { INFO_GUIDES } from "@/lib/infoGuides";
 
 const SITE_URL = getSiteUrl();
 const PAGE_PATH = "/guias/celular-con-virus-que-hacer";
@@ -170,6 +171,7 @@ const relatedLinks: GuideRelatedLink[] = [
   { href: "/reparaciones/cambio-bateria-caba", label: "Cambio de batería en CABA" },
   { href: "/reparaciones/reparacion-placa-caba", label: "Reparación de placa en CABA" },
   { href: "/guias/mantenimiento-preventivo-celulares", label: "Mantenimiento preventivo" },
+  { href: INFO_GUIDES.actualizaciones.path, label: "Hasta cuándo se actualiza tu celular" },
   { href: "/presupuesto-reparacion#solicitar-presupuesto", label: "Pedir presupuesto" },
 ];
 
