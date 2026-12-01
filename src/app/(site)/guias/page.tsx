@@ -6,6 +6,7 @@ import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { BRAND_GUIDE_LIST } from "./brandGuideConfigs";
 import { FPC_GUIDE } from "@/lib/fpcGuide";
 import { REPAIR_CASE } from "@/lib/repairCase";
+import { INFO_GUIDE_LIST } from "@/lib/infoGuides";
 import {
   FaApple,
   FaArrowRight,
@@ -19,6 +20,8 @@ import { SiSamsung, SiXiaomi } from "react-icons/si";
 
 const SITE_URL = getSiteUrl();
 const PAGE_URL = `${SITE_URL}/guias`;
+
+const INFO_CATEGORY = "Accesorios y cuidado";
 
 const ARTICLES = [
   {
@@ -204,6 +207,16 @@ const ARTICLES = [
     datePublished: "2026-09-14",
     keywords: ["celular con virus", "publicidad invasiva", "celular hackeado"],
   },
+  ...INFO_GUIDE_LIST.map((item) => ({
+    title: item.title,
+    description: item.description,
+    href: item.path,
+    category: INFO_CATEGORY,
+    readingTime: item.readingTime,
+    Icon: FaBookOpen,
+    datePublished: item.publishedTime.slice(0, 10),
+    keywords: [...item.keywords],
+  })),
   ...BRAND_GUIDE_LIST.map((item) => ({
     title: `Reparación de ${item.brand} en Buenos Aires`,
     description:
@@ -268,7 +281,8 @@ export const metadata: Metadata = {
 export default function GuidesPage() {
   const groups = [
     { id: "por-marca", title: "Por marca", articles: ARTICLES.filter(item => item.category === "Landing por marca") },
-    { id: "por-falla", title: "Por falla y tipo de servicio", articles: ARTICLES.filter(item => item.category !== "Landing por marca") },
+    { id: "por-falla", title: "Por falla y tipo de servicio", articles: ARTICLES.filter(item => item.category !== "Landing por marca" && item.category !== INFO_CATEGORY) },
+    { id: "accesorios-y-cuidado", title: "Accesorios y cuidado en 2027", articles: ARTICLES.filter(item => item.category === INFO_CATEGORY) },
   ];
   return (
     <div className="mx-auto w-full max-w-[1100px] space-y-10 bg-black px-4 py-8 text-[#f5f5f7] sm:px-6 sm:py-12">

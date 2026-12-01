@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { FPC_GUIDE } from "@/lib/fpcGuide";
 import { REPAIR_CASE } from "@/lib/repairCase";
+import { INFO_GUIDE_LIST } from "@/lib/infoGuides";
 import { PRICES_UPDATED } from "@/lib/repairPrices";
 import { BRAND_GUIDE_LIST, getBrandGuideConfig } from "@/app/(site)/guias/brandGuideConfigs";
 
@@ -230,6 +231,7 @@ const mainPages = [
 const guidePages = [
   { path: FPC_GUIDE.path.slice(1), priority: 0.7, changeFreq: "monthly" as const },
   { path: REPAIR_CASE.path.slice(1), priority: 0.7, changeFreq: "monthly" as const },
+  ...INFO_GUIDE_LIST.map((guide) => ({ path: guide.path.slice(1), priority: 0.7, changeFreq: "monthly" as const })),
   {
     path: "guias/reparar-celular-o-comprar-otro",
     priority: 0.78,
@@ -384,6 +386,7 @@ const KNOWN_MODIFIED: Record<string, string> = {
   "presupuesto-reparacion": PRICES_UPDATED,
   [FPC_GUIDE.path.slice(1)]: FPC_GUIDE.publishedTime,
   [REPAIR_CASE.path.slice(1)]: REPAIR_CASE.publishedTime,
+  ...Object.fromEntries(INFO_GUIDE_LIST.map((guide) => [guide.path.slice(1), guide.publishedTime])),
   ...Object.fromEntries(
     BRAND_GUIDE_LIST.map((guide) => [guide.path.slice(1), getBrandGuideConfig(guide.slug).modifiedTime]),
   ),
