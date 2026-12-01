@@ -58,7 +58,7 @@ export function proxy(req: NextRequest, event?: NextFetchEvent) {
 export const config = {
     // Páginas y archivos del kit; fuera API, internos, proxy /store, admin y assets.
     matcher: [
-        "/((?!api/|_next/|_vercel/|store/|admin(?:/|$)|.*\\.(?!md$)\\w+$).*)",
+        "/((?!api/|_next/|_vercel/|store/|admin(?:/|$)|cuenta(?:/|$)|.*\\.(?!md$)\\w+$).*)",
         "/llms.txt", "/llms-full.txt", "/ai-feed.jsonld", "/knowledge-graph.json",
         "/sitemap-ai.xml", "/sitemap.xml", "/robots.txt", "/ai.txt",
         "/llm-training.txt", "/humans.txt", "/manifest.json",

@@ -4,6 +4,7 @@ import { anotarParaResenas } from "@/lib/resenasGoogle";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useHydrated } from "@/hooks/use-hydrated";
+import { fetchAccount } from "@/lib/storeAccount";
 import { PROVINCIAS } from "@/lib/provincias";
 import useCartStore from "@/store/cartStore";
 import ProductCondition from "./ProductCondition";
@@ -116,6 +117,23 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
     useEffect(() => {
         if (abierto) measure("checkout_step_view", { step_id: measurementStep, shipping_tier: datos.entrega === "envio" ? "shipping" : "pickup" });
     }, [abierto, measurementStep, datos.entrega]);
+
+    // Con sesión de cuenta, completa sólo los campos vacíos: nunca pisa lo escrito.
+    // El pedido queda en Mis pedidos porque la cookie viaja con el checkout.
+    useEffect(() => {
+        if (!abierto) return;
+        let vivo = true;
+        fetchAccount().then(cuenta => {
+            if (!vivo || !cuenta) return;
+            setDatos(previos => ({
+                ...previos,
+                nombre: previos.nombre || cuenta.name || "",
+                email: previos.email || cuenta.email,
+                telefono: previos.telefono || cuenta.phone || "",
+            }));
+        }).catch(() => undefined);
+        return () => { vivo = false; };
+    }, [abierto]);
 
     useEffect(() => {
         if (!retiroSolicitado) return;

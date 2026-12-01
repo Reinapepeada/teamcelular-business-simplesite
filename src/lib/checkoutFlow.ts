@@ -66,7 +66,7 @@ const excede = (valor: string | undefined, maximo: number) =>
 // Deliberadamente laxo: alcanza para atajar el dedazo (falta la arroba, falta
 // el punto) sin rechazar direcciones válidas raras. Quien valida de verdad es
 // el backend, que además tiene reglas del proveedor de pago.
-const FORMA_DE_MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+export const FORMA_DE_MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /**
  * Qué le falta al formulario.

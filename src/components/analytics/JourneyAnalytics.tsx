@@ -7,7 +7,7 @@ import { isPostHogPublicPage, measure } from "@/lib/analytics/posthog";
 export default function JourneyAnalytics() {
   const pathname = usePathname();
   useEffect(() => {
-    if (!isPostHogPublicPage(window.location.hostname, pathname) || pathname.startsWith("/checkout")
+    if (!isPostHogPublicPage(window.location.hostname, pathname) || /^\/(checkout|cuenta)(\/|$)/.test(pathname)
       || navigator.doNotTrack === "1") return;
     let activeSince = document.visibilityState === "hidden" ? 0 : performance.now();
     let activeMs = 0;

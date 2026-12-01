@@ -28,6 +28,7 @@ import useCartStore from '@/store/cartStore';
 import TrackView from '@/components/analytics/TrackView';
 import ProductCondition from '@/components/store/ProductCondition';
 import RecentlyViewed from '@/components/store/RecentlyViewed';
+import StockAlertForm from '@/components/store/StockAlertForm';
 import { buildProductFacts } from '@/lib/productSeo';
 import { BUSINESS_PROFILE } from '@/lib/businessProfile';
 import { STORE_SHIPPING_MESSAGE, STORE_SHIPPING_SUMMARY } from '@/lib/storeShipping';
@@ -446,6 +447,11 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                         </button>
                     </div>
 
+                    {/* Agotado: aviso de reposición por mail, sin salir de la ficha. */}
+                    {!sePuedeComprar && storeSlugProp && (
+                        <StockAlertForm slug={storeSlugProp} productName={product.name} />
+                    )}
+
                     {/* Comprar ahora. Debajo de lg queda fijo abajo junto al precio: la galería
                         ocupa la primera pantalla y la compra quedaba fuera de vista. */}
                     <div className="tc-buy-bar flex items-center gap-3 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:border-t max-lg:border-white/10 max-lg:bg-black max-lg:px-4 max-lg:pt-3 max-lg:pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
@@ -456,9 +462,16 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                             </button>
                         ) : (
                             // Agotado: en vez de un botón apagado, una forma de enterarse cuando vuelva.
-                            <a href={avisoDeStock} target="_blank" rel="noopener noreferrer" className="tc-btn tc-btn-primary h-12 flex-1">
-                                Avisame cuando vuelva
-                            </a>
+                            storeSlugProp ? (
+                                // En escritorio el formulario ya está a la vista; en mobile la barra fija lleva a él.
+                                <a href="#aviso-stock" className="tc-btn tc-btn-primary h-12 flex-1 lg:hidden">
+                                    Avisame cuando vuelva
+                                </a>
+                            ) : (
+                                <a href={avisoDeStock} target="_blank" rel="noopener noreferrer" className="tc-btn tc-btn-primary h-12 flex-1">
+                                    Avisame cuando vuelva
+                                </a>
+                            )
                         )}
                     </div>
                     {sePuedeComprar && (

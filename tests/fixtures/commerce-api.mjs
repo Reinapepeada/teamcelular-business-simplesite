@@ -69,6 +69,7 @@ http.createServer((request, response) => {
     // Como la vidriera real, más allá de la última página no vienen productos. El corte está en 2 porque otras pruebas leen `?page=2` con contenido.
     if (path === '/store/products') return response.end(JSON.stringify({ items: Number(url.searchParams.get('page')) > 2 ? [] : [product], page: 1, size: 12, total: 1 }));
     if (path === '/store/products/funda-prueba') return response.end(JSON.stringify(product));
+    if (path === '/store/products/funda-agotada') return response.end(JSON.stringify({ ...product, slug: 'funda-agotada', name: 'Funda agotada', available: 0 }));
     if (path === '/store/pickup-point') return response.end(JSON.stringify({ name: 'Local de prueba', address: 'Dirección ficticia 123', hours: 'Lunes 10 a 18' }));
     response.writeHead(404); response.end('{}');
 }).listen(3101, '127.0.0.1');
