@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { BsBoxArrowUpRight } from "react-icons/bs";
 import ArticleSchema from "@/components/seo/ArticleSchema";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import GuideByline from "@/components/seo/GuideByline";
@@ -10,10 +11,10 @@ import { getSiteUrl } from "@/lib/seoMetadata";
 import type { InfoGuide } from "@/lib/infoGuides";
 
 /** Sección con ancla: el índice de la guía enlaza a cada `id`. */
-export function GuideSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+export function GuideSection({ id, title, icon, children }: { id: string; title: string; icon?: ReactNode; children: ReactNode }) {
   return (
     <section id={id} className="scroll-mt-24 space-y-5">
-      <h2 className="tc-heading !text-2xl text-[#f5f5f7]">{title}</h2>
+      <h2 className="tc-heading !text-2xl flex items-start gap-3 text-[#f5f5f7]">{icon ? <span aria-hidden className="mt-1 shrink-0 text-[#6aa6ff]">{icon}</span> : null}{title}</h2>
       {children}
     </section>
   );
@@ -40,13 +41,15 @@ export function ShopNote({ title, children }: { title: string; children: ReactNo
   );
 }
 
-export default function InfoGuidePage({ guide, eyebrow, lead, keyPoints, toc, faq, sources, related, children }: {
+export default function InfoGuidePage({ guide, eyebrow, lead, keyPoints, toc, faq, links, sources, related, children }: {
   guide: InfoGuide;
   eyebrow: string;
   lead: ReactNode;
   keyPoints: string[];
   toc: { href: string; label: string }[];
   faq: { question: string; answer: string }[];
+  /** Páginas oficiales para hacer el trámite o la consulta, no las fuentes del texto. */
+  links?: { href: string; label: string; note: string }[];
   sources: { href: string; label: string }[];
   related: { href: string; label: string }[];
   children: ReactNode;
@@ -78,6 +81,19 @@ export default function InfoGuidePage({ guide, eyebrow, lead, keyPoints, toc, fa
         </nav>
       </div>
       {children}
+      {links ? (
+        <section id="enlaces-utiles" className="scroll-mt-24">
+          <h2 className="tc-heading !text-2xl text-[#f5f5f7]">Enlaces útiles</h2>
+          <ul className="mt-5 divide-y divide-[#333336] border-y border-[#333336]">
+            {links.map((link) => (
+              <li key={link.href} className="flex gap-3 py-3">
+                <BsBoxArrowUpRight aria-hidden className="mt-2 shrink-0 text-[#6aa6ff]" />
+                <p><a href={link.href} rel="noopener noreferrer">{link.label}</a><span className="block text-sm text-[#a1a1a6]">{link.note}</span></p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       <section id="preguntas" className="scroll-mt-24">
         <h2 className="tc-heading !text-2xl text-[#f5f5f7]">Preguntas que nos hacen en el mostrador</h2>
         <div className="mt-5"><RepairFaqList items={faq} /></div>
