@@ -24,13 +24,14 @@ export default function StoreImage({ src, alt, className = "", onLoad, onError, 
     const [directa, setDirecta] = useState<string | null>(null);
     const original = fallida === src ? PLACEHOLDER : src;
     const sinOptimizar = Boolean(props.unoptimized) || directa === original || original === PLACEHOLDER;
-    const origen = sinOptimizar ? original : imagenParaOptimizar(original);
-    const lista = cargada === origen;
+    const origen = props.unoptimized ? original : imagenParaOptimizar(original);
+    const solicitud = `${sinOptimizar ? 'directa' : 'optimizada'}:${origen}`;
+    const lista = cargada === solicitud;
 
     function recuperarFoto() {
         if (!sinOptimizar) setDirecta(original);
         else if (original !== PLACEHOLDER) setFallida(src);
-        else setCargada(original);
+        else setCargada(solicitud);
     }
 
     return (
@@ -40,7 +41,7 @@ export default function StoreImage({ src, alt, className = "", onLoad, onError, 
             )}
             <Image
                 {...props}
-                key={`${origen}-${sinOptimizar}`}
+                key={solicitud}
                 ref={imagen => {
                     // El navegador puede haber recibido el error antes de la hidratación.
                     if (imagen?.complete && imagen.currentSrc && imagen.naturalWidth === 0) recuperarFoto();
@@ -51,7 +52,7 @@ export default function StoreImage({ src, alt, className = "", onLoad, onError, 
                 unoptimized={sinOptimizar}
                 className={`${className} transition-transform duration-300`}
                 onLoad={event => {
-                    setCargada(origen);
+                    setCargada(solicitud);
                     onLoad?.(event);
                 }}
                 onError={event => {

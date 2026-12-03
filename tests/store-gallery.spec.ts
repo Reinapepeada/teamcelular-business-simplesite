@@ -6,7 +6,8 @@ test('la galería recupera las fotos si el optimizador falla antes de la hidrata
     const miniaturas = page.getByRole('button', { name: /^Ver foto \d+$/ }).locator('img');
     const foto = '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120"/></svg>';
     await page.route('**/_next/image?**', route => route.fulfill({ status: 402, body: '' }));
-    await page.route('**/store/products/funda-galeria/images/**', route => route.fulfill({ contentType: 'image/svg+xml', body: foto }));
+    await page.route('https://teamcelular.com/store/products/funda-galeria/images/**', route =>
+        route.fulfill({ contentType: 'image/svg+xml', body: foto }));
 
     let iniciar!: () => void;
     const hidratacion = new Promise<void>(resolve => { iniciar = resolve; });
