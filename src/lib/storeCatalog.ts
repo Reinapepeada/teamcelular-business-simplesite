@@ -62,11 +62,11 @@ export const imagenDe = (imageKey: string | null): string | null => {
     return `${BASE_IMAGENES}/${imageKey.replace(/^\/+/, "")}`;
 };
 
-// El optimizador de Vercel no resuelve el rewrite relativo /store. La URL
-// pública completa conserva el dominio de la tienda al llegar a Fixbee.
-// La firma temporal de S3 nunca forma parte de la clave del optimizador.
-export const imagenParaOptimizar = (url: string): string =>
-    url.startsWith("/store/products/") ? `https://teamcelular.com${url}` : url;
+// La ruta pública conserva la versión de la foto y resuelve la firma al pedirla.
+export function fotoPublicaDeProducto(url: string): string | null {
+    if (url.startsWith("/store/products/")) return `https://teamcelular.com${url}`;
+    return /^https:\/\/(?:www\.)?teamcelular\.com\/store\/products\//i.test(url) ? url : null;
+}
 
 /**
  * Adapta un producto del backend a lo que muestra la tienda.

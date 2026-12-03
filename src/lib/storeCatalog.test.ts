@@ -11,7 +11,7 @@
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 
-import { adaptarProducto, imagenParaOptimizar, lineasDelCarrito, imagenDe } from "./storeCatalog.ts";
+import { adaptarProducto, fotoPublicaDeProducto, lineasDelCarrito, imagenDe } from "./storeCatalog.ts";
 import type { StoreProduct } from "./storeApi.ts";
 
 const crudo = (over: Partial<StoreProduct> = {}): StoreProduct => ({
@@ -76,9 +76,13 @@ describe("el stock", () => {
 describe("la foto", () => {
     test("la imagen pública conserva su ruta versionada y el dominio de la tienda", () => {
         const path = "/store/products/cable-usb-c/images/0/012345abcdef";
-        assert.equal(imagenParaOptimizar(path), `https://teamcelular.com${path}`);
+        assert.equal(fotoPublicaDeProducto(path), `https://teamcelular.com${path}`);
+        for (const dominio of ["teamcelular.com", "www.teamcelular.com"]) {
+            const completa = `https://${dominio}${path}`;
+            assert.equal(fotoPublicaDeProducto(completa), completa);
+        }
         for (const src of ["/placeholder.jpg", "https://cdn.test/a.jpg", "//otro.test/store/products/a"]) {
-            assert.equal(imagenParaOptimizar(src), src);
+            assert.equal(fotoPublicaDeProducto(src), null);
         }
     });
 

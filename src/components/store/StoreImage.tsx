@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image, { type ImageProps } from "next/image";
-import { imagenParaOptimizar } from "@/lib/storeCatalog";
+import { fotoPublicaDeProducto } from "@/lib/storeCatalog";
 
 const PLACEHOLDER = "/placeholder.jpg";
 
@@ -23,8 +23,9 @@ export default function StoreImage({ src, alt, className = "", onLoad, onError, 
     const [fallida, setFallida] = useState<string | null>(null);
     const [directa, setDirecta] = useState<string | null>(null);
     const original = fallida === src ? PLACEHOLDER : src;
-    const sinOptimizar = Boolean(props.unoptimized) || directa === original || original === PLACEHOLDER;
-    const origen = props.unoptimized ? original : imagenParaOptimizar(original);
+    const fotoPublica = fotoPublicaDeProducto(original);
+    const origen = fotoPublica ?? original;
+    const sinOptimizar = fotoPublica !== null || props.unoptimized === true || directa === original || original === PLACEHOLDER;
     const solicitud = `${sinOptimizar ? 'directa' : 'optimizada'}:${origen}`;
     const lista = cargada === solicitud;
 
