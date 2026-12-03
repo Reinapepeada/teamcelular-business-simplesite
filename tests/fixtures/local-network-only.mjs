@@ -18,3 +18,14 @@ globalThis.fetch = (input, options) => {
     }
     return original(input, options);
 };
+
+// TEMPORAL: mide el heap del dev server en CI para dimensionar el margen. Se quita antes de integrar.
+// Va por stderr porque Playwright descarta el stdout del webServer.
+const { getHeapStatistics } = await import('node:v8');
+let peakHeap = 2 ** 30;
+setInterval(() => {
+    const { used_heap_size: used, heap_size_limit: limit } = getHeapStatistics();
+    if (used < peakHeap * 1.05) return;
+    peakHeap = used;
+    console.error(`[heap] pid ${process.pid} ${Math.round(used / 2 ** 20)} MB de ${Math.round(limit / 2 ** 20)} MB`);
+}, 10_000).unref();

@@ -1,6 +1,12 @@
 import { defineConfig } from '@playwright/test';
+import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+
+// `next dev` se reinicia solo al usar el 80 % de su heap (por defecto, la mitad de la RAM) y corta el
+// test en curso: en CI cruzaba ese umbral al final de seo-experience. Con el 75 % de la RAM queda margen.
+// shortcut: da margen, no baja el consumo; si vuelve "approaching the used memory threshold", correr los tests contra el build de producción.
+const devServerHeapMb = Math.floor((os.totalmem() / 2 ** 20) * 0.75);
 
 export default defineConfig({
     testDir: './tests',
@@ -30,7 +36,7 @@ export default defineConfig({
                 NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: 'fixture-project-token',
                 NEXT_PUBLIC_POSTHOG_HOST: 'https://us.i.posthog.com',
                 NEXT_ANALYTICS_TEST_ORIGIN: '1',
-                NODE_OPTIONS: `--import ${pathToFileURL(path.resolve('tests/fixtures/local-network-only.mjs')).href}`,
+                NODE_OPTIONS: `--max-old-space-size=${devServerHeapMb} --import ${pathToFileURL(path.resolve('tests/fixtures/local-network-only.mjs')).href}`,
             },
         },
     ],
