@@ -42,10 +42,10 @@ export default function RecentlyViewed({ slug, name, image }: Visto) {
                 {otros.map((visto) => (
                     <li key={visto.slug} className="w-28 shrink-0 sm:w-36">
                         <Link href={`/tienda/${visto.slug}`} data-product-slug={visto.slug} prefetch={false} className="group block">
-                            <span className="relative block aspect-square overflow-hidden rounded-2xl bg-slate-50 dark:bg-slate-800/70">
-                                <StoreImage src={visto.image} alt="" fill className="object-contain p-2" sizes="144px" />
+                            <span className="relative block aspect-square bg-neutral-100">
+                                <StoreImage src={visto.image} alt="" fill className="object-contain" sizes="(max-width: 639px) 112px, 144px" />
                             </span>
-                            <span className="mt-2 line-clamp-2 text-sm leading-snug text-slate-300 group-hover:text-white">{visto.name}</span>
+                            <span className="mt-2 line-clamp-2 text-sm leading-snug text-slate-950 underline-offset-4 group-hover:underline dark:text-tc-silk">{visto.name}</span>
                         </Link>
                     </li>
                 ))}
