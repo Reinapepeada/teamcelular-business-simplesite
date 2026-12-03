@@ -13,30 +13,31 @@ export type FaultPanelData = {
 };
 
 // Una imagen por página de reparación enlazada. Son fotos del taller, salvo la de
-// pantalla: es una ilustración y el pie lo dice (DESIGN.md).
+// pantalla: es una ilustración y el pie lo dice (DESIGN.md). Son recortes de 800×600
+// de imágenes que ya estaban en public/images.
 const PHOTOS: Record<string, { src: string; alt: string; caption: string }> = {
   "/reparaciones/cambio-pantalla-caba": {
-    src: "/images/landings/pantalla-concepto-20261023.webp",
+    src: "/images/guias/fallas/pantalla.webp",
     alt: "Ilustración de un celular con el módulo de pantalla separado del marco",
     caption: "Ilustración: el módulo de pantalla se cambia completo.",
   },
   "/reparaciones/cambio-bateria-caba": {
-    src: "/images/taller/pixel-6-pro-cambio-bateria.webp",
+    src: "/images/guias/fallas/bateria.webp",
     alt: "Google Pixel 6 Pro abierto en la mesa del taller, con la pantalla levantada y la batería vieja retirada",
     caption: "Foto del taller: cambio de batería de un Pixel 6 Pro.",
   },
   "/reparaciones/cambio-pin-carga-caba": {
-    src: "/images/guias/fpc/placa-carga-flex.webp",
+    src: "/images/guias/fallas/pin-de-carga.webp",
     alt: "Placa inferior de un celular abierto y dos extremos de flex, junto al conector montado en placa",
     caption: "Foto del taller: placa inferior de un equipo abierto, con los flex desconectados.",
   },
   "/reparaciones/reparacion-placa-caba": {
-    src: "/images/poster-microscopio.jpg",
+    src: "/images/guias/fallas/placa.webp",
     alt: "Técnico de Team Celular inspeccionando una placa de celular bajo el microscopio",
     caption: "Foto del taller: inspección de una placa bajo microscopio.",
   },
   "/reparaciones/cambio-camara-caba": {
-    src: "/images/guias/fpc/flex-placa-principal.webp",
+    src: "/images/guias/fallas/camara.webp",
     alt: "Interior de un celular con el flex de interconexión conectado a la placa principal, junto a las cámaras",
     caption: "Foto del taller: interior de un equipo abierto, con las cámaras junto a la placa.",
   },
@@ -55,15 +56,8 @@ export default function FaultPanel({ fault }: { fault: FaultPanelData }) {
       </h3>
       {photo ? (
         <figure className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          {/* 640×480 fija la proporción del recuadro; object-cover recorta la foto para llenarlo. */}
-          <Image
-            src={photo.src}
-            alt={photo.alt}
-            width={640}
-            height={480}
-            sizes="(max-width: 1023px) calc(100vw - 5rem), 320px"
-            className="aspect-[4/3] w-full rounded-2xl object-cover"
-          />
+          {/* unoptimized: el archivo ya viene a medida y no pasa por el optimizador de Vercel, que rechaza transformaciones nuevas (402) con la cuota agotada. */}
+          <Image src={photo.src} alt={photo.alt} width={800} height={600} unoptimized className="h-auto w-full rounded-2xl" />
           <figcaption className="mt-2 text-sm leading-5 text-[#86868b]">{photo.caption}</figcaption>
         </figure>
       ) : null}
