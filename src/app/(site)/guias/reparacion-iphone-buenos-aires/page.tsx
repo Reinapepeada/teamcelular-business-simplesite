@@ -191,16 +191,22 @@ const frequentRepairs = [
 
 const iphoneSymptomRows = [
   {
+    symptom: "Batería hinchada, pantalla o tapa levantada, o calor anormal",
+    urgency: "Urgente: dejá de usarlo",
+    typicalTime: "Se confirma tras revisar el equipo",
+    nextStep: "Dejá de usar el equipo. No lo cargues, presiones ni abras. Consultanos antes de trasladarlo. Si hay humo o fuego, alejate y llamá a emergencias desde un lugar seguro.",
+  },
+  {
     symptom: "Pantalla con líneas, manchas o touch que falla",
     urgency: "Alta si el touch no responde o aparecen zonas negras",
     typicalTime: "2-4 h si hay módulo en stock",
     nextStep: "Mandanos el modelo exacto y una foto del daño",
   },
   {
-    symptom: "La batería dura poco, se apaga o calienta",
-    urgency: "Media-alta si baja de golpe o se hincha",
+    symptom: "La batería dura poco, sin hinchazón ni calor anormal",
+    urgency: "Pedí una revisión si el rendimiento bajó de golpe",
     typicalTime: "1-2 h según modelo",
-    nextStep: "Fijate la salud en Ajustes > Batería y pasanos el número",
+    nextStep: "Si solo dura menos, revisá la salud en Ajustes > Batería y pasanos el número",
   },
   {
     symptom: "No carga, carga lento o hace falso contacto",
