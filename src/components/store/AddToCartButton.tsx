@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import useCartStore from "@/store/cartStore";
 import type { Product } from "@/app/tienda/product";
 import { claveDeCarrito } from "@/lib/cartKey";
@@ -25,24 +26,30 @@ export default function AddToCartButton({ product, storeSlug = null }: AddToCart
     const key = claveDeCarrito(product.id, null, storeSlug);
     const inCart = useCartStore((state) => state.cart.find(item => item.cartKey === key)?.quantity ?? 0);
     const stock = product.variants.reduce((sum, variant) => sum + variant.stock, 0);
+    const disabled = inCart >= stock;
+    const label = stock <= 0 ? "Sin stock"
+        : disabled ? "En tu carrito"
+        : inCart > 0 ? "Agregar otro"
+        : "Agregar al carrito";
 
     return (
         <>
-        <button
-            type="button"
-            onClick={() => {
-                addToCart(product, null, 1, storeSlug);
-                openCart();
-            }}
-            disabled={inCart >= stock}
-            aria-label={`Agregar al carrito: ${product.name}`}
-            className="tc-btn tc-btn-primary w-full !text-[15px] disabled:opacity-50 max-sm:!px-2 max-sm:!text-[13px]"
-        >
-            {stock <= 0 ? "Sin stock" : inCart >= stock ? "En tu carrito" : inCart > 0 ? "Agregar otro" : <span>Agregar<span className="max-sm:hidden"> al carrito</span></span>}
-        </button>
-        <span role="status" aria-live="polite" className="mt-2 block text-xs text-emerald-400 dark:text-emerald-300">
-            {inCart > 0 ? `${inCart} en tu carrito` : ""}
-        </span>
+            <button
+                type="button"
+                onClick={() => {
+                    addToCart(product, null, 1, storeSlug);
+                    openCart();
+                }}
+                disabled={disabled}
+                aria-label={`${label}: ${product.name}`}
+                className="inline-flex min-h-11 items-center gap-1.5 text-left text-sm font-medium text-[#0066cc] underline-offset-4 enabled:hover:underline disabled:text-slate-600 dark:text-tc-link dark:disabled:text-slate-400"
+            >
+                {!disabled && <Plus size={16} aria-hidden="true" className="shrink-0" />}
+                {label}
+            </button>
+            <span role="status" aria-live="polite" className="block text-xs text-slate-600 dark:text-slate-400">
+                {inCart > 0 ? `${inCart} en tu carrito` : ""}
+            </span>
         </>
     );
 }

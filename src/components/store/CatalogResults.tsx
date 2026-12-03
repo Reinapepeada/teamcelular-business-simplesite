@@ -1,8 +1,7 @@
 ﻿import StoreImage from "./StoreImage";
 import Link from "next/link";
-import ProductCondition from "./ProductCondition";
 import CatalogRetryButton from "./CatalogRetryButton";
-import type { VidrieraProduct } from "@/lib/fixbeeCatalog";
+import { etiquetaCondicion, type VidrieraProduct } from "@/lib/fixbeeCatalog";
 import AddToCartButton from "@/components/store/AddToCartButton";
 import {
     buildItemListJsonLd,
@@ -149,14 +148,20 @@ function CatalogPagination({
 
 // En móvil la primera fila tiene dos tarjetas: son las que compiten por prioridad de carga.
 const FOTOS_PRIORITARIAS = 2;
+const catalogGrid = "mt-4 grid grid-cols-2 gap-x-3 gap-y-8 sm:mt-6 sm:gap-x-5 sm:gap-y-10 xl:grid-cols-3";
 
-export function ProductCard({ product, prioridad = false }: { product: VidrieraProduct; prioridad?: boolean }) {
+export function ProductCard({
+    product,
+    prioridad = false,
+    sizes = "(max-width: 639px) calc(50vw - 22px), (max-width: 1023px) calc(50vw - 34px), (max-width: 1279px) calc(50vw - 184px), (max-width: 1535px) calc(33.33vw - 129px), 384px",
+}: { product: VidrieraProduct; prioridad?: boolean; sizes?: string }) {
     const productImage = getProductImage(product);
     const stock = getProductStock(product);
     const productHref = `/tienda/${buildProductSlug(product)}`;
+    const condition = etiquetaCondicion(product.storeCondition);
 
     return (
-        <article className="flex h-full flex-col rounded-2xl border border-slate-200 dark:border-slate-700/70 bg-white dark:bg-slate-900 p-3 shadow-sm sm:rounded-3xl sm:p-4 transition hover:-translate-y-0.5 hover:shadow-md">
+        <article className="flex h-full min-w-0 flex-col">
             <Link
                 href={productHref}
                 data-product-slug={product.storeSlug}
@@ -164,74 +169,54 @@ export function ProductCard({ product, prioridad = false }: { product: VidrieraP
                 className="group block"
                 aria-label={`Ver ${product.name}`}
             >
-                <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                <div className="relative aspect-square bg-neutral-100">
                     <StoreImage
                         src={productImage}
                         alt={product.name}
                         fill
                         priority={prioridad}
-                        className="object-contain p-2 group-hover:scale-[1.03] sm:p-4"
-                        sizes="(max-width: 639px) calc(50vw - 44px), (max-width: 1023px) calc(50vw - 80px), (max-width: 1279px) calc(50vw - 220px), 360px"
+                        className="object-contain"
+                        sizes={sizes}
                     />
                 </div>
+                <h3 className="mt-3 line-clamp-2 break-words text-sm font-medium leading-snug text-slate-950 underline-offset-4 group-hover:underline sm:line-clamp-none sm:text-base dark:text-tc-silk">
+                    {product.name}
+                </h3>
             </Link>
 
-            <div className="mt-3 flex flex-1 flex-col sm:mt-4">
-                {/* En dos columnas no entran: quedan nombre, precio, stock y compra, como en MercadoLibre. */}
-                <div className="hidden flex-wrap gap-2 sm:flex">
+            {(product.category?.name || product.brand?.name) && (
+                <p className="mt-1 hidden flex-wrap items-baseline gap-x-2 text-sm leading-6 text-slate-600 sm:flex dark:text-slate-400">
                     {product.category?.name ? (
                         <Link
                             href={`/tienda/categoria/${slugify(product.category.name)}`}
                             prefetch={false}
-                            className="inline-flex min-h-11 items-center rounded-full border border-slate-200 dark:border-slate-700/70 px-3 text-xs font-medium text-slate-600 dark:text-slate-400 transition hover:border-primary hover:text-primary dark:hover:text-secondary"
+                            className="underline-offset-4 hover:underline"
                         >
                             {product.category.name}
                         </Link>
                     ) : null}
-                    {product.brand?.name ? (
-                        <span className="inline-flex min-h-11 items-center rounded-full border border-amber-200 bg-amber-50 px-3 text-xs font-medium text-amber-700">
-                            {product.brand.name}
-                        </span>
-                    ) : null}
-                </div>
+                    {product.category?.name && product.brand?.name && <span aria-hidden="true">·</span>}
+                    {product.brand?.name}
+                </p>
+            )}
 
-                <Link
-                    href={productHref}
-                    data-product-slug={product.storeSlug}
-                    prefetch={false}
-                    className="text-sm font-medium leading-snug text-slate-950 line-clamp-2 dark:text-slate-50 transition hover:text-primary dark:hover:text-secondary sm:mt-3 sm:text-lg sm:font-semibold sm:line-clamp-none"
-                >
-                    {product.name}
-                </Link>
+            <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span className="text-base font-semibold tabular-nums text-slate-950 sm:text-lg dark:text-tc-silk">
+                    ${formatPrice(product.retail_price)}
+                </span>
+                {condition && <span className="text-xs text-slate-600 dark:text-slate-400">{condition}</span>}
+            </p>
 
-                <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <p className="text-lg font-bold text-slate-950 dark:text-slate-50 sm:text-2xl">
-                        ${formatPrice(product.retail_price)}
-                    </p>
-                    <ProductCondition condition={product.storeCondition} />
-                </div>
+            {stock > 0 && stock < 10 ? (
+                <p className="mt-1 text-xs text-amber-700 dark:text-amber-300">
+                    {stock === 1 ? "Última unidad" : `Últimas ${stock} unidades`}
+                </p>
+            ) : stock > 0 ? (
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">Stock disponible</p>
+            ) : null}
 
-                {stock > 0 && stock < 10 ? (
-                    <p className="mt-2 text-xs font-medium text-amber-700 sm:text-sm">
-                        {stock === 1 ? "Última unidad" : `Últimas ${stock} unidades`}
-                    </p>
-                ) : stock > 0 ? (
-                    <p className="mt-2 text-xs text-emerald-700 sm:text-sm">Stock disponible</p>
-                ) : (
-                    <p className="mt-2 text-xs text-rose-700 sm:text-sm">Sin stock</p>
-                )}
-
-                {product.description ? (
-                    <div className="hidden sm:block">
-                        <p className="mt-3 line-clamp-2 text-sm text-slate-600 dark:text-slate-400">
-                            {product.description}
-                        </p>
-                    </div>
-                ) : null}
-
-                <div className="mt-auto pt-3 sm:pt-5">
-                    <AddToCartButton product={product} storeSlug={product.storeSlug} />
-                </div>
+            <div className="mt-auto pt-1">
+                <AddToCartButton product={product} storeSlug={product.storeSlug} />
             </div>
         </article>
     );
@@ -239,26 +224,18 @@ export function ProductCard({ product, prioridad = false }: { product: VidrieraP
 
 export function CatalogResultsFallback() {
     return (
-        <section className="rounded-3xl border border-slate-200 bg-white p-3 shadow-sm sm:p-6 dark:border-slate-700/70 dark:bg-slate-900">
-            <div className="flex items-center justify-between gap-3">
-                <div className="space-y-2">
-                    <div className="h-4 w-24 animate-pulse rounded-full bg-slate-200" />
-                    <div className="h-8 w-52 animate-pulse rounded-full bg-slate-200" />
-                </div>
-                <div className="h-6 w-20 animate-pulse rounded-full bg-slate-200" />
+        <section aria-hidden="true" className="min-w-0 motion-safe:animate-pulse">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div className="h-6 w-52 bg-slate-200 dark:bg-slate-800" />
+                <div className="h-4 w-20 bg-slate-200 dark:bg-slate-800" />
             </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-5 xl:grid-cols-3">
+            <div className={catalogGrid}>
                 {Array.from({ length: 6 }).map((_, index) => (
-                    <div
-                        key={index}
-                        className="rounded-3xl border border-slate-200 dark:border-slate-700/70 p-4"
-                    >
-                        <div className="aspect-square animate-pulse rounded-2xl bg-slate-200" />
-                        <div className="mt-4 h-4 w-20 animate-pulse rounded-full bg-slate-200" />
-                        <div className="mt-3 h-6 w-4/5 animate-pulse rounded-full bg-slate-200" />
-                        <div className="mt-3 h-8 w-32 animate-pulse rounded-full bg-slate-200" />
-                        <div className="mt-6 h-11 w-full animate-pulse rounded-full bg-slate-200" />
+                    <div key={index}>
+                        <div className="aspect-square bg-slate-200 dark:bg-slate-800" />
+                        <div className="mt-3 h-4 w-4/5 bg-slate-200 dark:bg-slate-800" />
+                        <div className="mt-2 h-4 w-20 bg-slate-200 dark:bg-slate-800" />
                     </div>
                 ))}
             </div>
@@ -295,29 +272,19 @@ export default async function CatalogResults({
     const total = data.total || products.length;
 
     return (
-        <section className="rounded-3xl border border-slate-200 bg-white p-3 shadow-sm sm:p-6 dark:border-slate-700/70 dark:bg-slate-900">
+        <section className="min-w-0">
             <TrackView eventName={products.length ? "view_item_list" : "catalog_no_results"} properties={{
                 item_list_id: basePath, result_count: total, page_number: currentPage,
                 has_search: !!filters.search, has_filters: !!(filters.categories.length || filters.brands.length || filters.minPrice || filters.maxPrice || filters.sort),
                 items: products.map(product => ({ item_id: product.storeSlug, item_name: product.name, price: product.retail_price, quantity: 1 })),
             }} />
-            <div className="flex flex-col gap-2 border-b border-slate-100 pb-3 sm:flex-row sm:items-end sm:justify-between sm:gap-3 sm:pb-5 dark:border-slate-800">
-                <div>
-                    <p className="hidden text-sm font-semibold uppercase tracking-[0.18em] text-primary dark:text-secondary sm:block">
-                        Catalogo
-                    </p>
-                    <h2 className="text-base font-semibold text-slate-950 sm:mt-2 sm:text-2xl dark:text-slate-50">
-                        {title}
-                    </h2>
-                    <p className="mt-1 text-xs text-slate-600 sm:mt-2 sm:text-sm dark:text-slate-400">
-                        {total} resultado{total === 1 ? "" : "s"}
-                        {currentPage > 1 ? ` en la pagina ${currentPage}` : ""}.
-                    </p>
-                </div>
-                <p className="hidden text-sm text-slate-500 sm:block dark:text-slate-400">
-                    {forcedCategoryName
-                        ? `Categoria: ${forcedCategoryName}`
-                        : "Retiro en el local o envío a domicilio"}
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h2 className="text-lg font-semibold text-slate-950 sm:text-2xl dark:text-tc-silk">
+                    {title}
+                </h2>
+                <p className="text-sm text-slate-600 dark:text-slate-400">
+                    {total} resultado{total === 1 ? "" : "s"}
+                    {currentPage > 1 ? ` en la página ${currentPage}` : ""}
                 </p>
             </div>
 
@@ -329,7 +296,7 @@ export default async function CatalogResults({
                             __html: serializeJsonLd(buildItemListJsonLd(products, siteUrl)),
                         }}
                     />
-                    <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-5 xl:grid-cols-3">
+                    <div className={catalogGrid}>
                         {products.map((product, index) => (
                             <ProductCard key={product.storeSlug} product={product} prioridad={index < FOTOS_PRIORITARIAS} />
                         ))}

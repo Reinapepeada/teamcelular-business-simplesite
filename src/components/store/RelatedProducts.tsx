@@ -30,7 +30,7 @@ export default async function RelatedProducts({ product, slug }: { product: Vidr
             <ul className="mt-4 flex snap-x gap-3 overflow-x-auto pb-2 sm:grid sm:grid-cols-4 sm:gap-5 sm:overflow-visible sm:pb-0">
                 {related.map((item) => (
                     <li key={item.storeSlug} className="w-[46%] shrink-0 snap-start sm:w-auto">
-                        <ProductCard product={item} />
+                        <ProductCard product={item} sizes="(max-width: 639px) 46vw, (max-width: 1279px) 25vw, 293px" />
                     </li>
                 ))}
             </ul>
