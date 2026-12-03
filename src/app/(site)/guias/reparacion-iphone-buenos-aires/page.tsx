@@ -342,7 +342,7 @@ export default function IphoneRepairGuidePage() {
             <h1 className="text-[clamp(2rem,6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.01em] text-[#f5f5f7]">
               Reparación de iPhone en CABA: precios por modelo
             </h1>
-            <p className="max-w-[65ch] text-lg leading-relaxed text-[#a1a1a6]">
+            <p className="max-w-[65ch] text-base leading-relaxed text-[#a1a1a6] sm:text-lg">
               Pantalla desde {IPHONE_SCREEN_FROM} y batería desde {IPHONE_BATTERY_FROM}, sin turno
               en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).
             </p>
@@ -352,7 +352,7 @@ export default function IphoneRepairGuidePage() {
         {/* !mt-8 y la firma debajo de la tarjeta: a 375 px el selector queda sobre la barra fija. */}
         <section id="costos-reparacion-iphone" className="!mt-8 scroll-mt-24 space-y-6">
           <div className="rounded-[28px] bg-[#1d1d1f]">
-            <h2 className="px-6 pt-6 text-2xl font-semibold text-[#f5f5f7] md:px-8">
+            <h2 className="px-6 pt-6 text-xl font-semibold text-[#f5f5f7] sm:text-2xl md:px-8">
               ¿Cuánto sale cambiar la pantalla o batería de tu iPhone?
             </h2>
             <IphonePriceQuote />
