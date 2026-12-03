@@ -195,6 +195,17 @@ export const ALL_MODEL_PRICE_TABLES: ModelScreenPrice[][] = [
   XIAOMI_BATTERY_PRICES,
 ];
 
+export type ModelPriceRow = { model: string } & Partial<Record<ModelPriceService, ModelScreenPrice>>;
+
+/** Una fila por modelo con lo cobrado en cada reparación: alimenta el selector y la tabla única. */
+export function mergeModelPrices(tables: Partial<Record<ModelPriceService, ModelScreenPrice[]>>): ModelPriceRow[] {
+  const rows = new Map<string, ModelPriceRow>();
+  for (const [service, table] of Object.entries(tables)) {
+    for (const price of table) rows.set(price.model, { ...(rows.get(price.model) ?? { model: price.model }), [service]: price });
+  }
+  return [...rows.values()].sort((a, b) => a.model.localeCompare(b.model, "es", { numeric: true }));
+}
+
 const MONTHS = [
   "enero", "febrero", "marzo", "abril", "mayo", "junio",
   "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
