@@ -337,7 +337,7 @@ export default function SamsungRepairGuidePage() {
             </p>
           </header>
           <BrandMark>
-            <SiSamsung viewBox="0 10 24 4" className="h-auto w-[3em]" />
+            <SiSamsung viewBox="0 10 24 4" className="h-[0.5em] w-[3em]" />
           </BrandMark>
         </div>
 

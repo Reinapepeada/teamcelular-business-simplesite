@@ -47,9 +47,14 @@ PHOTOS["/reparaciones/recuperacion-celular-mojado-caba"] = PHOTOS["/reparaciones
 export default function FaultPanel({ fault }: { fault: FaultPanelData }) {
   const photo = fault.link ? PHOTOS[fault.link.href] : undefined;
   return (
-    <div className={photo ? "grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start" : undefined}>
+    // En un teléfono va el síntoma, la foto y después el detalle; en escritorio la foto ocupa la columna derecha.
+    <div className={`space-y-4 ${photo ? "lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-4 lg:space-y-0" : ""}`}>
+      <h3 className="flex items-center gap-3 text-xl font-semibold text-[#f5f5f7]">
+        <fault.Icon aria-hidden className="shrink-0 text-[#6aa6ff]" />
+        {fault.symptom}
+      </h3>
       {photo ? (
-        <figure className="lg:order-last">
+        <figure className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
           {/* 640×480 fija la proporción del recuadro; object-cover recorta la foto para llenarlo. */}
           <Image
             src={photo.src}
@@ -63,10 +68,6 @@ export default function FaultPanel({ fault }: { fault: FaultPanelData }) {
         </figure>
       ) : null}
       <div className="space-y-4">
-        <h3 className="flex items-center gap-3 text-xl font-semibold text-[#f5f5f7]">
-          <fault.Icon aria-hidden className="shrink-0 text-[#6aa6ff]" />
-          {fault.symptom}
-        </h3>
         <p className="max-w-[65ch] leading-relaxed text-[#a1a1a6]">{fault.description}</p>
         <dl className="flex flex-wrap gap-x-10 gap-y-4">
           {fault.facts.map(([label, value]) => (
