@@ -471,7 +471,7 @@ export default function IphoneRepairGuidePage() {
             name="falla-iphone"
             options={faults.map((fault) => ({
               label: fault.chip,
-              panel: <FaultPanel fault={fault} />,
+              panel: <FaultPanel fault={fault} brand="iphone" />,
             }))}
           />
           <p className="max-w-[65ch] text-sm leading-6 text-[#a1a1a6]">

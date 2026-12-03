@@ -12,10 +12,13 @@ export type FaultPanelData = {
   link?: { href: string; label: string } | null;
 };
 
-// Una imagen por página de reparación enlazada. Son fotos del taller, salvo la de
-// pantalla: es una ilustración y el pie lo dice (DESIGN.md). Son recortes de 800×600
-// de imágenes que ya estaban en public/images.
-const PHOTOS: Record<string, { src: string; alt: string; caption: string }> = {
+export type GuideBrand = "iphone" | "samsung" | "motorola" | "xiaomi";
+
+// Una imagen por página de reparación enlazada, en recortes de 800×600 de imágenes que
+// ya estaban en public/images. Ninguna guía muestra un equipo de otra marca: la imagen
+// en la que se reconoce una marca lleva `brand` y sale solo en esa guía. El pie dice si
+// es una ilustración o una foto del taller (DESIGN.md).
+const PHOTOS: Record<string, { src: string; alt: string; caption: string; brand?: GuideBrand }> = {
   "/reparaciones/cambio-pantalla-caba": {
     src: "/images/guias/fallas/pantalla.webp",
     alt: "Ilustración de un celular con el módulo de pantalla separado del marco",
@@ -23,13 +26,14 @@ const PHOTOS: Record<string, { src: string; alt: string; caption: string }> = {
   },
   "/reparaciones/cambio-bateria-caba": {
     src: "/images/guias/fallas/bateria.webp",
-    alt: "Google Pixel 6 Pro abierto en la mesa del taller, con la pantalla levantada y la batería vieja retirada",
-    caption: "Foto del taller: cambio de batería de un Pixel 6 Pro.",
+    alt: "iPhone abierto, sin la pantalla, con la batería a la vista",
+    caption: "Un iPhone abierto, con la batería a la vista.",
+    brand: "iphone",
   },
   "/reparaciones/cambio-pin-carga-caba": {
     src: "/images/guias/fallas/pin-de-carga.webp",
-    alt: "Placa inferior de un celular abierto y dos extremos de flex, junto al conector montado en placa",
-    caption: "Foto del taller: placa inferior de un equipo abierto, con los flex desconectados.",
+    alt: "Ilustración de un cable USB-C frente al puerto de carga de un celular",
+    caption: "Ilustración: puerto de carga USB-C.",
   },
   "/reparaciones/reparacion-placa-caba": {
     src: "/images/guias/fallas/placa.webp",
@@ -38,15 +42,17 @@ const PHOTOS: Record<string, { src: string; alt: string; caption: string }> = {
   },
   "/reparaciones/cambio-camara-caba": {
     src: "/images/guias/fallas/camara.webp",
-    alt: "Interior de un celular con el flex de interconexión conectado a la placa principal, junto a las cámaras",
-    caption: "Foto del taller: interior de un equipo abierto, con las cámaras junto a la placa.",
+    alt: "Interior de un Samsung Galaxy serie A con el flex de interconexión conectado a la placa principal, junto a las cámaras",
+    caption: "Foto del taller: interior de un Galaxy serie A, con las cámaras junto a la placa.",
+    brand: "samsung",
   },
 };
 PHOTOS["/reparaciones/recuperacion-celular-mojado-caba"] = PHOTOS["/reparaciones/reparacion-placa-caba"];
 
-/** Panel de una falla en el selector de las guías de marca: síntoma, datos, qué hacer y foto de apoyo. */
-export default function FaultPanel({ fault }: { fault: FaultPanelData }) {
-  const photo = fault.link ? PHOTOS[fault.link.href] : undefined;
+/** Panel de una falla en el selector de las guías de marca: síntoma, datos, qué hacer e imagen de apoyo. */
+export default function FaultPanel({ fault, brand }: { fault: FaultPanelData; brand: GuideBrand }) {
+  const found = fault.link ? PHOTOS[fault.link.href] : undefined;
+  const photo = found && (!found.brand || found.brand === brand) ? found : undefined;
   return (
     // En un teléfono va el síntoma, la foto y después el detalle; en escritorio la foto ocupa la columna derecha.
     <div className={`space-y-4 ${photo ? "lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-4 lg:space-y-0" : ""}`}>

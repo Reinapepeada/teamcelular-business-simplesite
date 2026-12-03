@@ -491,7 +491,7 @@ export default function MotorolaRepairGuidePage() {
             name="falla-motorola"
             options={faults.map((fault) => ({
               label: fault.chip,
-              panel: <FaultPanel fault={fault} />,
+              panel: <FaultPanel fault={fault} brand="motorola" />,
             }))}
           />
         </section>
