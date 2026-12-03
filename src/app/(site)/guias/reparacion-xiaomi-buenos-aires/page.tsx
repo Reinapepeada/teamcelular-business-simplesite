@@ -486,7 +486,7 @@ export default function XiaomiRepairGuidePage() {
             name="falla-xiaomi"
             options={faults.map((fault) => ({
               label: fault.chip,
-              panel: <FaultPanel fault={fault} brand="xiaomi" />,
+              panel: <FaultPanel fault={fault} />,
             }))}
           />
         </section>

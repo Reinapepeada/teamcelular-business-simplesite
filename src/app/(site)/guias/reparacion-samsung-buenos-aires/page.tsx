@@ -495,7 +495,7 @@ export default function SamsungRepairGuidePage() {
             name="falla-samsung"
             options={faults.map((fault) => ({
               label: fault.chip,
-              panel: <FaultPanel fault={fault} brand="samsung" />,
+              panel: <FaultPanel fault={fault} />,
             }))}
           />
         </section>

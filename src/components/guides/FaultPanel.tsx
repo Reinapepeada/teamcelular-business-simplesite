@@ -12,13 +12,10 @@ export type FaultPanelData = {
   link?: { href: string; label: string } | null;
 };
 
-export type GuideBrand = "iphone" | "samsung" | "motorola" | "xiaomi";
-
-// Una imagen por página de reparación enlazada, en recortes de 800×600 de imágenes que
-// ya estaban en public/images. Ninguna guía muestra un equipo de otra marca: la imagen
-// en la que se reconoce una marca lleva `brand` y sale solo en esa guía. El pie dice si
-// es una ilustración o una foto del taller (DESIGN.md).
-const PHOTOS: Record<string, { src: string; alt: string; caption: string; brand?: GuideBrand }> = {
+// Una imagen de 800×600 por página de reparación enlazada. Salen en las guías de todas
+// las marcas, así que en ninguna se reconoce una marca: son ilustraciones generadas de
+// un equipo genérico, salvo la del microscopio. El pie dice cuál es cuál (DESIGN.md).
+const PHOTOS: Record<string, { src: string; alt: string; caption: string }> = {
   "/reparaciones/cambio-pantalla-caba": {
     src: "/images/guias/fallas/pantalla.webp",
     alt: "Ilustración de un celular con el módulo de pantalla separado del marco",
@@ -26,9 +23,8 @@ const PHOTOS: Record<string, { src: string; alt: string; caption: string; brand?
   },
   "/reparaciones/cambio-bateria-caba": {
     src: "/images/guias/fallas/bateria.webp",
-    alt: "iPhone abierto, sin la pantalla, con la batería a la vista",
-    caption: "Un iPhone abierto, con la batería a la vista.",
-    brand: "iphone",
+    alt: "Ilustración de un celular abierto, con la batería en el centro y la placa arriba",
+    caption: "Ilustración: celular abierto, con la batería a la vista.",
   },
   "/reparaciones/cambio-pin-carga-caba": {
     src: "/images/guias/fallas/pin-de-carga.webp",
@@ -42,17 +38,15 @@ const PHOTOS: Record<string, { src: string; alt: string; caption: string; brand?
   },
   "/reparaciones/cambio-camara-caba": {
     src: "/images/guias/fallas/camara.webp",
-    alt: "Interior de un Samsung Galaxy serie A con el flex de interconexión conectado a la placa principal, junto a las cámaras",
-    caption: "Foto del taller: interior de un Galaxy serie A, con las cámaras junto a la placa.",
-    brand: "samsung",
+    alt: "Ilustración de un módulo de cámara de celular suelto, con su flex y su conector",
+    caption: "Ilustración: el módulo de cámara se conecta a la placa con un flex.",
   },
 };
 PHOTOS["/reparaciones/recuperacion-celular-mojado-caba"] = PHOTOS["/reparaciones/reparacion-placa-caba"];
 
 /** Panel de una falla en el selector de las guías de marca: síntoma, datos, qué hacer e imagen de apoyo. */
-export default function FaultPanel({ fault, brand }: { fault: FaultPanelData; brand: GuideBrand }) {
-  const found = fault.link ? PHOTOS[fault.link.href] : undefined;
-  const photo = found && (!found.brand || found.brand === brand) ? found : undefined;
+export default function FaultPanel({ fault }: { fault: FaultPanelData }) {
+  const photo = fault.link ? PHOTOS[fault.link.href] : undefined;
   return (
     // En un teléfono va el síntoma, la foto y después el detalle; en escritorio la foto ocupa la columna derecha.
     <div className={`space-y-4 ${photo ? "lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-4 lg:space-y-0" : ""}`}>
