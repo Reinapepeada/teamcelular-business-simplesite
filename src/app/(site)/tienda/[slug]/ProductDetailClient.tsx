@@ -270,18 +270,21 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                 <div className="min-w-0 max-lg:contents lg:col-start-2 lg:space-y-5">
                     <header className="space-y-2 max-lg:order-first">
                         <h1 className="break-words text-2xl font-semibold leading-tight sm:text-3xl">{product.name}</h1>
-                        {product.brand?.name && <p className="text-sm text-slate-600 dark:text-slate-400">{product.brand.name}</p>}
+                        {(product.brand?.name || condition) && (
+                            <p className="flex flex-wrap items-baseline gap-x-2 text-sm text-slate-600 dark:text-slate-400">
+                                {product.brand?.name}
+                                {product.brand?.name && condition && <span aria-hidden="true">·</span>}
+                                {condition}
+                            </p>
+                        )}
                         {product.serial_number && <p className="text-sm text-slate-600 dark:text-slate-400">
                             SKU: {product.serial_number}
                         </p>}
                     </header>
 
                     {/* Price */}
-                    <div className="space-y-2">
-                        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                            <p className="text-2xl font-semibold tabular-nums sm:text-3xl">${price}</p>
-                            {condition && <span className="text-sm text-slate-600 dark:text-slate-400">{condition}</span>}
-                        </div>
+                    <div className="lg:space-y-2">
+                        <p className="hidden text-3xl font-semibold tabular-nums lg:block">${price}</p>
                         <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                             Pagás con Mercado Pago: tarjeta, débito o dinero en cuenta. Las cuotas las ves al pagar.
                         </p>
@@ -369,7 +372,7 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                     {/* Comprar ahora. Debajo de lg queda fijo abajo junto al precio: la galería
                         ocupa la primera pantalla y la compra quedaba fuera de vista. */}
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-                        <div className="tc-buy-bar flex items-center gap-3 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:border-t max-lg:border-white/10 max-lg:bg-black max-lg:px-4 max-lg:pt-3 max-lg:pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:min-w-40">
+                        <div className="tc-buy-bar flex items-center gap-3 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:border-t max-lg:border-white/10 max-lg:bg-black max-lg:pl-4 max-lg:pr-[4.5rem] max-lg:pt-3 max-lg:pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:min-w-40">
                             <p className="text-xl font-semibold tabular-nums lg:hidden">${price}</p>
                             {sePuedeComprar ? (
                                     <button type="button" onClick={handleBuyNow} className="tc-btn tc-btn-primary min-h-12 flex-1">
