@@ -101,6 +101,10 @@ export default function ReplaceableBatteriesGuide() {
         </ShopNote>
       </GuideSection>
 
+      <GuideSection id="bateria-hinchada" title="¿Qué hago si la batería parece hinchada?">
+        <p>Si la tapa o la pantalla se levantan, o el equipo se calienta de forma anormal, puede haber un problema de batería. Dejá de usar el equipo. No lo cargues, presiones ni abras. Consultanos antes de trasladarlo. Si hay humo o fuego, alejate y llamá a emergencias desde un lugar seguro.</p>
+      </GuideSection>
+
       <GuideSection id="ciclos" title="¿Cuántos ciclos lleva tu batería?">
         <p>Un ciclo es gastar el 100 % de la capacidad, aunque sea en partes. Si hoy usás 60 % y mañana 40 %, sumaste un ciclo. Apple diseña los iPhone 14 y anteriores para conservar 80 % de capacidad a los 500 ciclos. En los iPhone 15 y posteriores, a los 1.000.</p>
         <BatteryCycleEstimator />
@@ -108,13 +112,13 @@ export default function ReplaceableBatteriesGuide() {
       </GuideSection>
 
       <GuideSection id="cuidado" title="¿Qué gasta la batería antes de tiempo?">
-        <p>El calor. Apple da como rango ideal de 16 a 22 °C y pide evitar más de 35 °C. Un celular al sol sobre el tablero del auto en enero los supera. Cargarlo caliente lo daña más todavía: si notás que levanta temperatura enchufado, sacale la funda.</p>
+        <p>El calor. Apple da como rango ideal de 16 a 22 °C y pide evitar más de 35 °C. Un celular al sol sobre el tablero del auto en enero los supera. Evitá cargarlo si está caliente por el ambiente y esperá a que vuelva a temperatura normal. Si el calor es anormal, seguí la indicación de seguridad de arriba.</p>
         <p>Lo segundo es dejarlo horas al 100 %. Si lo enchufás toda la noche, poné un tope de carga. En iPhone 15 y posteriores se elige entre 80 % y 100 %, de a 5 %. En Samsung con One UI 7, la protección «Máxima» corta en 80, 85, 90 o 95 %, y la «Básica» frena en 100 % y retoma cuando baja a 95 %.</p>
         <p>Nuestra recomendación es 80 % u 85 % para todos los días y 100 % la mañana que sabés que vas a estar afuera. Perdés un rato de pantalla y la batería llega más lejos.</p>
       </GuideSection>
 
       <GuideSection id="cuando-cambiarla" title="¿Cuándo conviene cambiarla?">
-        <p>Cuando no llegás a la noche con tu uso de siempre y el resto del equipo anda bien. Si la tapa o la pantalla se levantan, la batería puede estar hinchada: no lo cargues y traelo.</p>
+        <p>Cuando no llegás a la noche con tu uso de siempre y el resto del equipo anda bien.</p>
         <p>Antes de pagar el cambio, fijate <Link href={INFO_GUIDES.actualizaciones.path}>hasta cuándo recibe actualizaciones tu modelo</Link>. Una batería nueva no le agrega años de software. Si además tiene la pantalla rota o falla la carga, compará el total con <Link href="/guias/reparar-celular-o-comprar-otro">la guía para decidir entre reparar y comprar otro</Link>.</p>
       </GuideSection>
     </InfoGuidePage>
