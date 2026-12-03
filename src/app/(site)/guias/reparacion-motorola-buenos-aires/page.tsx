@@ -323,8 +323,8 @@ export default function MotorolaRepairGuidePage() {
               Reparación de Motorola en Buenos Aires
             </h1>
             <p className="max-w-[65ch] text-base leading-relaxed text-[#a1a1a6] sm:text-lg">
-              Taller independiente, no service oficial de Motorola. Pantalla Moto E / G desde {formatArsPrice(SCREEN_G.from)} y
-              Edge desde {formatArsPrice(SCREEN_EDGE.from)}, en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).
+              Taller independiente, no service oficial de Motorola. Pantalla Moto E / G desde {formatArsPrice(SCREEN_G.from)},
+              en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).
             </p>
           </header>
         </div>
