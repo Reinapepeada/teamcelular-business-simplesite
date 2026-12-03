@@ -4,7 +4,6 @@ import React, { useRef, useState } from 'react';
 import StoreImage from '@/components/store/StoreImage';
 import Link from 'next/link';
 import {
-    ShoppingCart,
     Share2,
     ChevronLeft,
     ChevronRight,
@@ -26,7 +25,8 @@ import {
 import { getProductWarranty, type Product } from '@/app/tienda/product';
 import useCartStore from '@/store/cartStore';
 import TrackView from '@/components/analytics/TrackView';
-import ProductCondition from '@/components/store/ProductCondition';
+import { etiquetaCondicion } from '@/lib/fixbeeCatalog';
+import { slugify } from '@/lib/productSlug';
 import RecentlyViewed from '@/components/store/RecentlyViewed';
 import { buildProductFacts } from '@/lib/productSeo';
 import { BUSINESS_PROFILE } from '@/lib/businessProfile';
@@ -82,7 +82,6 @@ interface Props {
     children?: React.ReactNode;
 }
 
-const CHIP = "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium";
 export default function ProductDetailClient({ productProp, storeSlugProp, children }: Props) {
 
     // El producto llega resuelto del server, que hace `notFound()` si no
@@ -174,48 +173,45 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
     // comprador.
     if (!product) return null;
 
-    // Calculate discount (example: 0% off)
-    const discount = 0;
-    const originalPrice = product.retail_price;
-    const discountedPrice = originalPrice * (1 - discount / 100);
+    const price = formatPrice(product.retail_price);
+    const condition = etiquetaCondicion(product.storeCondition);
     const warranty = getProductWarranty(product);
     const stockVisible = stockQueManda(selectedVariant, totalStock);
     const sePuedeComprar = hayParaComprar(selectedVariant, totalStock);
     const avisoDeStock = `${BUSINESS_PROFILE.whatsapp}?text=${encodeURIComponent(`Hola Team Celular, quiero que me avisen cuando vuelva a haber stock de ${product.name}.`)}`;
 
     return (
-        <div className="mx-auto w-full max-w-screen-xl px-4 sm:px-6 pt-4 pb-28 sm:py-8">
+        <div className="mx-auto w-full max-w-screen-xl px-4 pb-28 pt-4 sm:px-6 sm:pt-8 lg:pb-12">
             <TrackView eventName="view_item" properties={{ currency: "ARS", value: product.retail_price,
                 items: [{ item_id: storeSlugProp || `product-${product.id}`, item_name: product.name, price: product.retail_price, quantity: 1 }] }} />
             {/* Breadcrumb */}
-            <nav className="flex items-center space-x-2 text-xs sm:text-sm mb-4 sm:mb-6 overflow-x-auto pb-2">
-                <Link href="/tienda" className="text-muted-foreground hover:text-primary dark:hover:text-secondary transition-colors">
+            <nav aria-label="Ruta de navegación" className="mb-5 flex items-center gap-2 text-sm text-slate-600 sm:mb-8 dark:text-slate-400">
+                <Link href="/tienda" className="shrink-0 underline-offset-4 hover:underline">
                     Tienda
                 </Link>
-                <span className="text-muted-foreground">/</span>
-                {product?.category && (
+                {product.category?.name && (
                     <>
+                        <span aria-hidden="true">/</span>
                         <Link
-                            href={`/tienda/categoria/${(product.category.name || '').toString().normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-                            className="text-muted-foreground hover:text-primary dark:hover:text-secondary transition-colors"
+                            href={`/tienda/categoria/${slugify(product.category.name)}`}
+                            className="truncate underline-offset-4 hover:underline"
                         >
                             {product.category.name}
                         </Link>
-                        <span className="text-muted-foreground">/</span>
                     </>
                 )}
-                <span className="font-medium">{product?.name}</span>
+                <span aria-hidden="true" className="hidden sm:inline">/</span>
+                <span aria-current="page" className="sr-only sm:not-sr-only sm:truncate">{product.name}</span>
             </nav>
 
-            {/* Tres zonas, como en MercadoLibre y Amazon: galería, datos y caja de compra.
-                En lg la caja va debajo de los datos; debajo de lg todo queda en una columna. */}
-            <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-x-12 xl:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,3fr)] xl:gap-x-8">
+            <div className="grid grid-cols-1 gap-y-5 sm:gap-y-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-12 xl:gap-x-16">
                 {/* Image Gallery */}
-                <div className="space-y-4 lg:row-span-2 xl:row-span-1">
-                    <div className="relative aspect-square rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800">
+                <div className="min-w-0 space-y-3 lg:row-span-2">
+                    <div className="relative aspect-square overflow-hidden bg-neutral-100">
                         <div
                             ref={galleryRef}
                             onScroll={onGalleryScroll}
+                            role="region"
                             aria-label={`Fotos de ${product.name}`}
                             className="flex h-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                         >
@@ -225,128 +221,68 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                                         src={img}
                                         alt={index === 0 ? product.name : `${product.name} - foto ${index + 1}`}
                                         fill
-                                        className="object-contain p-4"
+                                        className="object-contain"
                                         priority={index === 0}
-                                        sizes="(max-width: 1024px) 100vw, 50vw"
+                                        sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 48px), (max-width: 1279px) calc(52.4vw - 50px), 612px"
                                     />
                                 </div>
                             ))}
                         </div>
-                        {images.length > 1 && (
-                            <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-black/60 px-2.5 py-0.5 text-xs tabular-nums text-white">
-                                {selectedImageIndex + 1} / {images.length}
-                            </span>
-                        )}
-
-                        {/* Navigation arrows */}
-                        {images.length > 1 && (
-                            <>
-                                <button
-                                    onClick={prevImage}
-                                    aria-label="Foto anterior"
-                                    className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/80 dark:bg-gray-800/80 shadow-lg hover:bg-white dark:hover:bg-gray-800 transition-colors"
-                                >
-                                    <ChevronLeft className="w-5 h-5" />
-                                </button>
-                                <button
-                                    onClick={nextImage}
-                                    aria-label="Foto siguiente"
-                                    className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/80 dark:bg-gray-800/80 shadow-lg hover:bg-white dark:hover:bg-gray-800 transition-colors"
-                                >
-                                    <ChevronRight className="w-5 h-5" />
-                                </button>
-                            </>
-                        )}
-
-                        {/* Discount badge */}
-                        {discount > 0 && (
-                            <div className="absolute top-4 left-4">
-                                <span className={`${CHIP} bg-red-600 text-white`}>-{discount}%</span>
-                            </div>
-                        )}
                     </div>
 
-                    {/* Thumbnails */}
                     {images.length > 1 && (
-                        <div className="flex gap-2 overflow-x-auto pb-2">
-                            {images.map((img, index) => (
-                                <button
-                                    key={index}
-                                    onClick={() => goToImage(index)}
-                                    aria-label={`Ver foto ${index + 1}`}
-                                    aria-pressed={selectedImageIndex === index}
-                                    className={`relative w-20 h-20 rounded-lg overflow-hidden flex-shrink-0 border-2 transition-colors ${
-                                        selectedImageIndex === index
-                                            ? 'border-primary'
-                                            : 'border-transparent hover:border-gray-300'
-                                    }`}
-                                >
-                                    {/* alt vacío: el botón ya dice "Ver foto N" y la foto grande lleva el texto. */}
-                                    <StoreImage
-                                        src={img}
-                                        alt=""
-                                        fill
-                                        className="object-cover"
-                                        sizes="80px"
-                                    />
+                        <div className="flex items-center justify-between gap-3">
+                            <div className="flex min-w-0 gap-2 overflow-x-auto p-1">
+                                {images.map((img, index) => (
+                                    <button
+                                        key={index}
+                                        onClick={() => goToImage(index)}
+                                        aria-label={`Ver foto ${index + 1}`}
+                                        aria-pressed={selectedImageIndex === index}
+                                        className="relative h-12 w-12 shrink-0 bg-neutral-100 aria-pressed:ring-2 aria-pressed:ring-primary aria-pressed:ring-offset-2 dark:ring-offset-black sm:h-14 sm:w-14"
+                                    >
+                                        {/* alt vacío: el botón ya dice "Ver foto N" y la foto grande lleva el texto. */}
+                                        <StoreImage
+                                            src={img}
+                                            alt=""
+                                            fill
+                                            className="object-contain"
+                                            sizes="(max-width: 639px) 48px, 56px"
+                                        />
+                                    </button>
+                                ))}
+                            </div>
+                            <div className="flex shrink-0 items-center text-sm tabular-nums">
+                                <button type="button" onClick={prevImage} aria-label="Foto anterior" className="grid h-11 w-11 place-items-center hover:text-primary dark:hover:text-tc-link">
+                                    <ChevronLeft size={20} aria-hidden="true" />
                                 </button>
-                            ))}
+                                <span>{selectedImageIndex + 1} / {images.length}</span>
+                                <button type="button" onClick={nextImage} aria-label="Foto siguiente" className="grid h-11 w-11 place-items-center hover:text-primary dark:hover:text-tc-link">
+                                    <ChevronRight size={20} aria-hidden="true" />
+                                </button>
+                            </div>
                         </div>
                     )}
                 </div>
 
                 {/* Product Info. Debajo de lg sus bloques pasan a ser hijos de la grilla
                     (contents) para que el título suba sobre la galería. */}
-                <div className="max-lg:contents lg:space-y-6">
-                    <div className="space-y-3 max-lg:order-first">
-                        {/* Brand & Category */}
-                        <div className="flex flex-wrap gap-2">
-                            {product.brand && (
-                                <span className={`${CHIP} bg-warning/20 text-warning`}>{product.brand.name}</span>
-                            )}
-                            {product.category && (
-                                <span className={`${CHIP} border border-white/15 text-[#f5f5f7]`}>
-                                    <span aria-hidden className="h-2 w-2 rounded-full bg-secondary" />
-                                    {product.category.name}
-                                </span>
-                            )}
-                            <span className={`${CHIP} ${totalStock > 0 ? 'bg-success/20 text-success' : 'bg-white/10 text-slate-300'}`}>
-                                {totalStock > 0 ? 'Disponible' : 'Agotado'}
-                            </span>
-                        </div>
-
-                        {/* Title */}
-                        <h1 className="text-xl font-bold sm:text-2xl lg:text-3xl">{product.name}</h1>
-
-                        {/* SKU */}
-                        {product.serial_number && <p className="text-sm text-muted-foreground">
+                <div className="min-w-0 max-lg:contents lg:col-start-2 lg:space-y-5">
+                    <header className="space-y-2 max-lg:order-first">
+                        <h1 className="break-words text-2xl font-semibold leading-tight sm:text-3xl">{product.name}</h1>
+                        {product.brand?.name && <p className="text-sm text-slate-600 dark:text-slate-400">{product.brand.name}</p>}
+                        {product.serial_number && <p className="text-sm text-slate-600 dark:text-slate-400">
                             SKU: {product.serial_number}
                         </p>}
-                    </div>
+                    </header>
 
                     {/* Price */}
                     <div className="space-y-2">
-                        <div className="flex flex-wrap items-center gap-3">
-                            {discount > 0 ? (
-                                <>
-                                    <p className="text-lg line-through text-gray-400">
-                                        ${formatPrice(originalPrice)}
-                                    </p>
-                                    <p className="text-4xl font-bold text-red-600">
-                                        ${formatPrice(discountedPrice)}
-                                    </p>
-                                    <p className="text-sm text-green-600 font-medium">
-                                        ¡Ahorrás ${formatPrice(originalPrice - discountedPrice)}!
-                                    </p>
-                                </>
-                            ) : (
-                                <p className="text-4xl font-bold">
-                                    ${formatPrice(originalPrice)}
-                                </p>
-                            )}
-                            <ProductCondition condition={product.storeCondition} />
+                        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                            <p className="text-2xl font-semibold tabular-nums sm:text-3xl">${price}</p>
+                            {condition && <span className="text-sm text-slate-600 dark:text-slate-400">{condition}</span>}
                         </div>
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                             Pagás con Mercado Pago: tarjeta, débito o dinero en cuenta. Las cuotas las ves al pagar.
                         </p>
                     </div>
@@ -362,12 +298,14 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                                     <button
                                         key={color}
                                         onClick={() => setSelectedColor(color)}
-                                        className={`w-10 h-10 rounded-full border-2 transition-all flex items-center justify-center ${
+                                        aria-label={colorNames[color] || color}
+                                        aria-pressed={selectedColor === color}
+                                        className={`flex h-11 w-11 items-center justify-center rounded-full border-2 ${
                                             selectedColor === color
-                                                ? 'border-primary scale-110'
-                                                : 'border-gray-300 hover:border-gray-400'
+                                                ? 'border-primary'
+                                                : 'border-slate-400'
                                         }`}
-                                        style={{ backgroundColor: colorMap[color] || '#gray' }}
+                                        style={{ backgroundColor: colorMap[color] || '#86868b' }}
                                         title={colorNames[color] || color}
                                     >
                                         {selectedColor === color && (
@@ -390,11 +328,8 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                                     <button
                                         key={size}
                                         onClick={() => setSelectedSize(size)}
-                                        className={`px-4 py-2 rounded-lg border-2 transition-all font-medium ${
-                                            selectedSize === size
-                                                ? 'border-primary bg-primary/10 text-primary dark:text-secondary'
-                                                : 'border-gray-300 hover:border-gray-400'
-                                        }`}
+                                        aria-pressed={selectedSize === size}
+                                        className="min-h-11 border-b-2 border-transparent px-3 text-sm aria-pressed:border-primary aria-pressed:font-semibold"
                                     >
                                         {size}
                                     </button>
@@ -405,100 +340,81 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                 </div>
 
                 {/* Caja de compra */}
-                <div className="space-y-5 lg:col-start-2 lg:border-t lg:border-white/15 lg:pt-6 xl:col-start-3 xl:row-start-1 xl:self-start xl:rounded-2xl xl:border xl:border-white/15 xl:p-5">
+                <div className="min-w-0 space-y-4 lg:col-start-2 lg:row-start-2">
                     {/* Stock Info */}
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                         {!sePuedeComprar ? (
-                            <span className="text-red-500 font-medium">Sin stock</span>
+                            <span className="text-sm text-slate-600 dark:text-slate-400">Sin stock</span>
                         ) : stockVisible < 10 ? (
                             // Mismo umbral que el listado: con pocas unidades se avisa, como en MercadoLibre.
-                            <span className="font-medium text-amber-500">
+                            <span className="text-sm text-amber-700 dark:text-amber-300">
                                 {stockVisible === 1 ? 'Última unidad' : `Últimas ${stockVisible} unidades`}
                             </span>
                         ) : (
-                            <>
-                                <Check className="w-5 h-5 text-green-500" />
-                                <span className="text-green-600 font-medium">{stockVisible} unidades disponibles</span>
-                            </>
+                            <span className="text-sm text-slate-600 dark:text-slate-400">{stockVisible} unidades disponibles</span>
                         )}
-                    </div>
-
-                    {/* Quantity Selector */}
-                    <div className="flex w-fit items-center border rounded-lg">
-                        <button
-                            onClick={decrementQuantity}
-                            aria-label="Reducir cantidad"
-                            disabled={quantity <= 1}
-                            className="p-3 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-50"
-                        >
-                            <Minus className="w-4 h-4" />
-                        </button>
-                        <span className="px-6 py-3 font-medium min-w-[60px] text-center">
-                            {quantity}
-                        </span>
-                        <button
-                            onClick={incrementQuantity}
-                            aria-label="Aumentar cantidad"
-                            disabled={!sePuedeSumar(quantity, selectedVariant, totalStock)}
-                            className="p-3 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-50"
-                        >
-                            <Plus className="w-4 h-4" />
-                        </button>
+                        {sePuedeComprar && (
+                            <div role="group" aria-label="Cantidad" className="flex items-center rounded-full border border-slate-300 dark:border-white/20">
+                                <button type="button" onClick={decrementQuantity} aria-label="Reducir cantidad" disabled={quantity <= 1} className="grid h-11 w-11 place-items-center rounded-full disabled:opacity-40">
+                                    <Minus size={16} aria-hidden="true" />
+                                </button>
+                                <span className="min-w-6 text-center text-sm font-medium tabular-nums">{quantity}</span>
+                                <button type="button" onClick={incrementQuantity} aria-label="Aumentar cantidad" disabled={!sePuedeSumar(quantity, selectedVariant, totalStock)} className="grid h-11 w-11 place-items-center rounded-full disabled:opacity-40">
+                                    <Plus size={16} aria-hidden="true" />
+                                </button>
+                            </div>
+                        )}
                     </div>
 
                     {/* Comprar ahora. Debajo de lg queda fijo abajo junto al precio: la galería
                         ocupa la primera pantalla y la compra quedaba fuera de vista. */}
-                    <div className="tc-buy-bar flex items-center gap-3 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:border-t max-lg:border-white/10 max-lg:bg-black max-lg:px-4 max-lg:pt-3 max-lg:pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
-                        <p className="text-xl font-bold tabular-nums lg:hidden">${formatPrice(discountedPrice)}</p>
-                        {sePuedeComprar ? (
-                            <button type="button" onClick={handleBuyNow} className="tc-btn tc-btn-primary h-12 flex-1">
-                                Comprar ahora
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+                        <div className="tc-buy-bar flex items-center gap-3 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:border-t max-lg:border-white/10 max-lg:bg-black max-lg:px-4 max-lg:pt-3 max-lg:pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:min-w-40">
+                            <p className="text-xl font-semibold tabular-nums lg:hidden">${price}</p>
+                            {sePuedeComprar ? (
+                                    <button type="button" onClick={handleBuyNow} className="tc-btn tc-btn-primary min-h-12 flex-1">
+                                    Comprar ahora
+                                </button>
+                            ) : (
+                                // Agotado: en vez de un botón apagado, una forma de enterarse cuando vuelva.
+                                    <a href={avisoDeStock} target="_blank" rel="noopener noreferrer" className="tc-btn tc-btn-primary min-h-12 flex-1 text-center max-sm:px-3 max-sm:text-sm">
+                                    Avisame cuando vuelva
+                                </a>
+                            )}
+                        </div>
+                        {sePuedeComprar && (
+                            <button type="button" onClick={handleAddToCart} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[#0066cc] underline-offset-4 hover:underline dark:text-tc-link">
+                                <Plus size={16} aria-hidden="true" />
+                                Agregar al carrito
                             </button>
-                        ) : (
-                            // Agotado: en vez de un botón apagado, una forma de enterarse cuando vuelva.
-                            <a href={avisoDeStock} target="_blank" rel="noopener noreferrer" className="tc-btn tc-btn-primary h-12 flex-1">
-                                Avisame cuando vuelva
-                            </a>
                         )}
-                    </div>
-                    {sePuedeComprar && (
-                        <button type="button" onClick={handleAddToCart} className="tc-btn tc-btn-ghost h-12 w-full">
-                            <ShoppingCart className="w-5 h-5" />
-                            Agregar al carrito
-                        </button>
-                    )}
-
-                    {/* Quick Actions */}
-                    <div className="flex gap-4">
                         <button
                             type="button"
                             onClick={handleShare}
-                            className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium text-slate-300 transition hover:bg-white/10"
+                            className="inline-flex min-h-11 items-center gap-1.5 text-sm text-slate-600 underline-offset-4 hover:underline dark:text-slate-400"
                         >
-                            <Share2 className="w-4 h-4" />
+                            <Share2 size={16} aria-hidden="true" />
                             Compartir
                         </button>
                     </div>
-                    <p role="status" aria-live="polite" className="text-sm text-emerald-700 dark:text-emerald-300">
+                    <p role="status" aria-live="polite" className="text-sm text-slate-600 empty:sr-only dark:text-slate-300">
                         {feedback}
                     </p>
 
-                    <hr className="border-white/15" />
-
                     {/* Benefits */}
-                    <div className="grid grid-cols-1 gap-3">
-                        <div className="flex items-center gap-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-800/50">
-                            <Truck className="w-6 h-6 text-primary dark:text-secondary" />
-                                <div>
-                                    <p className="text-sm font-medium">{product.shipping_enabled === false ? "Retiro en el local" : "Envío a todo el país"}</p>
-                                    <p className="text-xs text-muted-foreground">{product.shipping_enabled === false ? "Este producto no tiene envío" : STORE_SHIPPING_SUMMARY}</p>
-                                </div>
+                    <div className="space-y-3 border-t border-slate-200 pt-5 text-sm dark:border-white/15">
+                        <div className="flex items-start gap-3">
+                            <Truck size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
+                            <div>
+                                <p>{product.shipping_enabled === false ? "Retiro en el local" : "Envío a todo el país"}</p>
+                                <p className="mt-0.5 text-slate-600 dark:text-slate-400">{product.shipping_enabled === false ? "Este producto no tiene envío" : STORE_SHIPPING_SUMMARY}</p>
+                            </div>
                         </div>
-                        <div className="flex items-center gap-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-800/50">
-                            <Shield className="w-6 h-6 text-primary dark:text-secondary" />
+                        <div className="flex items-start gap-3">
+                            <Shield size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
                             <div>
                                 {warranty.value !== 'consultar antes de comprar' ? (
-                                    <p className="text-sm font-medium">{warranty.label}: {warranty.value}</p>
+                                    <p>{warranty.label}: {warranty.value}</p>
                                 ) : (
                                     <a href={BUSINESS_PROFILE.whatsapp} target="_blank" rel="noopener noreferrer" className="text-sm underline underline-offset-4">
                                         Garantía: consultanos antes de comprar
@@ -506,47 +422,46 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                                 )}
                             </div>
                         </div>
-                        <div className="flex items-center gap-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-800/50">
-                            <RotateCcw className="w-6 h-6 text-primary dark:text-secondary" />
-                            <div>
-                                <p className="text-sm font-medium">Devoluciones</p>
-                                <Link href="/devoluciones" className="text-xs text-muted-foreground underline">Ver condiciones</Link>
-                            </div>
+                        <div className="flex items-start gap-3">
+                            <RotateCcw size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
+                            <Link href="/devoluciones" className="underline underline-offset-4">Condiciones de devolución</Link>
                         </div>
                     </div>
                 </div>
             </div>
 
-            {product.description && (
-                <section aria-labelledby="product-description" className="mt-10 rounded-2xl border border-default-200 bg-white/80 p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900/60 sm:p-6">
-                    <h2 id="product-description" className="text-xl font-bold">Descripción</h2>
-                    <p className="mt-3 text-muted-foreground leading-relaxed whitespace-pre-line">
-                        {product.description}
-                    </p>
+            <div className="mt-10 grid gap-x-12 gap-y-8 border-t border-slate-200 pt-8 lg:mt-14 lg:grid-cols-2 dark:border-white/15">
+                {product.description && (
+                    <section aria-labelledby="product-description" className="min-w-0">
+                        <h2 id="product-description" className="text-xl font-semibold">Descripción</h2>
+                        <p className="mt-3 max-w-prose whitespace-pre-line leading-relaxed text-slate-700 dark:text-slate-300">
+                            {product.description}
+                        </p>
+                    </section>
+                )}
+
+                <section aria-labelledby="product-facts" className="min-w-0">
+                    <h2 id="product-facts" className="text-xl font-semibold">Ficha del producto</h2>
+                    <table className="mt-2 w-full table-fixed text-left text-sm">
+                        <caption className="sr-only">Datos publicados de {product.name}</caption>
+                        <tbody>
+                            {buildProductFacts(product).map(([label, value]) => (
+                                <tr key={label} className="border-b border-slate-200 last:border-0 dark:border-white/10">
+                                    <th scope="row" className="w-1/3 py-3 pr-4 align-top font-medium">{label}</th>
+                                    <td className="break-words py-3 text-slate-700 dark:text-slate-300">{value}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
                 </section>
-            )}
+            </div>
 
-            <section aria-labelledby="product-facts" className={`${product.description ? "mt-6" : "mt-10"} rounded-2xl border border-default-200 bg-white/80 p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900/60 sm:p-6`}>
-                <h2 id="product-facts" className="text-xl font-bold">Ficha del producto</h2>
-                <table className="mt-4 w-full text-left text-sm">
-                    <caption className="sr-only">Datos publicados de {product.name}</caption>
-                    <tbody>
-                        {buildProductFacts(product).map(([label, value]) => (
-                            <tr key={label} className="border-b border-gray-200 last:border-0 dark:border-gray-700">
-                                <th scope="row" className="w-1/3 py-3 pr-4 align-top font-medium">{label}</th>
-                                <td className="break-words py-3 text-muted-foreground">{value}</td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </section>
-
-            <section className="mt-6 rounded-2xl border border-default-200 bg-white/80 p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900/60 sm:p-6">
-                <h2 className="text-xl font-bold">Antes de comprar</h2>
-                <p className="mt-3 text-sm text-muted-foreground">
+            <section className="mt-8 max-w-prose">
+                <h2 className="text-xl font-semibold">Antes de comprar</h2>
+                <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                     ¿Tenés dudas sobre compatibilidad? <a href={BUSINESS_PROFILE.whatsapp} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Consultanos por WhatsApp</a> con el modelo de tu equipo.
                 </p>
-                <p className="mt-2 text-sm text-muted-foreground">
+                <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                     {product.shipping_enabled === false ? "Solo retiro en el local" : `Retiro en el local o envío a domicilio. ${STORE_SHIPPING_MESSAGE}`}{" "}
                     <Link href="/envios" prefetch={false} className="underline underline-offset-4">Ver envíos y retiro</Link>
                 </p>
@@ -555,35 +470,33 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
             {/* Product Details Section */}
             {product.variants.some(variant => variant.color || variant.size) && (
                 <div className="mt-12">
-                    <h2 className="text-2xl font-bold mb-6">Variantes disponibles</h2>
+                    <h2 className="mb-4 text-xl font-semibold">Variantes disponibles</h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         {product.variants.map((variant) => (
-                            <div key={variant.id} className="rounded-2xl bg-[#1d1d1f] p-4">
-                                <div className="flex items-center gap-3">
-                                    {variant.images[0] && (
-                                        <span className="relative block h-[60px] w-[60px] flex-none overflow-hidden rounded-lg">
-                                            <StoreImage
-                                                src={variant.images[0].image_url}
-                                                alt={`${product.name} - ${variant.color || ''} ${variant.size || ''}`}
-                                                fill
-                                                className="object-cover"
-                                                sizes="60px"
-                                            />
-                                        </span>
-                                    )}
-                                    <div>
-                                        <p className="font-medium">
-                                            {variant.color && colorNames[variant.color]}
-                                            {variant.color && variant.size && ' - '}
-                                            {variant.size}
-                                        </p>
-                                        <p className="text-sm text-muted-foreground">
-                                            SKU: {variant.sku}
-                                        </p>
-                                        <p className={`text-sm font-medium ${variant.stock > 0 ? 'text-green-600' : 'text-red-500'}`}>
-                                            {variant.stock > 0 ? `${variant.stock} en stock` : 'Sin stock'}
-                                        </p>
-                                    </div>
+                            <div key={variant.id} className="flex min-w-0 items-start gap-3">
+                                {variant.images[0] && (
+                                    <span className="relative block h-[60px] w-[60px] flex-none bg-neutral-100">
+                                        <StoreImage
+                                            src={variant.images[0].image_url}
+                                            alt={`${product.name} - ${variant.color || ''} ${variant.size || ''}`}
+                                            fill
+                                            className="object-contain"
+                                            sizes="60px"
+                                        />
+                                    </span>
+                                )}
+                                <div className="min-w-0 break-words">
+                                    <p className="font-medium">
+                                        {variant.color && (colorNames[variant.color] || variant.color)}
+                                        {variant.color && variant.size && ' - '}
+                                        {variant.size}
+                                    </p>
+                                    <p className="text-sm text-slate-600 dark:text-slate-400">
+                                        SKU: {variant.sku}
+                                    </p>
+                                    <p className="text-sm text-slate-600 dark:text-slate-400">
+                                        {variant.stock > 0 ? `${variant.stock} en stock` : 'Sin stock'}
+                                    </p>
                                 </div>
                             </div>
                         ))}
