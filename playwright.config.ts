@@ -4,7 +4,8 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 // `next dev` se reinicia solo al usar el 80 % de su heap (por defecto, la mitad de la RAM) y corta el
-// test en curso: en CI cruzaba ese umbral al final de seo-experience. Con el 75 % de la RAM queda margen.
+// test en curso. En CI (16 GB) la suite llega a unos 6,6 GB: justo el umbral por defecto (6,5). Con el 75 %
+// de la RAM el umbral sube a 9,7 GB.
 // shortcut: da margen, no baja el consumo; si vuelve "approaching the used memory threshold", correr los tests contra el build de producción.
 const devServerHeapMb = Math.floor((os.totalmem() / 2 ** 20) * 0.75);
 
