@@ -1,37 +1,65 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Metadata } from "next";
 import ArticleSchema from "@/components/seo/ArticleSchema";
+import AuthorByline from "@/components/seo/AuthorByline";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import GuideInterlinkSection from "@/components/seo/GuideInterlinkSection";
-import { MULTIBRAND_WARRANTY_MESSAGE } from "@/lib/copyStandards";
+import { INSTALLMENTS_MESSAGE, MULTIBRAND_WARRANTY_MESSAGE } from "@/lib/copyStandards";
 import {
   FaBatteryFull,
   FaBolt,
   FaCamera,
   FaCheckCircle,
-  FaClock,
   FaMobileAlt,
   FaMicrochip,
-  FaShieldAlt,
   FaTools,
   FaWrench,
 } from "react-icons/fa";
-import GuideByline from "@/components/seo/GuideByline";
-import { BRAND_REPAIR_PRICES, buildPriceOffers, priceRangeOf } from "@/lib/repairPrices";
-import ModelScreenPriceTable from "@/components/seo/ModelScreenPriceTable";
-import { MOTOROLA_BATTERY_PRICES, MOTOROLA_SCREEN_PRICES } from "@/lib/modelScreenPrices";
+import GuideByline, { formatGuideDate } from "@/components/seo/GuideByline";
+import ScreenQuoteDetails from "@/components/repairs/ScreenQuoteDetails";
+import ModelPriceQuote from "@/components/repairs/ModelPriceQuote";
+import RepairFaqList from "@/components/repairs/RepairFaqList";
+import ChoicePanels from "@/components/guides/ChoicePanels";
+import { DataBand } from "@/components/seo/InfoGuidePage";
+import {
+  MODEL_PRICES_CONFIRMED_ON,
+  MODEL_SCREEN_PRICES_PERIOD,
+  MOTOROLA_BATTERY_PRICES,
+  MOTOROLA_SCREEN_PRICES,
+  formatPriceMonth,
+  mergeModelPrices,
+  type ModelPriceService,
+} from "@/lib/modelScreenPrices";
 import BrandWorkshopNotes from "@/components/seo/BrandWorkshopNotes";
 import { BRAND_WORKSHOPS } from "@/lib/workshopStats";
+import { BRANCHES } from "@/lib/businessProfile";
+import { BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, PLACA_REVISION_PRICE, PRICES_UPDATED_LABEL, buildPriceOffers, formatArsPrice, priceRangeOf } from "@/lib/repairPrices";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_BASE_URL?.trim() || "https://teamcelular.com";
 const PAGE_PATH = "/guias/reparacion-motorola-buenos-aires";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
-// La tabla sale de repairPrices.ts, la misma fuente que el meta y el JSON-LD.
-const rango = (p: { from: number; to: number }) =>
-  `${p.from.toLocaleString("es-AR")} – ${p.to.toLocaleString("es-AR")}`;
+
+// Los rangos salen de repairPrices.ts, la misma fuente que el meta y el JSON-LD.
+const [SCREEN_G, SCREEN_EDGE, SCREEN_RAZR, BATTERY_G, BATTERY_EDGE] = BRAND_REPAIR_PRICES.motorola;
+const formatRange = (price: { from: number; to: number }) =>
+  `${formatArsPrice(price.from)} a ${formatArsPrice(price.to)}`;
+
+// Una fila por modelo: la usan el selector de arriba y la tabla.
+const MODEL_PRICES = mergeModelPrices({
+  pantalla: MOTOROLA_SCREEN_PRICES,
+  "batería": MOTOROLA_BATTERY_PRICES,
+});
+// Reparación, cómo se nombra en el selector y cómo titula su columna.
+const SERVICES: [ModelPriceService, string, string][] = [
+  ["pantalla", "Cambio de pantalla", "Pantalla"],
+  ["batería", "Cambio de batería", "Batería"],
+];
+
+// Una sola fecha para metadata, schema y las dos firmas visibles.
+const MODIFIED_TIME = "2026-12-03T00:00:00Z";
 
 export const metadata: Metadata = {
   title: "Servicio Técnico Motorola en CABA | Precios",
@@ -82,7 +110,7 @@ export const metadata: Metadata = {
       },
     ],
     publishedTime: "2026-05-08T00:00:00Z",
-    modifiedTime: "2026-11-27T00:00:00Z",
+    modifiedTime: MODIFIED_TIME,
     section: "Guías Técnicas",
   },
   twitter: {
@@ -94,19 +122,11 @@ export const metadata: Metadata = {
   },
 };
 
-const repairLinks: Record<string, string> = {
-  "Cambio de pantalla Motorola": "/reparaciones/cambio-pantalla-caba",
-  "Reemplazo de batería Motorola": "/reparaciones/cambio-bateria-caba",
-  "Pin de carga USB-C Motorola": "/reparaciones/cambio-pin-carga-caba",
-  "Placa y recuperación avanzada": "/reparaciones/reparacion-placa-caba",
-};
-
-
 const quickSteps = [
   {
     step: "Ingreso y checklist técnico",
     detail:
-      "Validamos IMEI, estado estético y funciones clave antes de abrir: pantalla, touch, cámaras, micrófono, parlantes, carga, WiFi y Bluetooth.",
+      "Anotamos IMEI y estado estético, y probamos antes de abrir: pantalla, táctil, cámaras, micrófono, parlantes, carga, WiFi y Bluetooth.",
     duration: "15 min",
     Icon: FaMobileAlt,
   },
@@ -132,140 +152,96 @@ const quickSteps = [
   },
 ];
 
-const frequentRepairs = [
+const faults = [
   {
-    title: "Cambio de pantalla Motorola",
-    description:
-      "Módulo LCD o AMOLED con prueba de brillo, touch y sensores antes de entregar. Trabajamos Moto G series, Edge y variantes con pantalla curva.",
-    eta: "2-4 h",
+    chip: "Pantalla",
     Icon: FaMobileAlt,
-  },
-  {
-    title: "Reemplazo de batería Motorola",
-    description:
-      "Batería de calidad con test de autonomía real. Ideal para Moto G que dura menos de medio día o se apaga en forma repentina.",
-    eta: "1-2 h",
-    Icon: FaBatteryFull,
-  },
-  {
-    title: "Pin de carga USB-C Motorola",
-    description:
-      "Revisamos cable, cargador y puerto antes de confirmar si hace falta reparar el pin o el flex de carga. También comprobamos el micrófono inferior cuando comparte el conjunto.",
-    eta: "1-3 h",
-    Icon: FaBolt,
-  },
-  {
-    title: "Cámaras Motorola",
-    description:
-      "Cambio o reparación de módulo trasero y frontal con ajuste de foco. Cubrimos Edge 40/50 y Moto G84/G85 con cámara de alta resolución.",
-    eta: "2-3 h",
-    Icon: FaCamera,
-  },
-  {
-    title: "Botones, flex y audio",
-    description:
-      "Reparamos botón de encendido, volumen, flex de huellas dactilares, micrófono y parlante en toda la línea Moto G y Edge.",
-    eta: "1-3 h",
-    Icon: FaShieldAlt,
-  },
-  {
-    title: "Placa y recuperación avanzada",
-    description:
-      "Motorola que no enciende, se reinicia o no toma carga después de un golpe o de mojarse. Revisión de placa $45.000, con informe en hasta 72 horas hábiles. Se descuenta si se repara; el arreglo lleva semanas y se confirma precio y plazo por escrito.",
-    eta: "informe hasta 72 h hábiles",
-    Icon: FaMicrochip,
-  },
-];
-
-const motorolaSymptomRows = [
-  {
     symptom: "Pantalla con líneas, manchas o táctil que falla",
-    urgency: "Alta si aparecen zonas negras o el táctil deja de responder",
-    typicalTime: "2-4 h si hay módulo compatible en stock",
-    nextStep: "Enviar modelo exacto y foto para confirmar LCD o AMOLED",
+    description:
+      "Líneas, manchas negras o táctil que no responde. Cambiamos el módulo completo y antes te decimos si el repuesto es LCD o AMOLED.",
+    facts: [["Tiempo, con módulo en stock", "2 a 4 h"], ["Precio Moto E / G", `desde ${formatArsPrice(SCREEN_G.from)}`]],
+    next: "Es urgente si aparecen zonas negras o el táctil deja de responder. Mandanos el modelo exacto y una foto.",
+    link: { href: "/reparaciones/cambio-pantalla-caba", label: "Cambio de pantalla en CABA: precio y detalles" },
   },
   {
-    symptom: "Batería dura poco, se apaga o se hincha",
-    urgency: "Alta si levanta la tapa, calienta o descarga de golpe",
-    typicalTime: "1-2 h según modelo Moto G, Edge o E",
-    nextStep: "Apagarlo si está hinchado y pedir diagnóstico de consumo",
+    chip: "Batería",
+    Icon: FaBatteryFull,
+    symptom: "Batería que dura poco, se apaga o se hincha",
+    description:
+      "Dura menos de medio día, se apaga de golpe o calienta. Medimos el consumo antes de cambiarla y después probamos la autonomía.",
+    facts: [["Tiempo, con repuesto en stock", "1 a 2 h"], ["Precio Moto E / G", `desde ${formatArsPrice(BATTERY_G.from)}`]],
+    next: "Si la tapa se levantó, apagalo y no lo cargues: la batería está hinchada.",
+    link: { href: "/reparaciones/cambio-bateria-caba", label: "Cambio de batería en CABA: precio y detalles" },
   },
   {
+    chip: "No carga",
+    Icon: FaBolt,
     symptom: "No carga o el USB-C hace falso contacto",
-    urgency: "Alta si solo carga en una posición o dejó de encender",
-    typicalTime: "1-3 h para pin o flex; más si la falla está en placa",
-    nextStep: "No forzar el conector y consultar con el modelo exacto",
+    description:
+      "Carga solo en una posición o dejó de prender. Revisamos cable, cargador y puerto antes de decidir si hay que cambiar el pin o el flex de carga.",
+    facts: [["Tiempo, si es el pin o el flex", "1 a 3 h"], ["Precio, según modelo", formatRange(CHARGING_PORT_PRICE)]],
+    next: "No fuerces el conector. Si la falla está en la placa, lleva más tiempo.",
+    link: { href: "/reparaciones/cambio-pin-carga-caba", label: "Cambio de pin de carga en CABA: precio y detalles" },
   },
   {
-    symptom: "Queda en el logo, reinicia o no enciende",
-    urgency: "Alta: puede ser batería, software o placa",
-    typicalTime: "Hasta 72 h hábiles para la revisión de placa",
-    nextStep: "Evitar reinicios repetidos y solicitar diagnóstico técnico",
+    chip: "Se mojó o no prende",
+    Icon: FaMicrochip,
+    symptom: "Queda en el logo, se reinicia o se mojó",
+    description:
+      "Queda en el logo, se reinicia o no prende después de un golpe o de mojarse. Puede ser batería, software o placa. El arreglo de placa lleva semanas y se confirma precio y plazo por escrito.",
+    facts: [["Informe de placa", "hasta 72 h hábiles"], ["Revisión de placa", formatArsPrice(PLACA_REVISION_PRICE)]],
+    next: "Si se mojó, no lo cargues ni le des calor: traelo apagado cuanto antes. La revisión se descuenta si se repara.",
+    link: { href: "/reparaciones/reparacion-placa-caba", label: "Reparación de placa en CABA: cómo trabajamos" },
   },
   {
-    symptom: "Se mojó o falla después de humedad",
-    urgency: "Crítica: no cargar, encender ni aplicar calor",
-    typicalTime: "Si requiere placa: informe hasta 72 h hábiles; arreglo por presupuesto",
-    nextStep: "Traerlo apagado al laboratorio lo antes posible",
+    chip: "Cámara",
+    Icon: FaCamera,
+    symptom: "Cámara que no enfoca o lente partido",
+    description:
+      "Fotos borrosas o lente trasero partido. Cambiamos el módulo trasero o el frontal y ajustamos el foco, también en Edge 40 y 50 y en Moto G84 y G85.",
+    facts: [["Tiempo, con repuesto en stock", "2 a 3 h"], ["Precio", "Por presupuesto"]],
+    next: "Mandanos el modelo y una foto sacada con esa cámara.",
+    link: { href: "/reparaciones/cambio-camara-caba", label: "Cambio de cámara en CABA: precio y detalles" },
+  },
+  {
+    chip: "Botones y audio",
+    Icon: FaWrench,
+    symptom: "Botón, huella, micrófono o parlante que falla",
+    description:
+      "Reparamos botón de encendido y de volumen, flex del lector de huella, micrófono y parlante en las líneas Moto G y Edge.",
+    facts: [["Tiempo, con repuesto en stock", "1 a 3 h"], ["Precio", "Por presupuesto"]],
+    next: "Contanos qué falla y desde cuándo, con el modelo exacto.",
+    link: null,
   },
 ];
 
-const trustBlocks = [
-  {
-    title: "Diagnóstico claro antes de reparar",
-    description:
-      "Recibís un informe: qué falla, qué se reemplaza, cuánto tarda y cuánto cuesta. Sin costos sorpresa al retirar.",
-    Icon: FaCheckCircle,
-  },
-  {
-    title: "Dos talleres en CABA con trazabilidad",
-    description:
-      "Cada equipo se registra con orden técnica y checklist en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032). Sabés en qué etapa está tu Motorola en todo momento.",
-    Icon: FaClock,
-  },
-  {
-    title: "Repuestos de calidad, no de descarte",
-    description:
-      "Evitamos módulos de baja duración. Priorizamos estabilidad táctil, autonomía real y seguridad eléctrica en cada servicio.",
-    Icon: FaShieldAlt,
-  },
-  {
-    title: "Respuesta en el día para casos frecuentes",
-    description:
-      "Pantalla, batería y pin de carga de Motorola podemos resolverlos el mismo día según stock. Confirmamos plazo antes de abrir el equipo.",
-    Icon: FaTools,
-  },
-];
-
-const motorolaModels = [
-  "Moto G85",
-  "Moto G84",
-  "Moto G54",
-  "Moto G34",
-  "Moto G24",
-  "Moto G14",
-  "Motorola Edge 50 Pro",
-  "Motorola Edge 50",
-  "Motorola Edge 40 Pro",
-  "Motorola Edge 40",
-  "Motorola Edge 30",
-  "Moto G82",
-  "Moto G72",
-  "Moto G52",
-  "Moto G32",
-  "Moto E13",
-  "Moto E22",
-  "Motorola ThinkPhone",
-  "Moto G200",
-  "Moto G60",
-  "Moto G30",
+// Trabajo, plazo y precio por línea, para el modelo que no está en la tabla.
+const rangeRows = [
+  ["Pantalla Moto E / G", "2 a 4 h", formatRange(SCREEN_G)],
+  ["Pantalla Edge (pOLED)", "2 a 4 h", formatRange(SCREEN_EDGE)],
+  ["Pantalla Razr (plegable)", "plazo a confirmar según repuesto", formatRange(SCREEN_RAZR)],
+  ["Batería Moto E / G", "1 a 2 h", formatRange(BATTERY_G)],
+  ["Batería Edge / Razr", "plazo según modelo", formatRange(BATTERY_EDGE)],
+  ["Pin de carga USB-C", "1 a 3 h", formatRange(CHARGING_PORT_PRICE)],
+  ["Revisión técnica, sin placa", "plazo a confirmar al ingreso", "$15.000 a $25.000"],
+  ["Revisión de placa", "informe en hasta 72 h hábiles", formatArsPrice(PLACA_REVISION_PRICE)],
 ];
 
 const faq = [
   {
+    question: "¿Es un servicio oficial Motorola?",
+    answer:
+      "No somos un centro oficial Motorola. Somos un laboratorio técnico independiente en CABA y detallamos por escrito diagnóstico, repuesto, tiempo estimado y garantía antes de avanzar.",
+  },
+  {
     question: "¿Cuánto tarda el cambio de pantalla de un Motorola Moto G?",
     answer:
       "Entre 2 y 4 horas en la mayoría de modelos de la línea G. Si el marco o el sensor de huellas está integrado al módulo, puede tomar algo más. Confirmamos tiempo exacto al ingreso.",
+  },
+  {
+    question: "¿Qué diferencia hay entre pantalla original, AMOLED compatible y LCD?",
+    answer:
+      "La opción correcta depende del modelo. En equipos Edge o Moto G con AMOLED, cambiar de tecnología puede afectar brillo, color, consumo o respuesta táctil. Antes de instalar informamos qué repuesto hay disponible y qué resultado podés esperar.",
   },
   {
     question: "¿Trabajan Motorola Edge con pantalla curva?",
@@ -284,7 +260,7 @@ const faq = [
   {
     question: "¿Reparan Motorola con daño por agua?",
     answer:
-      "Sí. Hacemos apertura técnica, limpieza y diagnóstico de corrosión en laboratorio. No enchufes ni cargues el equipo antes de traerlo — eso puede agravar el daño en placa.",
+      "Sí. Hacemos apertura técnica, limpieza y diagnóstico de corrosión en laboratorio. No enchufes ni cargues el equipo antes de traerlo: eso puede agravar el daño en la placa.",
   },
   {
     question: "¿Cuánto cuesta el diagnóstico si no avanzo con la reparación?",
@@ -294,22 +270,7 @@ const faq = [
   {
     question: "¿Atienden todos los modelos de Motorola?",
     answer:
-      "Atendemos toda la línea Moto G (G14 a G85), Edge (30, 40, 50), Moto E y ThinkPhone. Para modelos muy antiguos confirmamos disponibilidad de repuesto antes de ingresar el equipo.",
-  },
-  {
-    question: "¿El cambio de batería requiere apagar funciones del sistema?",
-    answer:
-      "No en la línea Moto G. El reemplazo de batería no afecta funciones de software. Después del cambio hacemos test de autonomía y ciclo de carga para confirmar rendimiento.",
-  },
-  {
-    question: "¿Qué diferencia hay entre pantalla original, AMOLED compatible y LCD?",
-    answer:
-      "La opción correcta depende del modelo. En equipos Edge o Moto G con AMOLED, cambiar de tecnología puede afectar brillo, color, consumo o respuesta táctil. Antes de instalar informamos qué repuesto hay disponible y qué resultado podés esperar.",
-  },
-  {
-    question: "¿Es un servicio oficial Motorola?",
-    answer:
-      "No somos un centro oficial Motorola. Somos un laboratorio técnico independiente en CABA y detallamos por escrito diagnóstico, repuesto, tiempo estimado y garantía antes de avanzar.",
+      "Atendemos toda la línea Moto G (G04 a G85), Edge (20 a 60), Moto E, Razr y ThinkPhone. Para modelos muy antiguos confirmamos disponibilidad de repuesto antes de ingresar el equipo.",
   },
 ];
 
@@ -320,7 +281,7 @@ export default function MotorolaRepairGuidePage() {
         title="Reparación de Motorola en Buenos Aires | Servicio Técnico Team Celular"
         description="Guía completa para reparar Motorola en CABA con diagnóstico profesional, repuestos de calidad."
         publishedTime="2026-05-08T00:00:00Z"
-        modifiedTime="2026-11-27T00:00:00Z"
+        modifiedTime={MODIFIED_TIME}
         about={[
           "reparacion de Motorola en Buenos Aires",
           "service tecnico Motorola en CABA",
@@ -341,161 +302,255 @@ export default function MotorolaRepairGuidePage() {
           ]}
         />
 
-        <nav className="flex items-center gap-2 text-sm text-slate-600 dark:text-[#86868b]">
-          <Link href="/" className="transition hover:text-primary dark:hover:text-secondary">
-            Inicio
-          </Link>
-          <span>/</span>
-          <Link href="/guias" className="transition hover:text-primary dark:hover:text-secondary">
-            Guías
-          </Link>
-          <span>/</span>
-          <span className="font-semibold text-slate-900 dark:text-[#f5f5f7]">
-            Reparación Motorola
-          </span>
-        </nav>
+        {/* Cabecera corta: en un teléfono el selector de modelo entra en la primera pantalla. */}
+        <div className="space-y-5">
+          <nav className="flex items-center gap-2 text-sm text-slate-600 dark:text-[#86868b]">
+            <Link href="/" className="transition hover:text-primary dark:hover:text-secondary">
+              Inicio
+            </Link>
+            <span>/</span>
+            <Link href="/guias" className="transition hover:text-primary dark:hover:text-secondary">
+              Guías
+            </Link>
+            <span>/</span>
+            <span className="font-semibold text-slate-900 dark:text-[#f5f5f7]">
+              Reparación Motorola
+            </span>
+          </nav>
 
-        <header className="bg-[#1d1d1f] space-y-6 rounded-[28px] p-6 sm:p-8 md:p-10">
-          <div className="space-y-4">
-            <h1 className="text-4xl font-semibold tracking-[-0.01em] text-slate-900 dark:text-[#f5f5f7] md:text-5xl">
+          <header className="space-y-4">
+            <h1 className="text-[clamp(2rem,6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.01em] text-[#f5f5f7]">
               Reparación de Motorola en Buenos Aires
             </h1>
-            <p className="max-w-[65ch] text-lg leading-relaxed text-slate-700 dark:text-[#a1a1a6]">
-              Team Celular repara Motorola en dos sucursales en CABA: <strong>Paraguay 2451, Recoleta</strong> y <strong>Amenábar 2032, Belgrano</strong>. Presupuesto antes de reparar. Pantalla en 2–4 h y batería en 1–2 h con stock. Moto G, Edge y E.
+            <p className="max-w-[65ch] text-base leading-relaxed text-[#a1a1a6] sm:text-lg">
+              Taller independiente, no service oficial de Motorola. Pantalla Moto E / G desde {formatArsPrice(SCREEN_G.from)} y
+              Edge desde {formatArsPrice(SCREEN_EDGE.from)}, en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).
             </p>
-          </div>
+          </header>
+        </div>
 
-
-          <div className="flex flex-wrap gap-4">
-            <Link
-              href="/presupuesto-reparacion"
-              className="tc-btn tc-btn-primary"
-            >
-              Quiero presupuesto para mi Motorola
-            </Link>
-            <Link
-              href={`https://wa.me/5491151034595?text=${encodeURIComponent(
-                "Hola Team Celular, quiero cotizar una reparación de Motorola. Modelo y falla:"
-              )}`}
-              className="tc-btn tc-btn-ghost"
-            >
-              Hablar por WhatsApp
-            </Link>
-          </div>
-          <p className="text-sm leading-6 text-[#a1a1a6]">Revisión de placa: informe en hasta 72 horas hábiles. El arreglo lleva semanas; confirmamos precio y plazo por escrito.</p>
-
-            <div className="mt-4">
-              <GuideByline modifiedTime="2026-11-27T00:00:00Z" tone="light" />
+        {/* !mt-8 y la firma debajo de la tarjeta: a 375 px el selector queda sobre la barra fija. */}
+        <section id="costos-reparacion-motorola" className="!mt-8 scroll-mt-24 space-y-6">
+          <div className="rounded-[28px] bg-[#1d1d1f]">
+            <h2 className="px-6 pt-6 text-xl font-semibold text-[#f5f5f7] sm:text-2xl md:px-8">
+              ¿Cuánto sale cambiar la pantalla de cada Motorola?
+            </h2>
+            <ModelPriceQuote
+              brand="Motorola"
+              hint="Si no sabés cuál es: Ajustes → Acerca del teléfono → Modelo. Si tu Motorola no figura, consultanos."
+              models={MODEL_PRICES.map((row) => ({
+                name: row.model,
+                prices: SERVICES.map(([service, label]) => {
+                  const price = row[service];
+                  return {
+                    label,
+                    value: price ? `desde ${formatArsPrice(price.from)}` : null,
+                    note: price ? `dato de ${formatPriceMonth(price.month)}` : undefined,
+                  };
+                }),
+              }))}
+              ctaPrefix="motorola_model_price"
+              ctaLocation="motorola_guide_prices"
+            />
+            <div className="space-y-4 px-6 pb-6 md:px-8">
+              <TrackedCtaLink
+                href={`https://wa.me/5491151034595?text=${encodeURIComponent(
+                  "Hola Team Celular, quiero cotizar una reparación de Motorola. Modelo y falla:"
+                )}`}
+                ctaName="motorola_price_whatsapp"
+                ctaLocation="motorola_guide_hero"
+                ctaVariant="whatsapp"
+                external
+                className="tc-btn tc-btn-ghost"
+              >
+                Consultar precio de mi Motorola
+              </TrackedCtaLink>
+              <p className="text-sm leading-6 text-[#a1a1a6]">
+                Confirmamos repuesto, precio y plazo antes de reparar. Pantalla en 2 a 4 horas si hay stock. {INSTALLMENTS_MESSAGE}
+              </p>
+              <ScreenQuoteDetails />
             </div>
-        </header>
+          </div>
 
-        <section id="costos-reparacion-motorola" className="scroll-mt-24 bg-[#1d1d1f] rounded-[28px] p-8">
-          <h2 className="text-2xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
-            ¿Cuánto cuesta reparar un Motorola en CABA?
-          </h2>
-          <p className="mt-3 text-sm text-slate-600 dark:text-[#a1a1a6]">
-            Precios orientativos en ARS — el valor exacto depende del modelo y el estado del equipo. Team Celular informa el costo de diagnóstico antes de abrir el equipo; si avanzás con la reparación, ese monto se descuenta del trabajo final.
-          </p>
-          <div className="mt-5 overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-white/20 dark:border-white/10">
-                  <th className="pb-2 text-left font-semibold text-slate-900 dark:text-[#f5f5f7]">Servicio</th>
-                  <th className="pb-2 text-right font-semibold text-slate-900 dark:text-[#f5f5f7]">Precio estimado ARS</th>
+          <GuideByline modifiedTime={MODIFIED_TIME} />
+
+          <DataBand
+            label={`Último precio cobrado · ${MODEL_SCREEN_PRICES_PERIOD} · Pesos argentinos`}
+            title="Pantalla y batería de Motorola, modelo por modelo"
+          >
+            <p className="text-sm">
+              {MODEL_PRICES.length} modelos. Cada valor es lo último que cobramos por ese trabajo, con el mes de la orden debajo.
+              Tomalo como precio &quot;desde&quot;: la calidad del repuesto y el stock pueden cambiarlo. Deslizá la lista para verlos todos.
+            </p>
+            <div
+              role="region"
+              aria-label="Tabla de precios de Motorola por modelo"
+              tabIndex={0}
+              className="max-h-[26rem] overflow-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066CC]"
+            >
+              <table className="w-full border-collapse text-left text-sm">
+                <caption className="sr-only">
+                  Precio de cambio de pantalla y batería de Motorola por modelo en CABA, {MODEL_SCREEN_PRICES_PERIOD}
+                </caption>
+                <thead className="sticky top-0 bg-[#f5f5f7]">
+                  <tr>
+                    <th scope="col" className="border-b border-[#86868b] py-2 pr-2 align-bottom font-semibold">Modelo</th>
+                    {SERVICES.map(([service, , column]) => (
+                      <th key={service} scope="col" className="border-b border-[#86868b] py-2 pr-2 align-bottom font-semibold last:pr-0">{column}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#d2d2d7]">
+                  {MODEL_PRICES.map((row) => (
+                    <tr key={row.model}>
+                      <th scope="row" className="py-2.5 pr-2 align-top font-semibold">{row.model}</th>
+                      {SERVICES.map(([service]) => {
+                        const price = row[service];
+                        return (
+                          <td key={service} className="py-2.5 pr-2 align-top tabular-nums last:pr-0">
+                            {price ? (
+                              <>
+                                {formatArsPrice(price.from)}
+                                <span className="block text-xs text-[#6e6e73]">{price.month.split("-").reverse().join("/")}</span>
+                              </>
+                            ) : (
+                              <span className="text-[#6e6e73]">Consultar</span>
+                            )}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-sm">
+              Donde dice Consultar, no hay una orden terminada de ese trabajo entre {MODEL_SCREEN_PRICES_PERIOD}.
+              Precios confirmados por el taller el {MODEL_PRICES_CONFIRMED_ON}.
+            </p>
+          </DataBand>
+
+          <div className="space-y-4 rounded-[28px] bg-[#1d1d1f] p-6 md:p-8">
+            <h2 className="text-xl font-semibold text-[#f5f5f7] sm:text-2xl">
+              ¿Cuánto cuesta reparar un Motorola en CABA?
+            </h2>
+            <p className="text-[15px] leading-relaxed text-[#a1a1a6]">
+              Si tu modelo no está en la tabla, estos son los rangos por línea, vigentes al {PRICES_UPDATED_LABEL}.
+              El número exacto lo confirmamos antes de reparar.
+            </p>
+            <table className="w-full border-collapse text-left text-[15px]">
+              <caption className="sr-only">
+                Precios de reparación de Motorola en CABA por línea, vigentes al {PRICES_UPDATED_LABEL}
+              </caption>
+              <thead className="sr-only">
+                <tr>
+                  <th scope="col">Trabajo y plazo</th>
+                  <th scope="col">Precio en pesos</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/10 dark:divide-white/5">
-                {[
-                  ["Revisión técnica (sin placa)", "15.000 – 25.000"],
-                  ["Revisión de placa (informe hasta 72 h hábiles)", "45.000"],
-                  ["Pantalla Moto E / G", rango(BRAND_REPAIR_PRICES.motorola[0])],
-                  ["Pantalla Edge (pOLED)", rango(BRAND_REPAIR_PRICES.motorola[1])],
-                  ["Pantalla Razr (plegable)", rango(BRAND_REPAIR_PRICES.motorola[2])],
-                  ["Batería Moto E / G", rango(BRAND_REPAIR_PRICES.motorola[3])],
-                  ["Batería Edge / Razr", rango(BRAND_REPAIR_PRICES.motorola[4])],
-                  ["Pin de carga USB-C", "35.000 – 150.000"],
-                  ["Reparación de placa", "Consultar"],
-                ].map(([service, price]) => (
-                  <tr key={service}>
-                    <td className="py-2.5 text-slate-700 dark:text-[#a1a1a6]">{service}</td>
-                    <td className="py-2.5 text-right font-semibold text-slate-900 dark:text-[#f5f5f7]">{price}</td>
+              <tbody className="divide-y divide-[#333336] border-y border-[#333336]">
+                {rangeRows.map(([work, time, price]) => (
+                  <tr key={work}>
+                    <th scope="row" className="py-3 pr-4 align-top font-semibold text-[#f5f5f7]">
+                      {work}
+                      <span className="block text-sm font-normal text-[#a1a1a6]">{time}</span>
+                    </th>
+                    <td className="py-3 text-right align-top font-semibold tabular-nums text-[#f5f5f7]">{price}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
+            <p className="text-sm leading-6 text-[#a1a1a6]">
+              Informamos el costo de la revisión antes de abrir el equipo. Si reparás, ese monto se descuenta del trabajo.
+            </p>
+            <TrackedCtaLink
+              ctaName="motorola_price_table_budget"
+              ctaLocation="motorola_guide_prices"
+              ctaVariant="primary"
+              href="/presupuesto-reparacion#solicitar-presupuesto"
+              className="tc-btn tc-btn-primary"
+            >
+              Pedir presupuesto exacto para mi Motorola
+            </TrackedCtaLink>
           </div>
-          <p className="mt-4 text-xs text-slate-500 dark:text-[#86868b]">
-            Precios orientativos sujetos a actualización. Consultá por WhatsApp o presupuesto online para valores exactos según modelo.
-          </p>
         </section>
 
-        <ModelScreenPriceTable
-          id="precio-pantalla-motorola-por-modelo"
-          brand="Motorola"
-          prices={MOTOROLA_SCREEN_PRICES}
-        />
-
-        <ModelScreenPriceTable
-          id="precio-bateria-motorola-por-modelo"
-          brand="Motorola"
-          service="batería"
-          prices={MOTOROLA_BATTERY_PRICES}
-        />
+        <section aria-labelledby="fallas-motorola" className="space-y-6">
+          <h2 id="fallas-motorola" className="text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-tight text-[#f5f5f7]">
+            ¿Qué hacer según la falla del Motorola?
+          </h2>
+          <ChoicePanels
+            title="¿Qué le pasa a tu Motorola?"
+            legend="Tocá la falla"
+            name="falla-motorola"
+            options={faults.map((fault) => ({
+              label: fault.chip,
+              panel: (
+                <>
+                  <h3 className="flex items-center gap-3 text-xl font-semibold text-[#f5f5f7]">
+                    <fault.Icon aria-hidden className="shrink-0 text-[#6aa6ff]" />
+                    {fault.symptom}
+                  </h3>
+                  <p className="max-w-[65ch] leading-relaxed text-[#a1a1a6]">{fault.description}</p>
+                  <dl className="flex flex-wrap gap-x-10 gap-y-4">
+                    {fault.facts.map(([label, value]) => (
+                      <div key={label} className="flex flex-col-reverse">
+                        <dt className="mt-1 max-w-[14rem] text-sm leading-5 text-[#a1a1a6]">{label}</dt>
+                        <dd className="text-2xl font-semibold tabular-nums text-[#f5f5f7]">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p className="max-w-[65ch] leading-relaxed text-[#f5f5f7]">{fault.next}</p>
+                  {fault.link && (
+                    <Link href={fault.link.href} className="tc-link inline-flex min-h-11 items-center font-semibold">
+                      {fault.link.label}
+                    </Link>
+                  )}
+                </>
+              ),
+            }))}
+          />
+        </section>
 
         <BrandWorkshopNotes brand="Motorola" workshop={BRAND_WORKSHOPS.motorola} />
 
-        <section className="grid gap-5 lg:grid-cols-[0.9fr_1.4fr]">
-          <div className="rounded-3xl border border-primary/20 bg-primary/10 p-7 dark:border-primary/30 dark:bg-primary/15">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary dark:text-secondary">
-              Respuesta directa
-            </p>
-            <h2 className="mt-3 text-2xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
-              Dónde reparar un Motorola en Buenos Aires
-            </h2>
-            <p className="mt-4 text-base leading-7 text-slate-700 dark:text-slate-200">
-              Para reparar un Motorola en Buenos Aires, Team Celular atiende en Paraguay
-              2451, Recoleta, y Amenábar 2032, Belgrano. Con repuesto en stock, resolvemos pantalla, batería o carga USB-C en 1-4 h según el trabajo.
-              Si requiere revisión de placa, el informe tarda hasta 72 horas hábiles; el arreglo lleva semanas y se confirma precio y plazo por escrito.
-              Te informamos la cobertura en el presupuesto antes de reparar.
-            </p>
-          </div>
+        <AuthorByline updatedLabel={formatGuideDate(MODIFIED_TIME)} className="mt-6" />
 
-          <div className="bg-[#1d1d1f] overflow-hidden rounded-[28px]">
-            <div className="border-b border-slate-200 px-6 py-5 dark:border-slate-700">
-              <h2 className="text-2xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
-                Qué hacer según la falla del Motorola
-              </h2>
-              <p className="mt-2 text-sm text-slate-600 dark:text-[#a1a1a6]">
-                Una referencia rápida para proteger el equipo antes del diagnóstico.
-              </p>
-            </div>
-            <dl className="divide-y divide-slate-200 dark:divide-slate-700">
-              {motorolaSymptomRows.map((row) => (
-                <div key={row.symptom} className="px-6 py-5">
-                  <dt className="font-semibold text-slate-900 dark:text-[#f5f5f7]">{row.symptom}</dt>
-                  <dd className="mt-2 space-y-2 text-sm leading-6 text-slate-700 dark:text-[#a1a1a6]">
-                    <p className="text-slate-900 dark:text-[#f5f5f7]">{row.nextStep}</p>
-                    <p><span className="font-semibold">Urgencia: </span>{row.urgency}</p>
-                    <p><span className="font-semibold">Tiempo típico: </span>{row.typicalTime}</p>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+        <section aria-labelledby="donde-reparar" className="space-y-5">
+          <h2 id="donde-reparar" className="text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-tight text-[#f5f5f7]">
+            ¿Dónde reparar un Motorola en Buenos Aires?
+          </h2>
+          <p className="max-w-[65ch] text-[17px] leading-relaxed text-[#a1a1a6]">
+            Team Celular repara Motorola en dos sedes de CABA: Paraguay 2451, Recoleta, y Amenábar 2032, Belgrano.
+            Somos un servicio técnico independiente, no un centro oficial de Motorola.
+            Con repuesto en stock, pantalla, batería o carga USB-C salen en 1 a 4 horas según el trabajo.
+          </p>
+          <ul aria-label="Sucursales para reparar tu Motorola" className="divide-y divide-[#333336] border-y border-[#333336]">
+            {BRANCHES.map((branch) => (
+              <li key={branch.slug} className="flex flex-wrap items-center justify-between gap-x-6 py-2">
+                <Link href={branch.url} className="tc-link inline-flex min-h-11 items-center font-semibold">
+                  {branch.shortName}: {branch.street}
+                </Link>
+                <a href={branch.mapUrl} className="tc-link inline-flex min-h-11 items-center text-sm">
+                  Cómo llegar a {branch.shortName}
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <GoogleReviewsAPI />
 
-        <details className="rounded-[28px] border border-white/15 bg-[#1d1d1f] p-6 sm:p-8">
-          <summary className="cursor-pointer text-xl font-semibold text-white"><h2 className="inline">¿Cómo trabajamos tu Motorola de punta a punta?</h2></summary>
-          <div className="mt-6">
-          <div className="text-center">
-
-            <p className="mt-2 text-lg text-slate-600 dark:text-[#a1a1a6]">
-              Método técnico para confirmar la falla real antes de tocar el equipo
+        <details className="group border-y border-[#333336] py-6">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6aa6ff] [&::-webkit-details-marker]:hidden"><div>
+            <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-[#f5f5f7]">
+              ¿Cómo trabajamos tu Motorola de punta a punta?
+            </h2>
+            <p className="mt-2 text-lg text-[#a1a1a6]">
+              Confirmamos la falla antes de tocar el equipo
             </p>
-          </div>
-          <div className="grid gap-5 md:grid-cols-2">
+          </div><span aria-hidden className="text-3xl text-[#a1a1a6] group-open:rotate-45">+</span></summary>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
             {quickSteps.map((step) => {
               const Icon = step.Icon;
               return (
@@ -504,154 +559,31 @@ export default function MotorolaRepairGuidePage() {
                   className="bg-[#1d1d1f] rounded-[28px] p-6 transition"
                 >
                   <div className="mb-4 flex items-center justify-between">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-secondary text-2xl text-white">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-black text-2xl text-white">
                       <Icon />
                     </div>
                     <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">
                       {step.duration}
                     </span>
                   </div>
-                  <h3 className="text-xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
+                  <h3 className="text-xl font-semibold text-[#f5f5f7]">
                     {step.step}
                   </h3>
-                  <p className="mt-3 leading-relaxed text-slate-700 dark:text-[#a1a1a6]">
+                  <p className="mt-3 leading-relaxed text-[#a1a1a6]">
                     {step.detail}
                   </p>
                 </article>
               );
             })}
           </div>
-        </div>
         </details>
 
-        <details className="rounded-[28px] border border-white/15 bg-[#1d1d1f] p-6 sm:p-8">
-          <summary className="cursor-pointer text-xl font-semibold text-white"><h2 className="inline">¿Cuáles son las reparaciones de Motorola más frecuentes en CABA?</h2></summary>
-          <div className="mt-6">
-          <div className="text-center">
-
-            <p className="mt-2 text-lg text-slate-600 dark:text-[#a1a1a6]">
-              Servicios para Moto G, Edge y E con diagnóstico previo y cobertura detallada en el presupuesto
-            </p>
-          </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {frequentRepairs.map((repair) => {
-              const Icon = repair.Icon;
-              return (
-                <article
-                  key={repair.title}
-                  className="bg-[#1d1d1f] rounded-[28px] p-6 transition"
-                >
-                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/15 text-xl text-primary dark:text-secondary">
-                    <Icon />
-                  </div>
-                  <h3 className="text-xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
-                    {repair.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-[#a1a1a6]">
-                    {repair.description}
-                  </p>
-                  <div className="mt-4 flex items-center justify-between text-xs font-semibold">
-                    <span className="rounded-full bg-primary px-3 py-1 text-white">
-                      {repair.eta}
-                    </span>
-                  </div>
-                  {repairLinks[repair.title] && (
-                    <Link
-                      href={repairLinks[repair.title]}
-                      className="mt-3 inline-flex text-xs font-semibold text-primary dark:text-secondary hover:underline"
-                    >
-                      Ver precio y detalles →
-                    </Link>
-                  )}
-                </article>
-              );
-            })}
-          </div>
-        </div>
-        </details>
-
-        <details className="rounded-[28px] border border-white/15 bg-[#1d1d1f] p-6 sm:p-8">
-          <summary className="cursor-pointer text-xl font-semibold text-white"><h2 className="inline">¿Por qué elegir Team Celular para tu Motorola?</h2></summary>
-          <div className="mt-6">
-          <div className="border-b border-slate-100 px-8 py-5 dark:border-slate-800">
-
-            <p className="mt-1 text-[0.95rem] text-slate-600 dark:text-[#86868b]">
-              Cuatro puntos concretos que marcan la diferencia en cada trabajo.
-            </p>
-          </div>
-          <div className="divide-y divide-slate-100 dark:divide-slate-800">
-            {trustBlocks.map((block) => {
-              const Icon = block.Icon;
-              return (
-                <div key={block.title} className="flex gap-4 px-8 py-5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-lg text-primary dark:text-secondary">
-                    <Icon aria-hidden />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-slate-900 dark:text-[#f5f5f7]">
-                      {block.title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-[#86868b]">
-                      {block.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-        </details>
-
-
-
-
-        <details className="rounded-[28px] border border-white/15 bg-[#1d1d1f] p-6 sm:p-8">
-          <summary className="cursor-pointer text-xl font-semibold text-white"><h2 className="inline">¿Qué modelos de Motorola reparamos?</h2></summary>
-          <div className="bg-[#1d1d1f] space-y-5 rounded-[28px] p-8 md:p-10 mt-6">
-
-          <p className="text-center text-slate-600 dark:text-[#a1a1a6]">
-            Cubrimos líneas actuales y generaciones anteriores con repuestos de calidad.
-          </p>
-          <div className="flex flex-wrap justify-center gap-2">
-            {motorolaModels.map((model) => (
-              <span
-                key={model}
-                className="inline-flex min-h-11 items-center rounded-full border border-primary/40 bg-primary/15 px-4 py-2 text-[13px] font-semibold text-slate-800 dark:border-primary/40 dark:bg-primary/20 dark:text-[#f5f5f7]"
-              >
-                {model}
-              </span>
-            ))}
-          </div>
-        </div>
-        </details>
-
-        <section className="space-y-7">
-          <div className="text-center">
-            <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-slate-900 dark:text-[#f5f5f7]">
-              Preguntas frecuentes sobre reparación de Motorola
-            </h2>
-            <p className="mt-2 text-lg text-slate-600 dark:text-[#a1a1a6]">
-              Respuestas por modelo y falla para decidir rápido y con información real
-            </p>
-          </div>
-          <div className="space-y-4">
-            {faq.map((item) => (
-              <details
-                key={item.question}
-                className="bg-[#1d1d1f] rounded-[28px] p-6 transition"
-              >
-                <summary className="flex min-h-11 items-center cursor-pointer text-lg font-semibold text-slate-900 dark:text-[#f5f5f7]">
-                  {item.question}
-                </summary>
-                <p className="mt-4 leading-relaxed text-slate-700 dark:text-[#a1a1a6]">
-                  {item.answer}
-                </p>
-              </details>
-            ))}
-          </div>
+        <section aria-labelledby="preguntas-motorola" className="space-y-6">
+          <h2 id="preguntas-motorola" className="text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-tight text-[#f5f5f7]">
+            Preguntas frecuentes sobre reparación de Motorola
+          </h2>
+          <RepairFaqList items={faq} />
         </section>
-
-
 
         <GuideInterlinkSection currentGuide="/guias/reparacion-motorola-buenos-aires" />
 
@@ -672,18 +604,6 @@ export default function MotorolaRepairGuidePage() {
               areaServed: {
                 "@type": "City",
                 name: "Buenos Aires",
-              },
-              hasOfferCatalog: {
-                "@type": "OfferCatalog",
-                name: "Servicios de reparación Motorola",
-                itemListElement: frequentRepairs.map((repair) => ({
-                  "@type": "Offer",
-                  itemOffered: {
-                    "@type": "Service",
-                    name: repair.title,
-                    description: repair.description,
-                  },
-                })),
               },
             }),
           }}
