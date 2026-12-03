@@ -9,7 +9,7 @@ import { formatArsPrice } from "@/lib/repairPrices";
 
 /**
  * Marcas con pocas órdenes: una sola tabla con la reparación en cada fila.
- * Como en ModelScreenPriceTable, cada fila es el último precio cobrado en una
+ * Como en las tablas por modelo de las guías de marca, cada fila es el último precio cobrado en una
  * orden cerrada, así que va como "desde" y con su mes.
  */
 export default function BrandChargedPriceTable({ brand, prices }: { brand: string; prices: BrandChargedPrice[] }) {
@@ -21,7 +21,7 @@ export default function BrandChargedPriceTable({ brand, prices }: { brand: strin
         <h2 className="text-2xl font-semibold text-[#f5f5f7]">¿Cuánto sale reparar un {brand}?</h2>
         <p className="mt-1 text-[0.95rem] text-[#86868b]">
           Último precio cobrado en Team Celular por modelo y reparación, en trabajos terminados
-          entre {MODEL_SCREEN_PRICES_PERIOD}. Es un valor de referencia &quot;desde&quot;: la calidad
+          de {MODEL_SCREEN_PRICES_PERIOD}. Es un valor de referencia &quot;desde&quot;: la calidad
           del repuesto y el stock pueden cambiarlo, y te confirmamos el número antes de reparar. Precios vigentes, confirmados por el
           taller el {MODEL_PRICES_CONFIRMED_ON}.
         </p>

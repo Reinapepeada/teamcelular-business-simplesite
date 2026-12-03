@@ -429,7 +429,7 @@ export default function SamsungRepairGuidePage() {
               </table>
             </div>
             <p className="text-sm">
-              Donde dice Consultar, no hay una orden terminada de ese trabajo entre {MODEL_SCREEN_PRICES_PERIOD}.
+              Donde dice Consultar, no cerramos ninguna orden de ese trabajo de {MODEL_SCREEN_PRICES_PERIOD}.
               Precios confirmados por el taller el {MODEL_PRICES_CONFIRMED_ON}.
             </p>
           </DataBand>
