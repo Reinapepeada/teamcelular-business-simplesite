@@ -344,13 +344,13 @@ export default function IphoneRepairGuidePage() {
             </h1>
             <p className="max-w-[65ch] text-lg leading-relaxed text-[#a1a1a6]">
               Pantalla desde {IPHONE_SCREEN_FROM} y batería desde {IPHONE_BATTERY_FROM}, sin turno
-              en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032). Elegí tu modelo y mirá el precio.
+              en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).
             </p>
-            <GuideByline modifiedTime={MODIFIED_TIME} />
           </header>
         </div>
 
-        <section id="costos-reparacion-iphone" className="scroll-mt-24 space-y-6">
+        {/* !mt-8 y la firma debajo de la tarjeta: a 375 px el selector queda sobre la barra fija. */}
+        <section id="costos-reparacion-iphone" className="!mt-8 scroll-mt-24 space-y-6">
           <div className="rounded-[28px] bg-[#1d1d1f]">
             <h2 className="px-6 pt-6 text-2xl font-semibold text-[#f5f5f7] md:px-8">
               ¿Cuánto sale cambiar la pantalla o batería de tu iPhone?
@@ -372,6 +372,8 @@ export default function IphoneRepairGuidePage() {
               </p>
             </div>
           </div>
+
+          <GuideByline modifiedTime={MODIFIED_TIME} />
 
           <DataBand
             label={`Precios vigentes a ${IPHONE_PRICES_UPDATED} · Pesos argentinos`}
@@ -432,12 +434,25 @@ export default function IphoneRepairGuidePage() {
               </table>
             </div>
             <p className="text-sm">
-              Los modelos subrayados tienen página propia con más detalle. En iPhone 17, la batería queda a consultar.
+              En iPhone 17, la batería queda a consultar.
               {IPHONE_MODELS.map((model) => model.screenAlternative?.note
                 ? ` En ${model.name}, la pantalla ${model.screenAlternative.quality} ${model.screenAlternative.note}.`
                 : null)}
             </p>
           </DataBand>
+
+          <nav aria-label="Reparaciones por modelo de iPhone">
+            <p className="text-sm text-[#a1a1a6]">Precios y detalles de reparación de tu modelo:</p>
+            <ul className="mt-3 flex flex-wrap gap-3">
+              {IPHONE_MODELS_WITH_PAGE.map((slug) => (
+                <li key={slug}>
+                  <Link href={`/reparaciones/iphone/${slug}`} className="inline-flex min-h-11 items-center rounded-full border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:border-primary hover:text-primary dark:hover:text-secondary">
+                    {IPHONE_MODELS.find((model) => model.slug === slug)?.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </section>
 
         <section aria-labelledby="fallas-iphone" className="space-y-6">
