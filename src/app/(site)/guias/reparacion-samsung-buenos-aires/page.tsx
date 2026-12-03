@@ -313,7 +313,7 @@ export default function SamsungRepairGuidePage() {
 
         {/* Cabecera corta: en un teléfono el selector de modelo entra en la primera pantalla. */}
         <div className="relative space-y-5">
-          <nav className="flex items-center gap-2 pr-24 text-sm lg:pr-0 text-slate-600 dark:text-[#86868b]">
+          <nav className="flex items-center gap-2 pr-20 text-sm lg:pr-0 text-slate-600 dark:text-[#86868b]">
             <Link href="/" className="transition hover:text-primary dark:hover:text-secondary">
               Inicio
             </Link>
@@ -337,7 +337,7 @@ export default function SamsungRepairGuidePage() {
             </p>
           </header>
           <BrandMark>
-            <SiSamsung viewBox="0 10 24 4" className="h-[0.5em] w-[3em]" />
+            <SiSamsung viewBox="0 10 24 4" className="h-[0.4em] w-[2.4em] lg:h-[0.5em] lg:w-[3em]" />
           </BrandMark>
         </div>
 
