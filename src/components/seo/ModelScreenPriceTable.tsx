@@ -44,7 +44,7 @@ export default function ModelScreenPriceTable({ id, brand, prices, service = "pa
         </p>
       </div>
       <div className="overflow-x-auto px-6 py-2">
-        <table className="w-full min-w-[26rem] border-collapse text-left text-sm">
+        <table className="w-full border-collapse text-left text-sm">
           <caption className="sr-only">
             Precio de cambio de {service} de {brand} por modelo en CABA, {MODEL_SCREEN_PRICES_PERIOD}
           </caption>
