@@ -23,8 +23,15 @@ export default function StoreImage({ src, alt, className = "", onLoad, onError, 
     const [fallida, setFallida] = useState<string | null>(null);
     const [directa, setDirecta] = useState<string | null>(null);
     const original = fallida === src ? PLACEHOLDER : src;
-    const origen = props.unoptimized || directa === original ? original : imagenParaOptimizar(original);
+    const sinOptimizar = Boolean(props.unoptimized) || directa === original || original === PLACEHOLDER;
+    const origen = sinOptimizar ? original : imagenParaOptimizar(original);
     const lista = cargada === origen;
+
+    function recuperarFoto() {
+        if (!sinOptimizar) setDirecta(original);
+        else if (original !== PLACEHOLDER) setFallida(src);
+        else setCargada(original);
+    }
 
     return (
         <>
@@ -33,19 +40,22 @@ export default function StoreImage({ src, alt, className = "", onLoad, onError, 
             )}
             <Image
                 {...props}
+                key={`${origen}-${sinOptimizar}`}
+                ref={imagen => {
+                    // El navegador puede haber recibido el error antes de la hidratación.
+                    if (imagen?.complete && imagen.currentSrc && imagen.naturalWidth === 0) recuperarFoto();
+                }}
                 src={origen}
                 alt={alt}
                 fetchPriority={props.fetchPriority ?? (props.priority ? "high" : undefined)}
-                unoptimized={props.unoptimized ?? directa === original}
+                unoptimized={sinOptimizar}
                 className={`${className} transition-transform duration-300`}
                 onLoad={event => {
                     setCargada(origen);
                     onLoad?.(event);
                 }}
                 onError={event => {
-                    if (origen !== original) setDirecta(original);
-                    else if (original !== PLACEHOLDER) setFallida(src);
-                    else setCargada(origen);
+                    recuperarFoto();
                     onError?.(event);
                 }}
             />
