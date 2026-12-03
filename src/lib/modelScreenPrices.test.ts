@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ALL_MODEL_PRICE_TABLES, formatPriceMonth } from "./modelScreenPrices.ts";
+import { ALL_MODEL_PRICE_TABLES, formatPriceMonth, mergeModelPrices } from "./modelScreenPrices.ts";
 import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, SAMSUNG_CHARGING_PORT_PRICES as PIN_LINES } from "./repairPrices.ts";
 import { getBrandGuideConfig } from "@/app/(site)/guias/brandGuideConfigs";
 import {
@@ -24,6 +24,17 @@ test("el rango de pin de carga por línea de Samsung contiene el precio cobrado 
     if (!line) continue;
     assert.ok(row.from >= line.from && row.from <= line.to, `${row.model} fuera de ${line.name}`);
   }
+});
+
+test("mergeModelPrices deja una fila por modelo sin perder ningún precio", () => {
+  const rows = mergeModelPrices({ pantalla: SAMSUNG_SCREEN_PRICES, "batería": SAMSUNG_BATTERY_PRICES, "pin de carga": SAMSUNG_CHARGING_PORT_PRICES });
+  const models = new Set([...SAMSUNG_SCREEN_PRICES, ...SAMSUNG_BATTERY_PRICES, ...SAMSUNG_CHARGING_PORT_PRICES].map((row) => row.model));
+  assert.equal(rows.length, models.size);
+  assert.deepEqual(rows.map((row) => row.model).slice(0, 2), ["Galaxy A02", "Galaxy A03"]);
+  const a54 = rows.find((row) => row.model === "Galaxy A54");
+  assert.deepEqual([a54?.pantalla?.from, a54?.["batería"]?.from, a54?.["pin de carga"]?.from], [275000, 95000, 69000]);
+  const priced = rows.reduce((sum, row) => sum + ["pantalla", "batería", "pin de carga"].filter((service) => service in row).length, 0);
+  assert.equal(priced, SAMSUNG_SCREEN_PRICES.length + SAMSUNG_BATTERY_PRICES.length + SAMSUNG_CHARGING_PORT_PRICES.length);
 });
 
 test("los precios por modelo respetan la regla acordada: desde agosto de 2026 y con importe", () => {
