@@ -51,26 +51,26 @@ export default function DevolucionesPage() {
         ]}
       />
 
-      <nav className="mb-8 text-sm text-slate-600 dark:text-slate-400">
+      <nav className="mb-8 text-sm text-tc-graphite dark:text-tc-ash">
         <ol className="flex items-center gap-2">
           <li>
-            <Link href="/" className="hover:text-primary dark:hover:text-secondary transition-colors">
+            <Link href="/" className="hover:text-tc-link-ink dark:hover:text-tc-link transition-colors">
               Inicio
             </Link>
           </li>
           <li>/</li>
-          <li className="text-primary dark:text-secondary font-semibold">Devoluciones</li>
+          <li className="text-tc-link-ink dark:text-tc-link font-semibold">Devoluciones</li>
         </ol>
       </nav>
 
       <header className="mb-10 space-y-3">
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
+        <h1 className="text-3xl font-bold text-tc-charcoal dark:text-tc-paper">
           Política de devoluciones y reembolsos
         </h1>
-        <p className="text-slate-600 dark:text-slate-300">
+        <p className="text-tc-graphite dark:text-tc-ash">
           Última actualización: 15 de octubre de 2026.
         </p>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
+        <p className="text-sm text-tc-graphite dark:text-tc-ash">
           Esta política es informativa y no limita los derechos del consumidor
           reconocidos por la normativa vigente en Argentina.
         </p>

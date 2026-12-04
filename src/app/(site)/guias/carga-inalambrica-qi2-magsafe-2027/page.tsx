@@ -34,7 +34,7 @@ const faq = [
 
 function AlignmentFigure() {
   return (
-    <figure className="rounded-[28px] bg-[#1d1d1f] p-5 sm:p-7">
+    <figure className="rounded-[28px] bg-tc-charcoal p-5 sm:p-7">
       <svg viewBox="0 0 520 190" role="img" aria-label="A la izquierda, la bobina del cargador y la del teléfono alineadas dentro del anillo de imanes. A la derecha, las dos bobinas corridas en un cargador sin imanes." className="h-auto w-full">
         <g fill="none" strokeWidth="6">
           <circle cx="130" cy="85" r="62" stroke="#6aa6ff" strokeDasharray="14 9" />
@@ -48,7 +48,7 @@ function AlignmentFigure() {
           <text x="390" y="178">Sin imanes: corridas</text>
         </g>
       </svg>
-      <figcaption className="mt-4 border-t border-[#424245] pt-4 text-sm text-[#a1a1a6]">Círculo blanco: bobina del teléfono. Gris: bobina del cargador. Punteado azul: anillo de imanes. Es un esquema, no está a escala.</figcaption>
+      <figcaption className="mt-4 border-t border-tc-graphite pt-4 text-sm text-tc-ash">Círculo blanco: bobina del teléfono. Gris: bobina del cargador. Punteado azul: anillo de imanes. Es un esquema, no está a escala.</figcaption>
     </figure>
   );
 }

@@ -9,7 +9,7 @@ export default function BrandMark({ children }: { children: ReactNode }) {
   return (
     <span
       aria-hidden
-      className="absolute -top-2.5 right-0 !mt-0 grid h-10 min-w-[2.5rem] place-items-center rounded-xl bg-[#1d1d1f] px-2 text-[22px] text-[#f5f5f7] lg:top-0 lg:h-28 lg:min-w-[7rem] lg:rounded-[28px] lg:px-6 lg:text-[56px]"
+      className="absolute -top-2.5 right-0 !mt-0 grid h-10 min-w-[2.5rem] place-items-center rounded-xl bg-tc-charcoal px-2 text-[22px] text-tc-silk lg:top-0 lg:h-28 lg:min-w-[7rem] lg:rounded-[28px] lg:px-6 lg:text-[56px]"
     >
       {children}
     </span>

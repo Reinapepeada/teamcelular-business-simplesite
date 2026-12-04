@@ -246,33 +246,33 @@ export default function BatteryReplacementGuide() {
       />
       <article className="w-full max-w-6xl space-y-16">
         {/* Breadcrumbs */}
-        <nav className="flex items-center gap-2 text-sm text-slate-600 dark:text-[#86868b]">
-          <Link href="/" className="hover:text-primary dark:hover:text-secondary transition">
+        <nav className="flex items-center gap-2 text-sm text-tc-graphite dark:text-tc-ash">
+          <Link href="/" className="hover:text-tc-link-ink dark:hover:text-tc-link transition">
             Inicio
           </Link>
           <span>/</span>
-          <Link href="/guias" className="hover:text-primary dark:hover:text-secondary transition">
+          <Link href="/guias" className="hover:text-tc-link-ink dark:hover:text-tc-link transition">
             Guías
           </Link>
           <span>/</span>
-          <span className="text-slate-900 dark:text-[#f5f5f7] font-semibold">
+          <span className="text-tc-charcoal dark:text-tc-silk font-semibold">
             Cambio de Batería
           </span>
         </nav>
 
         {/* Hero Section */}
-        <header className="bg-[#1d1d1f] space-y-6 rounded-[28px] p-6 sm:p-8 md:p-10">
-          <h1 className="text-4xl font-semibold tracking-[-0.01em] text-slate-900 dark:text-[#f5f5f7] md:text-5xl">
+        <header className="bg-tc-charcoal space-y-6 rounded-[28px] p-6 sm:p-8 md:p-10">
+          <h1 className="text-4xl font-semibold tracking-[-0.01em] text-tc-charcoal dark:text-tc-silk md:text-5xl">
             Cambio de batería de celular: cuándo conviene y cuánto sale en CABA
           </h1>
-          <p className="max-w-[65ch] text-lg leading-relaxed text-slate-600 dark:text-[#a1a1a6]">
+          <p className="max-w-[65ch] text-lg leading-relaxed text-tc-graphite dark:text-tc-ash">
             Si el celular perdió autonomía, se apaga con carga o se calienta, revisamos la batería,
             el consumo de aplicaciones y el puerto antes de decidir qué cambiar. Te atendemos en
             Paraguay 2451 (Recoleta) y Amenábar 2032 (Belgrano), CABA. Con repuesto en stock,
             el cambio de batería lleva <strong>1 a 2 horas</strong>; confirmamos el plazo para tu modelo
             antes de empezar.
           </p>
-          <p className="mt-3 max-w-[65ch] text-lg font-semibold text-slate-800 dark:text-[#f5f5f7]">
+          <p className="mt-3 max-w-[65ch] text-lg font-semibold text-tc-smoke dark:text-tc-silk">
             Cambio de batería de Samsung, Motorola y Xiaomi desde{" "}
             {formatArsPrice(ANDROID_BATTERY_FROM)} y de iPhone desde {formatArsPrice(IPHONE_BATTERY_FROM)}. El cambio no requiere borrar datos; recomendamos respaldo previo.
           </p>
@@ -292,12 +292,12 @@ export default function BatteryReplacementGuide() {
               WhatsApp directo
             </BranchWhatsAppButton>
           </div>
-          <p className="mt-3 max-w-[65ch] text-sm text-slate-600 dark:text-[#86868b]">
+          <p className="mt-3 max-w-[65ch] text-sm text-tc-graphite dark:text-tc-ash">
             Batería de iPhone por modelo:{" "}
             {IPHONE_BATTERY_PAGES.map((model, i) => (
               <React.Fragment key={model.slug}>
                 {i > 0 && " · "}
-                <Link href={`/reparaciones/iphone/${model.slug}`} className="underline underline-offset-4 hover:text-primary dark:hover:text-secondary">
+                <Link href={`/reparaciones/iphone/${model.slug}`} className="underline underline-offset-4 hover:text-tc-link-ink dark:hover:text-tc-link">
                   {model.name} {priceLabel(model.battery)}
                 </Link>
               </React.Fragment>
@@ -318,17 +318,17 @@ export default function BatteryReplacementGuide() {
           title="¿Cuánto cuesta cambiar la batería del celular en CABA?"
           timingText="Cambio de batería en 1 a 2 horas con repuesto en stock. Confirmamos el plazo según modelo y diagnóstico."
         />
-        <p className="text-sm text-slate-600 dark:text-[#a1a1a6]">
+        <p className="text-sm text-tc-graphite dark:text-tc-ash">
           <Link href="/reparaciones/cambio-bateria-caba" className="underline underline-offset-4">Ver el servicio de cambio de batería y pedir presupuesto</Link>.
         </p>
 
         {/* Señales de que necesitas cambiar la batería */}
         <section className="space-y-8">
           <div className="text-center">
-            <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-slate-900 dark:text-[#f5f5f7]">
+            <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-tc-charcoal dark:text-tc-silk">
               ¿Cuándo cambiar la batería de tu celular?
             </h2>
-            <p className="mt-3 text-lg text-slate-600 dark:text-[#a1a1a6]">
+            <p className="mt-3 text-lg text-tc-graphite dark:text-tc-ash">
               Señales para pedir una revisión antes de decidir qué pieza cambiar
             </p>
           </div>
@@ -337,15 +337,15 @@ export default function BatteryReplacementGuide() {
               const Icon = signal.Icon;
               const severityStyles =
                 signal.severity === "Crítica"
-                  ? { text: "text-red-700 dark:text-red-300", bg: "bg-red-100 dark:bg-red-900/40" }
+                  ? { text: "text-tc-danger-ink dark:text-tc-danger", bg: "bg-tc-danger-soft dark:bg-tc-danger-ink/40" }
                   : signal.severity === "Alta"
-                  ? { text: "text-orange-700 dark:text-orange-300", bg: "bg-orange-100 dark:bg-orange-900/40" }
-                  : { text: "text-yellow-700 dark:text-yellow-300", bg: "bg-yellow-100 dark:bg-yellow-900/40" };
+                  ? { text: "text-tc-warning-ink dark:text-tc-caution", bg: "bg-tc-caution/30 dark:bg-tc-warning-ink/40" }
+                  : { text: "text-tc-warning-ink dark:text-tc-warning", bg: "bg-tc-warning-soft dark:bg-tc-warning-ink/40" };
 
               return (
                 <div
                   key={signal.title}
-                  className="bg-[#1d1d1f] rounded-[28px] p-6 transition"
+                  className="bg-tc-charcoal rounded-[28px] p-6 transition"
                 >
                   <div className="mb-4 flex items-center justify-between">
                     <div className={`flex h-12 w-12 items-center justify-center rounded-full text-2xl ${severityStyles.bg} ${severityStyles.text}`}>
@@ -355,10 +355,10 @@ export default function BatteryReplacementGuide() {
                       {signal.severity}
                     </span>
                   </div>
-                  <h3 className="mb-2 text-xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
+                  <h3 className="mb-2 text-xl font-semibold text-tc-charcoal dark:text-tc-silk">
                     {signal.title}
                   </h3>
-                  <p className="text-slate-700 dark:text-[#a1a1a6]">{signal.description}</p>
+                  <p className="text-tc-graphite dark:text-tc-ash">{signal.description}</p>
                 </div>
               );
             })}
@@ -368,10 +368,10 @@ export default function BatteryReplacementGuide() {
         {/* Tipos de baterías */}
         <section className="space-y-8">
           <div className="text-center">
-            <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-slate-900 dark:text-[#f5f5f7]">
+            <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-tc-charcoal dark:text-tc-silk">
               Qué revisar antes de elegir una batería
             </h2>
-            <p className="mt-3 text-lg text-slate-600 dark:text-[#a1a1a6]">
+            <p className="mt-3 text-lg text-tc-graphite dark:text-tc-ash">
               Procedencia, compatibilidad y condiciones informadas antes de reparar
             </p>
           </div>
@@ -379,17 +379,17 @@ export default function BatteryReplacementGuide() {
             {batteryTypes.map((battery) => (
               <div
                 key={battery.type}
-                className="rounded-[28px] bg-[#1d1d1f] p-6"
+                className="rounded-[28px] bg-tc-charcoal p-6"
               >
-                <h3 className="mb-2 text-xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
+                <h3 className="mb-2 text-xl font-semibold text-tc-charcoal dark:text-tc-silk">
                   {battery.type}
                 </h3>
-                <p className="mb-4 text-sm text-slate-700 dark:text-[#a1a1a6]">{battery.description}</p>
+                <p className="mb-4 text-sm text-tc-graphite dark:text-tc-ash">{battery.description}</p>
                 {battery.pros && (
                   <ul className="space-y-2 mb-4">
                     {battery.pros.map((pro) => (
-                      <li key={pro} className="flex items-center gap-2 text-sm text-slate-700 dark:text-[#a1a1a6]">
-                        <FaCheckCircle className="text-green-500 flex-shrink-0" />
+                      <li key={pro} className="flex items-center gap-2 text-sm text-tc-graphite dark:text-tc-ash">
+                        <FaCheckCircle className="text-tc-success flex-shrink-0" />
                         {pro}
                       </li>
                     ))}
@@ -400,7 +400,7 @@ export default function BatteryReplacementGuide() {
           </div>
         </section>
 
-        <p className="text-sm leading-6 text-slate-600 dark:text-[#a1a1a6]">
+        <p className="text-sm leading-6 text-tc-graphite dark:text-tc-ash">
           Fuentes: <a href="https://support.apple.com/es-es/103269" className="underline underline-offset-4">Apple: baterías originales e información de piezas</a> y{" "}
           <a href="https://support.apple.com/es-es/106348" className="underline underline-offset-4">Apple: salud, rendimiento y ciclos según modelo</a>.
         </p>
@@ -408,10 +408,10 @@ export default function BatteryReplacementGuide() {
         {/* Proceso de reemplazo */}
         <section className="space-y-8">
           <div className="text-center">
-            <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-slate-900 dark:text-[#f5f5f7]">
+            <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-tc-charcoal dark:text-tc-silk">
               Proceso de cambio de batería
             </h2>
-            <p className="mt-3 text-lg text-slate-600 dark:text-[#a1a1a6]">
+            <p className="mt-3 text-lg text-tc-graphite dark:text-tc-ash">
               Procedimiento profesional paso a paso
             </p>
           </div>
@@ -421,21 +421,21 @@ export default function BatteryReplacementGuide() {
               return (
                 <div
                   key={process.step}
-                  className="bg-[#1d1d1f] rounded-[28px] p-8 transition"
+                  className="bg-tc-charcoal rounded-[28px] p-8 transition"
                 >
                   <div className="mb-4 flex items-center justify-between">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-[20px] bg-[#333336] text-[#6aa6ff]">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-[20px] bg-tc-smoke text-tc-link">
                       <Icon />
                     </div>
-                    <span className="flex items-center gap-2 rounded-full bg-green-100 px-3 py-1 text-sm font-semibold text-green-800 dark:bg-green-900/40 dark:text-green-200">
+                    <span className="flex items-center gap-2 rounded-full bg-tc-success-soft px-3 py-1 text-sm font-semibold text-tc-success-ink dark:bg-tc-success-ink/40 dark:text-tc-success">
                       <FaClock />
                       {process.duration}
                     </span>
                   </div>
-                  <h3 className="mb-3 text-xl font-semibold text-secondary dark:text-secondary/90">
+                  <h3 className="mb-3 text-xl font-semibold text-tc-link dark:text-tc-link">
                     {process.step}
                   </h3>
-                  <p className="leading-relaxed text-slate-700 dark:text-[#a1a1a6]">
+                  <p className="leading-relaxed text-tc-graphite dark:text-tc-ash">
                     {process.detail}
                   </p>
                 </div>
@@ -447,10 +447,10 @@ export default function BatteryReplacementGuide() {
         {/* FAQ */}
         <section className="space-y-8">
           <div className="text-center">
-            <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-slate-900 dark:text-[#f5f5f7]">
+            <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-tc-charcoal dark:text-tc-silk">
               Preguntas frecuentes sobre cambio de batería
             </h2>
-            <p className="mt-3 text-lg text-slate-600 dark:text-[#a1a1a6]">
+            <p className="mt-3 text-lg text-tc-graphite dark:text-tc-ash">
               Respondemos las dudas más comunes
             </p>
           </div>
@@ -458,12 +458,12 @@ export default function BatteryReplacementGuide() {
             {faqBattery.map((faq, index) => (
               <details
                 key={index}
-                className="bg-[#1d1d1f] group rounded-[28px] p-6 transition"
+                className="bg-tc-charcoal group rounded-[28px] p-6 transition"
               >
-                <summary className="flex min-h-11 items-center cursor-pointer text-lg font-semibold text-secondary group-hover:text-primary dark:hover:text-secondary dark:text-secondary/90">
+                <summary className="flex min-h-11 items-center cursor-pointer text-lg font-semibold text-tc-link group-hover:text-tc-link-ink dark:group-hover:text-tc-link dark:text-tc-link">
                   {faq.question}
                 </summary>
-                <p className="mt-4 leading-relaxed text-slate-700 dark:text-[#a1a1a6]">
+                <p className="mt-4 leading-relaxed text-tc-graphite dark:text-tc-ash">
                   {faq.answer}
                 </p>
               </details>
@@ -472,11 +472,11 @@ export default function BatteryReplacementGuide() {
         </section>
 
         {/* CTA Final */}
-        <section className="bg-[#1d1d1f] rounded-[28px] p-10 text-center md:p-16">
-          <h2 className="mb-6 text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-slate-900 dark:text-[#f5f5f7]">
+        <section className="bg-tc-charcoal rounded-[28px] p-10 text-center md:p-16">
+          <h2 className="mb-6 text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-tc-charcoal dark:text-tc-silk">
             ¿Tu celular necesita batería nueva?
           </h2>
-          <p className="mx-auto mb-8 max-w-2xl text-lg text-slate-700 dark:text-[#a1a1a6]">
+          <p className="mx-auto mb-8 max-w-2xl text-lg text-tc-graphite dark:text-tc-ash">
             {REVIEW_COST_MESSAGE} Si requiere revisión de placa, cuesta {formatArsPrice(PLACA_REVISION_PRICE)}, con informe en hasta 72 horas hábiles; el arreglo lleva semanas y se confirma precio y plazo por escrito. Para el cambio de batería confirmamos modelo, repuesto, stock y plazo antes de empezar.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
@@ -488,7 +488,7 @@ export default function BatteryReplacementGuide() {
             </Link>
             <Link
               href="/contacto"
-              className="rounded-full border-2 border-green-600 px-8 py-4 text-lg font-semibold text-green-600 transition hover:bg-green-600/10"
+              className="rounded-full border-2 border-tc-success-ink px-8 py-4 text-lg font-semibold text-tc-success-ink dark:text-tc-success transition hover:bg-tc-success-ink/10"
             >
               Visitar laboratorio
             </Link>

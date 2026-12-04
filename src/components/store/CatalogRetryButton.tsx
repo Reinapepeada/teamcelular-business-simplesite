@@ -12,7 +12,7 @@ export default function CatalogRetryButton() {
             type="button"
             onClick={() => startTransition(() => router.refresh())}
             disabled={pending}
-            className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-white transition hover:bg-primary/90 disabled:opacity-50"
+            className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-tc-action px-5 text-sm font-semibold text-tc-paper transition hover:bg-tc-action-hover disabled:opacity-50"
         >
             {pending ? "Cargando…" : "Reintentar"}
         </button>

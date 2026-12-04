@@ -52,9 +52,9 @@ const BRANDS = [
 
 function NotebookBrands() {
   return (
-    <ul aria-label="Marcas de notebooks que reparamos" className="grid grid-cols-3 gap-2 border-y border-[#333336] py-4 sm:grid-cols-6">
+    <ul aria-label="Marcas de notebooks que reparamos" className="grid grid-cols-3 gap-2 border-y border-tc-smoke py-4 sm:grid-cols-6">
       {BRANDS.map(({ label, Icon, wide }) => (
-        <li key={label} className="flex min-h-20 flex-col items-center justify-center gap-3 text-[#c7c7cc]">
+        <li key={label} className="flex min-h-20 flex-col items-center justify-center gap-3 text-tc-ash">
           <Icon aria-hidden className={wide ? "h-7 w-16" : "h-7 w-7"} />
           <span className="text-sm">{label}</span>
         </li>
@@ -72,21 +72,21 @@ export default function ReparacionNotebookCabaPage() {
         <p className="tc-body mt-5 max-w-3xl">
           Buscá el síntoma que ves. Para cada uno tenés la causa más común y lo que hacemos para arreglarlo. La revisión confirma cuál es en tu equipo.
         </p>
-        <ul className="mt-10 divide-y divide-[#333336] rounded-[28px] bg-[#1d1d1f] px-5 sm:px-7">
+        <ul className="mt-10 divide-y divide-tc-smoke rounded-[28px] bg-tc-charcoal px-5 sm:px-7">
           {SYMPTOMS.map(({ Icon, symptom, cause, fix }) => (
             <li key={symptom} className="grid gap-3 py-6 md:grid-cols-[1.1fr_0.9fr_0.9fr] md:gap-6">
               <div className="flex items-start gap-4">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#0a2a5c] text-[#6aa6ff]">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-tc-action-hover text-tc-link">
                   <Icon aria-hidden />
                 </span>
                 <h3 className="text-[17px] font-semibold leading-snug">{symptom}</h3>
               </div>
-              <p className="pl-14 text-[15px] leading-6 text-[#a1a1a6] md:pl-0">
-                <span className="block text-[12px] uppercase tracking-[0.08em] text-[#86868b]">Causa común</span>
+              <p className="pl-14 text-[15px] leading-6 text-tc-ash md:pl-0">
+                <span className="block text-[12px] uppercase tracking-[0.08em] text-tc-ash">Causa común</span>
                 {cause}
               </p>
-              <p className="pl-14 text-[15px] leading-6 text-[#f5f5f7] md:pl-0">
-                <span className="block text-[12px] uppercase tracking-[0.08em] text-[#86868b]">Qué hacemos</span>
+              <p className="pl-14 text-[15px] leading-6 text-tc-silk md:pl-0">
+                <span className="block text-[12px] uppercase tracking-[0.08em] text-tc-ash">Qué hacemos</span>
                 {fix}
               </p>
             </li>
@@ -94,18 +94,18 @@ export default function ReparacionNotebookCabaPage() {
         </ul>
       </section>
 
-      <section className="w-full bg-[#f5f5f7] text-[#1d1d1f]">
+      <section className="w-full bg-tc-silk text-tc-charcoal">
         <div className="tc-section grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
-            <p className="tc-eyebrow !text-[#6e6e73]">Por dentro</p>
-            <h2 className="tc-heading mt-3 !text-[#1d1d1f]">¿Qué partes de una notebook se reparan?</h2>
-            <p className="mt-5 text-[17px] leading-relaxed text-[#424245]">
+            <p className="tc-eyebrow !text-tc-graphite">Por dentro</p>
+            <h2 className="tc-heading mt-3 !text-tc-charcoal">¿Qué partes de una notebook se reparan?</h2>
+            <p className="mt-5 text-[17px] leading-relaxed text-tc-graphite">
               Casi todas. Lo que más entra al laboratorio es la ventilación tapada (4), el disco lento (6) y las bisagras rotas (2). La placa (5) se repara con microsoldadura cuando la falla está en un componente y no en toda la placa.
             </p>
-            <ol className="mt-6 grid gap-x-6 gap-y-2 text-[15px] leading-6 text-[#424245] sm:grid-cols-2">
+            <ol className="mt-6 grid gap-x-6 gap-y-2 text-[15px] leading-6 text-tc-graphite sm:grid-cols-2">
               {PARTS.map((part) => (
                 <li key={part.n} className="flex gap-3">
-                  <span className="w-5 shrink-0 font-semibold tabular-nums text-[#1a6dff]">{part.n}</span>
+                  <span className="w-5 shrink-0 font-semibold tabular-nums text-tc-link">{part.n}</span>
                   {part.label}
                 </li>
               ))}
@@ -133,12 +133,12 @@ export default function ReparacionNotebookCabaPage() {
               <rect x="300" y="204" width="40" height="14" rx="4" fill="#424245" />
               {PARTS.map((part) => (
                 <g key={part.n}>
-                  <circle cx={part.x} cy={part.y} r="13" fill="#1a6dff" stroke="#ffffff" strokeWidth="2" />
-                  <text x={part.x} y={part.y + 5} textAnchor="middle" fontSize="14" fontWeight="600" fill="#ffffff">{part.n}</text>
+                  <circle cx={part.x} cy={part.y} r="13" fill="var(--tc-action)" stroke="var(--tc-paper)" strokeWidth="2" />
+                  <text x={part.x} y={part.y + 5} textAnchor="middle" fontSize="14" fontWeight="600" fill="var(--tc-paper)">{part.n}</text>
                 </g>
               ))}
             </svg>
-            <figcaption className="mt-3 text-sm text-[#6e6e73]">Esquema simplificado. La ubicación de cada parte cambia según el modelo.</figcaption>
+            <figcaption className="mt-3 text-sm text-tc-graphite">Esquema simplificado. La ubicación de cada parte cambia según el modelo.</figcaption>
           </figure>
         </div>
       </section>
@@ -146,12 +146,12 @@ export default function ReparacionNotebookCabaPage() {
       <section className="tc-section">
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
           <h2 className="tc-heading">¿Conviene reparar o comprar otra?</h2>
-          <div className="space-y-5 text-[17px] leading-relaxed text-[#a1a1a6]">
+          <div className="space-y-5 text-[17px] leading-relaxed text-tc-ash">
             <p>
-              <strong className="text-[#f5f5f7]">Conviene reparar</strong> si la falla es limpieza, disco, Windows, bisagra, teclado o batería. Una notebook de 4 o 5 años con SSD y la ventilación limpia rinde bien para trabajo y estudio.
+              <strong className="text-tc-silk">Conviene reparar</strong> si la falla es limpieza, disco, Windows, bisagra, teclado o batería. Una notebook de 4 o 5 años con SSD y la ventilación limpia rinde bien para trabajo y estudio.
             </p>
             <p>
-              <strong className="text-[#f5f5f7]">Hay que pensarlo</strong> si la placa tiene daño grande o si la reparación supera la mitad de lo que sale un equipo equivalente. En ese caso te lo decimos con números antes de que pagues algo más que la revisión ({formatArsPrice(NOTEBOOK_PRICES.revision.from)} a {formatArsPrice(NOTEBOOK_PRICES.revision.to)}).
+              <strong className="text-tc-silk">Hay que pensarlo</strong> si la placa tiene daño grande o si la reparación supera la mitad de lo que sale un equipo equivalente. En ese caso te lo decimos con números antes de que pagues algo más que la revisión ({formatArsPrice(NOTEBOOK_PRICES.revision.from)} a {formatArsPrice(NOTEBOOK_PRICES.revision.to)}).
             </p>
             <p>
               Si el problema es solo que está lenta, mirá primero la pregunta del SSD más abajo. Para fallas de encendido, leé cómo trabajamos la{" "}

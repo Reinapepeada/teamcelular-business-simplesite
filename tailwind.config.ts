@@ -13,9 +13,10 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      // Sistema "teatro negro" (ver DESIGN.md): los neutros oscuros de slate se
-      // remapean a la escala Apple para que todas las paginas con dark: hereden
-      // el canvas negro sin tocar cada archivo.
+      fontFamily: {
+        sans: ['"Inter"', '"Inter Fallback"', "sans-serif"],
+        display: ['"Barlow Condensed"', '"Arial Narrow"', "sans-serif"],
+      },
       colors: {
         // Tokens que antes ponia el plugin de NextUI, con sus valores del tema
         // oscuro (el sitio fuerza dark): se usan en todo el sitio.
@@ -42,14 +43,34 @@ const config: Config = {
           700: "#1f7a35",
         },
         tc: {
-          action: "#1766f2",
-          "action-hover": "#125bd6",
-          link: "#6aa6ff",
+          canvas: "#000000",
+          paper: "#ffffff",
           silk: "#f5f5f7",
-          ash: "#86868b",
+          mist: "#e6e8eb",
+          ash: "#d9dadd",
+          line: "#d2d2d7",
+          steel: "#86868b",
           charcoal: "#1d1d1f",
+          hover: "#262628",
           smoke: "#333336",
-          graphite: "#424245",
+          graphite: "#383b40",
+          action: "#1547a0",
+          "action-hover": "#103676",
+          link: "#b5d2ff",
+          "link-ink": "#073f87",
+          "link-soft": "#e2edff",
+          indigo: "#292974",
+          success: "#abeac1",
+          "success-ink": "#185337",
+          "success-hover": "#103f2a",
+          "success-soft": "#e6f7ec",
+          warning: "#ffe1a0",
+          caution: "#ffcda9",
+          "warning-ink": "#653e08",
+          "warning-soft": "#fff2d5",
+          danger: "#ffced4",
+          "danger-ink": "#792c3d",
+          "danger-soft": "#fbe7eb",
         },
       },
       borderRadius: {

@@ -79,18 +79,18 @@ export default function GuidesLayout({
   }, [pathname]);
 
   return (
-    <div className="relative isolate w-full bg-black">
-      <section className="relative z-10 border-b border-[#333336] bg-black">
+    <div className="relative isolate w-full bg-tc-canvas">
+      <section className="relative z-10 border-b border-tc-smoke bg-tc-canvas">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-3 md:flex-row md:items-center md:justify-between md:gap-4 md:py-4">
           <div className="space-y-1 min-w-0">
             <Link
               href="/guias"
-              className="inline-flex min-h-11 max-w-full items-center gap-2 text-[21px] font-semibold text-[#f5f5f7]"
+              className="inline-flex min-h-11 max-w-full items-center gap-2 text-[21px] font-semibold text-tc-silk"
             >
-              <FaBookOpen className="shrink-0 text-base text-[#86868b]" aria-hidden />
+              <FaBookOpen className="shrink-0 text-base text-tc-ash" aria-hidden />
               <span className="truncate">Guías</span>
             </Link>
-            <p className="hidden text-[12px] text-[#86868b] md:block">
+            <p className="hidden text-[12px] text-tc-ash md:block">
               Guias por marca y por falla con procesos reales, tiempos y garantia.
             </p>
           </div>
@@ -107,8 +107,8 @@ export default function GuidesLayout({
                   aria-current={isActive ? "page" : undefined}
                   className={`relative inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-3.5 text-[13px] transition md:px-4 ${
                     isActive
-                      ? "cursor-default bg-[#f5f5f7] text-black"
-                      : "bg-[#1d1d1f] text-[#cccccc] hover:bg-[#333336] hover:text-white"
+                      ? "cursor-default bg-tc-silk text-tc-canvas"
+                      : "bg-tc-charcoal text-tc-ash hover:bg-tc-smoke hover:text-tc-paper"
                   }`}
                 >
                   <Icon className="text-[13px]" aria-hidden />

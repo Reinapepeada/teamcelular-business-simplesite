@@ -16,9 +16,9 @@ const BRANDS = [
 // Reemplaza los accesos a guías de marcas de celulares, que no aplican a tablets.
 function TabletBrands() {
   return (
-    <ul aria-label="Marcas de tablets que reparamos" className="grid grid-cols-2 gap-2 border-y border-[#333336] py-4 sm:grid-cols-4">
+    <ul aria-label="Marcas de tablets que reparamos" className="grid grid-cols-2 gap-2 border-y border-tc-smoke py-4 sm:grid-cols-4">
       {BRANDS.map(({ label, Icon, wide }) => (
-        <li key={label} className="flex min-h-20 flex-col items-center justify-center gap-3 text-[#c7c7cc]">
+        <li key={label} className="flex min-h-20 flex-col items-center justify-center gap-3 text-tc-ash">
           <Icon aria-hidden className={wide ? "h-7 w-16" : "h-7 w-7"} />
           <span className="text-sm">{label}</span>
         </li>

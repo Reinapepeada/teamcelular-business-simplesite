@@ -545,20 +545,20 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
                     event.preventDefault();
                     if (!enviando) onCerrar();
                 }}
-                className="fixed inset-x-0 bottom-0 top-auto m-0 hidden max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border-0 bg-white p-0 text-slate-950 backdrop:bg-black/60 open:flex dark:bg-slate-950 dark:text-slate-50 sm:inset-0 sm:m-auto sm:rounded-2xl"
+                className="fixed inset-x-0 bottom-0 top-auto m-0 hidden max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border-0 bg-tc-paper p-0 text-tc-canvas backdrop:bg-tc-canvas/60 open:flex dark:bg-tc-canvas dark:text-tc-silk sm:inset-0 sm:m-auto sm:rounded-2xl"
             >
                 {/* Encabezado fijo: dónde está el comprador y qué está comprando. */}
-                <div data-checkout-header className="shrink-0 border-b border-slate-200 bg-white/95 px-5 pb-3 pt-4 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
+                <div data-checkout-header className="shrink-0 border-b border-tc-mist bg-tc-paper/95 px-5 pb-3 pt-4 backdrop-blur dark:border-tc-smoke dark:bg-tc-canvas/95">
                     <div className="flex items-center justify-between gap-3">
-                        <h2 className="text-lg font-semibold text-slate-950 dark:text-slate-50">
+                        <h2 className="text-lg font-semibold text-tc-canvas dark:text-tc-silk">
                             {aConfirmar ? "Revisá y confirmá tu compra" : revision ? "Revisá tu pedido" : "Tus datos y entrega"}
                         </h2>
-                        <button type="button" onClick={onCerrar} disabled={enviando} aria-label="Volver al carrito" className="inline-flex min-h-11 items-center justify-center rounded-full px-3 text-sm text-slate-600 hover:bg-slate-100 disabled:opacity-40 dark:text-slate-300 dark:hover:bg-slate-800">
+                        <button type="button" onClick={onCerrar} disabled={enviando} aria-label="Volver al carrito" className="inline-flex min-h-11 items-center justify-center rounded-full px-3 text-sm text-tc-graphite hover:bg-tc-silk disabled:opacity-40 dark:text-tc-ash dark:hover:bg-tc-smoke">
                             ← Carrito
                         </button>
                     </div>
                     <Pasos actual={paso} />
-                    <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                    <p className="mt-2 text-xs text-tc-graphite dark:text-tc-ash">
                         {cantidadDeProductos} {cantidadDeProductos === 1 ? "producto" : "productos"} · {!pedidoEncabezado && "Estimado: "}{subtotalEncabezado === null ? "Productos por confirmar" : pesos(subtotalEncabezado)}
                         {paso === 1 ? (datos.entrega === "envio" ? " + envío" : " · retiro sin costo") : ""}
                     </p>
@@ -566,7 +566,7 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
 
                 <div data-checkout-scroll className="min-h-0 overflow-y-auto overscroll-contain px-5 pb-5">
                 {errores.carrito && (
-                    <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-300">
+                    <p className="mt-3 rounded-lg bg-tc-warning-soft px-3 py-2 text-sm text-tc-warning-ink dark:bg-tc-warning/10 dark:text-tc-warning">
                         {errores.carrito}
                     </p>
                 )}
@@ -575,7 +575,7 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
                     <div className="mt-4 flex flex-col gap-3">
                         <p>Antes de continuar, recuperá tu pedido y revisá los datos que quedaron guardados.</p>
                         {fallo && <p role="alert">{fallo}</p>}
-                        <button type="button" onClick={retomarIntento} disabled={enviando || comprobandoIntento} className="min-h-12 rounded-full bg-primary px-5 font-semibold text-white disabled:opacity-50">
+                        <button type="button" onClick={retomarIntento} disabled={enviando || comprobandoIntento} className="min-h-12 rounded-full bg-tc-action px-5 font-semibold text-tc-paper disabled:opacity-50">
                             {enviando || comprobandoIntento ? "Un momento…" : "Recuperar y revisar pedido"}
                         </button>
                     </div>
@@ -615,7 +615,7 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
                                     <li key={item.cartKey} className="flex items-start justify-between gap-3">
                                         <span className="min-w-0">
                                             {item.product.name} <ProductCondition condition={item.product.storeCondition} />
-                                            <span className="block text-xs text-slate-500 dark:text-slate-400">{item.quantity} × {pesos(item.product.retail_price)}</span>
+                                            <span className="block text-xs text-tc-graphite dark:text-tc-ash">{item.quantity} × {pesos(item.product.retail_price)}</span>
                                         </span>
                                         <span className="shrink-0 tabular-nums">{pesos(item.quantity * item.product.retail_price)}</span>
                                     </li>
@@ -624,7 +624,7 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
                         </section>
                         <section className={`${tarjeta} grid gap-3 text-sm sm:grid-cols-2`}>
                             <div>
-                                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{revision.datos.entrega === "retiro" ? "Retiro" : "Envío a"}</h3>
+                                <h3 className="text-xs font-semibold uppercase tracking-wide text-tc-graphite dark:text-tc-ash">{revision.datos.entrega === "retiro" ? "Retiro" : "Envío a"}</h3>
                                 <p className="mt-1">{revision.datos.entrega === "retiro"
                                     ? "Retiro en el local"
                                     : [revision.datos.direccion?.street, revision.datos.direccion?.number,
@@ -636,19 +636,19 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
                                 {revision.datos.entrega === "retiro" && datosRetiro}
                             </div>
                             <div>
-                                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Contacto</h3>
+                                <h3 className="text-xs font-semibold uppercase tracking-wide text-tc-graphite dark:text-tc-ash">Contacto</h3>
                                 <p className="mt-1 break-words">{revision.datos.nombre} · {revision.datos.email} {revision.datos.telefono}</p>
                             </div>
                         </section>
-                        <dl className="rounded-2xl bg-slate-50 p-4 text-sm dark:bg-slate-900">
-                            <div className="flex justify-between"><dt className="text-slate-600 dark:text-slate-400">Productos</dt><dd className="tabular-nums">{pesos(revision.productos)}</dd></div>
-                            <div className="mt-1 flex justify-between"><dt className="text-slate-600 dark:text-slate-400">Envío</dt><dd className="tabular-nums">{revision.envio ? pesos(revision.envio) : "Gratis"}</dd></div>
-                            <div className="mt-2 flex items-baseline justify-between border-t border-slate-200 pt-2 dark:border-slate-800"><dt className="font-semibold">Total estimado</dt><dd className="text-lg font-semibold tabular-nums">{pesos(revision.total)}</dd></div>
+                        <dl className="rounded-2xl bg-tc-silk p-4 text-sm dark:bg-tc-charcoal">
+                            <div className="flex justify-between"><dt className="text-tc-graphite dark:text-tc-ash">Productos</dt><dd className="tabular-nums">{pesos(revision.productos)}</dd></div>
+                            <div className="mt-1 flex justify-between"><dt className="text-tc-graphite dark:text-tc-ash">Envío</dt><dd className="tabular-nums">{revision.envio ? pesos(revision.envio) : "Gratis"}</dd></div>
+                            <div className="mt-2 flex items-baseline justify-between border-t border-tc-mist pt-2 dark:border-tc-smoke"><dt className="font-semibold">Total estimado</dt><dd className="text-lg font-semibold tabular-nums">{pesos(revision.total)}</dd></div>
                         </dl>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">Todavía no reservaste. Si cambia el total, te vamos a pedir que lo confirmes.</p>
-                        {fallo && <p role="alert" className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-800 dark:bg-rose-500/10 dark:text-rose-300">{fallo}</p>}
-                        <button type="button" disabled={enviando || (revision.datos.entrega === "retiro" && retiro.status !== "ready")} onClick={confirmarRevision} className="min-h-12 rounded-full bg-primary px-5 text-base font-semibold text-white transition hover:bg-primary/90 disabled:opacity-50">{enviando ? "Un momento…" : "Confirmar y pagar"}</button>
-                        <button type="button" disabled={enviando} onClick={() => { setRevision(null); setFallo(null); }} className="min-h-11 rounded-full border border-slate-300 px-5 text-sm dark:border-slate-700">Cambiar datos</button>
+                        <p className="text-xs text-tc-graphite dark:text-tc-ash">Todavía no reservaste. Si cambia el total, te vamos a pedir que lo confirmes.</p>
+                        {fallo && <p role="alert" className="rounded-lg bg-tc-danger-soft px-3 py-2 text-sm text-tc-danger-ink dark:bg-tc-danger/10 dark:text-tc-danger">{fallo}</p>}
+                        <button type="button" disabled={enviando || (revision.datos.entrega === "retiro" && retiro.status !== "ready")} onClick={confirmarRevision} className="min-h-12 rounded-full bg-tc-action px-5 text-base font-semibold text-tc-paper transition hover:bg-tc-action-hover disabled:opacity-50">{enviando ? "Un momento…" : "Confirmar y pagar"}</button>
+                        <button type="button" disabled={enviando} onClick={() => { setRevision(null); setFallo(null); }} className="min-h-11 rounded-full border border-tc-line px-5 text-sm dark:border-tc-graphite">Cambiar datos</button>
                     </div>
                 ) : (
                 <form className="mt-4 flex flex-col gap-4" onSubmit={onSubmit}>
@@ -656,23 +656,23 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
                     {/* Entrega primero: define el costo y qué datos hacen falta. */}
                     <fieldset className="flex flex-col gap-2">
                         <legend className="mb-2 text-sm font-semibold">¿Cómo lo recibís?</legend>
-                        <label className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 text-sm transition ${!esEnvio ? "border-primary bg-primary/10" : "border-slate-300 dark:border-slate-700"}`}>
+                        <label className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 text-sm transition ${!esEnvio ? "border-tc-action bg-tc-action/10" : "border-tc-line dark:border-tc-graphite"}`}>
                             <input
                                 type="radio"
                                 name="entrega"
-                                className="mt-1 accent-[#1a6dff]"
+                                className="mt-1 accent-tc-action"
                                 checked={!esEnvio}
                                 onChange={() => cambiarEntrega("retiro")}
                             />
                             <span className="flex-1">
-                                <span className="flex justify-between gap-2 font-semibold">Retiro en el local <span className="text-emerald-600 dark:text-emerald-400">Gratis</span></span>
+                                <span className="flex justify-between gap-2 font-semibold">Retiro en el local <span className="text-tc-success-ink dark:text-tc-success">Gratis</span></span>
                             </span>
                         </label>
-                        <label className={`flex items-start gap-3 rounded-2xl border p-4 text-sm transition ${soloRetiro.length ? "cursor-not-allowed opacity-60" : "cursor-pointer"} ${esEnvio ? "border-primary bg-primary/10" : "border-slate-300 dark:border-slate-700"}`}>
+                        <label className={`flex items-start gap-3 rounded-2xl border p-4 text-sm transition ${soloRetiro.length ? "cursor-not-allowed opacity-60" : "cursor-pointer"} ${esEnvio ? "border-tc-action bg-tc-action/10" : "border-tc-line dark:border-tc-graphite"}`}>
                             <input
                                 type="radio"
                                 name="entrega"
-                                className="mt-1 accent-[#1a6dff]"
+                                className="mt-1 accent-tc-action"
                                 checked={esEnvio}
                                 disabled={soloRetiro.length > 0}
                                 aria-describedby={soloRetiro.length ? "solo-retiro" : undefined}
@@ -680,7 +680,7 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
                             />
                             <span className="flex-1">
                                 <span className="block font-semibold">Envío a domicilio</span>
-                                <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">El costo se calcula con tu dirección antes de reservar.</span>
+                                <span className="mt-0.5 block text-xs text-tc-graphite dark:text-tc-ash">El costo se calcula con tu dirección antes de reservar.</span>
                                 {soloRetiro.length > 0 && <span id="solo-retiro" className="mt-1 block text-xs">Solo retiro en el local: {soloRetiro.join(", ")}. Elegí retirar en el local.</span>}
                             </span>
                         </label>
@@ -690,7 +690,7 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
                     <section className="flex flex-col gap-3">
                         <div>
                             <h3 className="text-sm font-semibold">Tus datos</h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">Comprás como invitado. No necesitás crear una cuenta.</p>
+                            <p className="text-xs text-tc-graphite dark:text-tc-ash">Comprás como invitado. No necesitás crear una cuenta.</p>
                         </div>
                     <Campo id="ck-nombre" label="Nombre y apellido" error={errores.nombre}>
                         <input
@@ -809,14 +809,14 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
 
                     </fieldset>
                     {/* La revisión cotiza antes de reservar; el servidor confirma el importe. */}
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                    <p className="text-xs text-tc-graphite dark:text-tc-ash">
                         {esEnvio
                             ? "En el paso siguiente ves el costo del envío y el total, antes de reservar."
                             : "Retirás por el local, así que no se cobra envío."}
                     </p>
 
                     {fallo && (
-                        <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-500/10 dark:text-red-300">
+                        <div className="rounded-lg bg-tc-danger-soft px-3 py-2 text-sm text-tc-danger-ink dark:bg-tc-danger/10 dark:text-tc-danger">
                             <p role="alert">{fallo}</p>
                             {!pedidoPendiente && retiro.status === "ready" && problema?.ofrecerRetiro && <button type="button" className="min-h-11 underline" onClick={() => { cambiarEntrega("retiro"); setErrores({}); setRevision(null); setFallo(null); setProblema(null); }}>Retirar en el local</button>}
                             {!pedidoPendiente && problema?.quitarSlug && <button type="button" className="min-h-11 underline" onClick={() => { cart.filter(i => i.storeSlug === problema.quitarSlug).forEach(i => removeFromCart(i.cartKey)); setFallo(null); setProblema(null); }}>Quitar del carrito</button>}
@@ -831,7 +831,7 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
                                         type="button"
                                         onClick={reintentarSoloElLink}
                                         disabled={enviando || !pedidoPendiente.access_token}
-                                        className="mt-2 inline-flex min-h-10 items-center justify-center rounded-full bg-primary px-4 text-sm font-semibold text-white disabled:opacity-50"
+                                        className="mt-2 inline-flex min-h-10 items-center justify-center rounded-full bg-tc-action px-4 text-sm font-semibold text-tc-paper disabled:opacity-50"
                                     >
                                         Reintentar el pago
                                     </button>
@@ -843,14 +843,14 @@ export default function CheckoutDialog({ abierto, onCerrar, retiroSolicitado = 0
                     <button
                         type="submit"
                         disabled={enviando || cart.length === 0 || pedidoPendiente !== null || (!esEnvio && retiro.status !== "ready")}
-                        className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-5 text-base font-semibold text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex min-h-12 items-center justify-center rounded-full bg-tc-action px-5 text-base font-semibold text-tc-paper transition hover:bg-tc-action-hover disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {enviando ? "Un momento…" : problema?.recalcularEnvio ? "Volver a calcular envío" : "Revisar pedido"}
                     </button>
                 </form>
                 )}
-                <a href="/devoluciones" target="_blank" rel="noopener noreferrer" className="mt-4 flex min-h-11 items-center justify-center text-sm text-slate-600 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-slate-300">Devoluciones y garantía (nueva pestaña)</a>
-                <a className="mt-4 flex min-h-11 items-center justify-center text-sm text-slate-600 underline-offset-4 hover:underline dark:text-slate-400" href={whatsappUrl("Hola, necesito ayuda con " + (numeroPedido ? "el pedido " + numeroPedido : "mi compra en la tienda") + ".")} target="_blank" rel="noopener noreferrer">{problema?.consultarEnvio ? "Consultar por este envío" : "¿Dudas? Escribinos por WhatsApp"}</a>
+                <a href="/devoluciones" target="_blank" rel="noopener noreferrer" className="mt-4 flex min-h-11 items-center justify-center text-sm text-tc-graphite underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-tc-ash">Devoluciones y garantía (nueva pestaña)</a>
+                <a className="mt-4 flex min-h-11 items-center justify-center text-sm text-tc-graphite underline-offset-4 hover:underline dark:text-tc-ash" href={whatsappUrl("Hola, necesito ayuda con " + (numeroPedido ? "el pedido " + numeroPedido : "mi compra en la tienda") + ".")} target="_blank" rel="noopener noreferrer">{problema?.consultarEnvio ? "Consultar por este envío" : "¿Dudas? Escribinos por WhatsApp"}</a>
                 </div>
             </dialog>
     );

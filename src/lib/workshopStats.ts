@@ -28,6 +28,13 @@ export const BRAND_WORKSHOPS = {
     ],
     intro:
       "Samsung es la marca que más entra a nuestros talleres de Recoleta y Belgrano. El arreglo que más hacemos es el cambio de pantalla; después viene el pin de carga.",
+    photo: {
+      src: "/images/guias/fpc/conector-en-placa.webp",
+      alt: "Conector de celular sobre la placa, junto a un blindaje metálico, visto bajo microscopio",
+      caption: "Foto del laboratorio de Team Celular. Bajo el microscopio se distinguen los contactos que unen el flex con la placa.",
+      width: 1440,
+      height: 1080,
+    },
     notes: [
       {
         title: "El pin de carga casi siempre sale en el día",

@@ -220,19 +220,19 @@ export default async function IphoneModelPage({
         <span className="tc-eyebrow">
           Precio publicado
         </span>
-        <h1 className="tc-display mt-6 text-slate-900 dark:text-[#f5f5f7]">
+        <h1 className="tc-display mt-6 text-tc-charcoal dark:text-tc-silk">
           Reparación de {model.name} en CABA
         </h1>
 
         {modelNotes ? (
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-600 dark:text-[#a1a1a6]">
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-tc-graphite dark:text-tc-ash">
             {modelNotes.summary}
           </p>
         ) : null}
 
         {/* Respuesta autocontenida: entidad, precio, plazo, garantía y ubicación
             en el primer bloque de la página, que es de donde salen las citas. */}
-        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-600 dark:text-[#a1a1a6]">
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-tc-graphite dark:text-tc-ash">
           El cambio de pantalla de {model.name} cuesta{" "}
           <strong>{screenPriceLabel(model)}</strong> y el de batería{" "}
           <strong>{priceLabel(model.battery)}</strong> en Team Celular, con sucursales en
@@ -272,22 +272,22 @@ export default async function IphoneModelPage({
       </header>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
+        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
           ¿Cuánto sale reparar un {model.name}?
         </h2>
-        <div className="bg-[#1d1d1f] mt-6 divide-y divide-slate-200 rounded-[28px] dark:divide-slate-700">
+        <div className="bg-tc-charcoal mt-6 divide-y divide-tc-mist rounded-[28px] dark:divide-tc-graphite">
           {repairs.map((repair) => (
             <div key={repair.name} className="grid gap-2 px-6 py-5 md:grid-cols-[1.1fr_0.6fr_0.6fr]">
               <div>
-                <p className="font-semibold text-[#f5f5f7]">{repair.name}</p>
-                <p className="mt-1 text-sm text-[#a1a1a6]">{repair.detail}</p>
+                <p className="font-semibold text-tc-silk">{repair.name}</p>
+                <p className="mt-1 text-sm text-tc-ash">{repair.detail}</p>
               </div>
-              <p className="text-sm text-[#a1a1a6]">{repair.time}</p>
-              <p className="font-semibold text-primary dark:text-secondary">{repair.priceText}</p>
+              <p className="text-sm text-tc-ash">{repair.time}</p>
+              <p className="font-semibold text-tc-link-ink dark:text-tc-link">{repair.priceText}</p>
             </div>
           ))}
         </div>
-        <p className="mt-4 text-sm text-slate-500 dark:text-[#86868b]">
+        <p className="mt-4 text-sm text-tc-graphite dark:text-tc-ash">
           {BUSINESS_PROFILE.name} confirma el número exacto después del diagnóstico. Si el
           equipo tiene más de una falla, te lo decimos antes de avanzar. {INSTALLMENTS_MESSAGE}
         </p>
@@ -295,26 +295,26 @@ export default async function IphoneModelPage({
 
       {modelNotes ? (
         <section className="mt-12">
-          <h2 className="text-2xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
+          <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
             Qué revisar antes de reparar un {model.name}
           </h2>
           <ul className="mt-6 space-y-4">
             {modelNotes.notes.map((note) => (
               <li
                 key={note}
-                className="bg-[#1d1d1f] rounded-[28px] p-6 leading-relaxed text-[#a1a1a6]"
+                className="bg-tc-charcoal rounded-[28px] p-6 leading-relaxed text-tc-ash"
               >
                 {note}
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-sm text-slate-500 dark:text-[#a1a1a6]">
+          <p className="mt-4 text-sm text-tc-graphite dark:text-tc-ash">
             Las características de fábrica se pueden consultar en las{" "}
-            <a href={modelNotes.specsUrl} className="font-semibold text-primary dark:text-secondary underline underline-offset-4">
+            <a href={modelNotes.specsUrl} className="font-semibold text-tc-link-ink dark:text-tc-link underline underline-offset-4">
               especificaciones del {model.name} publicadas por Apple
             </a>
             . No describen la calidad ni el stock del repuesto ofrecido. También podés leer{" "}
-            <a href="https://support.apple.com/es-la/103256" className="font-semibold text-primary dark:text-secondary underline underline-offset-4">
+            <a href="https://support.apple.com/es-la/103256" className="font-semibold text-tc-link-ink dark:text-tc-link underline underline-offset-4">
               qué puede cambiar al reemplazar una pantalla
             </a>
             . Somos un servicio técnico independiente de Apple.
@@ -322,11 +322,11 @@ export default async function IphoneModelPage({
         </section>
       ) : null}
 
-      <section className="bg-[#1d1d1f] mt-12 rounded-[28px] p-8">
-        <h2 className="text-2xl font-semibold text-[#f5f5f7]">
+      <section className="bg-tc-charcoal mt-12 rounded-[28px] p-8">
+        <h2 className="text-2xl font-semibold text-tc-silk">
           ¿Qué pasa si el {model.name} no enciende o se mojó?
         </h2>
-        <p className="mt-4 leading-relaxed text-[#a1a1a6]">
+        <p className="mt-4 leading-relaxed text-tc-ash">
           Si se mojó, traelo apagado cuanto antes: la limpieza de placa la hacemos en el
           taller. Si no prende, la revisión de placa sale ARS 45.000 y se descuenta si se
           repara. Cuando el arreglo es de un chip, te pasamos precio y plazo por escrito
@@ -336,32 +336,32 @@ export default async function IphoneModelPage({
         <div className="mt-4 flex flex-wrap gap-4">
           <Link
             href="/guias/presupuesto-service-oficial-segunda-opinion"
-            className="font-semibold text-primary dark:text-secondary hover:underline"
+            className="font-semibold text-tc-link-ink dark:text-tc-link hover:underline"
           >
             Segunda opinión al presupuesto del service oficial →
           </Link>
-          <Link href="/lab" className="font-semibold text-primary dark:text-secondary hover:underline">
+          <Link href="/lab" className="font-semibold text-tc-link-ink dark:text-tc-link hover:underline">
             Conocé el laboratorio →
           </Link>
         </div>
       </section>
 
-      <section className="bg-[#1d1d1f] mt-12 rounded-[28px] p-8">
-        <h2 className="text-2xl font-semibold text-[#f5f5f7]">Preguntas frecuentes sobre el {model.name}</h2>
+      <section className="bg-tc-charcoal mt-12 rounded-[28px] p-8">
+        <h2 className="text-2xl font-semibold text-tc-silk">Preguntas frecuentes sobre el {model.name}</h2>
         <div className="mt-6"><RepairFaqList items={faqs} /></div>
       </section>
 
       <nav aria-label={`Servicios para ${model.name}`} className="mt-8 flex flex-wrap gap-4">
-        <Link href="/reparaciones/cambio-pantalla-caba" className="inline-flex min-h-11 items-center font-semibold text-primary dark:text-secondary hover:underline">
+        <Link href="/reparaciones/cambio-pantalla-caba" className="inline-flex min-h-11 items-center font-semibold text-tc-link-ink dark:text-tc-link hover:underline">
           Qué incluye el cambio de pantalla
         </Link>
-        <Link href="/reparaciones/cambio-bateria-caba" className="inline-flex min-h-11 items-center font-semibold text-primary dark:text-secondary hover:underline">
+        <Link href="/reparaciones/cambio-bateria-caba" className="inline-flex min-h-11 items-center font-semibold text-tc-link-ink dark:text-tc-link hover:underline">
           Cómo revisamos la batería
         </Link>
       </nav>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-semibold text-slate-900 dark:text-[#f5f5f7]">Otros modelos</h2>
+        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">Otros modelos</h2>
         <div className="mt-4 flex flex-wrap gap-3">
           {IPHONE_MODELS_WITH_PAGE.filter((other) => other !== model.slug).map((other) => {
             const target = getIphoneModel(other);
@@ -370,7 +370,7 @@ export default async function IphoneModelPage({
               <Link
                 key={other}
                 href={`/reparaciones/iphone/${other}`}
-                className="rounded-full border border-slate-300 px-5 py-2 text-sm font-medium text-slate-700 transition hover:border-primary hover:text-primary dark:hover:text-secondary dark:border-slate-600 dark:text-[#a1a1a6]"
+                className="rounded-full border border-tc-line px-5 py-2 text-sm font-medium text-tc-graphite transition hover:border-tc-action hover:text-tc-link-ink dark:hover:text-tc-link dark:border-tc-graphite dark:text-tc-ash"
               >
                 {target.name}
               </Link>
@@ -378,7 +378,7 @@ export default async function IphoneModelPage({
           })}
           <Link
             href="/guias/reparacion-iphone-buenos-aires"
-            className="rounded-full border border-slate-300 px-5 py-2 text-sm font-medium text-slate-700 transition hover:border-primary hover:text-primary dark:hover:text-secondary dark:border-slate-600 dark:text-[#a1a1a6]"
+            className="rounded-full border border-tc-line px-5 py-2 text-sm font-medium text-tc-graphite transition hover:border-tc-action hover:text-tc-link-ink dark:hover:text-tc-link dark:border-tc-graphite dark:text-tc-ash"
           >
             Ver todos los iPhone
           </Link>

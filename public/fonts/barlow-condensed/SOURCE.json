@@ -1,0 +1,13 @@
+{
+  "family": "Barlow Condensed",
+  "subset": "latin",
+  "license_source": "https://raw.githubusercontent.com/google/fonts/main/ofl/barlowcondensed/OFL.txt",
+  "files": [
+    {
+      "name": "semibold-latin.woff2",
+      "source": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873z3bWuQ.woff2",
+      "sha256": "215a93c696f442034a46fbb382958f753fda60e30490683aeea6b235fcbb2b66",
+      "bytes": 22308
+    }
+  ]
+}

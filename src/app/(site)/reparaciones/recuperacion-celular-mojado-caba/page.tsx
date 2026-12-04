@@ -24,19 +24,19 @@ export default function RecuperacionCelularMojadoCabaPage() {
               revisión antes de ingresar el equipo. Preguntar por WhatsApp no tiene costo.
             </p>
           </div>
-          <div className="overflow-x-auto rounded-[28px] bg-[#1d1d1f] px-5 sm:px-7">
+          <div className="overflow-x-auto rounded-[28px] bg-tc-charcoal px-5 sm:px-7">
             <table className="w-full text-left text-[15px] leading-6">
               <caption className="sr-only">Etapas que se cotizan en un celular con daño por líquidos</caption>
               <thead>
-                <tr className="border-b border-[#424245] text-[#f5f5f7]">
+                <tr className="border-b border-tc-graphite text-tc-silk">
                   <th scope="col" className="py-5 pr-4">Etapa</th>
                   <th scope="col" className="py-5">Cómo se informa el costo</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#333336] text-[#a1a1a6]">
-                <tr><th scope="row" className="py-5 pr-4 font-medium text-[#f5f5f7]">Revisión técnica</th><td className="py-5">Arancel informado antes de ingresar. Si no aceptás el arreglo, pagás la revisión acordada.</td></tr>
-                <tr><th scope="row" className="py-5 pr-4 font-medium text-[#f5f5f7]">Limpieza y secado</th><td className="py-5">Se explica el alcance y se cotiza según la evaluación. Confirmá qué incluye antes de autorizar.</td></tr>
-                <tr><th scope="row" className="py-5 pr-4 font-medium text-[#f5f5f7]">Reparación y repuestos</th><td className="py-5">Presupuesto según el daño encontrado. Un componente adicional requiere que te avisemos antes de avanzar.</td></tr>
+              <tbody className="divide-y divide-tc-smoke text-tc-ash">
+                <tr><th scope="row" className="py-5 pr-4 font-medium text-tc-silk">Revisión técnica</th><td className="py-5">Arancel informado antes de ingresar. Si no aceptás el arreglo, pagás la revisión acordada.</td></tr>
+                <tr><th scope="row" className="py-5 pr-4 font-medium text-tc-silk">Limpieza y secado</th><td className="py-5">Se explica el alcance y se cotiza según la evaluación. Confirmá qué incluye antes de autorizar.</td></tr>
+                <tr><th scope="row" className="py-5 pr-4 font-medium text-tc-silk">Reparación y repuestos</th><td className="py-5">Presupuesto según el daño encontrado. Un componente adicional requiere que te avisemos antes de avanzar.</td></tr>
               </tbody>
             </table>
           </div>
@@ -80,10 +80,10 @@ export default function RecuperacionCelularMojadoCabaPage() {
       </section>
 
       <section className="tc-section !pt-0" aria-labelledby="caso-ilustrativo">
-        <div className="rounded-[28px] border border-[#424245] p-6 sm:p-10">
+        <div className="rounded-[28px] border border-tc-graphite p-6 sm:p-10">
           <p className="tc-eyebrow">Ejemplo hipotético</p>
           <h2 id="caso-ilustrativo" className="tc-heading mt-3">Prende, pero el táctil deja de responder</h2>
-          <p className="mt-4 text-[15px] leading-6 text-[#a1a1a6]">
+          <p className="mt-4 text-[15px] leading-6 text-tc-ash">
             Este ejemplo explica cómo se decide un trabajo. No corresponde a una
             reparación ni a un resultado real de Team Celular.
           </p>
@@ -105,7 +105,7 @@ export default function RecuperacionCelularMojadoCabaPage() {
       <section className="tc-section !pt-0">
         <h2 className="tc-heading">¿Dónde traer un celular mojado en CABA?</h2>
         <p className="tc-body mt-5">{BUSINESS_PROFILE.hours.text}. Escribinos para coordinar el ingreso y explicar qué pasó.</p>
-        <ul className="mt-6 divide-y divide-[#333336]">
+        <ul className="mt-6 divide-y divide-tc-smoke">
           {BRANCHES.map((branch) => (
             <li key={branch.slug} className="flex flex-wrap items-baseline justify-between gap-3 py-5">
               <span className="text-[19px]">{branch.shortName}: {branch.street}</span>
@@ -121,7 +121,7 @@ export default function RecuperacionCelularMojadoCabaPage() {
           <a href="https://support.apple.com/es-la/102643" className="tc-link" target="_blank" rel="noopener noreferrer">indicaciones de Apple para esa alerta</a>:
           no es lo mismo que confirmar líquido dentro del equipo.
         </p>
-        <p className="mt-6 text-[14px] text-[#86868b]">Contenido actualizado el <time dateTime="2026-10-15">15 de octubre de 2026</time>.</p>
+        <p className="mt-6 text-[14px] text-tc-ash">Contenido actualizado el <time dateTime="2026-10-15">15 de octubre de 2026</time>.</p>
       </section>
     </ServiceLandingPage>
   );

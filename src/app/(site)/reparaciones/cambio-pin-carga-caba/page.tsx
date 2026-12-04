@@ -34,38 +34,38 @@ export default function CambioPinCargaCabaPage() {
               {between(SAMSUNG_CHARGING_PORT_PRICES[3])}. Si alcanza con una limpieza técnica, cuesta entre{" "}
               {between(CHARGING_PORT_CLEANING_PRICE)} y no se cambia nada.
             </p>
-            <p className="mt-4 text-[15px] leading-6 text-[#86868b]">
+            <p className="mt-4 text-[15px] leading-6 text-tc-ash">
               Rangos de los cambios de pin que hicimos en Samsung durante el último año en Recoleta. El precio exacto te lo confirmamos con el modelo y la revisión.
             </p>
           </div>
-          <div className="overflow-x-auto rounded-[28px] bg-[#1d1d1f] px-5 sm:px-7">
+          <div className="overflow-x-auto rounded-[28px] bg-tc-charcoal px-5 sm:px-7">
             <table className="w-full text-left text-[15px] leading-6">
               <caption className="sr-only">Precio del cambio de pin de carga en Samsung según la línea del equipo</caption>
               <thead>
-                <tr className="border-b border-[#424245] text-[#f5f5f7]">
+                <tr className="border-b border-tc-graphite text-tc-silk">
                   <th scope="col" className="py-5 pr-4">Línea</th>
                   <th scope="col" className="hidden py-5 pr-4 sm:table-cell">Modelos que más reparamos</th>
                   <th scope="col" className="py-5 text-right">Cambio de pin</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#333336] text-[#a1a1a6]">
+              <tbody className="divide-y divide-tc-smoke text-tc-ash">
                 {SAMSUNG_CHARGING_PORT_PRICES.map((row) => (
                   <tr key={row.name}>
-                    <th scope="row" className="py-5 pr-4 font-medium text-[#f5f5f7]">
+                    <th scope="row" className="py-5 pr-4 font-medium text-tc-silk">
                       {row.name}
-                      <span className="mt-1 block text-[13px] font-normal text-[#a1a1a6] sm:hidden">{row.models}</span>
+                      <span className="mt-1 block text-[13px] font-normal text-tc-ash sm:hidden">{row.models}</span>
                     </th>
                     <td className="hidden py-5 pr-4 sm:table-cell">{row.models}</td>
-                    <td className="whitespace-nowrap py-5 text-right font-semibold tabular-nums text-[#f5f5f7]">{range(row)}</td>
+                    <td className="whitespace-nowrap py-5 text-right font-semibold tabular-nums text-tc-silk">{range(row)}</td>
                   </tr>
                 ))}
                 <tr>
-                  <th scope="row" className="py-5 pr-4 font-medium text-[#f5f5f7]">
+                  <th scope="row" className="py-5 pr-4 font-medium text-tc-silk">
                     Limpieza técnica
-                    <span className="mt-1 block text-[13px] font-normal text-[#a1a1a6] sm:hidden">Si el pin no está dañado</span>
+                    <span className="mt-1 block text-[13px] font-normal text-tc-ash sm:hidden">Si el pin no está dañado</span>
                   </th>
                   <td className="hidden py-5 pr-4 sm:table-cell">Cualquier modelo, si el pin no está dañado</td>
-                  <td className="whitespace-nowrap py-5 text-right font-semibold tabular-nums text-[#f5f5f7]">{range(CHARGING_PORT_CLEANING_PRICE)}</td>
+                  <td className="whitespace-nowrap py-5 text-right font-semibold tabular-nums text-tc-silk">{range(CHARGING_PORT_CLEANING_PRICE)}</td>
                 </tr>
               </tbody>
             </table>

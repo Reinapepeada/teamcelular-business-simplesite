@@ -47,6 +47,7 @@ export default function BrandGuidePage({ slug }: { slug: BrandGuideSlug }) {
       planTitle={config.planTitle}
       planDescription={config.planDescription}
       planSteps={config.planSteps}
+      planIsProcedure={false}
       faq={config.faq}
       relatedLinks={config.relatedLinks}
       whatsappText={config.whatsappText}

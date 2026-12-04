@@ -21,29 +21,29 @@ export default function ModelPriceQuote({ brand, hint, models, ctaPrefix, ctaLoc
   return (
     <div className="space-y-5 px-6 py-6 md:px-8">
       <div className="max-w-md">
-        <label htmlFor={id} className="mb-2 block text-base font-semibold text-white">
+        <label htmlFor={id} className="mb-2 block text-base font-semibold text-tc-paper">
           Elegí tu modelo de {brand}
         </label>
         <select
           id={id}
           value={name}
           onChange={(event) => setName(event.target.value)}
-          className="min-h-12 w-full rounded-xl border border-white/25 bg-black px-4 py-3 text-base text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="min-h-12 w-full rounded-xl border border-tc-paper/25 bg-tc-canvas px-4 py-3 text-base text-tc-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tc-action"
         >
           <option value="">Seleccionar modelo</option>
           {models.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}
         </select>
-        <p className="mt-2 text-sm leading-6 text-[#a1a1a6]">{hint}</p>
+        <p className="mt-2 text-sm leading-6 text-tc-ash">{hint}</p>
       </div>
       {model && (
         <div className="space-y-5" aria-live="polite">
-          <dl className="max-w-2xl divide-y divide-[#424245] border-y border-[#424245]">
+          <dl className="max-w-2xl divide-y divide-tc-graphite border-y border-tc-graphite">
             {model.prices.map((price) => (
               <div key={price.label} className="flex items-baseline justify-between gap-4 py-3">
-                <dt className="text-[15px] text-[#c7c7cc]">{price.label}</dt>
-                <dd className="text-right text-lg font-semibold text-white tabular-nums">
+                <dt className="text-[15px] text-tc-ash">{price.label}</dt>
+                <dd className="text-right text-lg font-semibold text-tc-paper tabular-nums">
                   {price.value ?? "Consultar"}
-                  {price.note && <span className="block text-xs font-normal text-[#a1a1a6]">{price.note}</span>}
+                  {price.note && <span className="block text-xs font-normal text-tc-ash">{price.note}</span>}
                 </dd>
               </div>
             ))}

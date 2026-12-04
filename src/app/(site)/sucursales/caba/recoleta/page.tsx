@@ -171,7 +171,7 @@ export default function SucursalRecoletaPage() {
         ]}
       />
 
-      <header className="relative overflow-hidden text-white py-6 md:py-10">
+      <header className="relative overflow-hidden text-tc-paper py-6 md:py-10">
         <div
           aria-hidden
           className="hidden"
@@ -182,13 +182,13 @@ export default function SucursalRecoletaPage() {
         />
         <div className="relative z-10 grid gap-8 md:grid-cols-5">
           <div className="space-y-5 md:col-span-3">
-            <p className="inline-flex rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white/90">
+            <p className="inline-flex rounded-full border border-tc-paper/30 bg-tc-paper/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-tc-silk">
               Sucursal oficial Team Celular
             </p>
             <h1 className="tc-display">
               Reparación de celulares en Recoleta CABA
             </h1>
-            <p className="max-w-[56ch] text-lg leading-relaxed text-[#a1a1a6]">Team Celular Recoleta está en Paraguay 2451, a unas cuadras de Santa Fe y Pueyrredón y de la estación Pueyrredón de la línea D. Atendemos sin turno de lunes a viernes de 10:30 a 18:00 y reparamos pantalla, batería, carga y placa de iPhone, Samsung, Motorola y Xiaomi. Te informamos el costo de revisión y detallamos el trabajo y su cobertura en el presupuesto.</p>
+            <p className="max-w-[56ch] text-lg leading-relaxed text-tc-ash">Team Celular Recoleta está en Paraguay 2451, a unas cuadras de Santa Fe y Pueyrredón y de la estación Pueyrredón de la línea D. Atendemos sin turno de lunes a viernes de 10:30 a 18:00 y reparamos pantalla, batería, carga y placa de iPhone, Samsung, Motorola y Xiaomi. Te informamos el costo de revisión y detallamos el trabajo y su cobertura en el presupuesto.</p>
             <div className="flex flex-wrap gap-3">
               <TrackedCtaLink href={whatsappUrl} external target="_blank" directBranch ctaName="branch_recoleta_whatsapp" ctaLocation="branch_recoleta_hero" ctaVariant="whatsapp" className="tc-btn tc-btn-primary">
                 WhatsApp de Recoleta
@@ -209,21 +209,21 @@ export default function SucursalRecoletaPage() {
           </div>
 
           <aside className="md:col-span-2">
-            <div className="rounded-[28px] bg-[#1d1d1f] p-6">
-              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-white/75">
+            <div className="rounded-[28px] bg-tc-charcoal p-6">
+              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-tc-silk">
                 Datos clave
               </h2>
-              <ul className="mt-4 space-y-3 text-sm text-white/90">
+              <ul className="mt-4 space-y-3 text-sm text-tc-silk">
                 <li className="flex items-start gap-2">
-                  <FaMapMarkerAlt className="mt-0.5 text-primary dark:text-secondary" />
+                  <FaMapMarkerAlt className="mt-0.5 text-tc-link-ink dark:text-tc-link" />
                   Paraguay 2451, Recoleta, CABA
                 </li>
                 <li className="flex items-start gap-2">
-                  <FaRegClock className="mt-0.5 text-primary dark:text-secondary" />
+                  <FaRegClock className="mt-0.5 text-tc-link-ink dark:text-tc-link" />
                   Lunes a viernes, 10:30 a 18:00 hs
                 </li>
                 <li className="flex items-start gap-2">
-                  <FaTools className="mt-0.5 text-primary dark:text-secondary" />
+                  <FaTools className="mt-0.5 text-tc-link-ink dark:text-tc-link" />
                   Pantalla, batería, carga, placa y notebook
                 </li>
               </ul>
@@ -239,15 +239,15 @@ export default function SucursalRecoletaPage() {
           return (
             <article
               key={signal.title}
-              className="bg-[#1d1d1f] rounded-[28px] p-6"
+              className="bg-tc-charcoal rounded-[28px] p-6"
             >
-              <h2 className="flex items-center gap-2 text-xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/15 text-primary dark:text-secondary">
+              <h2 className="flex items-center gap-2 text-xl font-semibold text-tc-charcoal dark:text-tc-silk">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-tc-action/15 text-tc-link-ink dark:text-tc-link">
                   <Icon className="text-sm" />
                 </span>
                 {signal.title}
               </h2>
-              <p className="mt-3 text-slate-600 dark:text-[#a1a1a6]">{signal.desc}</p>
+              <p className="mt-3 text-tc-graphite dark:text-tc-ash">{signal.desc}</p>
             </article>
           );
         })}
@@ -260,8 +260,8 @@ export default function SucursalRecoletaPage() {
       </section>
 
 
-      <section className="bg-[#1d1d1f] mt-10 rounded-[28px] p-8">
-        <h2 className="text-2xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
+      <section className="bg-tc-charcoal mt-10 rounded-[28px] p-8">
+        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
           Servicios destacados en esta sucursal
         </h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -275,9 +275,9 @@ export default function SucursalRecoletaPage() {
           ].map((service) => (
             <div
               key={service}
-              className="flex items-center gap-3 border-b border-[#333336] py-4 text-[15px] text-[#a1a1a6]"
+              className="flex items-center gap-3 border-b border-tc-smoke py-4 text-[15px] text-tc-ash"
             >
-              <FaTools aria-hidden className="shrink-0 text-[#6aa6ff]" />{service}
+              <FaTools aria-hidden className="shrink-0 text-tc-link" />{service}
             </div>
           ))}
         </div>
@@ -290,45 +290,45 @@ export default function SucursalRecoletaPage() {
           </Link>
           <Link
             href="/sucursales/caba/belgrano"
-            className="rounded-full border border-secondary/50 px-6 py-3 text-sm font-semibold text-secondary transition hover:bg-secondary/10"
+            className="rounded-full border border-tc-link/50 px-6 py-3 text-sm font-semibold text-tc-link transition hover:bg-tc-link/10"
           >
             Ver sucursal Belgrano
           </Link>
           <Link
             href="/contacto"
-            className="rounded-full border border-primary/40 px-6 py-3 text-sm font-semibold text-primary dark:text-secondary transition hover:bg-primary/10"
+            className="rounded-full border border-tc-action/40 px-6 py-3 text-sm font-semibold text-tc-link-ink dark:text-tc-link transition hover:bg-tc-action/10"
           >
             Ver mapa y contacto
           </Link>
         </div>
       </section>
 
-      <section className="bg-[#1d1d1f] mt-10 rounded-[28px] p-8">
-        <h2 className="text-2xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
+      <section className="bg-tc-charcoal mt-10 rounded-[28px] p-8">
+        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
           Preguntas frecuentes
         </h2>
         <div className="mt-6"><RepairFaqList items={faqs.map(({ q, a }) => ({ question: q, answer: a }))} /></div>
       </section>
 
-      <section className="bg-[#1d1d1f] mt-10 rounded-[28px] p-8">
-        <h2 className="text-2xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
+      <section className="bg-tc-charcoal mt-10 rounded-[28px] p-8">
+        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
           ¿Cómo llegar a la sucursal Recoleta?
         </h2>
-        <p className="mt-3 text-slate-600 dark:text-[#a1a1a6]">
+        <p className="mt-3 text-tc-graphite dark:text-tc-ash">
           Paraguay 2451 queda a pocas cuadras de la estación Pueyrredón de la línea D (Av. Santa Fe y Pueyrredón). Bajás en
           Santa Fe y Pueyrredón y caminás por Pueyrredón hasta Paraguay.
         </p>
-        <p className="mt-3 text-slate-600 dark:text-[#a1a1a6]">
+        <p className="mt-3 text-tc-graphite dark:text-tc-ash">
           Por la línea H también quedás a una cuadra: las estaciones Santa Fe y Córdoba están sobre
           Pueyrredón, una a cada lado de Paraguay. Desde Once son dos estaciones hasta Córdoba.
         </p>
-        <p className="mt-3 text-slate-600 dark:text-[#a1a1a6]">
+        <p className="mt-3 text-tc-graphite dark:text-tc-ash">
           Si venís de otro barrio, tenés el recorrido detallado{" "}
           <Link href="/zonas/palermo" className="tc-link underline underline-offset-4">desde Palermo</Link>{" "}
           y{" "}
           <Link href="/zonas/balvanera" className="tc-link underline underline-offset-4">desde Balvanera y Once</Link>.
         </p>
-        <p className="mt-3 text-sm text-slate-500 dark:text-[#86868b]">
+        <p className="mt-3 text-sm text-tc-graphite dark:text-tc-ash">
           Si tenés dudas sobre cómo llegar, escribinos por WhatsApp y te mandamos el punto exacto.
         </p>
         <BranchMap

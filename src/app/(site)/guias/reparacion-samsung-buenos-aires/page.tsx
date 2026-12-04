@@ -1,3 +1,4 @@
+import RepairWorkNotes from "@/components/repairs/RepairWorkNotes";
 import Link from "next/link";
 import type { Metadata } from "next";
 import ArticleSchema from "@/components/seo/ArticleSchema";
@@ -11,10 +12,8 @@ import {
   FaBatteryFull,
   FaBolt,
   FaCamera,
-  FaCheckCircle,
   FaMobileAlt,
   FaMicrochip,
-  FaTools,
   FaWrench,
 } from "react-icons/fa";
 import { SiSamsung } from "react-icons/si";
@@ -132,34 +131,30 @@ export const metadata: Metadata = {
   },
 };
 
-const processSteps = [
+const workNotes = [
   {
     title: "Lo probamos antes de abrirlo",
     description:
       "Anotamos el número de serie y probamos pantalla, cámaras, sensores, WiFi, Bluetooth y carga rápida con vos adelante. Así queda claro qué andaba y qué no.",
     duration: "15 min",
-    Icon: FaMobileAlt,
   },
   {
     title: "Buscamos la falla de origen",
     description:
       "Medimos consumo y revisamos batería y USB-C. Si requiere revisión de placa, el informe se entrega en hasta 72 horas hábiles; el arreglo lleva semanas y se presupuesta por separado.",
     duration: "según la falla",
-    Icon: FaTools,
   },
   {
     title: "Cambio de la pieza",
     description:
       "Antes de instalar te decimos qué repuesto hay para tu modelo y qué funciones conserva. Con stock, pantalla en 2-4 h y batería en 1-2 h; para otros trabajos confirmamos el plazo antes de empezar.",
     duration: "según el trabajo",
-    Icon: FaWrench,
   },
   {
     title: "Prueba final y garantía",
     description:
       "Probamos llamadas, cámaras, datos, carga rápida y temperatura antes de devolvértelo.",
     duration: "20 min",
-    Icon: FaCheckCircle,
   },
 ];
 
@@ -313,25 +308,25 @@ export default function SamsungRepairGuidePage() {
 
         {/* Cabecera corta: en un teléfono el selector de modelo entra en la primera pantalla. */}
         <div className="relative space-y-5">
-          <nav className="flex items-center gap-2 pr-20 text-sm lg:pr-0 text-slate-600 dark:text-[#86868b]">
-            <Link href="/" className="transition hover:text-primary dark:hover:text-secondary">
+          <nav className="flex items-center gap-2 pr-20 text-sm lg:pr-0 text-tc-graphite dark:text-tc-ash">
+            <Link href="/" className="transition hover:text-tc-link-ink dark:hover:text-tc-link">
               Inicio
             </Link>
             <span>/</span>
-            <Link href="/guias" className="transition hover:text-primary dark:hover:text-secondary">
+            <Link href="/guias" className="transition hover:text-tc-link-ink dark:hover:text-tc-link">
               Guías
             </Link>
             <span>/</span>
-            <span className="font-semibold text-slate-900 dark:text-[#f5f5f7]">
+            <span className="font-semibold text-tc-charcoal dark:text-tc-silk">
               Reparación Samsung
             </span>
           </nav>
 
           <header className="space-y-4 lg:pr-64">
-            <h1 className="text-[clamp(2rem,6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.01em] text-[#f5f5f7]">
+            <h1 className="text-[clamp(2rem,6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.01em] text-tc-silk">
               Reparación de Samsung en CABA: precios y opciones
             </h1>
-            <p className="max-w-[65ch] text-base leading-relaxed text-[#a1a1a6] sm:text-lg">
+            <p className="max-w-[65ch] text-base leading-relaxed text-tc-ash sm:text-lg">
               Pantalla Galaxy A / M desde {formatArsPrice(SCREEN_A.from)} y S / Ultra desde {formatArsPrice(SCREEN_S.from)},
               en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).
             </p>
@@ -343,8 +338,8 @@ export default function SamsungRepairGuidePage() {
 
         {/* !mt-8 y la firma debajo de la tarjeta: a 375 px el selector queda sobre la barra fija. */}
         <section id="costos-reparacion-samsung" className="!mt-8 scroll-mt-24 space-y-6">
-          <div className="rounded-[28px] bg-[#1d1d1f]">
-            <h2 className="px-6 pt-6 text-xl font-semibold text-[#f5f5f7] sm:text-2xl md:px-8">
+          <div className="rounded-[28px] bg-tc-charcoal">
+            <h2 className="px-6 pt-6 text-xl font-semibold text-tc-silk sm:text-2xl md:px-8">
               ¿Cuánto sale cambiar la pantalla de un celular Samsung?
             </h2>
             <ModelPriceQuote
@@ -375,7 +370,7 @@ export default function SamsungRepairGuidePage() {
               >
                 Consultar precio de mi Samsung
               </TrackedCtaLink>
-              <p className="text-sm leading-6 text-[#a1a1a6]">
+              <p className="text-sm leading-6 text-tc-ash">
                 Confirmamos repuesto, precio y plazo antes de reparar. Pantalla en 2 a 4 horas si hay stock. {INSTALLMENTS_MESSAGE}
               </p>
               <ScreenQuoteDetails />
@@ -396,21 +391,21 @@ export default function SamsungRepairGuidePage() {
               role="region"
               aria-label="Tabla de precios de Samsung Galaxy por modelo"
               tabIndex={0}
-              className="max-h-[26rem] overflow-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066CC]"
+              className="max-h-[26rem] overflow-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-tc-link-ink"
             >
               <table className="w-full border-collapse text-left text-sm">
                 <caption className="sr-only">
                   Precio de cambio de pantalla, batería y pin de carga de Samsung Galaxy por modelo en CABA, {MODEL_SCREEN_PRICES_PERIOD}
                 </caption>
-                <thead className="sticky top-0 bg-[#f5f5f7]">
+                <thead className="sticky top-0 bg-tc-silk">
                   <tr>
-                    <th scope="col" className="border-b border-[#86868b] py-2 pr-2 align-bottom font-semibold">Modelo</th>
+                    <th scope="col" className="border-b border-tc-steel py-2 pr-2 align-bottom font-semibold">Modelo</th>
                     {SERVICES.map(([service, , column]) => (
-                      <th key={service} scope="col" className="border-b border-[#86868b] py-2 pr-2 align-bottom font-semibold last:pr-0">{column}</th>
+                      <th key={service} scope="col" className="border-b border-tc-steel py-2 pr-2 align-bottom font-semibold last:pr-0">{column}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#d2d2d7]">
+                <tbody className="divide-y divide-tc-line">
                   {MODEL_PRICES.map((row) => (
                     <tr key={row.model}>
                       <th scope="row" className="py-2.5 pr-2 align-top font-semibold">{row.model}</th>
@@ -421,10 +416,10 @@ export default function SamsungRepairGuidePage() {
                             {price ? (
                               <>
                                 {formatArsPrice(price.from)}
-                                <span className="block text-xs text-[#6e6e73]">{price.month.split("-").reverse().join("/")}</span>
+                                <span className="block text-xs text-tc-graphite">{price.month.split("-").reverse().join("/")}</span>
                               </>
                             ) : (
-                              <span className="text-[#6e6e73]">Consultar</span>
+                              <span className="text-tc-graphite">Consultar</span>
                             )}
                           </td>
                         );
@@ -440,11 +435,11 @@ export default function SamsungRepairGuidePage() {
             </p>
           </DataBand>
 
-          <div className="space-y-4 rounded-[28px] bg-[#1d1d1f] p-6 md:p-8">
-            <h2 className="text-xl font-semibold text-[#f5f5f7] sm:text-2xl">
+          <div className="space-y-4 rounded-[28px] bg-tc-charcoal p-6 md:p-8">
+            <h2 className="text-xl font-semibold text-tc-silk sm:text-2xl">
               ¿Cuánto cuesta reparar un Samsung Galaxy en Buenos Aires?
             </h2>
-            <p className="text-[15px] leading-relaxed text-[#a1a1a6]">
+            <p className="text-[15px] leading-relaxed text-tc-ash">
               Si tu modelo no está en la tabla, estos son los rangos por línea, vigentes al {PRICES_UPDATED_LABEL}.
               El número exacto lo confirmamos antes de reparar.
             </p>
@@ -458,19 +453,19 @@ export default function SamsungRepairGuidePage() {
                   <th scope="col">Precio en pesos</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#333336] border-y border-[#333336]">
+              <tbody className="divide-y divide-tc-smoke border-y border-tc-smoke">
                 {rangeRows.map(([work, time, price]) => (
                   <tr key={work}>
-                    <th scope="row" className="py-3 pr-4 align-top font-semibold text-[#f5f5f7]">
+                    <th scope="row" className="py-3 pr-4 align-top font-semibold text-tc-silk">
                       {work}
-                      <span className="block text-sm font-normal text-[#a1a1a6]">{time}</span>
+                      <span className="block text-sm font-normal text-tc-ash">{time}</span>
                     </th>
-                    <td className="py-3 text-right align-top font-semibold tabular-nums text-[#f5f5f7]">{price}</td>
+                    <td className="py-3 text-right align-top font-semibold tabular-nums text-tc-silk">{price}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <p className="text-sm leading-6 text-[#a1a1a6]">
+            <p className="text-sm leading-6 text-tc-ash">
               Informamos el costo de la revisión antes de abrir el equipo. Si reparás, ese monto se descuenta del trabajo.
             </p>
             <TrackedCtaLink
@@ -486,7 +481,7 @@ export default function SamsungRepairGuidePage() {
         </section>
 
         <section aria-labelledby="fallas-samsung" className="space-y-6">
-          <h2 id="fallas-samsung" className="text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-tight text-[#f5f5f7]">
+          <h2 id="fallas-samsung" className="text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-tight text-tc-silk">
             ¿Qué hacer según la falla del Samsung?
           </h2>
           <ChoicePanels
@@ -506,45 +501,23 @@ export default function SamsungRepairGuidePage() {
 
         <GoogleReviewsAPI />
 
-        <details className="group border-y border-[#333336] py-6">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6aa6ff] [&::-webkit-details-marker]:hidden"><div>
-            <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-slate-900 dark:text-[#f5f5f7]">
+        <details className="group border-y border-tc-smoke py-6">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tc-link [&::-webkit-details-marker]:hidden"><div>
+            <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-tc-charcoal dark:text-tc-silk">
               ¿Cómo es el proceso de reparación de Samsung en Team Celular?
             </h2>
-            <p className="mt-2 text-lg text-slate-600 dark:text-[#a1a1a6]">
+            <p className="mt-2 text-lg text-tc-graphite dark:text-tc-ash">
               Así trabajamos cada Galaxy que entra al taller
             </p>
-          </div><span aria-hidden className="text-3xl text-[#a1a1a6] group-open:rotate-45">+</span></summary>
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
-            {processSteps.map((step) => {
-              const Icon = step.Icon;
-              return (
-                <article
-                  key={step.title}
-                  className="bg-[#1d1d1f] rounded-[28px] p-6 transition"
-                >
-                  <div className="mb-4 flex items-center justify-between">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-black text-2xl text-white">
-                      <Icon />
-                    </div>
-                    <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">
-                      {step.duration}
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 leading-relaxed text-slate-700 dark:text-[#a1a1a6]">
-                    {step.description}
-                  </p>
-                </article>
-              );
-            })}
-          </div>
+          </div><span aria-hidden className="text-3xl text-tc-ash group-open:rotate-45">+</span></summary>
+          <div className="mt-6"><RepairWorkNotes notes={workNotes} /></div>
+          <Link href="/guias/fallas-flex-interconexion-conectores-fpc#casos-y-precios" className="tc-link inline-flex min-h-11 items-center underline underline-offset-4">
+            Ver los casos de Galaxy A34, A54 y A70
+          </Link>
         </details>
 
         <section aria-labelledby="preguntas-samsung" className="space-y-6">
-          <h2 id="preguntas-samsung" className="text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-tight text-[#f5f5f7]">
+          <h2 id="preguntas-samsung" className="text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-tight text-tc-silk">
             Preguntas frecuentes sobre reparación de Samsung
           </h2>
           <RepairFaqList items={faq} />

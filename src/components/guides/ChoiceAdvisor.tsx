@@ -19,7 +19,7 @@ export default function ChoiceAdvisor({ title, legend, name, options }: {
     <ToolCard
       title={title}
       result={<>
-        <p className="text-xl font-semibold text-[#f5f5f7]">{option.heading}</p>
+        <p className="text-xl font-semibold text-tc-silk">{option.heading}</p>
         <p>{option.body}</p>
       </>}
     >

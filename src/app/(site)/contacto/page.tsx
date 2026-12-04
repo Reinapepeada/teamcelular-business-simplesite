@@ -170,19 +170,19 @@ export default function ContactoPage() {
                     ]}
                 />
 
-                <nav className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
-                    <Link href="/" className="transition hover:text-primary dark:hover:text-secondary">
+                <nav className="flex items-center gap-2 text-sm text-tc-graphite dark:text-tc-ash">
+                    <Link href="/" className="transition hover:text-tc-link-ink dark:hover:text-tc-link">
                         Inicio
                     </Link>
                     <span>/</span>
-                    <span className="font-semibold text-slate-900 dark:text-slate-100">Contacto</span>
+                    <span className="font-semibold text-tc-charcoal dark:text-tc-silk">Contacto</span>
                 </nav>
 
                 <header className="max-w-3xl">
-                        <h1 className="text-[clamp(1.875rem,4.5vw,3rem)] font-semibold leading-tight tracking-tight text-white">
+                        <h1 className="text-[clamp(1.875rem,4.5vw,3rem)] font-semibold leading-tight tracking-tight text-tc-paper">
                             Contacto directo con el laboratorio en CABA
                         </h1>
-                        <p className="mt-4 text-base leading-7 text-[#a1a1a6] sm:text-lg">
+                        <p className="mt-4 text-base leading-7 text-tc-ash sm:text-lg">
                             Atendemos en Recoleta y Belgrano, de lunes a viernes de 10:30 a 18:00, sin turno previo. Elegí la sucursal para ver cómo llegar o preparar tu consulta por WhatsApp.
                         </p>
                         <div className="mt-5 flex flex-wrap gap-3">
@@ -204,48 +204,48 @@ export default function ContactoPage() {
                 </header>
 
                 <section id="ubicacion" className="scroll-mt-24 space-y-6">
-                    <h2 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">
+                    <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
                         Nuestras sucursales en CABA
                     </h2>
                     <div className="grid gap-6 lg:grid-cols-2">
-                        <article className="rounded-[28px] bg-[#1d1d1f] p-6">
+                        <article className="rounded-[28px] bg-tc-charcoal p-6">
                             <div className="flex items-start gap-4">
-                                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary dark:text-secondary">
+                                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-tc-action/10 text-tc-link-ink dark:text-tc-link">
                                     <FaMapMarkerAlt className="text-2xl" />
                                 </div>
                                 <div>
-                                    <h3 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
+                                    <h3 className="text-xl font-semibold text-tc-charcoal dark:text-tc-silk">
                                         Sucursal Recoleta
                                     </h3>
-                                    <p className="mt-1 text-lg text-slate-700 dark:text-slate-300">
+                                    <p className="mt-1 text-lg text-tc-graphite dark:text-tc-ash">
                                         Paraguay 2451, Recoleta
                                     </p>
-                                    <p className="text-slate-600 dark:text-slate-400">
+                                    <p className="text-tc-graphite dark:text-tc-ash">
                                         Ciudad Autónoma de Buenos Aires
                                     </p>
                                 </div>
                             </div>
                             <div className="mt-6 flex items-start gap-4">
-                                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary/10 text-secondary">
+                                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-tc-link/10 text-tc-link">
                                     <FaClock className="text-2xl" />
                                 </div>
                                 <div>
-                                    <p className="font-semibold text-slate-900 dark:text-slate-100">Horario de atención</p>
-                                    <p className="mt-1 text-slate-700 dark:text-slate-300">Lunes a Viernes: 10:30 – 18:00</p>
-                                    <p className="text-sm text-slate-500 dark:text-slate-400">Sábados y domingos: cerrado</p>
+                                    <p className="font-semibold text-tc-charcoal dark:text-tc-silk">Horario de atención</p>
+                                    <p className="mt-1 text-tc-graphite dark:text-tc-ash">Lunes a Viernes: 10:30 – 18:00</p>
+                                    <p className="text-sm text-tc-graphite dark:text-tc-ash">Sábados y domingos: cerrado</p>
                                 </div>
                             </div>
                             <details className="mt-4">
-                                <summary className="tc-link list-item min-h-11 cursor-pointer py-2 marker:text-[#a1a1a6]">Transporte y ubicación de Recoleta</summary>
+                                <summary className="tc-link list-item min-h-11 cursor-pointer py-2 marker:text-tc-ash">Transporte y ubicación de Recoleta</summary>
                                 <div className="mt-3 space-y-3">
                                 {transportInfo.map((transport) => {
                                     const Icon = transport.icon;
                                     return (
                                         <div key={transport.title} className="flex gap-3">
-                                            <Icon className="mt-1 shrink-0 text-primary dark:text-secondary" />
+                                            <Icon className="mt-1 shrink-0 text-tc-link-ink dark:text-tc-link" />
                                             <div>
-                                                <p className="font-semibold text-slate-900 dark:text-slate-100">{transport.title}</p>
-                                                <p className="text-sm text-slate-600 dark:text-slate-400">{transport.description}</p>
+                                                <p className="font-semibold text-tc-charcoal dark:text-tc-silk">{transport.title}</p>
+                                                <p className="text-sm text-tc-graphite dark:text-tc-ash">{transport.description}</p>
                                             </div>
                                         </div>
                                     );
@@ -266,48 +266,48 @@ export default function ContactoPage() {
                             </Link>
                         </article>
 
-                        <article className="rounded-[28px] bg-[#1d1d1f] p-6">
+                        <article className="rounded-[28px] bg-tc-charcoal p-6">
                             <div className="flex items-start gap-4">
-                                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary dark:text-secondary">
+                                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-tc-action/10 text-tc-link-ink dark:text-tc-link">
                                     <FaMapMarkerAlt className="text-2xl" />
                                 </div>
                                 <div>
-                                    <h3 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
+                                    <h3 className="text-xl font-semibold text-tc-charcoal dark:text-tc-silk">
                                         Sucursal Belgrano
                                     </h3>
-                                    <p className="mt-1 text-lg text-slate-700 dark:text-slate-300">
+                                    <p className="mt-1 text-lg text-tc-graphite dark:text-tc-ash">
                                         Amenábar 2032, Belgrano
                                     </p>
-                                    <p className="text-slate-600 dark:text-slate-400">
+                                    <p className="text-tc-graphite dark:text-tc-ash">
                                         Ciudad Autónoma de Buenos Aires
                                     </p>
                                 </div>
                             </div>
                             <div className="mt-6 flex items-start gap-4">
-                                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary/10 text-secondary">
+                                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-tc-link/10 text-tc-link">
                                     <FaClock className="text-2xl" />
                                 </div>
                                 <div>
-                                    <p className="font-semibold text-slate-900 dark:text-slate-100">Horario de atención</p>
-                                    <p className="mt-1 text-slate-700 dark:text-slate-300">Lunes a Viernes: 10:30 – 18:00</p>
-                                    <p className="text-sm text-slate-500 dark:text-slate-400">Apertura: julio 2026</p>
+                                    <p className="font-semibold text-tc-charcoal dark:text-tc-silk">Horario de atención</p>
+                                    <p className="mt-1 text-tc-graphite dark:text-tc-ash">Lunes a Viernes: 10:30 – 18:00</p>
+                                    <p className="text-sm text-tc-graphite dark:text-tc-ash">Apertura: julio 2026</p>
                                 </div>
                             </div>
                             <details className="mt-4">
-                                <summary className="tc-link list-item min-h-11 cursor-pointer py-2 marker:text-[#a1a1a6]">Transporte y ubicación de Belgrano</summary>
+                                <summary className="tc-link list-item min-h-11 cursor-pointer py-2 marker:text-tc-ash">Transporte y ubicación de Belgrano</summary>
                                 <div className="mt-3 space-y-3">
                                 <div className="flex gap-3">
-                                    <FaSubway className="mt-1 shrink-0 text-primary dark:text-secondary" />
+                                    <FaSubway className="mt-1 shrink-0 text-tc-link-ink dark:text-tc-link" />
                                     <div>
-                                        <p className="font-semibold text-slate-900 dark:text-slate-100">Subte</p>
-                                        <p className="text-sm text-slate-600 dark:text-slate-400">Línea D – Estación Juramento, a pocas cuadras.</p>
+                                        <p className="font-semibold text-tc-charcoal dark:text-tc-silk">Subte</p>
+                                        <p className="text-sm text-tc-graphite dark:text-tc-ash">Línea D – Estación Juramento, a pocas cuadras.</p>
                                     </div>
                                 </div>
                                 <div className="flex gap-3">
-                                    <FaMapMarkerAlt className="mt-1 shrink-0 text-primary dark:text-secondary" />
+                                    <FaMapMarkerAlt className="mt-1 shrink-0 text-tc-link-ink dark:text-tc-link" />
                                     <div>
-                                        <p className="font-semibold text-slate-900 dark:text-slate-100">Ubicación</p>
-                                        <p className="text-sm text-slate-600 dark:text-slate-400">Amenábar 2032, Belgrano, CABA. CP C1428.</p>
+                                        <p className="font-semibold text-tc-charcoal dark:text-tc-silk">Ubicación</p>
+                                        <p className="text-sm text-tc-graphite dark:text-tc-ash">Amenábar 2032, Belgrano, CABA. CP C1428.</p>
                                     </div>
                                 </div>
                                 </div>
@@ -328,14 +328,12 @@ export default function ContactoPage() {
                     </div>
 
                     {[recoleta, belgrano].map((branch) => (
-                        <details key={branch.slug} className="border-t border-[#333336] pt-3">
-                            <summary className="tc-link list-item min-h-11 cursor-pointer py-2 marker:text-[#a1a1a6]">Ver mapa de {branch.shortName}</summary>
-                            <BranchMap
-                                address={`${branch.street}, ${branch.neighborhood}, CABA`}
-                                name={branch.shortName}
-                                className="mt-2"
-                            />
-                        </details>
+                        <BranchMap
+                            key={branch.slug}
+                            address={`${branch.street}, ${branch.neighborhood}, CABA`}
+                            name={branch.shortName}
+                            className="mt-2"
+                        />
                     ))}
                 </section>
 
@@ -362,16 +360,16 @@ export default function ContactoPage() {
                                 ctaVariant={ctaVariant}
                                 external={external}
                                 target={external && method.href.startsWith("http") ? "_blank" : undefined}
-                                className="group border-t border-[#333336] py-5"
+                                className="group border-t border-tc-smoke py-5"
                             >
-                                <Icon className="text-xl text-[#a1a1a6]" aria-hidden />
+                                <Icon className="text-xl text-tc-ash" aria-hidden />
                                 <h2 className="tc-link mt-3 text-lg font-semibold">
                                     {method.label}
                                 </h2>
-                                <p className="mt-2 font-semibold text-slate-800 dark:text-slate-200">
+                                <p className="mt-2 font-semibold text-tc-smoke dark:text-tc-ash">
                                     {method.value}
                                 </p>
-                                <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
+                                <p className="mt-2 text-sm leading-6 text-tc-graphite dark:text-tc-ash">
                                     {method.description}
                                 </p>
                             </TrackedCtaLink>
@@ -379,8 +377,8 @@ export default function ContactoPage() {
                     })}
                 </section>
 
-                <section className="border-t border-[#333336] pt-6">
-                    <h2 className="text-2xl font-semibold text-white">
+                <section className="border-t border-tc-smoke pt-6">
+                    <h2 className="text-2xl font-semibold text-tc-paper">
                         Seguinos en redes sociales
                     </h2>
                     <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -398,12 +396,12 @@ export default function ContactoPage() {
                                     target="_blank"
                                     className="flex min-h-16 items-center gap-4 py-3"
                                 >
-                                    <Icon className="text-xl text-[#a1a1a6]" aria-hidden />
+                                    <Icon className="text-xl text-tc-ash" aria-hidden />
                                     <div>
-                                        <p className="font-semibold text-slate-900 dark:text-slate-100">
+                                        <p className="font-semibold text-tc-charcoal dark:text-tc-silk">
                                             {social.name}
                                         </p>
-                                        <p className="text-sm text-slate-600 dark:text-slate-400">
+                                        <p className="text-sm text-tc-graphite dark:text-tc-ash">
                                             {social.handle}
                                         </p>
                                     </div>
@@ -413,17 +411,17 @@ export default function ContactoPage() {
                     </div>
                 </section>
 
-                <section className="border-t border-[#333336] pt-6">
-                    <h2 className="text-2xl font-semibold text-white">
+                <section className="border-t border-tc-smoke pt-6">
+                    <h2 className="text-2xl font-semibold text-tc-paper">
                         Preguntas frecuentes
                     </h2>
                     <div className="mt-6 grid gap-4 md:grid-cols-2">
                         {contactFaqs.map((faq) => (
-                            <details key={faq.question} className="border-b border-[#333336] py-3">
-                                <summary className="tc-link list-item min-h-11 cursor-pointer py-2 marker:text-[#a1a1a6] text-base font-semibold">
+                            <details key={faq.question} className="border-b border-tc-smoke py-3">
+                                <summary className="tc-link list-item min-h-11 cursor-pointer py-2 marker:text-tc-ash text-base font-semibold">
                                     {faq.question}
                                 </summary>
-                                <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
+                                <p className="mt-3 text-sm leading-6 text-tc-graphite dark:text-tc-ash">
                                     {faq.answer}
                                 </p>
                             </details>

@@ -214,26 +214,26 @@ export default function PreventiveMaintenanceGuide() {
           ]}
         />
         {/* Breadcrumbs */}
-        <nav className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
-          <Link href="/" className="hover:text-primary dark:hover:text-secondary transition">
+        <nav className="flex items-center gap-2 text-sm text-tc-graphite dark:text-tc-ash">
+          <Link href="/" className="hover:text-tc-link-ink dark:hover:text-tc-link transition">
             Inicio
           </Link>
           <span>/</span>
-          <Link href="/guias" className="hover:text-primary dark:hover:text-secondary transition">
+          <Link href="/guias" className="hover:text-tc-link-ink dark:hover:text-tc-link transition">
             Guías
           </Link>
           <span>/</span>
-          <span className="text-slate-900 dark:text-white font-semibold">
+          <span className="text-tc-charcoal dark:text-tc-paper font-semibold">
             Mantenimiento Preventivo
           </span>
         </nav>
 
         {/* Hero Section */}
-        <header className="space-y-6 rounded-2xl border border-white/15 bg-white/5 p-6 sm:p-8 dark:border-white/10 dark:bg-slate-900/30 md:p-10">
-          <h1 className="text-[clamp(1.75rem,4.5vw,3rem)] font-semibold tracking-tight text-slate-900 dark:text-white">
+        <header className="space-y-6 rounded-2xl border border-tc-paper/15 bg-tc-paper/5 p-6 sm:p-8 dark:border-tc-paper/10 dark:bg-tc-charcoal/30 md:p-10">
+          <h1 className="text-[clamp(1.75rem,4.5vw,3rem)] font-semibold tracking-tight text-tc-charcoal dark:text-tc-paper">
             Mantenimiento Preventivo de Celulares en CABA
           </h1>
-          <p className="max-w-[65ch] text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="max-w-[65ch] text-lg leading-relaxed text-tc-graphite dark:text-tc-ash">
             Team Celular, en Paraguay 2451 Recoleta CABA, realiza mantenimiento
             preventivo de celulares con limpieza interna por ultrasonido,
             diagnóstico técnico y revisión de batería cada 6 meses. Cada servicio
@@ -242,13 +242,13 @@ export default function PreventiveMaintenanceGuide() {
           <div className="flex flex-wrap gap-4">
             <Link
               href="/contacto"
-              className="rounded-full bg-primary px-8 py-4 text-lg font-semibold text-white shadow-lg transition hover:bg-primary/90 hover:shadow-xl"
+              className="rounded-full bg-tc-action px-8 py-4 text-lg font-semibold text-tc-paper shadow-lg transition hover:bg-tc-action-hover hover:shadow-xl"
             >
               Agendar servicio preventivo
             </Link>
             <Link
               href="/presupuesto-reparacion"
-              className="rounded-full border-2 border-primary px-8 py-4 text-lg font-semibold text-primary dark:text-secondary transition hover:bg-primary/10"
+              className="rounded-full border-2 border-tc-action px-8 py-4 text-lg font-semibold text-tc-link-ink dark:text-tc-link transition hover:bg-tc-action/10"
             >
               Solicitar diagnóstico
             </Link>
@@ -260,45 +260,45 @@ export default function PreventiveMaintenanceGuide() {
         </header>
 
         {/* Introducción */}
-        <section className="space-y-6 rounded-2xl border border-white/15 bg-white/5 p-10 dark:border-white/10 dark:bg-slate-900/30">
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+        <section className="space-y-6 rounded-2xl border border-tc-paper/15 bg-tc-paper/5 p-10 dark:border-tc-paper/10 dark:bg-tc-charcoal/30">
+          <h2 className="text-3xl font-bold text-tc-charcoal dark:text-tc-paper">
             ¿Por qué es importante el mantenimiento preventivo?
           </h2>
-          <div className="space-y-4 text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+          <div className="space-y-4 text-lg leading-relaxed text-tc-graphite dark:text-tc-ash">
             <p>
               El mantenimiento preventivo es la estrategia más efectiva para{" "}
-              <strong className="text-primary dark:text-secondary">evitar reparaciones costosas</strong> y asegurar que tu smartphone
+              <strong className="text-tc-link-ink dark:text-tc-link">evitar reparaciones costosas</strong> y asegurar que tu smartphone
               rinda al máximo durante toda su vida útil. En <strong>Team Celular</strong> desarrollamos rutinas
               personalizadas basadas en más de 15 años de experiencia atendiendo usuarios particulares y empresas con
               flotas de dispositivos.
             </p>
             <p>
-              Un celular bien mantenido puede durar entre <strong className="text-secondary">4 y 6 años</strong>, mientras
+              Un celular bien mantenido puede durar entre <strong className="text-tc-link">4 y 6 años</strong>, mientras
               que uno sin cuidados adecuados suele presentar fallas graves en 18-24 meses. Los principales beneficios del
               mantenimiento preventivo incluyen:
             </p>
             <ul className="ml-6 space-y-2">
               <li className="flex items-start gap-3">
-                <FaCheckCircle className="mt-1 text-primary dark:text-secondary flex-shrink-0" />
+                <FaCheckCircle className="mt-1 text-tc-link-ink dark:text-tc-link flex-shrink-0" />
                 <span>
                   <strong>Reducción de costos:</strong> Detectar problemas antes de que se vuelvan críticos puede ahorrarte
                   hasta 70% en reparaciones
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <FaCheckCircle className="mt-1 text-primary dark:text-secondary flex-shrink-0" />
+                <FaCheckCircle className="mt-1 text-tc-link-ink dark:text-tc-link flex-shrink-0" />
                 <span>
                   <strong>Mayor rendimiento:</strong> Dispositivos optimizados funcionan 30-40% más rápido y consumen menos batería
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <FaCheckCircle className="mt-1 text-primary dark:text-secondary flex-shrink-0" />
+                <FaCheckCircle className="mt-1 text-tc-link-ink dark:text-tc-link flex-shrink-0" />
                 <span>
                   <strong>Protección de datos:</strong> Backups automáticos y actualizaciones de seguridad minimizan riesgos de pérdida
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <FaCheckCircle className="mt-1 text-primary dark:text-secondary flex-shrink-0" />
+                <FaCheckCircle className="mt-1 text-tc-link-ink dark:text-tc-link flex-shrink-0" />
                 <span>
                   <strong>Mayor valor de reventa:</strong> Equipos en buen estado conservan hasta 50% más de su valor original
                 </span>
@@ -310,10 +310,10 @@ export default function PreventiveMaintenanceGuide() {
         {/* Checklist de Mantenimiento */}
         <section className="space-y-8">
           <div className="text-center">
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-3xl font-bold text-tc-charcoal dark:text-tc-paper">
               ¿Qué debe incluir el mantenimiento preventivo de un celular?
             </h2>
-            <p className="mt-3 text-lg text-slate-600 dark:text-slate-300">
+            <p className="mt-3 text-lg text-tc-graphite dark:text-tc-ash">
               Cuatro tareas con frecuencia real para mantener batería, software y conectores en condiciones
             </p>
           </div>
@@ -323,21 +323,21 @@ export default function PreventiveMaintenanceGuide() {
               return (
                 <div
                   key={tip.title}
-                  className="group rounded-2xl border border-white/15 bg-white/5 p-8 transition hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-slate-900/30"
+                  className="group rounded-2xl border border-tc-paper/15 bg-tc-paper/5 p-8 transition hover:-translate-y-1 hover:shadow-xl dark:border-tc-paper/10 dark:bg-tc-charcoal/30"
                 >
                   <div className="mb-4 flex items-center justify-between">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-secondary text-3xl text-white shadow-lg">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-gradient-to-br from-tc-action to-tc-action-hover text-3xl text-tc-paper shadow-lg">
                       <Icon />
                     </div>
-                    <span className="flex items-center gap-2 rounded-full bg-primary px-3 py-1 text-sm font-semibold text-white">
+                    <span className="flex items-center gap-2 rounded-full bg-tc-action px-3 py-1 text-sm font-semibold text-tc-paper">
                       <FaClock />
                       {tip.frequency}
                     </span>
                   </div>
-                  <h3 className="mb-3 text-xl font-bold text-secondary dark:text-secondary/90">
+                  <h3 className="mb-3 text-xl font-bold text-tc-link dark:text-tc-link">
                     {tip.title}
                   </h3>
-                  <p className="leading-relaxed text-slate-700 dark:text-slate-300">
+                  <p className="leading-relaxed text-tc-graphite dark:text-tc-ash">
                     {tip.detail}
                   </p>
                   {tip.links && (
@@ -356,16 +356,16 @@ export default function PreventiveMaintenanceGuide() {
         </section>
 
         {/* Señales de advertencia */}
-        <section className="space-y-8 rounded-2xl border border-white/15 bg-white/5 p-10 dark:border-white/10 dark:bg-slate-900/30">
+        <section className="space-y-8 rounded-2xl border border-tc-paper/15 bg-tc-paper/5 p-10 dark:border-tc-paper/10 dark:bg-tc-charcoal/30">
           <div className="flex items-center gap-4">
-            <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-gradient-to-br from-yellow-500 to-orange-500 text-3xl text-white shadow-lg">
+            <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-gradient-to-br from-tc-warning to-tc-warning text-3xl text-tc-paper shadow-lg">
               <FaExclamationTriangle />
             </div>
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-3xl font-bold text-tc-charcoal dark:text-tc-paper">
               ¿Cuándo llevar el celular a revisión técnica?
             </h2>
           </div>
-          <p className="text-lg text-slate-600 dark:text-slate-300">
+          <p className="text-lg text-tc-graphite dark:text-tc-ash">
             Estos síntomas indican que el equipo necesita diagnóstico antes de que la falla se vuelva más costosa
           </p>
           <div className="grid gap-4 md:grid-cols-2">
@@ -374,14 +374,14 @@ export default function PreventiveMaintenanceGuide() {
               return (
                 <div
                   key={item.signal}
-                  className="rounded-xl border border-yellow-500/20 bg-yellow-500/5 p-6 dark:border-yellow-500/30 dark:bg-yellow-500/10"
+                  className="rounded-xl border border-tc-warning/20 bg-tc-warning/5 p-6 dark:border-tc-warning/30 dark:bg-tc-warning/10"
                 >
                   <div className="mb-3 flex items-center gap-3">
-                    <Icon className="text-2xl text-yellow-600 dark:text-yellow-500" />
-                    <h3 className="font-bold text-slate-900 dark:text-white">{item.signal}</h3>
+                    <Icon className="text-2xl text-tc-warning-ink dark:text-tc-warning" />
+                    <h3 className="font-bold text-tc-charcoal dark:text-tc-paper">{item.signal}</h3>
                   </div>
-                  <p className="text-sm text-slate-700 dark:text-slate-300">
-                    <strong className="text-primary dark:text-secondary">Acción recomendada:</strong> {item.action}
+                  <p className="text-sm text-tc-graphite dark:text-tc-ash">
+                    <strong className="text-tc-link-ink dark:text-tc-link">Acción recomendada:</strong> {item.action}
                   </p>
                 </div>
               );
@@ -392,10 +392,10 @@ export default function PreventiveMaintenanceGuide() {
         {/* Planes de mantenimiento */}
         <section className="space-y-8">
           <div className="text-center">
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-3xl font-bold text-tc-charcoal dark:text-tc-paper">
               ¿Cuánto cuesta el mantenimiento preventivo de celulares en CABA?
             </h2>
-            <p className="mt-3 text-lg text-slate-600 dark:text-slate-300">
+            <p className="mt-3 text-lg text-tc-graphite dark:text-tc-ash">
               Team Celular, en Recoleta y Belgrano, cobra cada servicio cuando lo hace; para empresas, el plan se arma según la flota
             </p>
           </div>
@@ -405,16 +405,16 @@ export default function PreventiveMaintenanceGuide() {
               return (
                 <div
                   key={plan.title}
-                  className="rounded-2xl border border-white/15 bg-white/5 p-8 transition hover:-translate-y-1 hover:shadow-xl dark:border-white/10 dark:bg-slate-900/30"
+                  className="rounded-2xl border border-tc-paper/15 bg-tc-paper/5 p-8 transition hover:-translate-y-1 hover:shadow-xl dark:border-tc-paper/10 dark:bg-tc-charcoal/30"
                 >
-                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-2xl text-primary dark:text-secondary">
+                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-tc-action/10 text-2xl text-tc-link-ink dark:text-tc-link">
                     <Icon />
                   </div>
-                  <h3 className="mb-2 text-xl font-bold text-slate-900 dark:text-white">
+                  <h3 className="mb-2 text-xl font-bold text-tc-charcoal dark:text-tc-paper">
                     {plan.title}
                   </h3>
-                  <p className="mb-4 text-slate-700 dark:text-slate-300">{plan.description}</p>
-                  <p className="text-2xl font-bold text-primary dark:text-secondary">{plan.price}</p>
+                  <p className="mb-4 text-tc-graphite dark:text-tc-ash">{plan.description}</p>
+                  <p className="text-2xl font-bold text-tc-link-ink dark:text-tc-link">{plan.price}</p>
                 </div>
               );
             })}
@@ -422,15 +422,15 @@ export default function PreventiveMaintenanceGuide() {
         </section>
 
         {/* Video Section */}
-        <section className="overflow-hidden rounded-2xl border border-white/15 bg-white/5 dark:border-white/10 dark:bg-slate-900/30">
+        <section className="overflow-hidden rounded-2xl border border-tc-paper/15 bg-tc-paper/5 dark:border-tc-paper/10 dark:bg-tc-charcoal/30">
           <div className="grid gap-0">
             <div className="order-1 space-y-6 p-10 md:order-2">
-              <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+              <h2 className="text-3xl font-bold text-tc-charcoal dark:text-tc-paper">
                 ¿Cómo hacemos el mantenimiento preventivo en Team Celular?
               </h2>
-              <div className="space-y-4 text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              <div className="space-y-4 text-lg leading-relaxed text-tc-graphite dark:text-tc-ash">
                 <p>
-                  En <strong className="text-primary dark:text-secondary">Team Celular</strong> realizamos diagnóstico, limpieza y
+                  En <strong className="text-tc-link-ink dark:text-tc-link">Team Celular</strong> realizamos diagnóstico, limpieza y
                   verificación de componentes. El procedimiento se define según el modelo y el estado del equipo.
                 </p>
                 <ul className="ml-6 space-y-2 list-disc">
@@ -448,10 +448,10 @@ export default function PreventiveMaintenanceGuide() {
         {/* FAQ */}
         <section className="space-y-8">
           <div className="text-center">
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
+            <h2 className="text-3xl font-bold text-tc-charcoal dark:text-tc-paper">
               Preguntas frecuentes sobre mantenimiento
             </h2>
-            <p className="mt-3 text-lg text-slate-600 dark:text-slate-300">
+            <p className="mt-3 text-lg text-tc-graphite dark:text-tc-ash">
               Respondemos las dudas más comunes de nuestros clientes
             </p>
           </div>
@@ -459,12 +459,12 @@ export default function PreventiveMaintenanceGuide() {
             {faqMaintenance.map((faq, index) => (
               <details
                 key={index}
-                className="group rounded-2xl border border-white/15 bg-white/5 p-6 transition hover:shadow-lg dark:border-white/10 dark:bg-slate-900/30"
+                className="group rounded-2xl border border-tc-paper/15 bg-tc-paper/5 p-6 transition hover:shadow-lg dark:border-tc-paper/10 dark:bg-tc-charcoal/30"
               >
-                <summary className="flex min-h-11 items-center cursor-pointer text-lg font-bold text-secondary group-hover:text-primary dark:hover:text-secondary dark:text-secondary/90">
+                <summary className="flex min-h-11 items-center cursor-pointer text-lg font-bold text-tc-link group-hover:text-tc-link-ink dark:group-hover:text-tc-link dark:text-tc-link">
                   {faq.question}
                 </summary>
-                <p className="mt-4 leading-relaxed text-slate-700 dark:text-slate-300">
+                <p className="mt-4 leading-relaxed text-tc-graphite dark:text-tc-ash">
                   {faq.answer}
                 </p>
               </details>
@@ -473,24 +473,24 @@ export default function PreventiveMaintenanceGuide() {
         </section>
 
         {/* CTA Final */}
-        <section className="rounded-2xl border border-white/15 bg-gradient-to-br from-primary/10 via-white/5 to-secondary/10 p-10 text-center dark:border-white/10 dark:from-slate-900/40 dark:via-slate-900/30 dark:to-slate-900/40 md:p-16">
-          <h2 className="mb-6 text-3xl font-bold text-slate-900 dark:text-white">
+        <section className="rounded-2xl border border-tc-paper/15 bg-gradient-to-br from-tc-action/10 via-tc-paper/5 to-tc-link/10 p-10 text-center dark:border-tc-paper/10 dark:from-tc-charcoal/40 dark:via-tc-charcoal/30 dark:to-tc-charcoal/40 md:p-16">
+          <h2 className="mb-6 text-3xl font-bold text-tc-charcoal dark:text-tc-paper">
             Protegé tu inversión con mantenimiento profesional
           </h2>
-          <p className="mx-auto mb-8 max-w-2xl text-lg text-slate-700 dark:text-slate-300">
+          <p className="mx-auto mb-8 max-w-2xl text-lg text-tc-graphite dark:text-tc-ash">
             Agendá tu servicio de mantenimiento preventivo y extendé la vida útil de tu smartphone.
             Atención en CABA con más de 15 años de experiencia.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
               href="/contacto"
-              className="rounded-full bg-secondary px-8 py-4 text-lg font-semibold text-white shadow-lg transition hover:bg-secondary/90"
+              className="rounded-full bg-tc-action px-8 py-4 text-lg font-semibold text-tc-paper shadow-lg transition hover:bg-tc-action-hover"
             >
               Agendar servicio ahora
             </Link>
             <Link
               href="https://wa.me/5491151034595?text=Hola%20Team%20Celular,%20necesito%20información%20sobre%20mantenimiento%20preventivo"
-              className="rounded-full border-2 border-secondary px-8 py-4 text-lg font-semibold text-secondary transition hover:bg-secondary/10"
+              className="rounded-full border-2 border-tc-link px-8 py-4 text-lg font-semibold text-tc-link transition hover:bg-tc-link/10"
             >
               Consultar por WhatsApp
             </Link>
@@ -498,35 +498,35 @@ export default function PreventiveMaintenanceGuide() {
         </section>
 
         {/* Related Articles */}
-        <section className="space-y-6 rounded-2xl border border-white/15 bg-white/5 p-10 dark:border-white/10 dark:bg-slate-900/30">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+        <section className="space-y-6 rounded-2xl border border-tc-paper/15 bg-tc-paper/5 p-10 dark:border-tc-paper/10 dark:bg-tc-charcoal/30">
+          <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
             Artículos relacionados
           </h2>
           <div className="grid gap-4 md:grid-cols-3">
             <Link
               href="/guias/reparacion-iphone-buenos-aires"
-              className="rounded-xl border border-white/20 bg-white/10 p-6 transition hover:border-primary dark:border-white/15 dark:bg-slate-900/40"
+              className="rounded-xl border border-tc-paper/20 bg-tc-paper/10 p-6 transition hover:border-tc-action dark:border-tc-paper/15 dark:bg-tc-charcoal/40"
             >
-              <h3 className="mb-2 font-bold text-primary dark:text-secondary">Reparación de iPhone</h3>
-              <p className="text-sm text-slate-700 dark:text-slate-300">
+              <h3 className="mb-2 font-bold text-tc-link-ink dark:text-tc-link">Reparación de iPhone</h3>
+              <p className="text-sm text-tc-graphite dark:text-tc-ash">
                 Proceso completo de reparación con repuestos originales
               </p>
             </Link>
             <Link
               href="/reparaciones/reparacion-placa-caba"
-              className="rounded-xl border border-white/20 bg-white/10 p-6 transition hover:border-primary dark:border-white/15 dark:bg-slate-900/40"
+              className="rounded-xl border border-tc-paper/20 bg-tc-paper/10 p-6 transition hover:border-tc-action dark:border-tc-paper/15 dark:bg-tc-charcoal/40"
             >
-              <h3 className="mb-2 font-bold text-primary dark:text-secondary">Revisión de placa</h3>
-              <p className="text-sm text-slate-700 dark:text-slate-300">
+              <h3 className="mb-2 font-bold text-tc-link-ink dark:text-tc-link">Revisión de placa</h3>
+              <p className="text-sm text-tc-graphite dark:text-tc-ash">
                 Si no prende o se reinicia solo: condiciones y plazos
               </p>
             </Link>
             <Link
               href="/guias/soporte-empresas-servicio-tecnico"
-              className="rounded-xl border border-white/20 bg-white/10 p-6 transition hover:border-primary dark:border-white/15 dark:bg-slate-900/40"
+              className="rounded-xl border border-tc-paper/20 bg-tc-paper/10 p-6 transition hover:border-tc-action dark:border-tc-paper/15 dark:bg-tc-charcoal/40"
             >
-              <h3 className="mb-2 font-bold text-primary dark:text-secondary">Empresas y flotas</h3>
-              <p className="text-sm text-slate-700 dark:text-slate-300">
+              <h3 className="mb-2 font-bold text-tc-link-ink dark:text-tc-link">Empresas y flotas</h3>
+              <p className="text-sm text-tc-graphite dark:text-tc-ash">
                 Planes de mantenimiento para empresas con SLA
               </p>
             </Link>

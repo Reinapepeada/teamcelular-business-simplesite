@@ -222,51 +222,51 @@ function OrderReturn({ intencion }: { intencion: Intencion }) {
 
     return (
         <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6 sm:py-16">
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 dark:border-slate-700/70 dark:bg-slate-900">
+            <div className="rounded-3xl border border-tc-mist bg-tc-paper p-6 shadow-sm sm:p-10 dark:border-tc-graphite/70 dark:bg-tc-charcoal">
                 <div className="flex items-center gap-3">
                     {esperando ? (
                         <span
                             aria-hidden
-                            className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-slate-300 border-t-primary"
+                            className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-tc-line border-t-tc-action"
                         />
                     ) : cobrado ? (
                         <span
                             aria-hidden
-                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
+                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-tc-success-soft text-tc-success-ink dark:bg-tc-success/15 dark:text-tc-success"
                         >
                             ✓
                         </span>
                     ) : (
                         <span
                             aria-hidden
-                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
+                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-tc-warning-soft text-tc-warning-ink dark:bg-tc-warning/15 dark:text-tc-warning"
                         >
                             !
                         </span>
                     )}
-                    <h1 className="text-2xl font-semibold text-slate-950 sm:text-3xl dark:text-slate-50">
+                    <h1 className="text-2xl font-semibold text-tc-canvas sm:text-3xl dark:text-tc-silk">
                         {titulo}
                     </h1>
                 </div>
 
                 <p
-                    className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400"
+                    className="mt-3 text-sm leading-6 text-tc-graphite dark:text-tc-ash"
                     aria-live="polite"
                 >
                     {detalle}
                 </p>
 
                 {estado && !sinPedido ? (
-                    <dl className="mt-6 grid gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm dark:border-slate-700/70 dark:bg-slate-800/70">
+                    <dl className="mt-6 grid gap-3 rounded-2xl border border-tc-mist bg-tc-silk p-4 text-sm dark:border-tc-graphite/70 dark:bg-tc-smoke/70">
                         <div className="flex justify-between gap-4">
-                            <dt className="text-slate-600 dark:text-slate-400">Pedido</dt>
-                            <dd className="min-w-0 break-all text-right font-medium text-slate-900 dark:text-slate-100">
+                            <dt className="text-tc-graphite dark:text-tc-ash">Pedido</dt>
+                            <dd className="min-w-0 break-all text-right font-medium text-tc-charcoal dark:text-tc-silk">
                                 {estado.commerce_key}
                             </dd>
                         </div>
                         <div className="flex justify-between gap-4">
-                            <dt className="text-slate-600 dark:text-slate-400">Total del pedido</dt>
-                            <dd className="min-w-0 break-all text-right font-medium text-slate-900 dark:text-slate-100">
+                            <dt className="text-tc-graphite dark:text-tc-ash">Total del pedido</dt>
+                            <dd className="min-w-0 break-all text-right font-medium text-tc-charcoal dark:text-tc-silk">
                                 {importeConfirmado(estado.total_amount) === null ? "Por confirmar" : plata(estado.total_amount, estado.currency)}
                             </dd>
                         </div>
@@ -275,14 +275,14 @@ function OrderReturn({ intencion }: { intencion: Intencion }) {
                         </div>}
                         {entrega ? (
                             <div className="flex justify-between gap-4">
-                                <dt className="text-slate-600 dark:text-slate-400">Entrega</dt>
-                                <dd className="text-right font-medium text-slate-900 dark:text-slate-100">{entrega}</dd>
+                                <dt className="text-tc-graphite dark:text-tc-ash">Entrega</dt>
+                                <dd className="text-right font-medium text-tc-charcoal dark:text-tc-silk">{entrega}</dd>
                             </div>
                         ) : null}
                         {cobrado && estado.tracking_ref ? (
                             <div className="flex justify-between gap-4">
-                                <dt className="text-slate-600 dark:text-slate-400">Seguimiento</dt>
-                                <dd className="break-all text-right font-medium text-slate-900 dark:text-slate-100">{estado.tracking_ref}</dd>
+                                <dt className="text-tc-graphite dark:text-tc-ash">Seguimiento</dt>
+                                <dd className="break-all text-right font-medium text-tc-charcoal dark:text-tc-silk">{estado.tracking_ref}</dd>
                             </div>
                         ) : null}
                     </dl>
@@ -290,13 +290,13 @@ function OrderReturn({ intencion }: { intencion: Intencion }) {
 
                 {cobrado && estado ? <OptInResenasGoogle clave={estado.commerce_key} /> : null}
                 {cobrado ? (
-                    <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
+                    <p className="mt-3 text-sm text-tc-graphite dark:text-tc-ash">
                         Volvé a este enlace para consultar el estado actualizado de tu pedido.
                     </p>
                 ) : null}
 
                 {cobrado && quedanProductos && (
-                    <p role="status" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200">
+                    <p role="status" className="mt-3 rounded-xl bg-tc-warning-soft p-3 text-sm text-tc-warning-ink dark:bg-tc-warning/10 dark:text-tc-warning">
                         Tu carrito todavía tiene productos. Revisalos antes de iniciar otra compra para evitar repetir este pedido.
                     </p>
                 )}
@@ -304,12 +304,12 @@ function OrderReturn({ intencion }: { intencion: Intencion }) {
                     <PickupDetails state={retiro} retry={reintentarRetiro} existingOrder />
                 )}
                 <p role="status" className="mt-3 text-sm">{aviso}</p>
-                {textoParaCopiar && <input ref={copiaRef} aria-label="Texto para copiar" readOnly value={textoParaCopiar} onFocus={event => event.target.select()} className="mt-2 w-full rounded-lg border p-3 text-base dark:bg-slate-900" />}
+                {textoParaCopiar && <input ref={copiaRef} aria-label="Texto para copiar" readOnly value={textoParaCopiar} onFocus={event => event.target.select()} className="mt-2 w-full rounded-lg border p-3 text-base dark:bg-tc-charcoal" />}
 
                 <div className="mt-8 flex flex-wrap gap-3">
                     {!sinPedido && <button type="button" aria-disabled={consultando} onClick={() => actualizarRef.current?.()} className="min-h-12 rounded-full border px-5 text-sm aria-disabled:opacity-50">{consultando ? "Actualizando…" : "Actualizar estado"}</button>}
                     {estado && !sinPedido && <>
-                        {vista.canRetry && <button type="button" disabled={reintentando || (necesitaRetiro && retiro.status !== "ready")} onClick={() => void reintentarPago()} className="min-h-12 rounded-full bg-primary px-5 text-sm font-semibold text-white disabled:opacity-50">{reintentando ? "Abriendo el pago…" : "Reintentar el pago"}</button>}
+                        {vista.canRetry && <button type="button" disabled={reintentando || (necesitaRetiro && retiro.status !== "ready")} onClick={() => void reintentarPago()} className="min-h-12 rounded-full bg-tc-action px-5 text-sm font-semibold text-tc-paper disabled:opacity-50">{reintentando ? "Abriendo el pago…" : "Reintentar el pago"}</button>}
                         <button type="button" onClick={() => void copiar(`${window.location.origin}${enlaceDelPedido(estado.commerce_key)}`)} className="min-h-12 rounded-full border px-5 text-sm">Copiar enlace del pedido</button>
                         {cobrado && estado.tracking_url && /^https?:\/\//i.test(estado.tracking_url)
                             ? <a href={estado.tracking_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-full border px-5 text-sm">Seguir el envío</a>
@@ -317,7 +317,7 @@ function OrderReturn({ intencion }: { intencion: Intencion }) {
                     </>}
                     <Link
                         href="/tienda"
-                        className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-white transition hover:bg-primary/90"
+                        className="inline-flex min-h-12 items-center justify-center rounded-full bg-tc-action px-5 text-sm font-semibold text-tc-paper transition hover:bg-tc-action-hover"
                     >
                         {vista.desenlace === "rechazado" ? "Volver al carrito" : "Seguir comprando"}
                     </Link>
@@ -325,7 +325,7 @@ function OrderReturn({ intencion }: { intencion: Intencion }) {
                         href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || "5491151034595"}?text=${encodeURIComponent(estado ? `Hola, quiero consultar por el pedido ${estado.commerce_key}` : "Hola, quiero consultar por mi pedido")}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-300 px-5 text-sm font-semibold text-slate-700 transition hover:border-primary hover:text-primary dark:hover:text-secondary dark:border-slate-600 dark:text-slate-300"
+                        className="inline-flex min-h-12 items-center justify-center rounded-full border border-tc-line px-5 text-sm font-semibold text-tc-graphite transition hover:border-tc-action hover:text-tc-link-ink dark:hover:text-tc-link dark:border-tc-graphite dark:text-tc-ash"
                     >
                         Escribinos
                     </Link>

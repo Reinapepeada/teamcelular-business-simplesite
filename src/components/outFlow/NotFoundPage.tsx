@@ -7,7 +7,7 @@ export default function NotFound() {
         <div className="flex flex-col items-center justify-center h-screen m-3 p-2">
             <div className="mb-4 flex flex-col justify-center items-center text-center">
                 <FaExclamationCircle size={48} color="red" className="mb-1" />
-                <p className="text-warning mb-5 font-semibold tracking-[-0.015em]">404</p>
+                <p className="text-tc-warning mb-5 font-semibold tracking-[-0.015em]">404</p>
                 <h1 className="text-4xl font-bold mb-4">
                     ¡No hemos encontrado la página a la que quieres acceder!
                 </h1>
@@ -16,7 +16,7 @@ export default function NotFound() {
                 </p>
             </div>
             <div className="mb-4">
-                <Link href="/" className="inline-flex rounded-xl bg-primary px-4 py-2 text-primary-foreground">
+                <Link href="/" className="inline-flex rounded-xl bg-tc-action px-4 py-2 text-tc-paper">
                     Volver a Inicio
                 </Link>
             </div>

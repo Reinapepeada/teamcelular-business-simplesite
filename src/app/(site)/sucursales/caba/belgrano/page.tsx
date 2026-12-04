@@ -173,7 +173,7 @@ export default function SucursalBelgranoPage() {
         ]}
       />
 
-      <header className="relative overflow-hidden text-white py-6 md:py-10">
+      <header className="relative overflow-hidden text-tc-paper py-6 md:py-10">
         <div
           aria-hidden
           className="hidden"
@@ -184,13 +184,13 @@ export default function SucursalBelgranoPage() {
         />
         <div className="relative z-10 grid gap-8 md:grid-cols-5">
           <div className="space-y-5 md:col-span-3">
-            <p className="inline-flex rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white/90">
+            <p className="inline-flex rounded-full border border-tc-paper/30 bg-tc-paper/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-tc-silk">
               Sucursal oficial Team Celular · Belgrano
             </p>
             <h1 className="tc-display">
               Reparación de celulares en Belgrano CABA
             </h1>
-            <p className="max-w-[56ch] text-lg leading-relaxed text-[#a1a1a6]">Team Celular Belgrano está en Amenábar 2032, cerca de la estación Juramento de la línea D. Atendemos sin turno de lunes a viernes de 10:30 a 18:00 y reparamos pantalla, batería, carga y placa de iPhone, Samsung, Motorola y Xiaomi. Te informamos el costo de revisión y detallamos el trabajo y su cobertura en el presupuesto.</p>
+            <p className="max-w-[56ch] text-lg leading-relaxed text-tc-ash">Team Celular Belgrano está en Amenábar 2032, cerca de la estación Juramento de la línea D. Atendemos sin turno de lunes a viernes de 10:30 a 18:00 y reparamos pantalla, batería, carga y placa de iPhone, Samsung, Motorola y Xiaomi. Te informamos el costo de revisión y detallamos el trabajo y su cobertura en el presupuesto.</p>
             <div className="flex flex-wrap gap-3">
               <TrackedCtaLink href={whatsappUrl} external target="_blank" directBranch ctaName="branch_belgrano_whatsapp" ctaLocation="branch_belgrano_hero" ctaVariant="whatsapp" className="tc-btn tc-btn-primary">
                 WhatsApp de Belgrano
@@ -211,21 +211,21 @@ export default function SucursalBelgranoPage() {
           </div>
 
           <aside className="md:col-span-2">
-            <div className="rounded-[28px] bg-[#1d1d1f] p-6">
-              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-white/75">
+            <div className="rounded-[28px] bg-tc-charcoal p-6">
+              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-tc-silk">
                 Datos de la sucursal
               </h2>
-              <ul className="mt-4 space-y-3 text-sm text-white/90">
+              <ul className="mt-4 space-y-3 text-sm text-tc-silk">
                 <li className="flex items-start gap-2">
-                  <FaMapMarkerAlt className="mt-0.5 text-primary dark:text-secondary" />
+                  <FaMapMarkerAlt className="mt-0.5 text-tc-link-ink dark:text-tc-link" />
                   Amenábar 2032, Belgrano, CABA
                 </li>
                 <li className="flex items-start gap-2">
-                  <FaRegClock className="mt-0.5 text-primary dark:text-secondary" />
+                  <FaRegClock className="mt-0.5 text-tc-link-ink dark:text-tc-link" />
                   Lunes a viernes, 10:30 a 18:00 hs
                 </li>
                 <li className="flex items-start gap-2">
-                  <FaTools className="mt-0.5 text-primary dark:text-secondary" />
+                  <FaTools className="mt-0.5 text-tc-link-ink dark:text-tc-link" />
                   Pantalla, batería, carga, placa y notebook
                 </li>
               </ul>
@@ -241,15 +241,15 @@ export default function SucursalBelgranoPage() {
           return (
             <article
               key={signal.title}
-              className="bg-[#1d1d1f] rounded-[28px] p-6"
+              className="bg-tc-charcoal rounded-[28px] p-6"
             >
-              <h2 className="flex items-center gap-2 text-xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/15 text-primary dark:text-secondary">
+              <h2 className="flex items-center gap-2 text-xl font-semibold text-tc-charcoal dark:text-tc-silk">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-tc-action/15 text-tc-link-ink dark:text-tc-link">
                   <Icon className="text-sm" />
                 </span>
                 {signal.title}
               </h2>
-              <p className="mt-3 text-slate-600 dark:text-[#a1a1a6]">{signal.desc}</p>
+              <p className="mt-3 text-tc-graphite dark:text-tc-ash">{signal.desc}</p>
             </article>
           );
         })}
@@ -259,11 +259,11 @@ export default function SucursalBelgranoPage() {
         <RepairPriceTable brand="celular" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} singlePriceColumn />
       </section>
 
-      <section className="bg-[#1d1d1f] mt-10 rounded-[28px] p-8">
-        <h2 className="text-2xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
+      <section className="bg-tc-charcoal mt-10 rounded-[28px] p-8">
+        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
           ¿Qué reparaciones hacemos en la sucursal Belgrano?
         </h2>
-        <p className="mt-2 text-slate-600 dark:text-[#a1a1a6]">
+        <p className="mt-2 text-tc-graphite dark:text-tc-ash">
           Team Celular Belgrano, en Amenábar 2032, cubre las mismas reparaciones que el laboratorio central: desde pantallas rotas hasta fallas de placa con microscopio.
         </p>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -277,9 +277,9 @@ export default function SucursalBelgranoPage() {
           ].map((service) => (
             <div
               key={service}
-              className="flex items-center gap-3 border-b border-[#333336] py-4 text-[15px] text-[#a1a1a6]"
+              className="flex items-center gap-3 border-b border-tc-smoke py-4 text-[15px] text-tc-ash"
             >
-              <FaTools aria-hidden className="shrink-0 text-[#6aa6ff]" />{service}
+              <FaTools aria-hidden className="shrink-0 text-tc-link" />{service}
             </div>
           ))}
         </div>
@@ -292,31 +292,31 @@ export default function SucursalBelgranoPage() {
           </Link>
           <Link
             href="/sucursales"
-            className="rounded-full border border-secondary/50 px-6 py-3 text-sm font-semibold text-secondary transition hover:bg-secondary/10"
+            className="rounded-full border border-tc-link/50 px-6 py-3 text-sm font-semibold text-tc-link transition hover:bg-tc-link/10"
           >
             Ver todas las sucursales
           </Link>
           <Link
             href="/presupuesto-reparacion#solicitar-presupuesto"
-            className="rounded-full border border-primary/40 px-6 py-3 text-sm font-semibold text-primary dark:text-secondary transition hover:bg-primary/10"
+            className="rounded-full border border-tc-action/40 px-6 py-3 text-sm font-semibold text-tc-link-ink dark:text-tc-link transition hover:bg-tc-action/10"
           >
             Pedir presupuesto
           </Link>
         </div>
       </section>
 
-      <section className="bg-[#1d1d1f] mt-10 rounded-[28px] p-8">
-        <h2 className="text-2xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
+      <section className="bg-tc-charcoal mt-10 rounded-[28px] p-8">
+        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
           ¿Cómo llegar a la sucursal Belgrano?
         </h2>
-        <p className="mt-3 text-slate-600 dark:text-[#a1a1a6]">
+        <p className="mt-3 text-tc-graphite dark:text-tc-ash">
           La estación de subte más cercana es Juramento, de la línea D, sobre Av. Cabildo. Desde ahí caminás hasta Amenábar 2032; también te dejan cerca los colectivos que van por Cabildo.
         </p>
-        <p className="mt-3 text-slate-600 dark:text-[#a1a1a6]">
+        <p className="mt-3 text-tc-graphite dark:text-tc-ash">
           Si venís de Palermo, mirá{" "}
           <Link href="/zonas/palermo" className="tc-link underline underline-offset-4">qué sucursal te queda más cerca desde Palermo</Link>.
         </p>
-        <p className="mt-3 text-sm text-slate-500 dark:text-[#86868b]">
+        <p className="mt-3 text-sm text-tc-graphite dark:text-tc-ash">
           Si tenés dudas sobre cómo llegar, escribinos por WhatsApp y te mandamos el punto exacto.
         </p>
         <BranchMap
@@ -330,8 +330,8 @@ export default function SucursalBelgranoPage() {
         <GoogleReviewsAPI branch="belgrano" />
       </section>
 
-      <section className="bg-[#1d1d1f] mt-10 rounded-[28px] p-8">
-        <h2 className="text-2xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
+      <section className="bg-tc-charcoal mt-10 rounded-[28px] p-8">
+        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
           Preguntas frecuentes sobre la sucursal Belgrano
         </h2>
         <div className="mt-6"><RepairFaqList items={faqs.map(({ q, a }) => ({ question: q, answer: a }))} /></div>

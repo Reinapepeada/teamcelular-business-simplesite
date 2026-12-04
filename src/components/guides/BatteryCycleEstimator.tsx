@@ -28,13 +28,13 @@ export default function BatteryCycleEstimator() {
     <ToolCard
       title="Calculá cuántos ciclos lleva tu batería"
       result={<>
-        <p className="text-3xl font-semibold text-[#f5f5f7]">≈ {cycles.toLocaleString("es-AR")} ciclos</p>
+        <p className="text-3xl font-semibold text-tc-silk">≈ {cycles.toLocaleString("es-AR")} ciclos</p>
         <p>
           {cycles >= rated
             ? `Ya pasaste los ${rated.toLocaleString("es-AR")} ciclos para los que el fabricante promete 80 % de capacidad. Si no llegás a la noche, toca revisar la batería.`
             : `A este ritmo llegás a los ${rated.toLocaleString("es-AR")} ciclos de diseño en ${monthsLeft === 1 ? "1 mes" : `${monthsLeft} meses`}.`}
         </p>
-        <p className="text-sm text-[#a1a1a6]">Es una cuenta con tus respuestas, no una medición. Si tu modelo muestra los ciclos en Ajustes &gt; Batería, ese número manda.</p>
+        <p className="text-sm text-tc-ash">Es una cuenta con tus respuestas, no una medición. Si tu modelo muestra los ciclos en Ajustes &gt; Batería, ese número manda.</p>
       </>}
     >
       <Chips legend="¿Hace cuánto lo usás?" name="ciclos-anios" options={YEARS} value={years} onChange={setYears} />

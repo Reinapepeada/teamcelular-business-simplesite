@@ -91,14 +91,14 @@ export default async function TiendaPage({
   if (filters.page > 1 && products.length === 0) notFound();
 
   return (
-    <div className="w-full bg-white pb-16 dark:bg-black">
+    <div className="w-full bg-tc-paper pb-16 dark:bg-tc-canvas">
       <div className="mx-auto max-w-screen-2xl px-4 py-3 sm:py-6 sm:px-6 lg:px-8">
-        <nav className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
-          <Link href="/" className="transition hover:text-primary dark:hover:text-secondary">
+        <nav className="flex items-center gap-2 text-sm text-tc-graphite dark:text-tc-ash">
+          <Link href="/" className="transition hover:text-tc-link-ink dark:hover:text-tc-link">
             Inicio
           </Link>
           <span>/</span>
-          <span className="font-semibold text-slate-950 dark:text-slate-50">Tienda</span>
+          <span className="font-semibold text-tc-canvas dark:text-tc-silk">Tienda</span>
         </nav>
       </div>
 
@@ -112,10 +112,10 @@ export default async function TiendaPage({
       <section className="mx-auto max-w-screen-2xl px-4 pb-4 sm:px-6 sm:pb-8 lg:px-8">
         <div className="flex flex-col justify-between gap-4 py-3 sm:flex-row sm:items-center sm:py-5">
             <div className="space-y-2 sm:space-y-3">
-              <h1 className="text-xl font-semibold tracking-tight text-slate-950 dark:text-slate-50 sm:text-3xl">
+              <h1 className="text-xl font-semibold tracking-tight text-tc-canvas dark:text-tc-silk sm:text-3xl">
                 Repuestos y accesorios<span className="hidden sm:inline"> para tu celular</span>
               </h1>
-              <p className="text-sm leading-6 text-slate-600 dark:text-slate-400">
+              <p className="text-sm leading-6 text-tc-graphite dark:text-tc-ash">
                 Retiro en el local o envío a domicilio
               </p>
             </div>
@@ -126,7 +126,7 @@ export default async function TiendaPage({
                   ctaVariant="whatsapp"
                   external
                   target="_blank"
-                  className="hidden min-h-11 shrink-0 items-center justify-center rounded-full border border-slate-300 px-4 text-sm font-medium text-slate-700 transition hover:border-primary hover:text-primary dark:hover:text-secondary dark:border-slate-600 dark:text-slate-300 sm:inline-flex"
+                  className="hidden min-h-11 shrink-0 items-center justify-center rounded-full border border-tc-line px-4 text-sm font-medium text-tc-graphite transition hover:border-tc-action hover:text-tc-link-ink dark:hover:text-tc-link dark:border-tc-graphite dark:text-tc-ash sm:inline-flex"
                 >
                   ¿Necesitás ayuda para elegir?
                 </TrackedCtaLink>
@@ -152,23 +152,23 @@ export default async function TiendaPage({
       </section>
 
       <section className="mx-auto max-w-screen-2xl px-4 pt-8 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-slate-200/80 bg-white/90 p-6 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/85 md:p-8">
+        <div className="rounded-3xl border border-tc-mist/80 bg-tc-paper/90 p-6 shadow-sm dark:border-tc-graphite/70 dark:bg-tc-charcoal/85 md:p-8">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
             <div className="space-y-3">
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+              <h2 className="text-2xl font-bold tracking-tight text-tc-charcoal dark:text-tc-silk">
                 No sabes que repuesto elegir?
               </h2>
-              <p className="max-w-3xl text-sm leading-6 text-slate-600 dark:text-slate-400">
+              <p className="max-w-3xl text-sm leading-6 text-tc-graphite dark:text-tc-ash">
                 Te ayudamos a validar compatibilidad por marca y modelo antes de pagar. Si el cambio no conviene, te derivamos al servicio de reparacion para evitar compras innecesarias.
               </p>
               <div className="flex flex-wrap gap-2">
-                <Link href="/guias/reparacion-iphone-buenos-aires" className="inline-flex min-h-11 items-center rounded-full border border-slate-300/80 bg-white px-4 py-2 text-[13px] font-semibold text-slate-700 transition hover:border-primary/35 hover:text-primary dark:hover:text-secondary dark:border-slate-600/70 dark:bg-slate-900/70 dark:text-slate-200">
+                <Link href="/guias/reparacion-iphone-buenos-aires" className="inline-flex min-h-11 items-center rounded-full border border-tc-line/80 bg-tc-paper px-4 py-2 text-[13px] font-semibold text-tc-graphite transition hover:border-tc-action/35 hover:text-tc-link-ink dark:hover:text-tc-link dark:border-tc-graphite/70 dark:bg-tc-charcoal/70 dark:text-tc-ash">
                   Guia iPhone
                 </Link>
-                <Link href="/guias/reparacion-samsung-buenos-aires" className="inline-flex min-h-11 items-center rounded-full border border-slate-300/80 bg-white px-4 py-2 text-[13px] font-semibold text-slate-700 transition hover:border-primary/35 hover:text-primary dark:hover:text-secondary dark:border-slate-600/70 dark:bg-slate-900/70 dark:text-slate-200">
+                <Link href="/guias/reparacion-samsung-buenos-aires" className="inline-flex min-h-11 items-center rounded-full border border-tc-line/80 bg-tc-paper px-4 py-2 text-[13px] font-semibold text-tc-graphite transition hover:border-tc-action/35 hover:text-tc-link-ink dark:hover:text-tc-link dark:border-tc-graphite/70 dark:bg-tc-charcoal/70 dark:text-tc-ash">
                   Guia Samsung
                 </Link>
-                <Link href="/guias/reparacion-xiaomi-buenos-aires" className="inline-flex min-h-11 items-center rounded-full border border-slate-300/80 bg-white px-4 py-2 text-[13px] font-semibold text-slate-700 transition hover:border-primary/35 hover:text-primary dark:hover:text-secondary dark:border-slate-600/70 dark:bg-slate-900/70 dark:text-slate-200">
+                <Link href="/guias/reparacion-xiaomi-buenos-aires" className="inline-flex min-h-11 items-center rounded-full border border-tc-line/80 bg-tc-paper px-4 py-2 text-[13px] font-semibold text-tc-graphite transition hover:border-tc-action/35 hover:text-tc-link-ink dark:hover:text-tc-link dark:border-tc-graphite/70 dark:bg-tc-charcoal/70 dark:text-tc-ash">
                   Guia Xiaomi
                 </Link>
               </div>
@@ -181,7 +181,7 @@ export default async function TiendaPage({
                 ctaVariant="whatsapp"
                 external
                 target="_blank"
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-emerald-700 px-5 text-sm font-semibold text-white transition hover:bg-emerald-800"
+                className="inline-flex min-h-11 items-center justify-center rounded-full bg-tc-success-ink px-5 text-sm font-semibold text-tc-paper transition hover:bg-tc-success-hover"
               >
                 Validar en WhatsApp
               </TrackedCtaLink>
@@ -190,7 +190,7 @@ export default async function TiendaPage({
                 ctaName="store_strip_budget"
                 ctaLocation="store_conversion_strip"
                 ctaVariant="primary"
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-white transition hover:bg-primary/90"
+                className="inline-flex min-h-11 items-center justify-center rounded-full bg-tc-action px-5 text-sm font-semibold text-tc-paper transition hover:bg-tc-action-hover"
               >
                 Pedir diagnostico
               </TrackedCtaLink>
@@ -200,23 +200,23 @@ export default async function TiendaPage({
       </section>
 
       <section className="mx-auto max-w-screen-2xl px-4 pt-8 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-slate-200/80 bg-white/90 p-6 shadow-sm dark:border-slate-700/70 dark:bg-slate-900/85 md:p-8">
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+        <div className="rounded-3xl border border-tc-mist/80 bg-tc-paper/90 p-6 shadow-sm dark:border-tc-graphite/70 dark:bg-tc-charcoal/85 md:p-8">
+          <h2 className="text-2xl font-bold tracking-tight text-tc-charcoal dark:text-tc-silk">
             Preguntas frecuentes de compra
           </h2>
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600 dark:text-slate-400">
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-tc-graphite dark:text-tc-ash">
             Resolvemos lo mas comun antes de comprar para que elijas bien y cierres rapido.
           </p>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {storeFaqs.map((faq) => (
               <details
                 key={faq.question}
-                className="rounded-2xl border border-slate-200/80 bg-slate-50/90 p-5 dark:border-slate-700/70 dark:bg-slate-800/70"
+                className="rounded-2xl border border-tc-mist/80 bg-tc-silk/90 p-5 dark:border-tc-graphite/70 dark:bg-tc-smoke/70"
               >
-                <summary className="cursor-pointer text-base font-semibold text-slate-900 dark:text-slate-100">
+                <summary className="cursor-pointer text-base font-semibold text-tc-charcoal dark:text-tc-silk">
                   {faq.question}
                 </summary>
-                <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
+                <p className="mt-2 text-sm leading-6 text-tc-graphite dark:text-tc-ash">
                   {faq.answer}
                 </p>
               </details>

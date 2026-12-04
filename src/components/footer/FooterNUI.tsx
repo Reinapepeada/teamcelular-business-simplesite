@@ -98,7 +98,7 @@ export default function FooterNUI() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-16 w-full overflow-hidden border-t border-white/10 bg-[#171820] text-white">
+    <footer className="relative mt-16 w-full overflow-hidden border-t border-tc-paper/10 bg-tc-charcoal text-tc-paper">
       <div className="relative z-10 mx-auto w-full max-w-[100rem] px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col space-y-4">
@@ -110,7 +110,7 @@ export default function FooterNUI() {
                 height={300}
                 className="mb-2 h-auto w-48"
               />
-              <p className="text-sm text-slate-200">
+              <p className="text-sm text-tc-ash">
                 Más de 15 años de experiencia en reparación profesional de
                 celulares en Buenos Aires.
               </p>
@@ -121,7 +121,7 @@ export default function FooterNUI() {
                 ctaName="footer_whatsapp"
                 ctaLocation="footer_socials"
                 ariaLabel="Elegir sucursal y abrir WhatsApp"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-white/10 hover:text-green-400"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-tc-paper/10 hover:text-tc-success"
               >
                 <BsWhatsapp size={22} aria-hidden />
               </BranchWhatsAppButton>
@@ -133,7 +133,7 @@ export default function FooterNUI() {
                 external
                 target="_blank"
                 ariaLabel="Instagram"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-white/10 hover:text-pink-400"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-tc-paper/10 hover:text-tc-danger"
               >
                 <BsInstagram size={22} aria-hidden />
               </TrackedCtaLink>
@@ -142,24 +142,24 @@ export default function FooterNUI() {
                 href="https://www.facebook.com/TeamCelular/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-white/10 hover:text-blue-400"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-tc-paper/10 hover:text-tc-link"
               >
                 <BsFacebook size={22} aria-hidden />
               </Link>
             </div>
 
             <div className="flex items-start space-x-2 pt-2 text-sm">
-              <BsClock aria-hidden className="mt-1 flex-shrink-0 text-primary dark:text-secondary" />
+              <BsClock aria-hidden className="mt-1 flex-shrink-0 text-tc-link-ink dark:text-tc-link" />
               <div>
                 <p className="font-semibold">Horario de atención</p>
-                <p className="text-slate-200">Lunes a viernes</p>
-                <p className="text-slate-200">10:30 a 18:00</p>
+                <p className="text-tc-ash">Lunes a viernes</p>
+                <p className="text-tc-ash">10:30 a 18:00</p>
               </div>
             </div>
           </div>
 
           <div className="flex flex-col space-y-3">
-            <h2 className="mb-2 text-lg font-bold text-primary dark:text-secondary">Servicios</h2>
+            <h2 className="mb-2 text-lg font-bold text-tc-link-ink dark:text-tc-link">Servicios</h2>
             {footerSections.servicios.map((service) => {
               const Icon = service.icon;
               return (
@@ -167,9 +167,9 @@ export default function FooterNUI() {
                   key={service.href}
                   href={service.href}
                   prefetch={false}
-                  className="flex min-h-11 items-center space-x-2 text-sm text-slate-200 transition-all duration-200 hover:translate-x-1 hover:text-white"
+                  className="flex min-h-11 items-center space-x-2 text-sm text-tc-ash transition-all duration-200 hover:translate-x-1 hover:text-tc-paper"
                 >
-                  <Icon className="text-primary dark:text-secondary" aria-hidden="true" />
+                  <Icon className="text-tc-link-ink dark:text-tc-link" aria-hidden="true" />
                   <span>{service.name}</span>
                 </Link>
               );
@@ -177,28 +177,28 @@ export default function FooterNUI() {
           </div>
 
           <div className="flex flex-col space-y-3">
-            <h2 className="mb-2 text-lg font-bold text-secondary">Guías técnicas</h2>
+            <h2 className="mb-2 text-lg font-bold text-tc-link">Guías técnicas</h2>
             {footerSections.guias.map((guia) => (
               <Link
                 key={guia.href}
                 href={guia.href}
                 prefetch={false}
-                className="inline-flex min-h-11 items-center text-sm text-slate-200 transition-all duration-200 hover:translate-x-1 hover:text-white"
+                className="inline-flex min-h-11 items-center text-sm text-tc-ash transition-all duration-200 hover:translate-x-1 hover:text-tc-paper"
               >
                 {guia.name}
               </Link>
             ))}
 
-            <div className="my-6 h-px w-full bg-white/10" />
+            <div className="my-6 h-px w-full bg-tc-paper/10" />
 
-            <h2 className="mb-2 text-lg font-bold text-secondary">Recursos</h2>
+            <h2 className="mb-2 text-lg font-bold text-tc-link">Recursos</h2>
             {footerSections.recursos.map((recurso) => (
               <Link
                 key={recurso.href}
                 href={recurso.href}
                 prefetch={false}
                 {...("lang" in recurso ? { lang: recurso.lang, hrefLang: recurso.lang } : {})}
-                className="inline-flex min-h-11 items-center text-sm text-slate-200 transition-all duration-200 hover:translate-x-1 hover:text-white"
+                className="inline-flex min-h-11 items-center text-sm text-tc-ash transition-all duration-200 hover:translate-x-1 hover:text-tc-paper"
               >
                 {recurso.name}
               </Link>
@@ -206,14 +206,14 @@ export default function FooterNUI() {
           </div>
 
           <div className="flex flex-col space-y-4">
-            <h2 className="mb-2 text-lg font-bold text-primary dark:text-secondary">Contacto</h2>
+            <h2 className="mb-2 text-lg font-bold text-tc-link-ink dark:text-tc-link">Contacto</h2>
 
             <div className="flex items-start space-x-3 text-sm">
-              <BsGeoAlt aria-hidden className="mt-1 flex-shrink-0 text-primary dark:text-secondary" />
+              <BsGeoAlt aria-hidden className="mt-1 flex-shrink-0 text-tc-link-ink dark:text-tc-link" />
               <div>
                 <p className="font-semibold">Sucursales</p>
                 {BRANCHES.map((branch) => (
-                  <p key={branch.slug} className="text-slate-200">
+                  <p key={branch.slug} className="text-tc-ash">
                     {branch.shortName}: {branch.street}
                   </p>
                 ))}
@@ -221,7 +221,7 @@ export default function FooterNUI() {
             </div>
 
             <div className="flex items-start space-x-3 text-sm">
-              <BsTelephone aria-hidden className="mt-1 flex-shrink-0 text-primary dark:text-secondary" />
+              <BsTelephone aria-hidden className="mt-1 flex-shrink-0 text-tc-link-ink dark:text-tc-link" />
               <div>
                 <p className="font-semibold">Teléfonos por sucursal</p>
                 {BRANCHES.map((branch) => (
@@ -232,7 +232,7 @@ export default function FooterNUI() {
                     ctaLocation="footer_contact"
                     ctaVariant="phone"
                     external
-                    className="flex min-h-11 items-center text-slate-200 transition-colors hover:text-white"
+                    className="flex min-h-11 items-center text-tc-ash transition-colors hover:text-tc-paper"
                   >
                     {branch.shortName}: {branch.phone}
                   </TrackedCtaLink>
@@ -241,7 +241,7 @@ export default function FooterNUI() {
             </div>
 
             <div className="flex items-start space-x-3 text-sm">
-              <BsEnvelope aria-hidden className="mt-1 flex-shrink-0 text-primary dark:text-secondary" />
+              <BsEnvelope aria-hidden className="mt-1 flex-shrink-0 text-tc-link-ink dark:text-tc-link" />
               <div>
                 <p className="font-semibold">Email</p>
                 <TrackedCtaLink
@@ -250,7 +250,7 @@ export default function FooterNUI() {
                   ctaLocation="footer_contact"
                   ctaVariant="email"
                   external
-                  className="inline-flex min-h-11 items-center break-all text-slate-200 transition-colors hover:text-white"
+                  className="inline-flex min-h-11 items-center break-all text-tc-ash transition-colors hover:text-tc-paper"
                 >
                   teamcelular.arg@gmail.com
                 </TrackedCtaLink>
@@ -260,44 +260,44 @@ export default function FooterNUI() {
             {/* Con ancla: desde /contacto un href igual a la página actual no hacía nada (rage clicks). */}
             <Link
               href="/contacto#ubicacion"
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-primary px-4 py-2 font-semibold text-white transition-colors duration-200 hover:bg-primary/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-tc-action px-4 py-2 font-semibold text-tc-paper transition-colors duration-200 hover:bg-tc-action-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tc-paper"
             >
               Ver ubicación
             </Link>
           </div>
         </div>
 
-        <div className="my-8 h-px w-full bg-white/10" />
+        <div className="my-8 h-px w-full bg-tc-paper/10" />
 
-        <div className="flex flex-col items-center justify-between space-y-4 text-sm text-slate-200 md:flex-row md:space-y-0">
+        <div className="flex flex-col items-center justify-between space-y-4 text-sm text-tc-ash md:flex-row md:space-y-0">
           <div className="flex flex-col items-center space-y-2 md:flex-row md:space-x-4 md:space-y-0">
             <p>© {currentYear} Team Celular. Todos los derechos reservados.</p>
             <div className="flex space-x-4">
               <Link
                 href="/terminos"
                 prefetch={false}
-                className="inline-flex min-h-11 items-center transition-colors hover:text-white"
+                className="inline-flex min-h-11 items-center transition-colors hover:text-tc-paper"
               >
                 Términos
               </Link>
               <Link
                 href="/envios"
                 prefetch={false}
-                className="inline-flex min-h-11 items-center transition-colors hover:text-white"
+                className="inline-flex min-h-11 items-center transition-colors hover:text-tc-paper"
               >
                 Envíos
               </Link>
               <Link
                 href="/devoluciones"
                 prefetch={false}
-                className="inline-flex min-h-11 items-center transition-colors hover:text-white"
+                className="inline-flex min-h-11 items-center transition-colors hover:text-tc-paper"
               >
                 Devoluciones
               </Link>
               <Link
                 href="/privacidad"
                 prefetch={false}
-                className="inline-flex min-h-11 items-center transition-colors hover:text-white"
+                className="inline-flex min-h-11 items-center transition-colors hover:text-tc-paper"
               >
                 Privacidad
               </Link>
@@ -305,13 +305,13 @@ export default function FooterNUI() {
           </div>
 
           <div className="flex items-center gap-4">
-            <p className="text-xs text-slate-200">Hecho en Buenos Aires, Argentina</p>
+            <p className="text-xs text-tc-ash">Hecho en Buenos Aires, Argentina</p>
             <a
               href="https://qr.afip.gob.ar/?qr=JdurW7uYf0XPjAi2k6j3MA,,"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Ver información fiscal de Team Celular en AFIP"
-              className="shrink-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="shrink-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tc-paper"
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- imagen oficial alojada por AFIP */}
               <img

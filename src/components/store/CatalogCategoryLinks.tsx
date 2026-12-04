@@ -10,7 +10,7 @@ export default function CatalogCategoryLinks({ categories, activeSlug }: { categ
         const slug = slugify(name);
         return (
           <Link key={slug} href={`/tienda/categoria/${slug}`} prefetch={false} aria-current={slug === activeSlug ? "page" : undefined}
-            className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-slate-600 px-4 py-2 text-sm text-slate-200 transition hover:border-primary hover:text-white aria-[current=page]:border-primary aria-[current=page]:text-white">
+            className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-tc-graphite px-4 py-2 text-sm text-tc-ash transition hover:border-tc-action hover:text-tc-paper aria-[current=page]:border-tc-action aria-[current=page]:text-tc-paper">
             {getCategoryContent(name).title}
           </Link>
         );

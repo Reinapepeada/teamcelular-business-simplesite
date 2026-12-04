@@ -175,21 +175,21 @@ export default function LabPage() {
       />
 
       {/* HERO */}
-      <header className="rounded-3xl border border-white/15 bg-white/5 p-10 shadow-xl backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/30 md:p-14">
+      <header className="rounded-3xl border border-tc-paper/15 bg-tc-paper/5 p-10 shadow-xl backdrop-blur-2xl dark:border-tc-paper/10 dark:bg-tc-charcoal/30 md:p-14">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/70 bg-primary px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+          <span className="inline-flex items-center gap-2 rounded-full border border-tc-action/70 bg-tc-action px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-tc-paper">
             <FaFlask />
             División electrónica
           </span>
-          <span className="rounded-full border border-emerald-700/80 bg-emerald-700 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white">
+          <span className="rounded-full border border-tc-success-ink/80 bg-tc-success-ink px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-tc-paper">
             Recoleta · CABA · Argentina
           </span>
         </div>
 
-        <h1 className="mt-6 text-4xl font-black tracking-tight text-slate-900 dark:text-white md:text-5xl">
+        <h1 className="mt-6 text-4xl font-black tracking-tight text-tc-charcoal dark:text-tc-paper md:text-5xl">
           Ensamble SMD/THT y testing de placas para proyectos en Argentina
         </h1>
-        <p className="mt-5 max-w-4xl text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+        <p className="mt-5 max-w-4xl text-lg leading-relaxed text-tc-graphite dark:text-tc-ash">
           TC Lab, división de Team Celular en Paraguay 2451 Recoleta CABA, ensambla
           placas electrónicas SMD y THT y realiza testing funcional para prototipos
           y series cortas. Trabajamos con startups, pymes y equipos de I+D en Argentina
@@ -197,11 +197,11 @@ export default function LabPage() {
         </p>
 
         {/* stat row */}
-        <div className="mt-8 flex flex-wrap gap-8 border-y border-white/15 py-6 dark:border-white/10">
+        <div className="mt-8 flex flex-wrap gap-8 border-y border-tc-paper/15 py-6 dark:border-tc-paper/10">
           {stats.map((s) => (
             <div key={s.label}>
-              <p className="text-2xl font-black text-primary dark:text-secondary">{s.value}</p>
-              <p className="mt-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
+              <p className="text-2xl font-black text-tc-link-ink dark:text-tc-link">{s.value}</p>
+              <p className="mt-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-tc-graphite dark:text-tc-ash">
                 {s.label}
               </p>
             </div>
@@ -213,7 +213,7 @@ export default function LabPage() {
             href={LAB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-primary px-8 py-4 text-base font-bold text-white shadow-lg transition hover:bg-primary/90 hover:shadow-xl"
+            className="rounded-full bg-tc-action px-8 py-4 text-base font-bold text-tc-paper shadow-lg transition hover:bg-tc-action-hover hover:shadow-xl"
           >
             Ir a TC Lab →
           </a>
@@ -221,14 +221,14 @@ export default function LabPage() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-emerald-700 bg-emerald-700 px-8 py-4 text-base font-bold text-white transition hover:bg-emerald-800"
+            className="rounded-full border border-tc-success-ink bg-tc-success-ink px-8 py-4 text-base font-bold text-tc-paper transition hover:bg-tc-success-hover"
           >
             WhatsApp directo
           </a>
         </div>
-        <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-4 text-sm text-tc-graphite dark:text-tc-ash">
           TC Lab es una división de{" "}
-          <Link href="/" className="font-semibold text-primary dark:text-secondary hover:underline">
+          <Link href="/" className="font-semibold text-tc-link-ink dark:text-tc-link hover:underline">
             Team Celular
           </Link>
           . El laboratorio de electrónica de consumo y el de prototipos industriales
@@ -237,17 +237,17 @@ export default function LabPage() {
       </header>
 
       {/* VISUAL + COPY */}
-      <section className="mt-10 grid gap-6 rounded-3xl border border-white/15 bg-white/5 p-6 shadow-xl backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/30 md:p-8">
+      <section className="mt-10 grid gap-6 rounded-3xl border border-tc-paper/15 bg-tc-paper/5 p-6 shadow-xl backdrop-blur-2xl dark:border-tc-paper/10 dark:bg-tc-charcoal/30 md:p-8">
         <article className="space-y-4">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+          <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
             Laboratorio real en Buenos Aires, no un intermediario
           </h2>
-          <p className="text-slate-600 dark:text-slate-300">
+          <p className="text-tc-graphite dark:text-tc-ash">
             Ensamblamos con instrumental propio: estación de soldadura de aire caliente,
             microscopio de inspección y equipo de medición. Cada placa tiene inspección
             visual post-soldadura y reporte de testing antes de salir del laboratorio.
           </p>
-          <p className="text-slate-600 dark:text-slate-300">
+          <p className="text-tc-graphite dark:text-tc-ash">
             No tercerizamos a China ni coordinamos producción remota. El trabajo lo hacemos
             acá, en Recoleta, con respuesta en días — no en semanas.
           </p>
@@ -255,7 +255,7 @@ export default function LabPage() {
             href={LAB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-semibold text-white transition hover:bg-primary/90"
+            className="inline-flex min-h-11 items-center rounded-full bg-tc-action px-5 text-sm font-semibold text-tc-paper transition hover:bg-tc-action-hover"
           >
             Ver TC Lab completo →
           </a>
@@ -263,11 +263,11 @@ export default function LabPage() {
       </section>
 
       {/* SERVICIOS */}
-      <section className="mt-10 rounded-3xl border border-white/15 bg-white/5 p-8 shadow-lg backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/30">
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+      <section className="mt-10 rounded-3xl border border-tc-paper/15 bg-tc-paper/5 p-8 shadow-lg backdrop-blur-2xl dark:border-tc-paper/10 dark:bg-tc-charcoal/30">
+        <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
           Qué hacemos en TC Lab
         </h2>
-        <p className="mt-2 text-slate-600 dark:text-slate-300">
+        <p className="mt-2 text-tc-graphite dark:text-tc-ash">
           Ensamble y testing. Sin diseño de PCB por ahora — trabajamos con placas
           ya fabricadas que vos nos traés o enviás.
         </p>
@@ -277,16 +277,16 @@ export default function LabPage() {
             return (
               <article
                 key={s.title}
-                className="flex gap-4 rounded-2xl border border-white/15 bg-white/70 p-5 dark:border-white/10 dark:bg-slate-900/45"
+                className="flex gap-4 rounded-2xl border border-tc-paper/15 bg-tc-paper/70 p-5 dark:border-tc-paper/10 dark:bg-tc-charcoal/45"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-lg text-primary dark:text-secondary">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-tc-action/15 text-lg text-tc-link-ink dark:text-tc-link">
                   <Icon aria-hidden />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 dark:text-slate-100">
+                  <h3 className="font-bold text-tc-charcoal dark:text-tc-silk">
                     {s.title}
                   </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  <p className="mt-1 text-sm leading-relaxed text-tc-graphite dark:text-tc-ash">
                     {s.description}
                   </p>
                 </div>
@@ -297,11 +297,11 @@ export default function LabPage() {
       </section>
 
       {/* PARA QUIÉN */}
-      <section className="mt-10 rounded-3xl border border-white/15 bg-white/5 p-8 shadow-lg backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/30">
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+      <section className="mt-10 rounded-3xl border border-tc-paper/15 bg-tc-paper/5 p-8 shadow-lg backdrop-blur-2xl dark:border-tc-paper/10 dark:bg-tc-charcoal/30">
+        <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
           Para quién es TC Lab
         </h2>
-        <p className="mt-2 text-slate-600 dark:text-slate-300">
+        <p className="mt-2 text-tc-graphite dark:text-tc-ash">
           Cualquier equipo que necesite pasar de diseño a hardware físico sin
           un proveedor industrial detrás.
         </p>
@@ -309,15 +309,15 @@ export default function LabPage() {
           {targets.map((t) => (
             <div
               key={t.label}
-              className="rounded-xl border border-white/10 bg-white/70 p-5 dark:border-white/5 dark:bg-slate-900/40"
+              className="rounded-xl border border-tc-paper/10 bg-tc-paper/70 p-5 dark:border-tc-paper/5 dark:bg-tc-charcoal/40"
             >
               <div className="flex items-center gap-2">
-                <FaCheckCircle className="shrink-0 text-primary dark:text-secondary" />
-                <h3 className="font-semibold text-slate-900 dark:text-slate-100">
+                <FaCheckCircle className="shrink-0 text-tc-link-ink dark:text-tc-link" />
+                <h3 className="font-semibold text-tc-charcoal dark:text-tc-silk">
                   {t.label}
                 </h3>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              <p className="mt-2 text-sm leading-relaxed text-tc-graphite dark:text-tc-ash">
                 {t.detail}
               </p>
             </div>
@@ -326,8 +326,8 @@ export default function LabPage() {
       </section>
 
       {/* VISUAL 2 */}
-      <section className="mt-10 grid gap-6 rounded-3xl border border-white/15 bg-white/5 p-6 shadow-xl backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/30 md:grid-cols-[0.85fr_1.15fr] md:items-center md:p-8">
-        <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-slate-900/40 md:order-2">
+      <section className="mt-10 grid gap-6 rounded-3xl border border-tc-paper/15 bg-tc-paper/5 p-6 shadow-xl backdrop-blur-2xl dark:border-tc-paper/10 dark:bg-tc-charcoal/30 md:grid-cols-[0.85fr_1.15fr] md:items-center md:p-8">
+        <div className="relative overflow-hidden rounded-2xl border border-tc-paper/15 bg-tc-charcoal/40 md:order-2">
           <Image
             src="/images/reparacion_placa.webp"
             alt="Imagen ilustrativa de una placa electrónica y herramientas de medición"
@@ -336,13 +336,13 @@ export default function LabPage() {
             sizes="(max-width: 768px) 100vw, 55vw"
             className="h-auto w-full object-cover"
           />
-          <p className="px-4 py-3 text-sm text-slate-300">Imagen ilustrativa de electrónica; no documenta un trabajo de TC Lab.</p>
+          <p className="px-4 py-3 text-sm text-tc-ash">Imagen ilustrativa de electrónica; no documenta un trabajo de TC Lab.</p>
         </div>
         <article className="space-y-4 md:order-1">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+          <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
             ¿Tu placa no funciona y no sabés por qué?
           </h2>
-          <p className="text-slate-600 dark:text-slate-300">
+          <p className="text-tc-graphite dark:text-tc-ash">
             Diagnosticamos PCBs que no pasan testing, tienen fallas intermitentes
             o llegaron mal del fabricante. Medimos tensiones, señales y corrientes
             con instrumental de laboratorio y emitimos informe técnico con la causa
@@ -353,7 +353,7 @@ export default function LabPage() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center rounded-full bg-emerald-700 px-5 text-sm font-semibold text-white transition hover:bg-emerald-800"
+              className="inline-flex min-h-11 items-center rounded-full bg-tc-success-ink px-5 text-sm font-semibold text-tc-paper transition hover:bg-tc-success-hover"
             >
               Consultar por WhatsApp
             </a>
@@ -361,7 +361,7 @@ export default function LabPage() {
               href={LAB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center rounded-full border border-primary/40 px-5 text-sm font-semibold text-primary dark:text-secondary transition hover:bg-primary/10"
+              className="inline-flex min-h-11 items-center rounded-full border border-tc-action/40 px-5 text-sm font-semibold text-tc-link-ink dark:text-tc-link transition hover:bg-tc-action/10"
             >
               Ver TC Lab →
             </a>
@@ -370,20 +370,20 @@ export default function LabPage() {
       </section>
 
       {/* FAQ */}
-      <section className="mt-10 rounded-3xl border border-white/15 bg-white/5 p-8 shadow-lg backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/30">
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+      <section className="mt-10 rounded-3xl border border-tc-paper/15 bg-tc-paper/5 p-8 shadow-lg backdrop-blur-2xl dark:border-tc-paper/10 dark:bg-tc-charcoal/30">
+        <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
           Preguntas frecuentes
         </h2>
         <div className="mt-6 space-y-3">
           {faqs.map((f) => (
             <details
               key={f.q}
-              className="group rounded-xl border border-white/15 bg-white/70 p-4 dark:border-white/10 dark:bg-slate-900/45"
+              className="group rounded-xl border border-tc-paper/15 bg-tc-paper/70 p-4 dark:border-tc-paper/10 dark:bg-tc-charcoal/45"
             >
-              <summary className="flex min-h-11 items-center cursor-pointer list-none text-sm font-semibold text-slate-900 dark:text-white">
+              <summary className="flex min-h-11 items-center cursor-pointer list-none text-sm font-semibold text-tc-charcoal dark:text-tc-paper">
                 {f.q}
               </summary>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-3 text-sm leading-relaxed text-tc-graphite dark:text-tc-ash">
                 {f.a}
               </p>
             </details>
@@ -392,37 +392,37 @@ export default function LabPage() {
       </section>
 
       {/* RELACIÓN CON TEAM CELULAR */}
-      <section className="mt-10 rounded-3xl border border-white/15 bg-white/5 p-8 shadow-lg backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/30">
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+      <section className="mt-10 rounded-3xl border border-tc-paper/15 bg-tc-paper/5 p-8 shadow-lg backdrop-blur-2xl dark:border-tc-paper/10 dark:bg-tc-charcoal/30">
+        <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
           Por qué confiar en TC Lab
         </h2>
-        <p className="mt-3 text-slate-600 dark:text-slate-300">
+        <p className="mt-3 text-tc-graphite dark:text-tc-ash">
           TC Lab nació de más de 15 años haciendo microelectrónica en el
           laboratorio de Team Celular: microsoldadura, diagnóstico de placa y
           recuperación de equipos con daño por líquidos.
           El mismo instrumental, el mismo criterio técnico, aplicado a proyectos
           de producto electrónico en Argentina. ¿Necesitás reparar un equipo
           en lugar de ensamblar?{" "}
-          <Link href="/presupuesto-reparacion" className="font-semibold text-primary dark:text-secondary hover:underline">
+          <Link href="/presupuesto-reparacion" className="font-semibold text-tc-link-ink dark:text-tc-link hover:underline">
             Pedí diagnóstico en Team Celular
           </Link>.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href="/guias/celular-mojado-que-hacer"
-            className="rounded-full border border-white/15 bg-white/70 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-primary/40 hover:text-primary dark:hover:text-secondary dark:border-white/10 dark:bg-slate-900/45 dark:text-slate-200"
+            className="rounded-full border border-tc-paper/15 bg-tc-paper/70 px-4 py-2 text-sm font-semibold text-tc-smoke transition hover:border-tc-action/40 hover:text-tc-link-ink dark:hover:text-tc-link dark:border-tc-paper/10 dark:bg-tc-charcoal/45 dark:text-tc-ash"
           >
             Guía: celular mojado
           </Link>
           <Link
             href="/reparaciones/reparacion-placa-caba"
-            className="rounded-full border border-white/15 bg-white/70 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-primary/40 hover:text-primary dark:hover:text-secondary dark:border-white/10 dark:bg-slate-900/45 dark:text-slate-200"
+            className="rounded-full border border-tc-paper/15 bg-tc-paper/70 px-4 py-2 text-sm font-semibold text-tc-smoke transition hover:border-tc-action/40 hover:text-tc-link-ink dark:hover:text-tc-link dark:border-tc-paper/10 dark:bg-tc-charcoal/45 dark:text-tc-ash"
           >
             Servicio: reparación de placa CABA
           </Link>
           <Link
             href="/sobrenosotros"
-            className="rounded-full border border-white/15 bg-white/70 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-primary/40 hover:text-primary dark:hover:text-secondary dark:border-white/10 dark:bg-slate-900/45 dark:text-slate-200"
+            className="rounded-full border border-tc-paper/15 bg-tc-paper/70 px-4 py-2 text-sm font-semibold text-tc-smoke transition hover:border-tc-action/40 hover:text-tc-link-ink dark:hover:text-tc-link dark:border-tc-paper/10 dark:bg-tc-charcoal/45 dark:text-tc-ash"
           >
             Sobre Team Celular
           </Link>
@@ -430,15 +430,15 @@ export default function LabPage() {
       </section>
 
       {/* BOTTOM CTA */}
-      <section className="mt-10 rounded-3xl border border-white/15 bg-gradient-to-br from-primary/10 via-white/5 to-secondary/10 p-10 text-center backdrop-blur-2xl dark:border-white/10 dark:from-slate-900/45 dark:via-slate-900/30 dark:to-slate-900/45 md:p-14">
-        <span className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-white">
+      <section className="mt-10 rounded-3xl border border-tc-paper/15 bg-gradient-to-br from-tc-action/10 via-tc-paper/5 to-tc-link/10 p-10 text-center backdrop-blur-2xl dark:border-tc-paper/10 dark:from-tc-charcoal/45 dark:via-tc-charcoal/30 dark:to-tc-charcoal/45 md:p-14">
+        <span className="inline-flex items-center gap-2 rounded-full bg-tc-action px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-tc-paper">
           <FaRocket />
           TC Lab · lab.teamcelular.com
         </span>
-        <h2 className="mt-5 text-3xl font-black text-slate-900 dark:text-white">
+        <h2 className="mt-5 text-3xl font-black text-tc-charcoal dark:text-tc-paper">
           Tenés un proyecto electrónico en Argentina. Hablemos.
         </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-700 dark:text-slate-300">
+        <p className="mx-auto mt-4 max-w-2xl text-lg text-tc-graphite dark:text-tc-ash">
           Contanos qué necesitás ensamblar o testear — cantidad, tipo de placa,
           componentes. Te respondemos con plazo y presupuesto concreto.
         </p>
@@ -447,7 +447,7 @@ export default function LabPage() {
             href={LAB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-primary px-8 py-4 text-base font-bold text-white shadow-lg transition hover:bg-primary/90"
+            className="rounded-full bg-tc-action px-8 py-4 text-base font-bold text-tc-paper shadow-lg transition hover:bg-tc-action-hover"
           >
             Ir a TC Lab →
           </a>
@@ -455,12 +455,12 @@ export default function LabPage() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-emerald-700 bg-emerald-700 px-8 py-4 text-base font-bold text-white transition hover:bg-emerald-800"
+            className="rounded-full border border-tc-success-ink bg-tc-success-ink px-8 py-4 text-base font-bold text-tc-paper transition hover:bg-tc-success-hover"
           >
             WhatsApp directo
           </a>
         </div>
-        <p className="mt-5 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-5 text-sm text-tc-graphite dark:text-tc-ash">
           Laboratorio físico en Paraguay 2451, Recoleta, CABA · Envíos de todo el país
         </p>
       </section>

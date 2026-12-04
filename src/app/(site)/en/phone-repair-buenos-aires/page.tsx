@@ -78,14 +78,14 @@ export default function PhoneRepairEnglishPage() {
       />
 
       <header>
-        <span className="inline-flex rounded-full bg-primary px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+        <span className="inline-flex rounded-full bg-tc-action px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-tc-paper">
           English spoken
         </span>
-        <h1 className="mt-6 text-4xl font-bold tracking-tight text-slate-900 dark:text-white md:text-5xl">
+        <h1 className="mt-6 text-4xl font-bold tracking-tight text-tc-charcoal dark:text-tc-paper md:text-5xl">
           Phone repair in Buenos Aires
         </h1>
 
-        <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-slate-300">
+        <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-tc-ash">
           Walk-in phone repairs in Recoleta (Paraguay 2451) and Belgrano (Amenábar 2032).
           English spoken. Monday to Friday, 10:30–18:00. We confirm the part, price and timing before you approve the repair.
         </p>
@@ -99,7 +99,7 @@ export default function PhoneRepairEnglishPage() {
             ctaLocation="en_hero"
             ctaVariant="whatsapp"
             external
-            className="inline-flex min-h-12 items-center rounded-full bg-primary px-8 py-4 text-base font-semibold text-white shadow-lg transition hover:bg-primary/90"
+            className="inline-flex min-h-12 items-center rounded-full bg-tc-action px-8 py-4 text-base font-semibold text-tc-paper shadow-lg transition hover:bg-tc-action-hover"
           >
             WhatsApp us in English
           </TrackedCtaLink>
@@ -108,19 +108,19 @@ export default function PhoneRepairEnglishPage() {
             ctaName="en_phone_repair_budget"
             ctaLocation="en_hero"
             ctaVariant="primary"
-            className="inline-flex min-h-12 items-center rounded-full border-2 border-primary px-8 py-4 text-base font-semibold text-primary dark:text-secondary transition hover:bg-primary/10"
+            className="inline-flex min-h-12 items-center rounded-full border-2 border-tc-action px-8 py-4 text-base font-semibold text-tc-link-ink dark:text-tc-link transition hover:bg-tc-action/10"
           >
             Request a quote
           </TrackedCtaLink>
         </div>
-        <p className="mt-5 max-w-[65ch] text-sm leading-6 text-slate-300">
+        <p className="mt-5 max-w-[65ch] text-sm leading-6 text-tc-ash">
           Technical inspection: ARS 15,000–25,000. Board inspection: ARS 45,000, with a report in up to 72 business hours.
           The inspection is charged even if you decline the repair, and deducted if you proceed.
           Board repairs take weeks; the repair price and timing are confirmed in writing.
         </p>
         <details className="mt-4 max-w-[65ch]">
           <summary className="tc-link min-h-11 cursor-pointer py-3">Repair times, parts and warranty</summary>
-          <p className="mt-2 leading-relaxed text-slate-300">
+          <p className="mt-2 leading-relaxed text-tc-ash">
             Screen replacements usually take 2–4 hours and batteries 1–2 hours when the part is in stock, subject to diagnosis.
             We offer a 90-day written commercial warranty on iPhone part replacements and charging port replacements for all brands. Screen and battery replacements for other brands fall outside that commercial warranty. Your statutory rights still apply. We confirm coverage in writing before you approve the repair.
             Alejandro Biarrieta, the founding technician, speaks English. We work on iPhone, Samsung, Motorola,
@@ -130,7 +130,7 @@ export default function PhoneRepairEnglishPage() {
       </header>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+        <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
           Where are you located?
         </h2>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
@@ -138,20 +138,20 @@ export default function PhoneRepairEnglishPage() {
             branch ? (
               <article
                 key={branch.slug}
-                className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900"
+                className="rounded-2xl border border-tc-mist bg-tc-paper p-6 dark:border-tc-graphite dark:bg-tc-charcoal"
               >
-                <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                <h3 className="text-lg font-semibold text-tc-charcoal dark:text-tc-silk">
                   {branch.neighborhood}
                 </h3>
-                <p className="mt-2 text-slate-600 dark:text-slate-300">{branch.street}</p>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                <p className="mt-2 text-tc-graphite dark:text-tc-ash">{branch.street}</p>
+                <p className="mt-1 text-sm text-tc-graphite dark:text-tc-ash">
                   Monday to Friday, 10:30–18:00
                 </p>
                 <a
                   href={branch.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-block font-semibold text-primary dark:text-secondary hover:underline"
+                  className="mt-3 inline-block font-semibold text-tc-link-ink dark:text-tc-link hover:underline"
                 >
                   Open in Google Maps →
                 </a>
@@ -162,43 +162,43 @@ export default function PhoneRepairEnglishPage() {
       </section>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+        <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
           How much does a repair cost?
         </h2>
-        <p className="mt-3 text-slate-600 dark:text-slate-300">
+        <p className="mt-3 text-tc-graphite dark:text-tc-ash">
           Prices in Argentine pesos, current as of {IPHONE_PRICES_UPDATED === "noviembre de 2026" ? "November 2026" : IPHONE_PRICES_UPDATED}. Payment in
           cash, card, or three interest-free instalments.
         </p>
-        <div className="mt-6 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white dark:divide-slate-700 dark:border-slate-700 dark:bg-slate-900">
+        <div className="mt-6 divide-y divide-tc-mist rounded-2xl border border-tc-mist bg-tc-paper dark:divide-tc-graphite dark:border-tc-graphite dark:bg-tc-charcoal">
           {priced.map((slug) => {
             const model = getIphoneModel(slug);
             if (!model) return null;
             return (
               <div key={slug} className="grid grid-cols-3 gap-4 px-6 py-4 text-sm">
-                <span className="font-semibold text-slate-900 dark:text-slate-100">
+                <span className="font-semibold text-tc-charcoal dark:text-tc-silk">
                   {model.name}
                 </span>
-                <span className="text-slate-500 dark:text-slate-400">
+                <span className="text-tc-graphite dark:text-tc-ash">
                   Screen {model.screen ? `${model.screenAlternative ? "from " : ""}${formatArs(lowestScreenPrice(model) ?? model.screen)}` : "on request"}
                 </span>
-                <span className="text-slate-500 dark:text-slate-400">
+                <span className="text-tc-graphite dark:text-tc-ash">
                   Battery {model.battery ? formatArs(model.battery) : "on request"}
                 </span>
               </div>
             );
           })}
         </div>
-        <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-4 text-sm text-tc-graphite dark:text-tc-ash">
           For other brands and models, we confirm the inspection fee before accepting the phone. Send us the model and
           the fault on WhatsApp and we will give you a figure before you come.
         </p>
       </section>
 
-      <section className="mt-12 rounded-2xl border border-slate-200 bg-white p-8 dark:border-slate-700 dark:bg-slate-900">
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+      <section className="mt-12 rounded-2xl border border-tc-mist bg-tc-paper p-8 dark:border-tc-graphite dark:bg-tc-charcoal">
+        <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
           Can you repair a phone bought outside Argentina?
         </h2>
-        <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
+        <p className="mt-4 leading-relaxed text-tc-graphite dark:text-tc-ash">
           Yes. Where the phone was purchased does not change the technical work, only parts
           availability for some models, which we confirm before you leave the phone with us.
           If your phone is still under manufacturer warranty, check its coverage and service options
@@ -207,7 +207,7 @@ export default function PhoneRepairEnglishPage() {
       </section>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+        <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
           Common questions
         </h2>
         <div className="mt-6 space-y-5">
@@ -230,16 +230,16 @@ export default function PhoneRepairEnglishPage() {
             },
           ].map((item) => (
             <div key={item.q}>
-              <h3 className="font-semibold text-slate-900 dark:text-slate-100">{item.q}</h3>
-              <p className="mt-1 text-slate-600 dark:text-slate-300">{item.a}</p>
+              <h3 className="font-semibold text-tc-charcoal dark:text-tc-silk">{item.q}</h3>
+              <p className="mt-1 text-tc-graphite dark:text-tc-ash">{item.a}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <p className="mt-12 text-sm text-slate-500 dark:text-slate-400">
+      <p className="mt-12 text-sm text-tc-graphite dark:text-tc-ash">
         ¿Preferís leer esta página en español?{" "}
-        <Link href="/" className="font-semibold text-primary dark:text-secondary hover:underline">
+        <Link href="/" className="font-semibold text-tc-link-ink dark:text-tc-link hover:underline">
           Ir a la versión en español
         </Link>
       </p>

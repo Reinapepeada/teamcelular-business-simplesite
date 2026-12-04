@@ -24,7 +24,7 @@ export default function StickyLocalCta({
       {/* ponytail: unica variante. El panel flotante de escritorio se elimino:
           dos botones al alcance del pulgar cubren el mismo objetivo sin tapar
           contenido, y hay una sola cosa que mantener. */}
-      <div className="tc-sticky-cta fixed inset-x-0 bottom-0 z-40 md:hidden border-t border-slate-200 bg-white/95 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 dark:border-white/10 dark:bg-slate-950/95">
+      <div className="tc-sticky-cta fixed inset-x-0 bottom-0 z-40 md:hidden border-t border-tc-mist bg-tc-paper/95 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 dark:border-tc-paper/10 dark:bg-tc-canvas/95">
         <div className="mx-auto flex max-w-lg gap-2">
           <TrackedCtaLink
             href={whatsappUrl}
@@ -33,7 +33,7 @@ export default function StickyLocalCta({
             ctaVariant="whatsapp"
             external
             target="_blank"
-            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-emerald-700 text-sm font-semibold text-white [touch-action:manipulation] active:scale-[0.98]"
+            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-tc-success-ink text-sm font-semibold text-tc-paper [touch-action:manipulation] active:scale-[0.98]"
           >
             <BsWhatsapp className="text-base" />
             WhatsApp
@@ -43,7 +43,7 @@ export default function StickyLocalCta({
             ctaName="sticky_budget_mobile"
             ctaLocation="sticky_local_cta_mobile"
             ctaVariant="primary"
-            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-primary text-sm font-semibold text-white [touch-action:manipulation] active:scale-[0.98]"
+            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-tc-action text-sm font-semibold text-tc-paper [touch-action:manipulation] active:scale-[0.98]"
           >
             <FaRegCalendarCheck className="text-sm" />
             {primaryLabel}

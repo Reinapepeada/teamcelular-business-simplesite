@@ -1,15 +1,13 @@
+import RepairWorkNotes from "@/components/repairs/RepairWorkNotes";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import Image, { getImageProps } from "next/image";
 import { BsCheckCircleFill, BsWhatsapp } from "react-icons/bs";
 import {
-  FaCheckCircle,
-  FaClipboardCheck,
   FaMapMarkerAlt,
   FaShieldAlt,
   FaStopwatch,
-  FaTools,
 } from "react-icons/fa";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import PriceDateJsonLd from "@/components/seo/PriceDateJsonLd";
@@ -23,36 +21,50 @@ import ScreenQuoteDetails from "@/components/repairs/ScreenQuoteDetails";
 
 const SITE_URL = getSiteUrl();
 
-const SERVICE_ILLUSTRATIONS: Record<string, string> = {
-  "cambio-bateria-caba": "/images/celuPorDentro.webp",
-  "cambio-pantalla-caba": "/images/landings/pantalla-concepto-20261023.webp",
-  "cambio-pin-carga-caba": "/images/landings/carga-concepto-20261023.webp",
-  "reparacion-placa-caba": "/images/reparacion_placa.webp",
-  "cambio-flex-caba": "/images/celuPorDentro.webp",
-  "reparacion-notebook-caba": "/images/dispositivoshdpro.webp",
-  "reparacion-tablets-caba": "/images/dispositivoshdpro.webp",
+type ServiceImage = { src: string; alt?: string; caption?: string };
+
+const SERVICE_IMAGES: Record<string, ServiceImage> = {
+  "cambio-bateria-caba": {
+    src: "/images/taller/pixel-6-pro-cambio-bateria.webp",
+    alt: "Google Pixel 6 Pro abierto en la mesa del taller, con la pantalla levantada y la batería retirada",
+    caption: "Cambio de batería de un Google Pixel 6 Pro en Team Celular.",
+  },
+  "cambio-pantalla-caba": { src: "/images/landings/pantalla-concepto-20261023.webp" },
+  "cambio-pin-carga-caba": {
+    src: "/images/guias/fpc/placa-carga-flex.webp",
+    alt: "Placa inferior de un celular abierto junto a dos extremos de flex",
+    caption: "La placa de carga y sus conexiones, fotografiadas en nuestro taller.",
+  },
+  "reparacion-placa-caba": {
+    src: "/images/guias/fallas/placa.webp",
+    alt: "Técnico de Team Celular inspeccionando una placa bajo el microscopio",
+    caption: "Inspección de una placa en el laboratorio de Team Celular.",
+  },
+  "cambio-flex-caba": {
+    src: "/images/guias/fpc/extremo-flex.webp",
+    alt: "Extremo de un flex de celular con las pistas que llegan al conector",
+    caption: "Detalle del conector de un flex en la mesa de trabajo.",
+  },
+  "reparacion-notebook-caba": { src: "/images/dispositivoshdpro.webp" },
+  "reparacion-tablets-caba": { src: "/images/dispositivoshdpro.webp" },
 };
 
 const WORKFLOW = [
   {
-    title: "1. Lo revisamos",
+    title: "La falla que encontramos",
     desc: "Lo probamos con vos adelante y buscamos la falla de origen, no solo el síntoma que se ve.",
-    Icon: FaTools,
   },
   {
-    title: "2. Te pasamos el precio",
+    title: "Precio, plazo y repuesto",
     desc: "Precio, plazo y tipo de repuesto antes de tocar nada. Si no te cierra, te lo llevás y pagás solo la revisión.",
-    Icon: FaClipboardCheck,
   },
   {
-    title: "3. Lo reparamos",
+    title: "El trabajo que aprobaste",
     desc: "Pantalla y batería suelen salir en el día. Si aparece otro daño al abrirlo, te avisamos antes de seguir.",
-    Icon: FaCheckCircle,
   },
   {
-    title: "4. Lo probás y te lo llevás",
+    title: "Prueba y comprobante",
     desc: "Lo revisás con nosotros antes de irte y te llevás el comprobante del trabajo. Cualquier cosa, nos escribís al mismo WhatsApp.",
-    Icon: FaShieldAlt,
   },
 ];
 
@@ -348,24 +360,13 @@ export default function ServiceLandingPage({
   const whatsappUrl = `https://wa.me/5491151034595?text=${encodeURIComponent(
     config.whatsappText
   )}`;
-  const illustration = SERVICE_ILLUSTRATIONS[config.slug];
+  const image = SERVICE_IMAGES[config.slug];
   // La ilustración de pantalla aparece después de los precios en móvil; en escritorio sí es LCP.
-  const desktopScreenImage = illustration && config.slug === "cambio-pantalla-caba"
-    ? getImageProps({ src: illustration, alt: "", fill: true, quality: 82, sizes: "(max-width: 1024px) 100vw, 660px" }).props
+  const desktopScreenImage = image && config.slug === "cambio-pantalla-caba"
+    ? getImageProps({ src: image.src, alt: "", fill: true, quality: 82, sizes: "(max-width: 1024px) 100vw, 660px" }).props
     : null;
   const relatedGuides = SERVICE_RELATED_GUIDES[config.slug] ?? DEFAULT_RELATED_GUIDES;
-  const workflow = config.workflow ?? WORKFLOW.map(({ title, desc }) => ({ title, desc }));
-  const workflowSteps = (
-    <ol className="tc-stagger mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-      {workflow.map((step, index) => (
-        <li key={step.title} className="rounded-[28px] bg-white p-7">
-          <span className="text-[14px] tabular-nums text-[#86868b]">{String(index + 1).padStart(2, "0")}</span>
-          <h3 className="mt-6 text-[21px] font-semibold leading-tight">{step.title.replace(/^\d+\.\s*/, "")}</h3>
-          <p className="mt-3 text-[15px] leading-6 text-[#424245]">{step.desc}</p>
-        </li>
-      ))}
-    </ol>
-  );
+  const workNotes = (config.workflow ?? WORKFLOW).map(({ title, desc }) => ({ title, description: desc }));
   const [warrantyNote, timeNote] = config.asideNotes ?? [
     "Cobertura informada en el presupuesto.",
     "Confirmamos precio y plazo según modelo, falla y disponibilidad de repuesto.",
@@ -395,7 +396,7 @@ export default function ServiceLandingPage({
   };
 
   return (
-    <div className="w-full bg-black pb-28 text-[#f5f5f7] md:pb-20">
+    <div className="w-full bg-tc-canvas pb-28 text-tc-silk md:pb-20">
       <BreadcrumbJsonLd
         items={[
           { name: "Inicio", url: `${SITE_URL}/` },
@@ -406,7 +407,7 @@ export default function ServiceLandingPage({
 
       <header className="tc-intro mx-auto max-w-[1200px] px-4 pt-12 text-center sm:px-6 sm:pt-16">
         <h1 className="tc-display mx-auto mt-3 max-w-4xl !text-[clamp(2rem,5vw,3.5rem)]">{config.h1}</h1>
-        <p className="mx-auto mt-5 max-w-2xl text-pretty text-[17px] leading-relaxed text-[#a1a1a6] sm:text-[19px]">
+        <p className="mx-auto mt-5 max-w-2xl text-pretty text-[17px] leading-relaxed text-tc-ash sm:text-[19px]">
           {config.intro}
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
@@ -431,13 +432,13 @@ export default function ServiceLandingPage({
             <BsWhatsapp aria-hidden /> WhatsApp directo ›
           </TrackedCtaLink>
         </div>
-        {config.quoteHint && <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-6 text-[#a1a1a6]">{config.quoteHint}</p>}
-        <p className="mt-4 text-[14px] text-[#a1a1a6]">
+        {config.quoteHint && <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-6 text-tc-ash">{config.quoteHint}</p>}
+        <p className="mt-4 text-[14px] text-tc-ash">
           Recoleta y Belgrano · Sin turno · Lun–Vie 10:30–18:00
         </p>
       </header>
 
-      <div className={`mx-auto mt-8 grid max-w-[1200px] gap-5 px-4 sm:px-6 ${illustration ? "lg:grid-cols-[1.2fr_1fr]" : ""}`}>
+      <div className={`mx-auto mt-8 grid max-w-[1200px] gap-5 px-4 sm:px-6 ${image ? "lg:grid-cols-[1.2fr_1fr]" : ""}`}>
         {desktopScreenImage && <link
           rel="preload"
           as="image"
@@ -445,49 +446,49 @@ export default function ServiceLandingPage({
           imageSizes={desktopScreenImage.sizes}
           media="(min-width: 1024px)"
         />}
-        {illustration && <figure className="relative order-2 aspect-[4/3] overflow-hidden rounded-[28px] lg:order-none lg:aspect-auto lg:min-h-[24rem]">
+        {image && <figure className="relative order-2 aspect-[4/3] overflow-hidden rounded-[28px] lg:order-none lg:aspect-auto lg:min-h-[24rem]">
           <Image
-            src={illustration}
-            alt={`Imagen ilustrativa del componente: ${config.serviceName}`}
+            src={image.src}
+            alt={image.alt ?? `Imagen ilustrativa del componente: ${config.serviceName}`}
             fill
             priority={!desktopScreenImage}
             quality={82}
             sizes="(max-width: 1024px) 100vw, 660px"
-            className="bg-black object-contain pb-12"
+            className={image.caption ? "object-cover" : "bg-tc-canvas object-contain pb-12"}
           />
-          <figcaption className="absolute inset-x-0 bottom-0 bg-black/90 px-5 py-3 text-xs leading-5 text-[#a1a1a6]">Imagen ilustrativa del componente. La reparación depende del modelo y el diagnóstico.</figcaption>
+          <figcaption className="absolute inset-x-0 bottom-0 bg-tc-canvas/90 px-5 py-3 text-xs leading-5 text-tc-ash">{image.caption ?? "Imagen ilustrativa del componente. La reparación depende del modelo y el diagnóstico."}</figcaption>
         </figure>}
-        <div className={`order-1 grid min-w-0 gap-5 lg:order-none ${!illustration && config.prices?.length ? "lg:grid-cols-2" : ""}`}>
+        <div className={`order-1 grid min-w-0 gap-5 lg:order-none ${!image && config.prices?.length ? "lg:grid-cols-2" : ""}`}>
           {config.prices?.length ? (
-            <div className="rounded-[28px] bg-[#f5f5f7] px-7 py-3 text-[#1d1d1f]">
+            <div className="rounded-[28px] bg-tc-silk px-7 py-3 text-tc-charcoal">
               {config.priceNote && <h2 className="pt-3 text-xl font-semibold">Precio y revisión técnica</h2>}
               <dl>
               {config.prices.map((row) => (
-                <div key={row.label} className="grid gap-1 border-b border-[#d2d2d7] py-4 last:border-0 sm:flex sm:items-baseline sm:justify-between sm:gap-4">
-                  <dt className="text-[15px] text-[#424245]">{row.label}</dt>
+                <div key={row.label} className="grid gap-1 border-b border-tc-line py-4 last:border-0 sm:flex sm:items-baseline sm:justify-between sm:gap-4">
+                  <dt className="text-[15px] text-tc-graphite">{row.label}</dt>
                   <dd className="text-[19px] font-semibold tabular-nums">{row.value}</dd>
                 </div>
               ))}
               </dl>
-              {config.priceNote && <p className="pb-3 text-[15px] leading-6 text-[#424245]">{config.priceNote}</p>}
-              {config.slug === "cambio-pantalla-caba" && <div className="pb-4"><p className="text-sm leading-6 text-[#424245]">Precios orientativos. iPhone: {IPHONE_PRICES_UPDATED}; Samsung y Motorola: {PRICES_UPDATED_LABEL}.</p><p className="mt-3 text-sm leading-6 text-[#424245]">Revisión técnica arancelada: {BUSINESS_PROFILE.reviewCostRange}. Confirmamos el valor antes de ingresar el equipo.</p><ScreenQuoteDetails light /></div>}
+              {config.priceNote && <p className="pb-3 text-[15px] leading-6 text-tc-graphite">{config.priceNote}</p>}
+              {config.slug === "cambio-pantalla-caba" && <div className="pb-4"><p className="text-sm leading-6 text-tc-graphite">Precios orientativos. iPhone: {IPHONE_PRICES_UPDATED}; Samsung y Motorola: {PRICES_UPDATED_LABEL}.</p><p className="mt-3 text-sm leading-6 text-tc-graphite">Revisión técnica arancelada: {BUSINESS_PROFILE.reviewCostRange}. Confirmamos el valor antes de ingresar el equipo.</p><ScreenQuoteDetails light /></div>}
             </div>
           ) : null}
           <aside className="tc-card flex-1">
-            <h2 className="text-[12px] uppercase tracking-[0.08em] text-[#86868b]">
+            <h2 className="text-[12px] uppercase tracking-[0.08em] text-tc-ash">
               ¿Dónde reparamos?
             </h2>
-            <ul className="mt-4 space-y-4 text-[15px] leading-6 text-[#f5f5f7]">
+            <ul className="mt-4 space-y-4 text-[15px] leading-6 text-tc-silk">
               <li className="flex items-start gap-3">
-                <FaMapMarkerAlt className="mt-1 shrink-0 text-[#6aa6ff]" aria-hidden />
+                <FaMapMarkerAlt className="mt-1 shrink-0 text-tc-link" aria-hidden />
                 Dos talleres en CABA: Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).
               </li>
               <li className="flex items-start gap-3">
-                <FaShieldAlt className="mt-1 shrink-0 text-[#6aa6ff]" aria-hidden />
+                <FaShieldAlt className="mt-1 shrink-0 text-tc-link" aria-hidden />
                 {warrantyNote}
               </li>
               <li className="flex items-start gap-3">
-                <FaStopwatch className="mt-1 shrink-0 text-[#6aa6ff]" aria-hidden />
+                <FaStopwatch className="mt-1 shrink-0 text-tc-link" aria-hidden />
                 {timeNote}
               </li>
             </ul>
@@ -497,12 +498,12 @@ export default function ServiceLandingPage({
 
       <section className="tc-section">
         <h2 className="sr-only">Detalle del servicio</h2>
-        <ul className="divide-y divide-[#333336]">
+        <ul className="divide-y divide-tc-smoke">
           {config.highlights.map((item) => (
             <li key={item.title}>
               <details className="group py-5">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center gap-4 rounded-lg text-[19px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6aa6ff] [&::-webkit-details-marker]:hidden"><BsCheckCircleFill aria-hidden className="shrink-0 text-[#6aa6ff]" /><h3>{item.title}</h3><span aria-hidden className="ml-auto text-2xl text-[#a1a1a6] group-open:rotate-45">+</span></summary>
-                <p className="mt-3 max-w-[65ch] pl-9 text-[16px] leading-relaxed text-[#a1a1a6]">{item.desc}</p>
+                <summary className="flex min-h-11 cursor-pointer list-none items-center gap-4 rounded-lg text-[19px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tc-link [&::-webkit-details-marker]:hidden"><BsCheckCircleFill aria-hidden className="shrink-0 text-tc-link" /><h3>{item.title}</h3><span aria-hidden className="ml-auto text-2xl text-tc-ash group-open:rotate-45">+</span></summary>
+                <p className="mt-3 max-w-[65ch] pl-9 text-[16px] leading-relaxed text-tc-ash">{item.desc}</p>
               </details>
             </li>
           ))}
@@ -513,13 +514,13 @@ export default function ServiceLandingPage({
         <section className="tc-section !pt-0">
           <div className="tc-reveal grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
             <h2 className="tc-heading">Antes de dejarlo, leé esto</h2>
-            <ul className="divide-y divide-[#333336] rounded-[28px] bg-[#1d1d1f] px-7">
+            <ul className="divide-y divide-tc-smoke rounded-[28px] bg-tc-charcoal px-7">
               {config.conditions.map((item) => (
                 <li key={item.title} className="flex gap-4 py-6">
-                  <BsCheckCircleFill className="mt-1 shrink-0 text-[#6aa6ff]" aria-hidden />
+                  <BsCheckCircleFill className="mt-1 shrink-0 text-tc-link" aria-hidden />
                   <div>
                     <h3 className="text-[19px] font-semibold leading-tight">{item.title}</h3>
-                    <p className="mt-2 text-[15px] leading-6 text-[#a1a1a6]">{item.desc}</p>
+                    <p className="mt-2 text-[15px] leading-6 text-tc-ash">{item.desc}</p>
                   </div>
                 </li>
               ))}
@@ -528,16 +529,16 @@ export default function ServiceLandingPage({
         </section>
       ) : null}
 
-      <section className="w-full bg-[#f5f5f7] text-[#1d1d1f]">
+      <section className="w-full bg-tc-silk text-tc-charcoal">
         <div className="tc-section">
           <details className="group">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-5 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1a6dff] [&::-webkit-details-marker]:hidden">
-          <h2 className="tc-heading max-w-3xl !text-[#1d1d1f]">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-5 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tc-action [&::-webkit-details-marker]:hidden">
+          <h2 className="tc-heading max-w-3xl !text-tc-charcoal">
             ¿Qué pasa con tu equipo desde que lo dejás?
           </h2>
           <span aria-hidden className="text-3xl group-open:rotate-45">+</span>
           </summary>
-          {workflowSteps}
+          <div className="mt-6"><RepairWorkNotes notes={workNotes} light /></div>
           </details>
         </div>
       </section>
@@ -548,7 +549,7 @@ export default function ServiceLandingPage({
         <div className="mb-8">{brands ?? <RepairBrandLinks />}</div>
         <div className="tc-reveal grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-baseline">
           <h2 className="tc-heading">¿Qué marcas reparan?</h2>
-          <p className="text-[19px] leading-[1.42] text-[#a1a1a6] sm:text-[21px]">{config.brandsText}</p>
+          <p className="text-[19px] leading-[1.42] text-tc-ash sm:text-[21px]">{config.brandsText}</p>
         </div>
       </section>
 
@@ -562,7 +563,7 @@ export default function ServiceLandingPage({
               ctaName={`service_related_guide_${config.slug}`}
               ctaLocation={`service_related_guides_${config.slug}`}
               ctaVariant="secondary"
-              className="tc-card group block transition-colors hover:bg-[#262628]"
+              className="tc-card group block transition-colors hover:bg-tc-hover"
             >
               <span className="tc-subheading block">{guide.title}</span>
               <span className="tc-body mt-3 block">{guide.description}</span>
@@ -574,12 +575,12 @@ export default function ServiceLandingPage({
 
       <section className="tc-section !pt-0">
         <h2 className="tc-heading tc-reveal">Preguntas frecuentes</h2>
-        <div className="mt-10 divide-y divide-[#333336] border-y border-[#333336]">
+        <div className="mt-10 divide-y divide-tc-smoke border-y border-tc-smoke">
           {config.faqs.map((faq) => (
             <details key={faq.q} className="group py-6">
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 text-[19px] font-semibold sm:text-[21px]">
                 {faq.q}
-                <span className="text-2xl font-light text-[#86868b] transition-transform group-open:rotate-45" aria-hidden>+</span>
+                <span className="text-2xl font-light text-tc-ash transition-transform group-open:rotate-45" aria-hidden>+</span>
               </summary>
               <p className="tc-body mt-3 max-w-3xl">{faq.a}</p>
             </details>

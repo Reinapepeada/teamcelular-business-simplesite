@@ -141,7 +141,7 @@ export default function RepairModeGuide() {
         <p>Tampoco sirve si el teléfono no prende o la pantalla no responde: no hay forma de activarlo. En ese caso lo único que te cubre es la copia que ya tenías.</p>
         <figure className="space-y-3">
           <Image src="/images/taller/pixel-6-pro-cambio-bateria.webp" alt="Google Pixel 6 Pro abierto en la mesa del taller, con la pantalla levantada y la batería vieja retirada" width={1200} height={1296} sizes="(max-width: 767px) calc(100vw - 32px), 480px" className="h-auto w-full max-w-[480px] rounded-xl" />
-          <figcaption className="text-sm text-[#a1a1a6]">Cambio de batería de un Pixel 6 Pro en nuestro taller. Un arreglo así se hace con el equipo apagado.</figcaption>
+          <figcaption className="text-sm text-tc-ash">Cambio de batería de un Pixel 6 Pro en nuestro taller. Un arreglo así se hace con el equipo apagado.</figcaption>
         </figure>
         <ShopNote title="Antes de traerlo a Team Celular">
           <p>Contanos marca, modelo y falla. {BUDGET_RESPONSE_MESSAGE}</p>
