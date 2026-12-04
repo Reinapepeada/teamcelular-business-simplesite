@@ -18,11 +18,14 @@ import {
   FaTools,
   FaWrench,
 } from "react-icons/fa";
+import { SiXiaomi } from "react-icons/si";
 import GuideByline, { formatGuideDate } from "@/components/seo/GuideByline";
 import ScreenQuoteDetails from "@/components/repairs/ScreenQuoteDetails";
 import ModelPriceQuote from "@/components/repairs/ModelPriceQuote";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
+import BrandMark from "@/components/guides/BrandMark";
 import ChoicePanels from "@/components/guides/ChoicePanels";
+import FaultPanel from "@/components/guides/FaultPanel";
 import { DataBand } from "@/components/seo/InfoGuidePage";
 import {
   MODEL_PRICES_CONFIRMED_ON,
@@ -299,8 +302,8 @@ export default function XiaomiRepairGuidePage() {
         />
 
         {/* Cabecera corta: en un teléfono el selector de modelo entra en la primera pantalla. */}
-        <div className="space-y-5">
-          <nav className="flex items-center gap-2 text-sm text-slate-600 dark:text-[#86868b]">
+        <div className="relative space-y-5">
+          <nav className="flex items-center gap-2 pr-14 text-sm lg:pr-0 text-slate-600 dark:text-[#86868b]">
             <Link href="/" className="transition hover:text-primary dark:hover:text-secondary">
               Inicio
             </Link>
@@ -314,7 +317,7 @@ export default function XiaomiRepairGuidePage() {
             </span>
           </nav>
 
-          <header className="space-y-4">
+          <header className="space-y-4 lg:pr-36">
             <h1 className="text-[clamp(2rem,6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.01em] text-[#f5f5f7]">
               Reparación de Xiaomi, Redmi y POCO en Buenos Aires
             </h1>
@@ -323,6 +326,9 @@ export default function XiaomiRepairGuidePage() {
               en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).
             </p>
           </header>
+          <BrandMark>
+            <SiXiaomi />
+          </BrandMark>
         </div>
 
         {/* !mt-8 y la firma debajo de la tarjeta: a 375 px el selector queda sobre la barra fija. */}
@@ -480,27 +486,7 @@ export default function XiaomiRepairGuidePage() {
             name="falla-xiaomi"
             options={faults.map((fault) => ({
               label: fault.chip,
-              panel: (
-                <>
-                  <h3 className="flex items-center gap-3 text-xl font-semibold text-[#f5f5f7]">
-                    <fault.Icon aria-hidden className="shrink-0 text-[#6aa6ff]" />
-                    {fault.symptom}
-                  </h3>
-                  <p className="max-w-[65ch] leading-relaxed text-[#a1a1a6]">{fault.description}</p>
-                  <dl className="flex flex-wrap gap-x-10 gap-y-4">
-                    {fault.facts.map(([label, value]) => (
-                      <div key={label} className="flex flex-col-reverse">
-                        <dt className="mt-1 max-w-[14rem] text-sm leading-5 text-[#a1a1a6]">{label}</dt>
-                        <dd className="text-2xl font-semibold tabular-nums text-[#f5f5f7]">{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <p className="max-w-[65ch] leading-relaxed text-[#f5f5f7]">{fault.next}</p>
-                  <Link href={fault.link.href} className="tc-link inline-flex min-h-11 items-center font-semibold">
-                    {fault.link.label}
-                  </Link>
-                </>
-              ),
+              panel: <FaultPanel fault={fault} />,
             }))}
           />
         </section>
