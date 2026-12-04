@@ -823,7 +823,7 @@ function buildBrandGuide(seed: BrandGuideSeed): BrandGuideConfig {
         "Número y plazo confirmados. Si no avanzás, te lo devolvemos como entró.",
     },
     {
-      title: "Primero la falla que te trajo",
+      title: "Tu autorización para trabajos adicionales",
       description:
         "Si aparece algo más durante la reparación, te lo consultamos antes de sumarlo al presupuesto.",
     },
@@ -900,7 +900,7 @@ function buildBrandGuide(seed: BrandGuideSeed): BrandGuideConfig {
     diagnosisDescription:
       `Separamos el síntoma visible de la causa real antes de cambiar una pieza.`,
     diagnostics,
-    planTitle: `¿Qué plan seguimos para reparar ${seed.brand}?`,
+    planTitle: `¿Qué incluye el presupuesto para tu ${seed.brand}?`,
     planDescription:
       `Primero se resuelve la falla que más te complica el uso diario; lo demás se consulta antes de sumarlo.`,
     planSteps,

@@ -5,13 +5,13 @@ export default function BandTable({ caption, columns, rows }: { caption: string;
   return (
     <>
     {columns.length > 2 && <p className="text-sm sm:hidden">Deslizá la tabla hacia los lados para ver todas las columnas.</p>}
-    <div role="region" aria-label={caption} tabIndex={0} className="max-w-full overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066CC]">
+    <div role="region" aria-label={caption} tabIndex={0} className="max-w-full overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-tc-link-ink">
       <table className={`w-full border-collapse text-left text-[15px] ${columns.length > 2 ? "min-w-[30rem]" : ""}`}>
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr>{columns.map((column) => <th key={column} scope="col" className="border-b border-[#86868b] py-2 pr-4 align-bottom text-sm font-semibold">{column}</th>)}</tr>
+          <tr>{columns.map((column) => <th key={column} scope="col" className="border-b border-tc-steel py-2 pr-4 align-bottom text-sm font-semibold">{column}</th>)}</tr>
         </thead>
-        <tbody className="divide-y divide-[#d2d2d7]">
+        <tbody className="divide-y divide-tc-line">
           {rows.map((row, index) => (
             <tr key={index}>
               {row.map((cell, cellIndex) => cellIndex === 0

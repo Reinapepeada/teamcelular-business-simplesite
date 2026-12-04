@@ -163,7 +163,7 @@ export default function RepairsForm() {
     return (
         <div className="space-y-6">
             <fieldset className="space-y-3">
-                <legend className="text-base font-semibold text-slate-900 dark:text-[#f5f5f7]">
+                <legend className="text-base font-semibold text-tc-charcoal dark:text-tc-silk">
                     ¿Qué le pasa a tu celular?
                 </legend>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
@@ -178,8 +178,8 @@ export default function RepairsForm() {
                                 onClick={() => toggleRepairType(option)}
                                 className={`flex min-h-11 items-center justify-between gap-2 rounded-2xl border px-4 py-3 text-sm font-medium transition ${
                                     selected
-                                        ? "border-primary bg-primary/10 text-primary dark:text-secondary"
-                                        : "border-slate-200 bg-white text-slate-700 hover:border-primary/40 hover:bg-primary/5 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                                        ? "border-tc-action bg-tc-action/10 text-tc-link-ink dark:text-tc-link"
+                                        : "border-tc-mist bg-tc-paper text-tc-graphite hover:border-tc-action/40 hover:bg-tc-action/5 dark:border-tc-graphite dark:bg-tc-charcoal dark:text-tc-ash"
                                 }`}
                             >
                                 <span>{option}</span>
@@ -190,10 +190,10 @@ export default function RepairsForm() {
                 </div>
             </fieldset>
 
-            <label className="block space-y-2 text-base font-semibold text-slate-900 dark:text-[#f5f5f7]">
+            <label className="block space-y-2 text-base font-semibold text-tc-charcoal dark:text-tc-silk">
                 <span>
                     ¿Qué modelo es?{" "}
-                    <span className="text-sm font-normal text-slate-500 dark:text-[#86868b]">(si no sabés, dejalo vacío)</span>
+                    <span className="text-sm font-normal text-tc-graphite dark:text-tc-ash">(si no sabés, dejalo vacío)</span>
                 </span>
                 <input
                     type="text"
@@ -202,7 +202,7 @@ export default function RepairsForm() {
                     onChange={(event) => setModel(event.target.value)}
                     list="modelos-con-precio"
                     placeholder="Ej: iPhone 13, Galaxy A54, Moto G54"
-                    className="bg-[#1d1d1f] w-full rounded-[28px] px-4 py-3 text-base font-normal text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-4 focus:ring-primary/10 dark:text-[#f5f5f7] dark:placeholder:text-slate-500"
+                    className="bg-tc-charcoal w-full rounded-[28px] px-4 py-3 text-base font-normal text-tc-charcoal outline-none transition placeholder:text-tc-ash focus:border-tc-action focus:ring-4 focus:ring-tc-action/10 dark:text-tc-silk dark:placeholder:text-tc-ash"
                 />
             </label>
             <datalist id="modelos-con-precio">
@@ -211,8 +211,8 @@ export default function RepairsForm() {
                 ))}
             </datalist>
 
-            <details className="text-sm leading-6 text-slate-600 dark:text-slate-300">
-                <summary className="min-h-11 cursor-pointer py-2 font-medium text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary dark:text-slate-100">
+            <details className="text-sm leading-6 text-tc-graphite dark:text-tc-ash">
+                <summary className="min-h-11 cursor-pointer py-2 font-medium text-tc-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tc-action dark:text-tc-silk">
                     ¿Dónde encuentro el modelo?
                 </summary>
                 <ul className="list-disc space-y-2 pl-5">
@@ -239,7 +239,7 @@ export default function RepairsForm() {
             {errorMessage ? (
                 <p
                     role="alert"
-                    className="inline-flex items-center gap-2 rounded-xl border border-red-300 bg-red-50 px-4 py-2 text-sm font-medium text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200"
+                    className="inline-flex items-center gap-2 rounded-xl border border-tc-danger bg-tc-danger-soft px-4 py-2 text-sm font-medium text-tc-danger-ink dark:border-tc-danger-ink/60 dark:bg-tc-danger-ink/40 dark:text-tc-danger"
                 >
                     <FaExclamationCircle aria-hidden />
                     {errorMessage}
@@ -273,15 +273,15 @@ export default function RepairsForm() {
                 </div>
             )}
 
-            <p id="budget-whatsapp-next-step" className="text-sm leading-6 text-slate-600 dark:text-slate-300">
+            <p id="budget-whatsapp-next-step" className="text-sm leading-6 text-tc-graphite dark:text-tc-ash">
                 Se abre WhatsApp con los datos que completaste. Revisá el mensaje y envialo para iniciar la consulta.
             </p>
 
-            <p className="text-sm leading-6 text-slate-600 dark:text-[#86868b]">
+            <p className="text-sm leading-6 text-tc-graphite dark:text-tc-ash">
                 La consulta por WhatsApp es gratis. La revisión técnica tiene costo; te informamos el importe antes de ingresar el equipo.
             </p>
 
-            <p className="text-sm leading-6 text-slate-600 dark:text-[#86868b]">
+            <p className="text-sm leading-6 text-tc-graphite dark:text-tc-ash">
                 Te respondemos en hasta 2 horas hábiles. El precio final se confirma antes de tocar el equipo.
             </p>
         </div>
@@ -315,11 +315,11 @@ function QuoteEstimate({ model, repairTypes }: { model: string; repairTypes: str
             : `${formatArsPrice(quote.from)} a ${formatArsPrice(quote.to)}`;
 
     return (
-        <div className="rounded-2xl border border-primary/30 bg-primary/5 p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary dark:text-secondary">Precio de referencia</p>
-            <p className="mt-1 text-sm text-slate-700 dark:text-[#a1a1a6]">{quote.label}</p>
-            <p className="mt-1 text-2xl font-semibold tabular-nums text-slate-900 dark:text-[#f5f5f7]">{price}</p>
-            <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-[#86868b]">
+        <div className="rounded-2xl border border-tc-action/30 bg-tc-action/5 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-tc-link-ink dark:text-tc-link">Precio de referencia</p>
+            <p className="mt-1 text-sm text-tc-graphite dark:text-tc-ash">{quote.label}</p>
+            <p className="mt-1 text-2xl font-semibold tabular-nums text-tc-charcoal dark:text-tc-silk">{price}</p>
+            <p className="mt-2 text-xs leading-5 text-tc-graphite dark:text-tc-ash">
                 {quote.precision === "exact"
                     ? `${SCREEN_BATTERY_TIMING_MESSAGE} Cobertura informada en el presupuesto.`
                     : "Es un rango por gama, no un valor cerrado."}
@@ -331,12 +331,12 @@ function QuoteEstimate({ model, repairTypes }: { model: string; repairTypes: str
 /** Placa no tiene precio de lista: lo que hay que saber antes de ir a WhatsApp son las condiciones. */
 function PlacaConditions() {
     return (
-        <div className="rounded-2xl border border-primary/30 bg-primary/5 p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary dark:text-secondary">Revisión de placa</p>
-            <p className="mt-1 text-2xl font-semibold tabular-nums text-slate-900 dark:text-[#f5f5f7]">
+        <div className="rounded-2xl border border-tc-action/30 bg-tc-action/5 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-tc-link-ink dark:text-tc-link">Revisión de placa</p>
+            <p className="mt-1 text-2xl font-semibold tabular-nums text-tc-charcoal dark:text-tc-silk">
                 {formatArsPrice(PLACA_REVISION_PRICE)}
             </p>
-            <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-[#86868b]">
+            <p className="mt-2 text-xs leading-5 text-tc-graphite dark:text-tc-ash">
                 La revisión se cobra aunque no se repare y se descuenta si aceptás el arreglo. Informe en hasta 72 horas hábiles. Si el arreglo es de un chip,
                 lleva semanas y te pasamos precio y plazo antes de empezar.{" "}
                 <Link href="/reparaciones/reparacion-placa-caba" className="tc-link underline">

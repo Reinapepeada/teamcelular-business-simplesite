@@ -19,14 +19,14 @@ export default function PowerBankCalculator() {
     <ToolCard
       title="Calculá las cargas reales y los Wh"
       result={<>
-        <p className="text-3xl font-semibold text-[#f5f5f7]">{low === high ? decimal(low) : `${decimal(low)} a ${decimal(high)}`} cargas completas</p>
+        <p className="text-3xl font-semibold text-tc-silk">{low === high ? decimal(low) : `${decimal(low)} a ${decimal(high)}`} cargas completas</p>
         <p>
           Son {decimal(wh)} Wh.{" "}
           {wh <= FLIGHT_WH_LIMIT
             ? `Entra en el límite de ${FLIGHT_WH_LIMIT} Wh para llevarlo en la cabina.`
             : `Supera los ${FLIGHT_WH_LIMIT} Wh: Aerolíneas Argentinas, LATAM y JetSMART no lo dejan subir.`}
         </p>
-        <p className="text-sm text-[#a1a1a6]">Cuenta con 60 a 65 % de los mAh de la etiqueta, que es lo que Anker informa como capacidad útil. Con el celular en uso mientras carga, rinde menos.</p>
+        <p className="text-sm text-tc-ash">Cuenta con 60 a 65 % de los mAh de la etiqueta, que es lo que Anker informa como capacidad útil. Con el celular en uso mientras carga, rinde menos.</p>
       </>}
     >
       <Chips legend="Capacidad del power bank" name="powerbank-capacidad" options={BANKS} value={bank} onChange={setBank} />

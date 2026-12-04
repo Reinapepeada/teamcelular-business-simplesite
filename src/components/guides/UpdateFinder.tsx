@@ -7,9 +7,9 @@ import { SUPPORT_ROWS, supportEndLabel, type SupportRow } from "@/lib/supportDat
 
 // Texto de color sobre la banda clara: sin fondo, como los estados de stock.
 const STATUS = {
-  vencido: { text: "Terminó en", color: "text-rose-700" },
-  "ultimo-anio": { text: "Termina en", color: "text-amber-700" },
-  vigente: { text: "Hasta", color: "text-emerald-700" },
+  vencido: { text: "Terminó en", color: "text-tc-danger-ink" },
+  "ultimo-anio": { text: "Termina en", color: "text-tc-warning-ink" },
+  vigente: { text: "Hasta", color: "text-tc-success-ink" },
 };
 
 function Status({ row }: { row: SupportRow }) {
@@ -27,7 +27,7 @@ export default function UpdateFinder() {
     <div className="space-y-4">
       <label className="block text-sm">
         Escribí tu modelo
-        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Por ejemplo: S22, A53, iPhone 11" className="mt-2 block min-h-11 w-full rounded-xl border border-[#86868b] bg-white px-3 text-base text-[#1d1d1f] placeholder:text-[#6e6e73] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066CC]" />
+        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Por ejemplo: S22, A53, iPhone 11" className="mt-2 block min-h-11 w-full rounded-xl border border-tc-steel bg-tc-paper px-3 text-base text-tc-charcoal placeholder:text-tc-graphite focus-visible:outline focus-visible:outline-2 focus-visible:outline-tc-link-ink" />
       </label>
       <p className="text-sm" aria-live="polite">{rows.length} {rows.length === 1 ? "resultado" : "resultados"}{rows.length > 6 ? ". Deslizá la lista para verlos todos." : "."}</p>
       <div className="max-h-[26rem] overflow-y-auto">

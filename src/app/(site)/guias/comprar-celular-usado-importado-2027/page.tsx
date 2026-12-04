@@ -116,7 +116,7 @@ export default function UsedPhoneGuide() {
       <GuideSection id="por-dentro" title="¿Qué no se ve con el equipo cerrado?" icon={<BsSearch />}>
         <figure className="space-y-3">
           <Image src="/images/guias/fpc/conector-en-placa.webp" alt="Conector soldado sobre la placa de un celular, visto con el microscopio del taller." width={1440} height={1080} sizes="(max-width: 767px) calc(100vw - 32px), 760px" className="h-auto w-full rounded-xl" />
-          <figcaption className="text-sm text-[#a1a1a6]">La placa de un celular en el microscopio de nuestro taller. Un golpe o el contacto con líquido pueden dejar rastros acá adentro que la carcasa no muestra.</figcaption>
+          <figcaption className="text-sm text-tc-ash">La placa de un celular en el microscopio de nuestro taller. Un golpe o el contacto con líquido pueden dejar rastros acá adentro que la carcasa no muestra.</figcaption>
         </figure>
         <p>Una carcasa prolija no cuenta la historia del equipo. Un arreglo anterior, un golpe o una mojadura pueden aparecer semanas después como una falla de carga o un apagado repentino.</p>
         <ShopNote title="Si ya lo compraste y algo no cierra">

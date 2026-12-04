@@ -1,3 +1,4 @@
+import RepairWorkNotes from "@/components/repairs/RepairWorkNotes";
 import Link from "next/link";
 import type { Metadata } from "next";
 import type { IconType } from "react-icons";
@@ -6,13 +7,10 @@ import {
   FaBatteryFull,
   FaBolt,
   FaCamera,
-  FaCheckCircle,
   FaMicrochip,
   FaMobileAlt,
   FaShieldAlt,
   FaTint,
-  FaTools,
-  FaWrench,
 } from "react-icons/fa";
 import { SiApple } from "react-icons/si";
 import ArticleSchema from "@/components/seo/ArticleSchema";
@@ -31,7 +29,6 @@ import { DataBand } from "@/components/seo/InfoGuidePage";
 import BrandMark from "@/components/guides/BrandMark";
 import ChoicePanels from "@/components/guides/ChoicePanels";
 import FaultPanel from "@/components/guides/FaultPanel";
-import { IconSteps } from "@/components/guides/GuideVisuals";
 import { BRAND_WORKSHOPS } from "@/lib/workshopStats";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import IphonePriceQuote from "@/components/repairs/IphonePriceQuote";
@@ -224,26 +221,22 @@ const faults: Fault[] = [
   },
 ];
 
-const processSteps = [
+const workNotes = [
   {
-    icon: <FaMobileAlt />,
     title: "Lo probamos con vos adelante",
-    text: <p>Anotamos el IMEI y las marcas que ya tiene. Probamos cámaras, micrófono, carga, parlantes, WiFi, Bluetooth y Face ID o Touch ID.</p>,
+    description: "Anotamos el IMEI y las marcas que ya tiene. Probamos cámaras, micrófono, carga, parlantes, WiFi, Bluetooth y Face ID o Touch ID.",
   },
   {
-    icon: <FaTools />,
     title: "Buscamos la falla de origen",
-    text: <p>Revisamos la falla antes de cotizar. Si requiere revisión de placa, el informe se entrega en hasta 72 horas hábiles.</p>,
+    description: "Revisamos la falla antes de cotizar. Si requiere revisión de placa, el informe se entrega en hasta 72 horas hábiles.",
   },
   {
-    icon: <FaWrench />,
     title: "Aprobás el presupuesto y reparamos",
-    text: <p>Antes de instalar te explicamos qué repuesto hay disponible y qué funciones conserva en tu modelo.</p>,
+    description: "Antes de instalar te explicamos qué repuesto hay disponible y qué funciones conserva en tu modelo.",
   },
   {
-    icon: <FaCheckCircle />,
     title: "Prueba final y garantía",
-    text: <p>Lo cargamos, lo calentamos un rato y probamos todo de nuevo antes de devolvértelo.</p>,
+    description: "Lo cargamos, lo calentamos un rato y probamos todo de nuevo antes de devolvértelo.",
   },
 ];
 
@@ -327,25 +320,25 @@ export default function IphoneRepairGuidePage() {
 
         {/* Cabecera corta: en un teléfono el selector de modelo entra en la primera pantalla. */}
         <div className="relative space-y-5">
-          <nav className="flex items-center gap-2 pr-14 text-sm lg:pr-0 text-slate-600 dark:text-[#86868b]">
-            <Link href="/" className="transition hover:text-primary dark:hover:text-secondary">
+          <nav className="flex items-center gap-2 pr-14 text-sm lg:pr-0 text-tc-graphite dark:text-tc-ash">
+            <Link href="/" className="transition hover:text-tc-link-ink dark:hover:text-tc-link">
               Inicio
             </Link>
             <span>/</span>
-            <Link href="/guias" className="transition hover:text-primary dark:hover:text-secondary">
+            <Link href="/guias" className="transition hover:text-tc-link-ink dark:hover:text-tc-link">
               Guías
             </Link>
             <span>/</span>
-            <span className="font-semibold text-slate-900 dark:text-[#f5f5f7]">
+            <span className="font-semibold text-tc-charcoal dark:text-tc-silk">
               Reparación iPhone
             </span>
           </nav>
 
           <header className="space-y-4 lg:pr-36">
-            <h1 className="text-[clamp(2rem,6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.01em] text-[#f5f5f7]">
+            <h1 className="text-[clamp(2rem,6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.01em] text-tc-silk">
               Reparación de iPhone en CABA: precios por modelo
             </h1>
-            <p className="max-w-[65ch] text-base leading-relaxed text-[#a1a1a6] sm:text-lg">
+            <p className="max-w-[65ch] text-base leading-relaxed text-tc-ash sm:text-lg">
               Pantalla desde {IPHONE_SCREEN_FROM} y batería desde {IPHONE_BATTERY_FROM}, sin turno
               en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).
             </p>
@@ -357,8 +350,8 @@ export default function IphoneRepairGuidePage() {
 
         {/* !mt-8 y la firma debajo de la tarjeta: a 375 px el selector queda sobre la barra fija. */}
         <section id="costos-reparacion-iphone" className="!mt-8 scroll-mt-24 space-y-6">
-          <div className="rounded-[28px] bg-[#1d1d1f]">
-            <h2 className="px-6 pt-6 text-xl font-semibold text-[#f5f5f7] sm:text-2xl md:px-8">
+          <div className="rounded-[28px] bg-tc-charcoal">
+            <h2 className="px-6 pt-6 text-xl font-semibold text-tc-silk sm:text-2xl md:px-8">
               ¿Cuánto sale cambiar la pantalla o batería de tu iPhone?
             </h2>
             <IphonePriceQuote />
@@ -373,7 +366,7 @@ export default function IphoneRepairGuidePage() {
               >
                 Consultar precio y stock por WhatsApp
               </TrackedCtaLink>
-              <p className="text-sm leading-6 text-[#a1a1a6]">
+              <p className="text-sm leading-6 text-tc-ash">
                 Confirmamos calidad del repuesto, stock y precio antes de trabajar. {INSTALLMENTS_MESSAGE}
               </p>
             </div>
@@ -390,20 +383,20 @@ export default function IphoneRepairGuidePage() {
               role="region"
               aria-label="Tabla de precios de iPhone por modelo"
               tabIndex={0}
-              className="max-h-[26rem] overflow-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066CC]"
+              className="max-h-[26rem] overflow-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-tc-link-ink"
             >
               <table className="w-full border-collapse text-left text-[15px]">
                 <caption className="sr-only">
                   Precios de cambio de pantalla y batería de iPhone en Team Celular, CABA, vigentes a {IPHONE_PRICES_UPDATED}
                 </caption>
-                <thead className="sticky top-0 bg-[#f5f5f7]">
+                <thead className="sticky top-0 bg-tc-silk">
                   <tr>
-                    <th scope="col" className="border-b border-[#86868b] py-2 pr-3 text-sm font-semibold">Modelo</th>
-                    <th scope="col" className="border-b border-[#86868b] py-2 pr-3 text-sm font-semibold">Pantalla</th>
-                    <th scope="col" className="border-b border-[#86868b] py-2 text-sm font-semibold">Batería</th>
+                    <th scope="col" className="border-b border-tc-steel py-2 pr-3 text-sm font-semibold">Modelo</th>
+                    <th scope="col" className="border-b border-tc-steel py-2 pr-3 text-sm font-semibold">Pantalla</th>
+                    <th scope="col" className="border-b border-tc-steel py-2 text-sm font-semibold">Batería</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#d2d2d7]">
+                <tbody className="divide-y divide-tc-line">
                   {IPHONE_MODELS.map((model) => (
                     <tr key={model.slug}>
                       <th scope="row" className="py-2.5 pr-3 align-top font-semibold">
@@ -418,7 +411,7 @@ export default function IphoneRepairGuidePage() {
                       <td className="py-2.5 pr-3 align-top tabular-nums">
                         {model.screen ? screenPriceLabel(model) : "Consultar"}
                         {model.screenQuality || model.screenAlternative ? (
-                          <span className="block text-xs text-[#6e6e73]">
+                          <span className="block text-xs text-tc-graphite">
                             {[
                               model.screenAlternative
                                 ? `${model.screenAlternative.quality}${model.screenAlternative.referential ? " (referencial)" : ""}: ${formatArsPrice(model.screenAlternative.price)}`
@@ -448,11 +441,11 @@ export default function IphoneRepairGuidePage() {
           </DataBand>
 
           <nav aria-label="Reparaciones por modelo de iPhone">
-            <p className="text-sm text-[#a1a1a6]">Precios y detalles de reparación de tu modelo:</p>
+            <p className="text-sm text-tc-ash">Precios y detalles de reparación de tu modelo:</p>
             <ul className="mt-3 flex flex-wrap gap-3">
               {IPHONE_MODELS_WITH_PAGE.map((slug) => (
                 <li key={slug}>
-                  <Link href={`/reparaciones/iphone/${slug}`} className="inline-flex min-h-11 items-center rounded-full border border-white/25 px-4 py-2 text-sm font-semibold text-white hover:border-primary hover:text-primary dark:hover:text-secondary">
+                  <Link href={`/reparaciones/iphone/${slug}`} className="inline-flex min-h-11 items-center rounded-full border border-tc-paper/25 px-4 py-2 text-sm font-semibold text-tc-paper hover:border-tc-action hover:text-tc-link-ink dark:hover:text-tc-link">
                     {IPHONE_MODELS.find((model) => model.slug === slug)?.name}
                   </Link>
                 </li>
@@ -462,7 +455,7 @@ export default function IphoneRepairGuidePage() {
         </section>
 
         <section aria-labelledby="fallas-iphone" className="space-y-6">
-          <h2 id="fallas-iphone" className="text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-tight text-[#f5f5f7]">
+          <h2 id="fallas-iphone" className="text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-tight text-tc-silk">
             ¿Qué hacer según la falla del iPhone?
           </h2>
           <ChoicePanels
@@ -474,7 +467,7 @@ export default function IphoneRepairGuidePage() {
               panel: <FaultPanel fault={fault} />,
             }))}
           />
-          <p className="max-w-[65ch] text-sm leading-6 text-[#a1a1a6]">
+          <p className="max-w-[65ch] text-sm leading-6 text-tc-ash">
             Si tu falla es de carga, cámara o placa, necesitamos diagnosticarla.
             La revisión técnica va de $15.000 a $25.000; la revisión de placa cuesta {BOARD_REVIEW}.
             Informamos el costo antes de abrir el equipo y se descuenta si avanzás con la reparación.
@@ -496,15 +489,15 @@ export default function IphoneRepairGuidePage() {
 
         <section aria-labelledby="donde-reparar" className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
           <div className="space-y-5">
-            <h2 id="donde-reparar" className="text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-tight text-[#f5f5f7]">
+            <h2 id="donde-reparar" className="text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-tight text-tc-silk">
               ¿Dónde reparar un iPhone en Buenos Aires?
             </h2>
-            <p className="max-w-[65ch] text-[17px] leading-relaxed text-[#a1a1a6]">
+            <p className="max-w-[65ch] text-[17px] leading-relaxed text-tc-ash">
               Team Celular repara iPhone en dos sedes de CABA, sin turno previo:
               Paraguay 2451, Recoleta, y Amenábar 2032, Belgrano. Atendemos de lunes a viernes de 10:30 a 18:00.
               Somos un servicio técnico independiente de Apple, con más de 15 años de trayectoria.
             </p>
-            <ul aria-label="Sucursales para reparar tu iPhone" className="divide-y divide-[#333336] border-y border-[#333336]">
+            <ul aria-label="Sucursales para reparar tu iPhone" className="divide-y divide-tc-smoke border-y border-tc-smoke">
               {BRANCHES.map((branch) => (
                 <li key={branch.slug} className="flex flex-wrap items-center justify-between gap-x-6 py-2">
                   <Link href={branch.url} className="tc-link inline-flex min-h-11 items-center font-semibold">
@@ -520,8 +513,8 @@ export default function IphoneRepairGuidePage() {
           <dl className="space-y-6">
             {serviceFacts.map((fact) => (
               <div key={fact.label} className="flex flex-col-reverse">
-                <dt className="mt-2 text-sm leading-5 text-[#a1a1a6]">{fact.label}</dt>
-                <dd className="text-[clamp(2.25rem,6vw,3.5rem)] font-semibold leading-none tabular-nums text-[#f5f5f7]">{fact.value}</dd>
+                <dt className="mt-2 text-sm leading-5 text-tc-ash">{fact.label}</dt>
+                <dd className="text-[clamp(2.25rem,6vw,3.5rem)] font-semibold leading-none tabular-nums text-tc-silk">{fact.value}</dd>
               </div>
             ))}
           </dl>
@@ -529,24 +522,24 @@ export default function IphoneRepairGuidePage() {
 
         <GoogleReviewsAPI />
 
-        <details className="group rounded-[28px] border border-white/15 p-6 sm:p-8">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-5 rounded-lg text-xl font-semibold text-[#f5f5f7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6aa6ff] [&::-webkit-details-marker]:hidden">
+        <details className="group rounded-[28px] border border-tc-paper/15 p-6 sm:p-8">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-5 rounded-lg text-xl font-semibold text-tc-silk focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tc-link [&::-webkit-details-marker]:hidden">
             <h2 className="inline">Servicio técnico de iPhone: del diagnóstico a la entrega</h2>
-            <BsPlus aria-hidden className="h-6 w-6 shrink-0 text-[#a1a1a6] transition-transform group-open:rotate-45 motion-reduce:transition-none" />
+            <BsPlus aria-hidden className="h-6 w-6 shrink-0 text-tc-ash transition-transform group-open:rotate-45 motion-reduce:transition-none" />
           </summary>
-          <div className="mt-6 text-[#a1a1a6]">
-            <IconSteps steps={processSteps} />
+          <div className="mt-6 text-tc-ash">
+            <RepairWorkNotes notes={workNotes} />
           </div>
         </details>
 
         <section className="space-y-7">
-          <h2 className="text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-tight text-[#f5f5f7]">
+          <h2 className="text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-tight text-tc-silk">
             Preguntas frecuentes sobre reparación de iPhone
           </h2>
           <RepairFaqList items={faq} />
         </section>
 
-        <p className="text-sm leading-6 text-[#a1a1a6]">
+        <p className="text-sm leading-6 text-tc-ash">
           Para entender las diferencias entre repuestos, consultá la información de Apple sobre{" "}
           <a href="https://support.apple.com/es-la/103256" className="tc-link">
             pantallas de iPhone, True Tone e historial de piezas

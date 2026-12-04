@@ -5,16 +5,16 @@ colors:
   canvas: "#000000"
   charcoal: "#1D1D1F"
   smoke: "#333336"
-  graphite: "#424245"
-  ash: "#86868B"
+  graphite: "#383B40"
+  ash: "#D9DADD"
   silk: "#F5F5F7"
-  action: "#1766f2"
-  action-hover: "#125bd6"
-  link: "#6aa6ff"
-  link-on-light: "#0066CC"
-  brand-indigo: "#2D2E83"
+  action: "#1547a0"
+  action-hover: "#103676"
+  link: "#b5d2ff"
+  link-on-light: "#073f87"
+  brand-indigo: "#292974"
 typography:
-  family: "Inter (local), sans-serif"
+  family: "Barlow Condensed Semibold para títulos e Inter para lectura, ambas locales"
   display: { size: "clamp(2.5rem, 7vw, 5rem)", weight: 600, lineHeight: 1.05, tracking: "-0.015em" }
   heading: { size: "clamp(2rem, 4.5vw, 3.5rem)", weight: 600, lineHeight: 1.07, tracking: "-0.005em" }
   subheading: { size: "clamp(1.3rem, 2.4vw, 1.75rem)", weight: 600, lineHeight: 1.14, tracking: "0.007em" }
@@ -37,16 +37,16 @@ Estándar visual para **todas las páginas**. Referencia: página de producto de
 ## Principios
 
 - **Canvas negro puro** (#000). La fotografía del trabajo real aporta el color.
-- **Un solo color de acción**: azul Team `#1766f2` en botones primarios (Presupuesto, Pedir presupuesto, Elegir sucursal), con hover `#125bd6`. Estas variantes conservan el azul y dan contraste con texto blanco de 4,98:1 y 6,01:1. Mantener al menos 4,5:1 en ambos estados para texto normal. Nunca otro color de botón relleno.
-- **Un solo color de link**: `#6aa6ff` sobre negro, `#0066CC` sobre bandas claras.
+- **Un solo color de acción**: azul Team `#1547a0` en botones primarios (Presupuesto, Pedir presupuesto, Elegir sucursal), con hover `#103676`. El texto blanco debe superar 7:1 tanto en reposo como en hover. Nunca otro color de botón relleno.
+- **Un solo color de link**: `#b5d2ff` sobre negro, `#073f87` sobre bandas claras.
 - **WhatsApp** conserva su verde solo en la barra CTA mobile; en el resto va como link o botón ghost.
 - **Sin sombras.** La profundidad sale del contraste tonal (#000 → #1D1D1F) y del radio 28px.
-- **Peso máximo 600.** Tracking negativo en titulares grandes.
+- **Títulos** en Barlow Condensed Semibold, con texto corrido e interfaz en Inter. Ambas familias se sirven desde el sitio.
 
 ## Implementación
 
 - Tema oscuro forzado en `src/app/layout.tsx` (`forcedTheme="dark"`). Las páginas existentes con `dark:` heredan el sistema.
-- `tailwind.config.ts` remapea `slate-700…950` a la escala Apple y expone `tc-*` y `rounded-card`.
+- `tailwind.config.ts` define las familias `display` y `sans` y la paleta `tc-*`. Usar `tc-ash` sobre superficies oscuras, `tc-graphite` sobre claras y el azul de enlace correspondiente a cada fondo.
 - Clases listas en `src/app/globals.css`:
 
 | Clase | Uso |
@@ -56,7 +56,7 @@ Estándar visual para **todas las páginas**. Referencia: página de producto de
 | `tc-display` | H1 de hero |
 | `tc-heading` | H2 de sección |
 | `tc-subheading` | Título de card |
-| `tc-body` | Párrafo gris (#86868B) |
+| `tc-body` | Párrafo gris (#D9DADD) |
 | `tc-card` | Card #1D1D1F, radio 28px, padding 28px |
 | `tc-btn tc-btn-primary` | CTA índigo en píldora |
 | `tc-btn tc-btn-ghost` | Acción secundaria (fondo smoke) |
@@ -73,7 +73,7 @@ Estándar visual para **todas las páginas**. Referencia: página de producto de
 ## Do / Don't
 
 - **Do** conservar intención, entidades, enlaces y hechos al simplificar una página. Reescribir repeticiones y usar desplegables nativos para detalles, manteniendo su contenido en el HTML y su correspondencia con el schema.
-- **Do** usar iconos de `react-icons/bs` monocromos (#F5F5F7 o #6aa6ff).
+- **Do** usar iconos de `react-icons/bs` monocromos (#F5F5F7 o #b5d2ff).
 - **Don't** gradientes en fondos de texto, sombras, bordes + sombra, ni pesos 700/800.
 - **Don't** un segundo color de botón relleno.
 - **Don't** radios menores a 10px en elementos interactivos.
@@ -87,7 +87,7 @@ El cliente necesita identificar el servicio, entender las condiciones y elegir c
 - Los iconos acompañan etiquetas. Reutilizar Bootstrap Icons y, para las marcas, Simple Icons ya instalado. No usar logos como avales ni como sustituto del nombre accesible.
 - Usar `details` y `summary` para FAQ, proceso y comparaciones extensas. Deben funcionar sin JavaScript, por teclado, con foco visible y objetivos de al menos 44 px.
 - Costos de revisión, garantía, disponibilidad, restricciones y fecha de precios quedan cerca de la oferta. No esconder una condición necesaria para decidir en un desplegable.
-- Mantener párrafos legibles, con contraste AA y ancho aproximado de 65 caracteres. Revisar 320, 390 y 1280 px; tablas y precios no deben ensanchar toda la página.
+- Mantener párrafos legibles, con contraste mínimo de 7:1 y ancho aproximado de 65 caracteres. Revisar 320, 390 y 1280 px; tablas y precios no deben ensanchar toda la página.
 - Las imágenes generadas son ilustraciones de componentes, con pie y texto alternativo claros. No presentarlas como fotos del local, personal, repuestos disponibles o reparaciones realizadas. Las fotos reales siguen siendo la evidencia de trabajo.
 - Optimizar assets para web, reservar su proporción y priorizar solo la imagen inicial. No añadir carruseles, video o animación para reemplazar información útil.
 - Conservar precios, plazos, direcciones y garantías desde sus fuentes del proyecto. Humanizar no autoriza inventar testimonios, resultados, certificaciones ni nuevas condiciones comerciales.
@@ -97,6 +97,6 @@ Las ilustraciones de pantalla y USB-C del 23/10/2026 son originales generadas pa
 ## Tienda y carrito
 
 - **Tarjeta de producto:** `#1D1D1F`, radio 28px, foto sobre recuadro `#F5F5F7` (los productos vienen con fondo blanco), marca y categoría a 12px en gris, precio 21px semibold y botón `tc-btn-primary` a lo ancho.
-- **Estados de stock:** amber-400 / emerald-400 / rose-400, texto de 12px, nunca como fondo.
+- **Estados de stock:** tc-warning / tc-success / tc-danger, texto de 12px, nunca como fondo.
 - **Botón flotante del carrito:** `tc-glass` con `BsBag`, por encima de la barra CTA mobile (`bottom-24`).
 - **Panel del carrito y checkout:** `#1D1D1F`, radio 28px, fondo de modal negro al 60% con blur.

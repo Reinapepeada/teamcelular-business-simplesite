@@ -81,8 +81,8 @@ function CatalogPagination({
                 aria-disabled={currentPage === 1}
                 className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm font-medium transition ${
                     currentPage === 1
-                        ? "pointer-events-none border-slate-200 dark:border-slate-700/70 text-slate-400"
-                        : "border-slate-300 text-slate-700 dark:text-slate-300 hover:border-primary hover:text-primary dark:hover:text-secondary"
+                        ? "pointer-events-none border-tc-mist dark:border-tc-graphite/70 text-tc-ash"
+                        : "border-tc-line text-tc-graphite dark:text-tc-ash hover:border-tc-action hover:text-tc-link-ink dark:hover:text-tc-link"
                 }`}
             >
                 Anterior
@@ -91,13 +91,13 @@ function CatalogPagination({
                 <Link
                     href={buildPageHref(basePath, filters, 1)}
                     prefetch={false}
-                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-slate-300 dark:border-slate-600 px-4 text-sm font-medium text-slate-700 dark:text-slate-300 transition hover:border-primary hover:text-primary dark:hover:text-secondary"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-tc-line dark:border-tc-graphite px-4 text-sm font-medium text-tc-graphite dark:text-tc-ash transition hover:border-tc-action hover:text-tc-link-ink dark:hover:text-tc-link"
                 >
                     1
                 </Link>
             ) : null}
             {pages[0] > 2 ? (
-                <span className="px-1 text-sm text-slate-500 dark:text-slate-400">...</span>
+                <span className="px-1 text-sm text-tc-graphite dark:text-tc-ash">...</span>
             ) : null}
             {pages.map((page) => (
                 <Link
@@ -107,21 +107,21 @@ function CatalogPagination({
                     aria-current={page === currentPage ? "page" : undefined}
                     className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm font-medium transition ${
                         page === currentPage
-                            ? "border-primary bg-primary text-white"
-                            : "border-slate-300 text-slate-700 dark:text-slate-300 hover:border-primary hover:text-primary dark:hover:text-secondary"
+                            ? "border-tc-action bg-tc-action text-tc-paper"
+                            : "border-tc-line text-tc-graphite dark:text-tc-ash hover:border-tc-action hover:text-tc-link-ink dark:hover:text-tc-link"
                     }`}
                 >
                     {page}
                 </Link>
             ))}
             {pages[pages.length - 1] < totalPages - 1 ? (
-                <span className="px-1 text-sm text-slate-500 dark:text-slate-400">...</span>
+                <span className="px-1 text-sm text-tc-graphite dark:text-tc-ash">...</span>
             ) : null}
             {pages[pages.length - 1] < totalPages ? (
                 <Link
                     href={buildPageHref(basePath, filters, totalPages)}
                     prefetch={false}
-                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-slate-300 dark:border-slate-600 px-4 text-sm font-medium text-slate-700 dark:text-slate-300 transition hover:border-primary hover:text-primary dark:hover:text-secondary"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-tc-line dark:border-tc-graphite px-4 text-sm font-medium text-tc-graphite dark:text-tc-ash transition hover:border-tc-action hover:text-tc-link-ink dark:hover:text-tc-link"
                 >
                     {totalPages}
                 </Link>
@@ -136,8 +136,8 @@ function CatalogPagination({
                 aria-disabled={currentPage === totalPages}
                 className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm font-medium transition ${
                     currentPage === totalPages
-                        ? "pointer-events-none border-slate-200 dark:border-slate-700/70 text-slate-400"
-                        : "border-slate-300 text-slate-700 dark:text-slate-300 hover:border-primary hover:text-primary dark:hover:text-secondary"
+                        ? "pointer-events-none border-tc-mist dark:border-tc-graphite/70 text-tc-ash"
+                        : "border-tc-line text-tc-graphite dark:text-tc-ash hover:border-tc-action hover:text-tc-link-ink dark:hover:text-tc-link"
                 }`}
             >
                 Siguiente
@@ -169,7 +169,7 @@ export function ProductCard({
                 className="group block"
                 aria-label={`Ver ${product.name}`}
             >
-                <div className="relative aspect-square bg-neutral-100">
+                <div className="relative aspect-square bg-tc-silk">
                     <StoreImage
                         src={productImage}
                         alt={product.name}
@@ -179,13 +179,13 @@ export function ProductCard({
                         sizes={sizes}
                     />
                 </div>
-                <h3 className="mt-3 line-clamp-2 break-words text-sm font-medium leading-snug text-slate-950 underline-offset-4 group-hover:underline sm:line-clamp-none sm:text-base dark:text-tc-silk">
+                <h3 className="mt-3 line-clamp-2 break-words text-sm font-medium leading-snug text-tc-canvas underline-offset-4 group-hover:underline sm:line-clamp-none sm:text-base dark:text-tc-silk">
                     {product.name}
                 </h3>
             </Link>
 
             {(product.category?.name || product.brand?.name) && (
-                <p className="mt-1 hidden flex-wrap items-baseline gap-x-2 text-sm leading-6 text-slate-600 sm:flex dark:text-slate-400">
+                <p className="mt-1 hidden flex-wrap items-baseline gap-x-2 text-sm leading-6 text-tc-graphite sm:flex dark:text-tc-ash">
                     {product.category?.name ? (
                         <Link
                             href={`/tienda/categoria/${slugify(product.category.name)}`}
@@ -201,18 +201,18 @@ export function ProductCard({
             )}
 
             <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span className="text-base font-semibold tabular-nums text-slate-950 sm:text-lg dark:text-tc-silk">
+                <span className="text-base font-semibold tabular-nums text-tc-canvas sm:text-lg dark:text-tc-silk">
                     ${formatPrice(product.retail_price)}
                 </span>
-                {condition && <span className="text-xs text-slate-600 dark:text-slate-400">{condition}</span>}
+                {condition && <span className="text-xs text-tc-graphite dark:text-tc-ash">{condition}</span>}
             </p>
 
             {stock > 0 && stock < 10 ? (
-                <p className="mt-1 text-xs text-amber-700 dark:text-amber-300">
+                <p className="mt-1 text-xs text-tc-warning-ink dark:text-tc-warning">
                     {stock === 1 ? "Última unidad" : `Últimas ${stock} unidades`}
                 </p>
             ) : stock > 0 ? (
-                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">Stock disponible</p>
+                <p className="mt-1 text-xs text-tc-graphite dark:text-tc-ash">Stock disponible</p>
             ) : null}
 
             <div className="mt-auto pt-1">
@@ -226,16 +226,16 @@ export function CatalogResultsFallback() {
     return (
         <section aria-hidden="true" className="min-w-0 motion-safe:animate-pulse">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <div className="h-6 w-52 bg-slate-200 dark:bg-slate-800" />
-                <div className="h-4 w-20 bg-slate-200 dark:bg-slate-800" />
+                <div className="h-6 w-52 bg-tc-mist dark:bg-tc-smoke" />
+                <div className="h-4 w-20 bg-tc-mist dark:bg-tc-smoke" />
             </div>
 
             <div className={catalogGrid}>
                 {Array.from({ length: 6 }).map((_, index) => (
                     <div key={index}>
-                        <div className="aspect-square bg-slate-200 dark:bg-slate-800" />
-                        <div className="mt-3 h-4 w-4/5 bg-slate-200 dark:bg-slate-800" />
-                        <div className="mt-2 h-4 w-20 bg-slate-200 dark:bg-slate-800" />
+                        <div className="aspect-square bg-tc-mist dark:bg-tc-smoke" />
+                        <div className="mt-3 h-4 w-4/5 bg-tc-mist dark:bg-tc-smoke" />
+                        <div className="mt-2 h-4 w-20 bg-tc-mist dark:bg-tc-smoke" />
                     </div>
                 ))}
             </div>
@@ -258,9 +258,9 @@ export default async function CatalogResults({
     ));
     if (data.error) {
         return (
-            <section className="rounded-3xl border border-slate-200 bg-white p-8 text-center dark:border-slate-700 dark:bg-slate-900">
-                <h2 className="text-xl font-semibold text-slate-950 dark:text-slate-50">No pudimos cargar la tienda</h2>
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Probá de nuevo en unos instantes.</p>
+            <section className="rounded-3xl border border-tc-mist bg-tc-paper p-8 text-center dark:border-tc-graphite dark:bg-tc-charcoal">
+                <h2 className="text-xl font-semibold text-tc-canvas dark:text-tc-silk">No pudimos cargar la tienda</h2>
+                <p className="mt-2 text-sm text-tc-graphite dark:text-tc-ash">Probá de nuevo en unos instantes.</p>
                 <CatalogRetryButton />
                 <TrackView eventName="catalog_error" properties={{ error_code: "catalog_unavailable" }} />
             </section>
@@ -279,10 +279,10 @@ export default async function CatalogResults({
                 items: products.map(product => ({ item_id: product.storeSlug, item_name: product.name, price: product.retail_price, quantity: 1 })),
             }} />
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h2 className="text-lg font-semibold text-slate-950 sm:text-2xl dark:text-tc-silk">
+                <h2 className="text-lg font-semibold text-tc-canvas sm:text-2xl dark:text-tc-silk">
                     {title}
                 </h2>
-                <p className="text-sm text-slate-600 dark:text-slate-400">
+                <p className="text-sm text-tc-graphite dark:text-tc-ash">
                     {total} resultado{total === 1 ? "" : "s"}
                     {currentPage > 1 ? ` en la página ${currentPage}` : ""}
                 </p>
@@ -309,14 +309,14 @@ export default async function CatalogResults({
                     />
                 </>
             ) : (
-                <div className="mt-6 rounded-3xl border border-dashed border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/70 p-8 text-center">
-                    <p className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                <div className="mt-6 rounded-3xl border border-dashed border-tc-line dark:border-tc-graphite bg-tc-silk dark:bg-tc-smoke/70 p-8 text-center">
+                    <p className="text-lg font-semibold text-tc-charcoal dark:text-tc-silk">
                         Sin resultados por ahora
                     </p>
-                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{emptyMessage}</p>
+                    <p className="mt-2 text-sm text-tc-graphite dark:text-tc-ash">{emptyMessage}</p>
                     <Link
                         href={basePath}
-                        className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-white transition hover:bg-primary/90"
+                        className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-tc-action px-5 text-sm font-semibold text-tc-paper transition hover:bg-tc-action-hover"
                     >
                         Ver todo el catalogo
                     </Link>

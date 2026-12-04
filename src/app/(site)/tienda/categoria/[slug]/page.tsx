@@ -139,18 +139,18 @@ export default async function CategoryPage({
   );
 
   return (
-    <div className="w-full bg-white pb-16 dark:bg-black">
+    <div className="w-full bg-tc-paper pb-16 dark:bg-tc-canvas">
       <div className="mx-auto max-w-screen-2xl px-4 py-6 sm:px-6 lg:px-8">
-        <nav className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
-          <Link href="/" className="transition hover:text-primary dark:hover:text-secondary">
+        <nav className="flex items-center gap-2 text-sm text-tc-graphite dark:text-tc-ash">
+          <Link href="/" className="transition hover:text-tc-link-ink dark:hover:text-tc-link">
             Inicio
           </Link>
           <span>/</span>
-          <Link href="/tienda" className="transition hover:text-primary dark:hover:text-secondary">
+          <Link href="/tienda" className="transition hover:text-tc-link-ink dark:hover:text-tc-link">
             Tienda
           </Link>
           <span>/</span>
-          <span className="font-semibold text-slate-950 dark:text-slate-50">{category.name}</span>
+          <span className="font-semibold text-tc-canvas dark:text-tc-silk">{category.name}</span>
         </nav>
       </div>
 
@@ -164,10 +164,10 @@ export default async function CategoryPage({
 
       <section className="mx-auto max-w-screen-2xl px-4 pb-8 sm:px-6 lg:px-8">
         <div className="py-3 sm:py-5">
-          <h1 className="text-3xl font-semibold tracking-tight text-slate-950 dark:text-slate-50 sm:text-4xl">
+          <h1 className="text-3xl font-semibold tracking-tight text-tc-canvas dark:text-tc-silk sm:text-4xl">
             {content.title}
           </h1>
-          <p className="mt-4 max-w-3xl text-base leading-7 text-slate-600 dark:text-slate-400">
+          <p className="mt-4 max-w-3xl text-base leading-7 text-tc-graphite dark:text-tc-ash">
             {content.description}
           </p>
         </div>
@@ -197,9 +197,9 @@ export default async function CategoryPage({
       </section>
 
       <section aria-labelledby="category-buying-advice" className="mx-auto max-w-screen-2xl px-4 pt-8 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-700/70 dark:bg-slate-900">
+        <div className="rounded-3xl border border-tc-mist bg-tc-paper p-6 dark:border-tc-graphite/70 dark:bg-tc-charcoal">
           <h2 id="category-buying-advice" className="text-xl font-semibold">Qué revisar antes de elegir</h2>
-          <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600 dark:text-slate-400">{content.buyingAdvice}</p>
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-tc-graphite dark:text-tc-ash">{content.buyingAdvice}</p>
           {relatedCategories.length > 0 ? (
             <p className="mt-4 text-sm leading-7">
               Compará también: {relatedCategories.map((name, index) => (

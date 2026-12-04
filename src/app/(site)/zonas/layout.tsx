@@ -15,15 +15,15 @@ export default function ZonasLayout({
   readonly children: ReactNode;
 }) {
   return (
-    <div className="relative isolate w-full bg-black">
-      <section className="relative z-10 border-b border-[#333336] bg-black">
+    <div className="relative isolate w-full bg-tc-canvas">
+      <section className="relative z-10 border-b border-tc-smoke bg-tc-canvas">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-4 md:flex-row md:items-center md:justify-between">
           <div className="space-y-1">
-            <p className="inline-flex items-center gap-2 text-[21px] font-semibold text-[#f5f5f7]">
-              <FaMapMarkedAlt className="text-base text-[#86868b]" aria-hidden />
+            <p className="inline-flex items-center gap-2 text-[21px] font-semibold text-tc-silk">
+              <FaMapMarkedAlt className="text-base text-tc-ash" aria-hidden />
               Cobertura CABA
             </p>
-            <p className="text-[12px] text-[#86868b]">
+            <p className="text-[12px] text-tc-ash">
               Elegí tu barrio y te decimos qué sucursal te queda más cerca.
             </p>
           </div>
@@ -32,7 +32,7 @@ export default function ZonasLayout({
               <Link
                 key={zone.href}
                 href={zone.href}
-                className="inline-flex min-h-11 items-center rounded-full bg-[#1d1d1f] px-4 text-[13px] text-[#cccccc] transition hover:bg-[#333336] hover:text-white"
+                className="inline-flex min-h-11 items-center rounded-full bg-tc-charcoal px-4 text-[13px] text-tc-ash transition hover:bg-tc-smoke hover:text-tc-paper"
               >
                 {zone.label}
               </Link>

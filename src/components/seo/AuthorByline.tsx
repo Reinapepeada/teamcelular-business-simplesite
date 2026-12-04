@@ -14,23 +14,23 @@ interface AuthorBylineProps {
 export default function AuthorByline({ updatedLabel, className = "" }: AuthorBylineProps) {
   return (
     <div
-      className={`flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-slate-600 dark:text-slate-400 ${className}`}
+      className={`flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-tc-graphite dark:text-tc-ash ${className}`}
     >
       <span>
         Escrito y revisado por{" "}
         <a
           href={TECHNICAL_AUTHOR_PATH}
           rel="author"
-          className="font-semibold text-primary underline-offset-2 hover:underline"
+          className="font-semibold text-tc-link-ink dark:text-tc-link underline-offset-2 hover:underline"
         >
           {TECHNICAL_AUTHOR.name}
         </a>{`, ${TECHNICAL_AUTHOR.jobTitle.toLowerCase()}.`}
       </span>
-      <span className="text-slate-500 dark:text-slate-500">
+      <span className="text-tc-graphite dark:text-tc-ash">
         Repara celulares desde los 12 años. Formación con {TECHNICAL_AUTHOR.training.join(", ")}.
       </span>
       {updatedLabel ? (
-        <span className="text-slate-500 dark:text-slate-500">Actualizado: {updatedLabel}.</span>
+        <span className="text-tc-graphite dark:text-tc-ash">Actualizado: {updatedLabel}.</span>
       ) : null}
     </div>
   );

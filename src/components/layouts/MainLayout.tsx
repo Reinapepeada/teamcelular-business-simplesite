@@ -45,7 +45,7 @@ export default function MainLayout({
 }) {
     return (
         <>
-            <a href="#contenido-principal" className="sr-only z-[100] rounded-lg bg-white p-4 font-semibold text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Saltar al contenido</a>
+            <a href="#contenido-principal" className="sr-only z-[100] rounded-lg bg-tc-paper p-4 font-semibold text-tc-canvas focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Saltar al contenido</a>
             <NavbarNUI />
             <main id="contenido-principal" tabIndex={-1} className="flex min-h-screen flex-col items-center">
                 {children}

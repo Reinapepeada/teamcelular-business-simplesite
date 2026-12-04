@@ -142,7 +142,7 @@ export default function ReparacionesPage() {
         ]}
       />
 
-      <header className="relative overflow-hidden text-white py-6 md:py-10">
+      <header className="relative overflow-hidden text-tc-paper py-6 md:py-10">
         <div
           aria-hidden
           className="hidden"
@@ -151,11 +151,11 @@ export default function ReparacionesPage() {
           <h1 className="tc-display mt-4">
             Reparaciones por tipo de falla en CABA
           </h1>
-          <p className="mt-5 text-lg leading-relaxed text-[#a1a1a6]">
+          <p className="mt-5 text-lg leading-relaxed text-tc-ash">
             Team Celular tiene dos talleres en CABA: <strong>Recoleta (Paraguay 2451)</strong> y <strong>Belgrano (Amenábar 2032)</strong>. iPhone,
             Samsung, Motorola, Xiaomi y más marcas con diagnóstico técnico. {WARRANTY_SUMMARY_MESSAGE}. Te detallamos la cobertura en el presupuesto.
           </p>
-          <p className="mt-3 text-sm text-[#a1a1a6]">
+          <p className="mt-3 text-sm text-tc-ash">
             Si buscás el servicio general, entrá por{" "}
             <Link href="/" className="font-semibold underline underline-offset-4">
               reparación de celulares en CABA
@@ -194,36 +194,36 @@ export default function ReparacionesPage() {
         </div>
       </header>
 
-      <section className="bg-[#1d1d1f] mt-10 divide-y divide-slate-200 rounded-[28px] dark:divide-slate-700/60">
+      <section className="bg-tc-charcoal mt-10 divide-y divide-tc-mist rounded-[28px] dark:divide-tc-graphite/60">
         <div className="flex items-start gap-3 p-5">
-          <FaTools className="mt-1 shrink-0 text-primary dark:text-secondary" />
-          <p className="text-slate-700 dark:text-[#a1a1a6]">
-            <strong className="text-slate-900 dark:text-[#f5f5f7]">Primero confirmamos la falla.</strong>{" "}
+          <FaTools className="mt-1 shrink-0 text-tc-link-ink dark:text-tc-link" />
+          <p className="text-tc-graphite dark:text-tc-ash">
+            <strong className="text-tc-charcoal dark:text-tc-silk">Primero confirmamos la falla.</strong>{" "}
             Un celular que no carga puede ser el pin, el flex o la placa; no te
             cobramos un repuesto que no hacía falta.
           </p>
         </div>
         <div className="flex items-start gap-3 p-5">
-          <FaStopwatch className="mt-1 shrink-0 text-primary dark:text-secondary" />
-          <p className="text-slate-700 dark:text-[#a1a1a6]">
-            <strong className="text-slate-900 dark:text-[#f5f5f7]">¿Cuánto sale revisarlo?</strong>{" "}
+          <FaStopwatch className="mt-1 shrink-0 text-tc-link-ink dark:text-tc-link" />
+          <p className="text-tc-graphite dark:text-tc-ash">
+            <strong className="text-tc-charcoal dark:text-tc-silk">¿Cuánto sale revisarlo?</strong>{" "}
             {REVIEW_COST_MESSAGE}
           </p>
         </div>
         <div className="flex items-start gap-3 p-5">
-          <FaShieldAlt className="mt-1 shrink-0 text-primary dark:text-secondary" />
-          <p className="text-slate-700 dark:text-[#a1a1a6]">
-            <strong className="text-slate-900 dark:text-[#f5f5f7]">Cobertura de la reparación.</strong>{" "}
+          <FaShieldAlt className="mt-1 shrink-0 text-tc-link-ink dark:text-tc-link" />
+          <p className="text-tc-graphite dark:text-tc-ash">
+            <strong className="text-tc-charcoal dark:text-tc-silk">Cobertura de la reparación.</strong>{" "}
             {WARRANTY_SCOPE_MESSAGE}
           </p>
         </div>
       </section>
 
-      <section className="bg-[#1d1d1f] mt-8 rounded-[28px] p-8">
-        <h2 className="text-2xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
+      <section className="bg-tc-charcoal mt-8 rounded-[28px] p-8">
+        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
           ¿No encontrás tu falla en la lista?
         </h2>
-        <p className="mt-2 text-slate-600 dark:text-[#a1a1a6]">
+        <p className="mt-2 text-tc-graphite dark:text-tc-ash">
           Pasa seguido: el celular hace algo raro y no sabés a qué servicio
           corresponde. Empezá por acá.
         </p>
@@ -231,17 +231,17 @@ export default function ReparacionesPage() {
           {ROUTE_SELECTOR.map((item) => (
             <article
               key={item.title}
-              className="bg-[#1d1d1f] rounded-xl p-5"
+              className="bg-tc-charcoal rounded-xl p-5"
             >
-              <h3 className="text-base font-semibold text-slate-900 dark:text-[#f5f5f7]">
+              <h3 className="text-base font-semibold text-tc-charcoal dark:text-tc-silk">
                 {item.title}
               </h3>
-              <p className="mt-2 text-sm text-slate-600 dark:text-[#a1a1a6]">
+              <p className="mt-2 text-sm text-tc-graphite dark:text-tc-ash">
                 {item.description}
               </p>
               <Link
                 href={item.href}
-                className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-primary dark:text-secondary underline-offset-4 hover:underline"
+                className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-tc-link-ink dark:text-tc-link underline-offset-4 hover:underline"
               >
                 {item.cta}
               </Link>
@@ -251,10 +251,10 @@ export default function ReparacionesPage() {
       </section>
 
       <section className="mt-10" aria-labelledby="reparaciones-iphone-modelos">
-        <h2 id="reparaciones-iphone-modelos" className="text-2xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
+        <h2 id="reparaciones-iphone-modelos" className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
           Reparación de iPhone por modelo
         </h2>
-        <p className="mt-3 text-slate-600 dark:text-[#a1a1a6]">
+        <p className="mt-3 text-tc-graphite dark:text-tc-ash">
           Elegí tu equipo para ver precios de pantalla y batería, qué funciones
           revisar y cómo consultar por otra falla.
         </p>
@@ -274,22 +274,22 @@ export default function ReparacionesPage() {
           <Link
             key={service.href}
             href={service.href}
-            className="bg-[#1d1d1f] group rounded-[28px] p-8 transition"
+            className="bg-tc-charcoal group rounded-[28px] p-8 transition"
           >
-            <h2 className="text-2xl font-semibold text-slate-900 transition group-hover:text-primary dark:hover:text-secondary dark:text-[#f5f5f7]">
+            <h2 className="text-2xl font-semibold text-tc-charcoal transition group-hover:text-tc-link-ink dark:group-hover:text-tc-link dark:text-tc-silk">
               {service.title}
             </h2>
-            <p className="mt-3 text-slate-600 dark:text-[#a1a1a6]">{service.description}</p>
-            <p className="mt-6 text-sm font-semibold text-primary dark:text-secondary">Ver servicio →</p>
+            <p className="mt-3 text-tc-graphite dark:text-tc-ash">{service.description}</p>
+            <p className="mt-6 text-sm font-semibold text-tc-link-ink dark:text-tc-link">Ver servicio →</p>
           </Link>
         ))}
       </section>
 
-      <section className="bg-[#1d1d1f] mt-10 rounded-[28px] p-8 text-center">
-        <h2 className="text-2xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
+      <section className="bg-tc-charcoal mt-10 rounded-[28px] p-8 text-center">
+        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
           ¿Lo querés tener arreglado hoy?
         </h2>
-        <p className="mt-3 text-slate-600 dark:text-[#a1a1a6]">
+        <p className="mt-3 text-tc-graphite dark:text-tc-ash">
           Mandanos marca, modelo y qué le pasa. Pantalla y batería suelen salir
           en 2 a 4 horas si el repuesto está en stock.
         </p>
@@ -307,7 +307,7 @@ export default function ReparacionesPage() {
             ctaVariant="whatsapp"
             external
             target="_blank"
-            className="rounded-full border border-secondary px-8 py-4 font-semibold text-secondary transition hover:bg-secondary/10"
+            className="rounded-full border border-tc-link px-8 py-4 font-semibold text-tc-link transition hover:bg-tc-link/10"
           >
             WhatsApp directo
           </TrackedCtaLink>

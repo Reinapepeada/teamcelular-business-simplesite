@@ -38,7 +38,7 @@ import {
 } from "@/lib/totalesDelCarrito";
 
 const CheckoutDialog = dynamic(() => import("./CheckoutDialog"), {
-    loading: () => <p role="status" className="fixed inset-x-4 bottom-5 z-50 rounded-2xl bg-slate-900 p-4 text-center text-white">Preparando la compra…</p>,
+    loading: () => <p role="status" className="fixed inset-x-4 bottom-5 z-50 rounded-2xl bg-tc-charcoal p-4 text-center text-tc-paper">Preparando la compra…</p>,
 });
 
 /**
@@ -229,14 +229,14 @@ export default function StoreCartSheet() {
                     if (!comprando) triggerRef.current?.focus();
                 }}
                 onCancel={() => closeCart()}
-                className="fixed inset-auto bottom-0 right-0 m-0 hidden h-[92dvh] max-h-none w-full max-w-md flex-col rounded-t-[2rem] border border-slate-200 bg-white p-0 text-slate-950 shadow-2xl backdrop:bg-slate-950/60 open:flex dark:border-slate-700 dark:bg-slate-950 dark:text-slate-50 sm:top-0 sm:h-dvh sm:rounded-l-[2rem] sm:rounded-tr-none"
+                className="fixed inset-auto bottom-0 right-0 m-0 hidden h-[92dvh] max-h-none w-full max-w-md flex-col rounded-t-[2rem] border border-tc-mist bg-tc-paper p-0 text-tc-canvas shadow-2xl backdrop:bg-tc-canvas/60 open:flex dark:border-tc-graphite dark:bg-tc-canvas dark:text-tc-silk sm:top-0 sm:h-dvh sm:rounded-l-[2rem] sm:rounded-tr-none"
             >
                 {/* Encabezado */}
                 <div className="flex shrink-0 items-center justify-between px-5 pb-3 pt-4">
                     <h2 className="text-lg font-semibold">
                         Tu carrito{" "}
                         {!vacio && (
-                            <span className="text-sm font-normal text-slate-500 dark:text-slate-400">
+                            <span className="text-sm font-normal text-tc-graphite dark:text-tc-ash">
                                 ({totalItems} {totalItems === 1 ? "artículo" : "artículos"})
                             </span>
                         )}
@@ -245,7 +245,7 @@ export default function StoreCartSheet() {
                         type="button"
                         onClick={() => closeCart()}
                         aria-label="Cerrar carrito"
-                        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-tc-graphite transition hover:bg-tc-silk dark:text-tc-ash dark:hover:bg-tc-smoke"
                     >
                         <BsXLg aria-hidden="true" className="h-4 w-4" />
                     </button>
@@ -255,31 +255,31 @@ export default function StoreCartSheet() {
                 <div className="flex-1 overflow-y-auto px-5">
                     {vacio ? (
                         <div className="flex h-full flex-col items-center justify-center gap-3 pb-10 text-center">
-                            <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
-                                <BsBag aria-hidden="true" className="h-7 w-7 text-slate-500 dark:text-slate-400" />
+                            <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-tc-silk dark:bg-tc-smoke">
+                                <BsBag aria-hidden="true" className="h-7 w-7 text-tc-graphite dark:text-tc-ash" />
                             </span>
                             <p className="text-lg font-semibold">Tu carrito está vacío</p>
-                            <p className="max-w-xs text-sm text-slate-600 dark:text-slate-400">
+                            <p className="max-w-xs text-sm text-tc-graphite dark:text-tc-ash">
                                 Elegí un producto y agregalo para comenzar tu compra.
                             </p>
                             <Link
                                 href="/tienda"
                                 prefetch={false}
                                 onClick={() => closeCart()}
-                                className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-white transition hover:bg-primary/90"
+                                className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full bg-tc-action px-5 text-sm font-semibold text-tc-paper transition hover:bg-tc-action-hover"
                             >
                                 Ver productos
                                 <BsArrowRight aria-hidden="true" />
                             </Link>
                         </div>
                     ) : (
-                        <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+                        <ul className="divide-y divide-tc-mist dark:divide-tc-smoke">
                             {cart.map((item) => {
                                 const stock = getProductStock(item);
                                 const variante = [item.variant?.color, item.variant?.size].filter(Boolean).join(" / ");
                                 return (
                                     <li key={item.cartKey} className="flex gap-3 py-4">
-                                        <div className="relative h-20 w-20 flex-none overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-900">
+                                        <div className="relative h-20 w-20 flex-none overflow-hidden rounded-2xl bg-tc-silk dark:bg-tc-charcoal">
                                             <StoreImage
                                                 src={getProductImage(item)}
                                                 alt={item.product.name}
@@ -294,7 +294,7 @@ export default function StoreCartSheet() {
                                                     href={`/tienda/${buildProductSlug(item.product)}`}
                                                     prefetch={false}
                                                     onClick={() => closeCart()}
-                                                    className="line-clamp-2 text-sm font-semibold leading-snug transition hover:text-primary dark:hover:text-secondary"
+                                                    className="line-clamp-2 text-sm font-semibold leading-snug transition hover:text-tc-link-ink dark:hover:text-tc-link"
                                                 >
                                                     {item.product.name}
                                                 </Link>
@@ -302,19 +302,19 @@ export default function StoreCartSheet() {
                                                     ${formatPrice(totalDeLinea(item))}
                                                 </p>
                                             </div>
-                                            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                                            <p className="mt-0.5 text-xs text-tc-graphite dark:text-tc-ash">
                                                 {variante ? `${variante} · ` : ""}${formatPrice(item.product.retail_price)} c/u
                                             </p>
                                             <div className="mt-1">
                                                 <ProductCondition condition={item.product.storeCondition} />
                                             </div>
                                             <div className="mt-2 flex items-center justify-between gap-3">
-                                                <div className="inline-flex items-center rounded-full border border-slate-300 dark:border-slate-700">
+                                                <div className="inline-flex items-center rounded-full border border-tc-line dark:border-tc-graphite">
                                                     <button
                                                         type="button"
                                                         disabled={item.quantity <= 1}
                                                         onClick={() => adjustQuantity(item.cartKey, -1)}
-                                                        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-100 disabled:opacity-30 dark:text-slate-300 dark:hover:bg-slate-800"
+                                                        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-tc-graphite transition hover:bg-tc-silk disabled:opacity-30 dark:text-tc-ash dark:hover:bg-tc-smoke"
                                                         aria-label={`Reducir cantidad de ${item.product.name}`}
                                                     >
                                                         <BsDash aria-hidden="true" className="h-4 w-4" />
@@ -326,20 +326,20 @@ export default function StoreCartSheet() {
                                                         type="button"
                                                         disabled={item.quantity >= stock}
                                                         onClick={() => adjustQuantity(item.cartKey, 1)}
-                                                        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-100 disabled:opacity-30 dark:text-slate-300 dark:hover:bg-slate-800"
+                                                        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-tc-graphite transition hover:bg-tc-silk disabled:opacity-30 dark:text-tc-ash dark:hover:bg-tc-smoke"
                                                         aria-label={`Aumentar cantidad de ${item.product.name}`}
                                                     >
                                                         <BsPlus aria-hidden="true" className="h-5 w-5" />
                                                     </button>
                                                 </div>
                                                 {item.quantity >= stock && (
-                                                    <span className="text-xs text-slate-500 dark:text-slate-400">Máximo disponible</span>
+                                                    <span className="text-xs text-tc-graphite dark:text-tc-ash">Máximo disponible</span>
                                                 )}
                                                 <button
                                                     type="button"
                                                     onClick={() => removeFromCart(item.cartKey)}
                                                     aria-label={`Quitar ${item.product.name} del carrito`}
-                                                    className="ml-auto inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition hover:bg-rose-50 hover:text-rose-600 dark:text-slate-400 dark:hover:bg-rose-500/10 dark:hover:text-rose-300"
+                                                    className="ml-auto inline-flex h-10 w-10 items-center justify-center rounded-full text-tc-graphite transition hover:bg-tc-danger-soft hover:text-tc-danger-ink dark:text-tc-ash dark:hover:bg-tc-danger/10 dark:hover:text-tc-danger"
                                                 >
                                                     <BsTrash3 aria-hidden="true" className="h-4 w-4" />
                                                 </button>
@@ -358,22 +358,22 @@ export default function StoreCartSheet() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={() => closeCart()}
-                                className="inline-flex min-h-11 items-center gap-1.5 text-slate-600 underline-offset-4 hover:underline dark:text-slate-400"
+                                className="inline-flex min-h-11 items-center gap-1.5 text-tc-graphite underline-offset-4 hover:underline dark:text-tc-ash"
                             >
                                 <BsWhatsapp aria-hidden="true" />
                                 Consultar por WhatsApp
                             </a>
                             {confirmarVaciado ? (
                                 <span className="inline-flex items-center gap-3">
-                                    <button type="button" onClick={() => { clearCart(); setConfirmarVaciado(false); }} className="min-h-11 font-semibold text-rose-600 dark:text-rose-300">
+                                    <button type="button" onClick={() => { clearCart(); setConfirmarVaciado(false); }} className="min-h-11 font-semibold text-tc-danger-ink dark:text-tc-danger">
                                         Confirmar vaciar
                                     </button>
-                                    <button type="button" onClick={() => setConfirmarVaciado(false)} className="min-h-11 text-slate-600 dark:text-slate-400">
+                                    <button type="button" onClick={() => setConfirmarVaciado(false)} className="min-h-11 text-tc-graphite dark:text-tc-ash">
                                         Conservar productos
                                     </button>
                                 </span>
                             ) : (
-                                <button type="button" onClick={() => setConfirmarVaciado(true)} className="min-h-11 text-slate-500 underline-offset-4 hover:underline dark:text-slate-400">
+                                <button type="button" onClick={() => setConfirmarVaciado(true)} className="min-h-11 text-tc-graphite underline-offset-4 hover:underline dark:text-tc-ash">
                                     Vaciar carrito
                                 </button>
                             )}
@@ -383,7 +383,7 @@ export default function StoreCartSheet() {
                         href="/devoluciones"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mb-3 inline-flex min-h-11 items-center text-sm text-slate-600 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-slate-300"
+                        className="mb-3 inline-flex min-h-11 items-center text-sm text-tc-graphite underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 dark:text-tc-ash"
                     >
                         Devoluciones y garantía (nueva pestaña)
                     </a>
@@ -391,26 +391,26 @@ export default function StoreCartSheet() {
 
                 {/* Resumen fijo: entrega, totales y compra */}
                 {!vacio && (
-                    <div className="shrink-0 border-t border-slate-200 bg-white px-5 pb-4 pt-3 dark:border-slate-800 dark:bg-slate-950">
+                    <div className="shrink-0 border-t border-tc-mist bg-tc-paper px-5 pb-4 pt-3 dark:border-tc-smoke dark:bg-tc-canvas">
                         <fieldset>
                             <legend className="mb-2 text-sm font-semibold">¿Cómo lo recibís?</legend>
                             <div className="grid grid-cols-2 gap-2">
-                                <label className={`flex min-h-12 cursor-pointer items-center gap-2 rounded-2xl border px-3 text-sm transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary ${entrega === "retiro" || soloRetiro.length ? "border-primary bg-primary/10" : "border-slate-300 hover:border-slate-400 dark:border-slate-700"}`}>
+                                <label className={`flex min-h-12 cursor-pointer items-center gap-2 rounded-2xl border px-3 text-sm transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-tc-action ${entrega === "retiro" || soloRetiro.length ? "border-tc-action bg-tc-action/10" : "border-tc-line hover:border-tc-steel dark:border-tc-graphite"}`}>
                                     <input type="radio" name="carrito-entrega" className="sr-only" checked={entrega === "retiro" || soloRetiro.length > 0} onChange={() => setEntrega("retiro")} />
                                     <BsShop aria-hidden="true" className="shrink-0" />
                                     <span className="font-semibold">Retiro</span>
-                                    <span className="ml-auto text-xs text-emerald-600 dark:text-emerald-400">Gratis</span>
+                                    <span className="ml-auto text-xs text-tc-success-ink dark:text-tc-success">Gratis</span>
                                 </label>
-                                <label className={`flex min-h-12 items-center gap-2 rounded-2xl border px-3 text-sm transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary ${soloRetiro.length ? "cursor-not-allowed opacity-50" : "cursor-pointer"} ${eligeEnvio ? "border-primary bg-primary/10" : "border-slate-300 hover:border-slate-400 dark:border-slate-700"}`}>
+                                <label className={`flex min-h-12 items-center gap-2 rounded-2xl border px-3 text-sm transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-tc-action ${soloRetiro.length ? "cursor-not-allowed opacity-50" : "cursor-pointer"} ${eligeEnvio ? "border-tc-action bg-tc-action/10" : "border-tc-line hover:border-tc-steel dark:border-tc-graphite"}`}>
                                     <input type="radio" name="carrito-entrega" className="sr-only" checked={eligeEnvio} disabled={soloRetiro.length > 0} onChange={() => setEntrega("envio")} />
                                     <BsTruck aria-hidden="true" className="shrink-0" />
                                     <span className="font-semibold">Envío</span>
-                                    <span className="ml-auto text-xs text-slate-500 dark:text-slate-400">{envio ? `$${formatPrice(envio.price)}` : "a domicilio"}</span>
+                                    <span className="ml-auto text-xs text-tc-graphite dark:text-tc-ash">{envio ? `$${formatPrice(envio.price)}` : "a domicilio"}</span>
                                 </label>
                             </div>
                         </fieldset>
 
-                        {soloRetiro.length > 0 && <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">Solo retiro en el local: {soloRetiro.join(", ")}.</p>}
+                        {soloRetiro.length > 0 && <p className="mt-2 text-xs text-tc-graphite dark:text-tc-ash">Solo retiro en el local: {soloRetiro.join(", ")}.</p>}
                         {open && !eligeEnvio && <PickupDetails state={retiro} retry={reintentarRetiro} step="cart"
                             chooseShipping={soloRetiro.length || falloEnvio?.clave === claveEnvio && falloEnvio.soloRetiro ? undefined : () => setEntrega("envio")}
                             contactHref={`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`} />}
@@ -424,7 +424,7 @@ export default function StoreCartSheet() {
                                         required
                                         value={destinoEnvio.province}
                                         onChange={event => setDestinoEnvio({ province: event.target.value })}
-                                        className="min-h-11 w-full rounded-xl border border-slate-300 bg-transparent px-2 text-base sm:text-sm dark:border-slate-700 dark:bg-slate-900"
+                                        className="min-h-11 w-full rounded-xl border border-tc-line bg-transparent px-2 text-base sm:text-sm dark:border-tc-graphite dark:bg-tc-charcoal"
                                     >
                                         <option value="">Provincia</option>
                                         {PROVINCIAS.map(([codigo, nombre]) => <option key={codigo} value={codigo}>{nombre}</option>)}
@@ -437,21 +437,21 @@ export default function StoreCartSheet() {
                                         placeholder="Cód. postal"
                                         value={destinoEnvio.postal_code}
                                         onChange={event => setDestinoEnvio({ postal_code: event.target.value })}
-                                        className="min-h-11 w-full rounded-xl border border-slate-300 bg-transparent px-3 text-base sm:text-sm dark:border-slate-700 dark:bg-slate-900"
+                                        className="min-h-11 w-full rounded-xl border border-tc-line bg-transparent px-3 text-base sm:text-sm dark:border-tc-graphite dark:bg-tc-charcoal"
                                     />
-                                    <button disabled={calculando || !destinoEnvio.postal_code.trim()} className="col-span-2 min-h-11 rounded-xl border border-slate-300 px-3 text-sm font-medium transition hover:bg-slate-100 disabled:opacity-50 sm:col-span-1 dark:border-slate-700 dark:hover:bg-slate-800">
+                                    <button disabled={calculando || !destinoEnvio.postal_code.trim()} className="col-span-2 min-h-11 rounded-xl border border-tc-line px-3 text-sm font-medium transition hover:bg-tc-silk disabled:opacity-50 sm:col-span-1 dark:border-tc-graphite dark:hover:bg-tc-smoke">
                                         {calculando ? "Calculando…" : falloEnvio?.clave === claveEnvio ? "Reintentar envío" : "Calcular"}
                                     </button>
                                 </div>
                                 <div aria-live="polite" className="mt-2 text-xs">
                                     {envio && (
-                                        <p className="text-slate-600 dark:text-slate-400">
-                                            Envío a CP {destinoEnvio.postal_code.trim()}: <strong className="text-slate-950 dark:text-slate-50">${formatPrice(envio.price)}</strong>
+                                        <p className="text-tc-graphite dark:text-tc-ash">
+                                            Envío a CP {destinoEnvio.postal_code.trim()}: <strong className="text-tc-canvas dark:text-tc-silk">${formatPrice(envio.price)}</strong>
                                             {cotizacion?.plazo && <span className="mt-1 block">{cotizacion.plazo}</span>}
                                         </p>
                                     )}
                                     {falloEnvio?.clave === claveEnvio && (
-                                        <div className="text-rose-600 dark:text-rose-300">
+                                        <div className="text-tc-danger-ink dark:text-tc-danger">
                                             <p>{falloEnvio.mensaje}</p>
                                             {falloEnvio.consultar && <a className="inline-flex min-h-11 items-center underline" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`} target="_blank" rel="noopener noreferrer">Consultar por este envío</a>}
                                             {retiro.status === "ready" && (falloEnvio.soloRetiro || falloEnvio.ofrecerRetiro) && <button type="button" className="min-h-11 underline" onClick={() => { setEntrega("retiro"); setRetiroSolicitado(value => value + 1); abrirCheckout("retiro"); }}>Retirar en el local</button>}
@@ -464,15 +464,15 @@ export default function StoreCartSheet() {
                         {/* Estimado de verdad: el envío lo cotiza el servidor al
                             confirmar, y el total final sale de ahí. */}
                         <dl className="mt-3 space-y-1 text-sm">
-                            <div className="flex justify-between text-slate-600 dark:text-slate-400">
+                            <div className="flex justify-between text-tc-graphite dark:text-tc-ash">
                                 <dt>Productos</dt>
                                 <dd className="tabular-nums">${formatPrice(totalPrice)}</dd>
                             </div>
-                            <div className="flex justify-between text-slate-600 dark:text-slate-400">
+                            <div className="flex justify-between text-tc-graphite dark:text-tc-ash">
                                 <dt>Envío</dt>
-                                <dd className={`tabular-nums ${!eligeEnvio ? "text-emerald-600 dark:text-emerald-400" : ""}`}>{etiquetaEnvio}</dd>
+                                <dd className={`tabular-nums ${!eligeEnvio ? "text-tc-success-ink dark:text-tc-success" : ""}`}>{etiquetaEnvio}</dd>
                             </div>
-                            <div className="flex items-baseline justify-between border-t border-slate-200 pt-2 dark:border-slate-800">
+                            <div className="flex items-baseline justify-between border-t border-tc-mist pt-2 dark:border-tc-smoke">
                                 <dt className="font-semibold">Total{eligeEnvio && !envio ? " sin envío" : ""}</dt>
                                 <dd className="text-xl font-semibold tabular-nums">${formatPrice(totalEstimado ?? totalPrice)}</dd>
                             </div>
@@ -485,12 +485,12 @@ export default function StoreCartSheet() {
                             type="button"
                             onClick={() => abrirCheckout(eligeEnvio ? "envio" : "retiro")}
                             disabled={vacio}
-                            className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-base font-semibold text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-tc-action px-5 text-base font-semibold text-tc-paper transition hover:bg-tc-action-hover disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             Continuar con la compra
                             <BsArrowRight aria-hidden="true" />
                         </button>
-                        <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                        <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-tc-graphite dark:text-tc-ash">
                             <BsShieldCheck aria-hidden="true" />
                             Pago seguro con Mercado Pago
                         </p>

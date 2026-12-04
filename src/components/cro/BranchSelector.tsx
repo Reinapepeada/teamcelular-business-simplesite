@@ -73,7 +73,7 @@ export function BranchPreferencePicker({ value, onChange, compact = false }: Pic
 
   return (
     <fieldset className="space-y-3">
-      <legend className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+      <legend className="text-sm font-semibold text-tc-charcoal dark:text-tc-silk">
         Sucursal preferida
       </legend>
       <div className={`grid gap-3 ${compact ? "sm:grid-cols-2" : "md:grid-cols-2"}`}>
@@ -85,16 +85,16 @@ export function BranchPreferencePicker({ value, onChange, compact = false }: Pic
               type="button"
               aria-pressed={selected}
               onClick={() => onChange(branch.slug, "manual")}
-              className={`min-h-16 rounded-2xl border px-4 py-3 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 ${
+              className={`min-h-16 rounded-2xl border px-4 py-3 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-tc-action/20 ${
                 selected
-                  ? "border-primary bg-primary/10 text-primary dark:text-secondary"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-primary/40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                  ? "border-tc-action bg-tc-action/10 text-tc-link-ink dark:text-tc-link"
+                  : "border-tc-mist bg-tc-paper text-tc-graphite hover:border-tc-action/40 dark:border-tc-graphite dark:bg-tc-charcoal dark:text-tc-ash"
               }`}
             >
               <span className="flex items-center gap-2 font-semibold">
                 <FaMapMarkerAlt aria-hidden /> {branch.shortName}
               </span>
-              <span className="mt-1 block text-sm text-slate-600 dark:text-slate-400">
+              <span className="mt-1 block text-sm text-tc-graphite dark:text-tc-ash">
                 {branch.street}{distances[branch.slug] != null ? ` · ${distances[branch.slug]!.toFixed(1)} km aprox.` : ""}
               </span>
             </button>
@@ -105,17 +105,17 @@ export function BranchPreferencePicker({ value, onChange, compact = false }: Pic
         type="button"
         onClick={useLocation}
         disabled={locationState === "loading"}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full px-2 text-sm font-semibold text-primary dark:text-secondary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 disabled:opacity-60"
+        className="inline-flex min-h-11 items-center gap-2 rounded-full px-2 text-sm font-semibold text-tc-link-ink dark:text-tc-link focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-tc-action/20 disabled:opacity-60"
       >
         <FaLocationArrow aria-hidden />
         {locationState === "loading" ? "Comparando distancias..." : "Usar mi ubicación para elegir"}
       </button>
       {locationState === "denied" || locationState === "error" ? (
-        <p className="text-sm text-slate-600 dark:text-slate-400" role="status">
+        <p className="text-sm text-tc-graphite dark:text-tc-ash" role="status">
           No pudimos usar tu ubicación. Podés elegir cualquiera de las dos sucursales manualmente.
         </p>
       ) : (
-        <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
+        <p className="text-xs leading-5 text-tc-graphite dark:text-tc-ash">
           La ubicación se usa solo para comparar distancias y no se guarda.
         </p>
       )}
@@ -201,7 +201,7 @@ export default function BranchWhatsAppButton({
           setOpen(false);
         }}
         aria-labelledby={`${ctaName}-branch-title`}
-        className="mb-0 mt-auto w-full max-w-xl rounded-t-2xl bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/55 dark:bg-slate-900 dark:text-slate-100 sm:m-auto sm:rounded-2xl"
+        className="mb-0 mt-auto w-full max-w-xl rounded-t-2xl bg-tc-paper p-0 text-tc-charcoal shadow-2xl backdrop:bg-tc-canvas/55 dark:bg-tc-charcoal dark:text-tc-silk sm:m-auto sm:rounded-2xl"
       >
         {open && <div className="p-5 sm:p-6">
           <div className="flex items-start justify-between gap-4">
@@ -210,7 +210,7 @@ export default function BranchWhatsAppButton({
                   encabezados duplicados en el esquema del documento. El dialogo
                   conserva su nombre accesible via aria-labelledby. */}
               <p id={`${ctaName}-branch-title`} className="text-xl font-bold">¿Con qué sucursal querés hablar?</p>
-              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
+              <p className="mt-2 text-sm leading-6 text-tc-graphite dark:text-tc-ash">
                 Ambas realizan todo tipo de reparaciones. La elección es una preferencia y podés cambiarla.
               </p>
             </div>
@@ -218,7 +218,7 @@ export default function BranchWhatsAppButton({
               type="button"
               onClick={() => dialogRef.current?.close()}
               aria-label="Cerrar selector de sucursal"
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-tc-graphite hover:bg-tc-silk focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-tc-action/20 dark:text-tc-ash dark:hover:bg-tc-smoke"
             >
               <FaTimes aria-hidden />
             </button>
@@ -235,7 +235,7 @@ export default function BranchWhatsAppButton({
             tabIndex={selected ? 0 : -1}
             data-whatsapp-tracked="true"
             onClick={continueToWhatsApp}
-            className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-emerald-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-700/25 aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
+            className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-tc-success-ink px-5 py-3 text-sm font-semibold text-tc-paper transition hover:bg-tc-success-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-tc-success-ink/25 aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
           >
             <FaWhatsapp aria-hidden />
             {selected ? `Continuar con ${BRANCHES.find((branch) => branch.slug === selected)?.shortName}` : "Elegí una sucursal"}

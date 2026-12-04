@@ -5,7 +5,7 @@ export default function ProductCondition({ condition }: { condition?: string }) 
     if (!label) return null;
 
     return (
-        <span className="inline-flex rounded-full border border-slate-300 px-3 py-1 text-xs font-medium capitalize text-slate-700 dark:border-slate-600 dark:text-slate-300">
+        <span className="inline-flex rounded-full border border-tc-line px-3 py-1 text-xs font-medium capitalize text-tc-graphite dark:border-tc-graphite dark:text-tc-ash">
             {label}
         </span>
     );

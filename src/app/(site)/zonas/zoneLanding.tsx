@@ -238,7 +238,7 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
   };
 
   return (
-    <div className="w-full bg-black pb-28 text-[#f5f5f7] md:pb-20">
+    <div className="w-full bg-tc-canvas pb-28 text-tc-silk md:pb-20">
       <BreadcrumbJsonLd
         items={[
           { name: "Inicio", url: `${SITE_URL}/` },
@@ -252,7 +252,7 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
         <h1 className="tc-display mx-auto mt-3 max-w-4xl">
           {config.heroTitle ?? `Arreglo de celulares en ${displayZone}`}
         </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-pretty text-[19px] leading-[1.42] text-[#86868b] sm:text-[21px]">
+        <p className="mx-auto mt-5 max-w-2xl text-pretty text-[19px] leading-[1.42] text-tc-ash sm:text-[21px]">
           {config.heroIntro}
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
@@ -278,14 +278,14 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
           </TrackedCtaLink>
           {isPalermo && <a href="#precios" className="tc-link inline-flex min-h-11 items-center text-[17px]">Ver precios de reparación</a>}
         </div>
-        <p className="mt-4 text-[14px] text-[#86868b]">
+        <p className="mt-4 text-[14px] text-tc-ash">
           Atención presencial en Recoleta y Belgrano, sin turno.
         </p>
         {/* Salida explicita para la intencion generica: estas paginas de
             barrio venian ranqueando head terms ("reparacion de celulares",
             496 impresiones y 0 clicks en 26 dias) y el visitante no
             encontraba donde seguir. */}
-        <p className="mx-auto mt-3 max-w-2xl text-[14px] text-[#86868b]">
+        <p className="mx-auto mt-3 max-w-2xl text-[14px] text-tc-ash">
           ¿No buscabas {displayZone} en particular? Entrá por{" "}
           <Link href="/" className="tc-link">
             reparación de celulares en CABA
@@ -313,19 +313,19 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
         </section>
       )}
 
-      <section aria-label="Datos del taller" className="mx-auto mt-8 max-w-[1200px] border-y border-white/15 px-5 py-6 sm:px-6">
+      <section aria-label="Datos del taller" className="mx-auto mt-8 max-w-[1200px] border-y border-tc-paper/15 px-5 py-6 sm:px-6">
             <h2 className="sr-only">Datos del taller</h2>
-            <ul className="grid gap-2 text-[14px] text-white/90 md:grid-cols-3 md:gap-6">
+            <ul className="grid gap-2 text-[14px] text-tc-silk md:grid-cols-3 md:gap-6">
               <li className="flex items-start gap-2.5">
-                <FaMapMarkedAlt className="mt-0.5 shrink-0 text-[#6aa6ff]" aria-hidden />
+                <FaMapMarkedAlt className="mt-0.5 shrink-0 text-tc-link" aria-hidden />
                 {localBranchLine}
               </li>
               <li className="flex items-start gap-2.5">
-                <FaShieldAlt className="mt-0.5 shrink-0 text-[#6aa6ff]" aria-hidden />
+                <FaShieldAlt className="mt-0.5 shrink-0 text-tc-link" aria-hidden />
                 Precio y cobertura por escrito antes de reparar.
               </li>
               <li className="flex items-start gap-2.5">
-                <FaSubway className="mt-0.5 shrink-0 text-[#6aa6ff]" aria-hidden />
+                <FaSubway className="mt-0.5 shrink-0 text-tc-link" aria-hidden />
                 Coordinación por WhatsApp para acortar tiempos de espera.
               </li>
             </ul>
@@ -336,7 +336,7 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
             const Icon = iconMap[item.icon];
             return (
               <article key={item.title} className="tc-card flex min-h-[15rem] flex-col">
-                <Icon className="text-3xl text-[#f5f5f7]" aria-hidden />
+                <Icon className="text-3xl text-tc-silk" aria-hidden />
                 <h2 className="tc-subheading mt-auto pt-8">{item.title}</h2>
                 <p className="tc-body mt-3">{item.desc}</p>
                 {item.href && <Link href={item.href} className="tc-link mt-5 inline-flex min-h-11 items-center" aria-label={`${item.title}: ver servicio`}>Ver servicio ›</Link>}
@@ -350,21 +350,21 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
         <RepairPriceTable brand="celular" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} />
       </section>}
 
-      {config.localScenarios.length > 0 && <section className="w-full bg-[#f5f5f7] text-[#1d1d1f]">
+      {config.localScenarios.length > 0 && <section className="w-full bg-tc-silk text-tc-charcoal">
         <div className="tc-section grid gap-10 lg:grid-cols-2">
           <div className="tc-reveal">
-            <h2 className="tc-heading !text-[#1d1d1f]">Casos frecuentes desde {displayZone}</h2>
+            <h2 className="tc-heading !text-tc-charcoal">Casos frecuentes desde {displayZone}</h2>
             <div className="mt-6 flex flex-wrap gap-2">
               {config.focusServices.map((service) => (
-                <span key={service} className="rounded-full bg-white px-3 py-1.5 text-[12px] text-[#424245]">
+                <span key={service} className="rounded-full bg-tc-paper px-3 py-1.5 text-[12px] text-tc-graphite">
                   {service}
                 </span>
               ))}
             </div>
           </div>
-          <ul className="tc-reveal divide-y divide-[#d2d2d7] rounded-[28px] bg-white px-7">
+          <ul className="tc-reveal divide-y divide-tc-line rounded-[28px] bg-tc-paper px-7">
             {config.localScenarios.map((item) => (
-              <li key={item} className="py-5 text-[17px] leading-[1.47] text-[#1d1d1f]">
+              <li key={item} className="py-5 text-[17px] leading-[1.47] text-tc-charcoal">
                 {item}
               </li>
             ))}
@@ -380,7 +380,7 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
             {/* Las paginas de zona absorben impresiones de "phone repair" en ingles
                 (1229 en 13 dias solo Palermo). Este enlace le pasa esa relevancia a
                 la pagina en ingles, que es la que deberia atender esa consulta. */}
-            <p className="mt-4 text-[14px] text-[#86868b]" lang="en">
+            <p className="mt-4 text-[14px] text-tc-ash" lang="en">
               Looking for phone repair in English?{" "}
               <Link href="/en/phone-repair-buenos-aires" className="tc-link">
                 We speak English
@@ -425,7 +425,7 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
               ctaName={`zone_related_guide_${config.slug}_${guide.href.replace("/guias/", "").replaceAll("-", "_")}`}
               ctaLocation={`zone_related_guides_${config.slug}`}
               ctaVariant="secondary"
-              className="tc-card group block transition-colors hover:bg-[#262628]"
+              className="tc-card group block transition-colors hover:bg-tc-hover"
             >
               <span className="tc-subheading block">{guide.title}</span>
               <span className="tc-body mt-3 block">{guide.description}</span>
@@ -458,7 +458,7 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
                   ? `/sucursales/caba/${zone.slug}`
                   : `/zonas/${zone.slug}`
               }
-              className="inline-flex min-h-11 items-center rounded-full bg-[#1d1d1f] px-5 text-[15px] text-[#cccccc] transition hover:bg-[#333336] hover:text-white"
+              className="inline-flex min-h-11 items-center rounded-full bg-tc-charcoal px-5 text-[15px] text-tc-ash transition hover:bg-tc-smoke hover:text-tc-paper"
             >
               {zone.name}
             </Link>
@@ -468,12 +468,12 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
 
       <section className="tc-section !pt-0">
         <h2 className="tc-heading tc-reveal">Preguntas frecuentes desde {displayZone}</h2>
-        <div className="mt-10 divide-y divide-[#333336] border-y border-[#333336]">
+        <div className="mt-10 divide-y divide-tc-smoke border-y border-tc-smoke">
           {config.faqs.map((faq) => (
             <details key={faq.q} className="group py-6">
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 text-[19px] font-semibold sm:text-[21px]">
                 {faq.q}
-                <span className="text-2xl font-light text-[#86868b] transition-transform group-open:rotate-45" aria-hidden>+</span>
+                <span className="text-2xl font-light text-tc-ash transition-transform group-open:rotate-45" aria-hidden>+</span>
               </summary>
               <p className="tc-body mt-3 max-w-3xl">{faq.a}</p>
             </details>

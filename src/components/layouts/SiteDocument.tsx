@@ -40,9 +40,10 @@ export default function SiteDocument({ children, head }: {
                 }} />
                 <script id="image-optimizer-fallback" dangerouslySetInnerHTML={{ __html: IMAGE_FALLBACK_SCRIPT }} />
                 <link rel="preload" href="/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" fetchPriority="high" />
+                <link rel="preload" href="/fonts/barlow-condensed/semibold-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
                 {head}
             </head>
-            <body className="font-inter bg-black text-[#f5f5f7] antialiased">
+            <body className="font-sans bg-tc-canvas text-tc-silk antialiased">
                 <ThemeProvider
                     attribute="class"
                     defaultTheme="dark"

@@ -63,7 +63,7 @@ export default function ReplaceableBatteriesGuide() {
         <p>Ese día empieza a aplicarse el artículo 11 del Reglamento (UE) 2023/1542. Pide que las baterías de los aparatos portátiles se puedan sacar y reemplazar por el usuario. Muchos titulares lo resumieron como «vuelven los celulares con tapa», y el texto dice otra cosa.</p>
         <p>Para celulares y tablets manda una norma distinta: el reglamento de ecodiseño 2023/1670, que rige desde el 20 de junio de 2025. La Comisión Europea lo aclaró en su guía C/2025/214. Cuando las dos normas se pisan, vale la de ecodiseño.</p>
         <DataBand label="Unión Europea · Desde el 20 de junio de 2025" title="Lo mínimo que el ecodiseño le pide a un celular">
-          <dl className="divide-y divide-[#d2d2d7] border-y border-[#d2d2d7]">
+          <dl className="divide-y divide-tc-line border-y border-tc-line">
             {[
               ["Batería", "80 % de capacidad después de 800 ciclos"],
               ["Repuestos", "Disponibles 7 años después de que el modelo deja de venderse, con entrega en 5 a 10 días hábiles"],

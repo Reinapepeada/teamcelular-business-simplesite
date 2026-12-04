@@ -6,11 +6,11 @@ import { capturePostHogException } from "@/lib/analytics/posthog";
 export default function PageError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => { capturePostHogException(error); }, [error]);
   return (
-    <section className="mx-auto my-12 max-w-xl rounded-3xl border border-slate-200 bg-white p-8 text-center dark:border-slate-700 dark:bg-slate-900">
+    <section className="mx-auto my-12 max-w-xl rounded-3xl border border-tc-mist bg-tc-paper p-8 text-center dark:border-tc-graphite dark:bg-tc-charcoal">
       <h1 className="text-2xl font-semibold">No pudimos cargar esta página</h1>
-      <p className="mt-3 text-muted-foreground">Puede ser una falla temporal. Probá de nuevo en unos instantes.</p>
+      <p className="mt-3 text-tc-ash">Puede ser una falla temporal. Probá de nuevo en unos instantes.</p>
       <button type="button" onClick={reset}
-        className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-5 text-sm font-semibold text-white">
+        className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-tc-action px-5 text-sm font-semibold text-tc-paper">
         Reintentar
       </button>
     </section>

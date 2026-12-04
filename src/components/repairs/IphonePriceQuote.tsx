@@ -12,19 +12,19 @@ export default function IphonePriceQuote() {
   return (
     <div className="space-y-5 px-6 py-6 md:px-8">
       <div className="max-w-md">
-        <label htmlFor="iphone-price-model" className="mb-2 block text-base font-semibold text-white">
+        <label htmlFor="iphone-price-model" className="mb-2 block text-base font-semibold text-tc-paper">
           Elegí tu modelo de iPhone
         </label>
         <select
           id="iphone-price-model"
           value={modelSlug}
           onChange={(event) => setModelSlug(event.target.value)}
-          className="min-h-12 w-full rounded-xl border border-white/25 bg-black px-4 py-3 text-base text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="min-h-12 w-full rounded-xl border border-tc-paper/25 bg-tc-canvas px-4 py-3 text-base text-tc-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tc-action"
         >
           <option value="">Seleccionar modelo</option>
           {IPHONE_MODELS.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
         </select>
-        <p className="mt-2 text-sm leading-6 text-[#a1a1a6]">
+        <p className="mt-2 text-sm leading-6 text-tc-ash">
           Si no sabés cuál es: Ajustes → General → Información → Nombre del modelo.
         </p>
       </div>
@@ -32,9 +32,9 @@ export default function IphonePriceQuote() {
         <div className="space-y-5" aria-live="polite">
           <dl className="grid max-w-2xl gap-4 sm:grid-cols-2">
             {([["Cambio de pantalla", model.screen === null ? null : screenPriceLabel(model)], ["Cambio de batería", model.battery === null ? null : formatArsPrice(model.battery)]] as const).map(([label, price]) => (
-              <div key={label} className="rounded-2xl bg-black/25 p-5">
-                <dt className="text-sm text-[#c7c7cc]">{label} · {model.name}</dt>
-                <dd className="mt-2 text-2xl font-semibold text-white tabular-nums">
+              <div key={label} className="rounded-2xl bg-tc-canvas/25 p-5">
+                <dt className="text-sm text-tc-ash">{label} · {model.name}</dt>
+                <dd className="mt-2 text-2xl font-semibold text-tc-paper tabular-nums">
                   {price ?? "Consultar"}
                 </dd>
               </div>

@@ -20,7 +20,7 @@ export default function GuideByline({
   modifiedTime: string;
   tone?: "dark" | "light";
 }) {
-  const color = tone === "dark" ? "text-white/70" : "text-slate-600 dark:text-slate-400";
+  const color = tone === "dark" ? "text-tc-silk" : "text-tc-graphite dark:text-tc-ash";
 
   return (
     <p className={`text-[13px] ${color}`}>

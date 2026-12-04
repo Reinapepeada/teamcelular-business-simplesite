@@ -84,19 +84,19 @@ export default function SucursalesPage() {
         ]}
       />
 
-      <header className="relative overflow-hidden text-white py-6 md:py-10">
+      <header className="relative overflow-hidden text-tc-paper py-6 md:py-10">
         <div
           aria-hidden
           className="hidden"
         />
         <div className="relative z-10 mx-auto max-w-4xl text-center">
-          <p className="inline-flex rounded-full border border-white/35 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/90">
+          <p className="inline-flex rounded-full border border-tc-paper/35 bg-tc-paper/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-tc-silk">
             Presencia local real
           </p>
           <h1 className="tc-display mt-4">
             Sucursales Team Celular en CABA
           </h1>
-          <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-[#a1a1a6]">
+          <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-tc-ash">
             Team Celular tiene dos sucursales en CABA: Paraguay 2451 en Recoleta y
             Amenábar 2032 en Belgrano. Precio y cobertura en el presupuesto. Atención de lunes a viernes 10:30–18:00.
           </p>
@@ -124,17 +124,17 @@ export default function SucursalesPage() {
       </header>
 
       <section className="mt-8 grid gap-6 md:grid-cols-2">
-        <article className="bg-[#1d1d1f] rounded-[28px] p-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary dark:text-secondary">
+        <article className="bg-tc-charcoal rounded-[28px] p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-tc-link-ink dark:text-tc-link">
             Sucursal 1
           </p>
-          <h2 className="mt-2 text-2xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
+          <h2 className="mt-2 text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
             Recoleta (CABA)
           </h2>
-          <p className="mt-1 text-sm text-slate-500 dark:text-[#86868b]">
+          <p className="mt-1 text-sm text-tc-graphite dark:text-tc-ash">
             Paraguay 2451 · Lun–Vie 10:30–18:00
           </p>
-          <p className="mt-3 text-slate-600 dark:text-[#a1a1a6]">
+          <p className="mt-3 text-tc-graphite dark:text-tc-ash">
             Laboratorio principal: pantalla, batería, carga y trabajos de placa bajo microscopio. También tablets y notebooks. Confirmamos repuesto y plazo antes de avanzar.
           </p>
           <a href={`tel:${recoleta.phone.replace(/[^\d+]/g, "")}`} aria-label={`${recoleta.shortName}: ${recoleta.phone}`} className="tc-link mt-3 inline-flex min-h-11 items-center gap-2">
@@ -151,7 +151,7 @@ export default function SucursalesPage() {
               href={buildWhatsappUrl(recoleta.whatsappText, recoleta.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-emerald-600/50 px-6 py-3 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-emerald-500/10"
+              className="rounded-full border border-tc-success-ink/50 px-6 py-3 text-sm font-semibold text-tc-success-ink transition hover:bg-tc-success-soft dark:text-tc-success dark:hover:bg-tc-success/10"
             >
               Cotizar en Recoleta
             </a>
@@ -159,17 +159,17 @@ export default function SucursalesPage() {
           </div>
         </article>
 
-        <article className="bg-[#1d1d1f] rounded-[28px] p-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-secondary">
+        <article className="bg-tc-charcoal rounded-[28px] p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-tc-link">
             Sucursal 2
           </p>
-          <h2 className="mt-2 text-2xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
+          <h2 className="mt-2 text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
             Belgrano (CABA)
           </h2>
-          <p className="mt-1 text-sm text-slate-500 dark:text-[#86868b]">
+          <p className="mt-1 text-sm text-tc-graphite dark:text-tc-ash">
             Amenábar 2032 · Lun–Vie 10:30–18:00
           </p>
-          <p className="mt-3 text-slate-600 dark:text-[#a1a1a6]">
+          <p className="mt-3 text-tc-graphite dark:text-tc-ash">
             Pantalla, batería, carga, placa y recuperación por agua. Consultá repuesto y plazo antes de acercarte.
           </p>
           <a href={`tel:${belgrano.phone.replace(/[^\d+]/g, "")}`} aria-label={`${belgrano.shortName}: ${belgrano.phone}`} className="tc-link mt-3 inline-flex min-h-11 items-center gap-2">
@@ -186,7 +186,7 @@ export default function SucursalesPage() {
               href={buildWhatsappUrl(belgrano.whatsappText, belgrano.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-emerald-600/50 px-6 py-3 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-emerald-500/10"
+              className="rounded-full border border-tc-success-ink/50 px-6 py-3 text-sm font-semibold text-tc-success-ink transition hover:bg-tc-success-soft dark:text-tc-success dark:hover:bg-tc-success/10"
             >
               Cotizar en Belgrano
             </a>
@@ -199,7 +199,7 @@ export default function SucursalesPage() {
         aria-label="Cómo llegar desde otros barrios"
         className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm"
       >
-        <span className="inline-flex items-center gap-2 text-[#a1a1a6]">
+        <span className="inline-flex items-center gap-2 text-tc-ash">
           <FaMapMarkedAlt aria-hidden="true" />
           ¿Venís desde otro barrio?
         </span>

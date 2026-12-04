@@ -20,10 +20,10 @@ export default function RepairPriceInquiry({
   const message = `Hola Team Celular, quiero confirmar el precio y el stock para ${repair}.\nMarca y modelo: ${model.trim() || "a confirmar"}.\nFalla: ${symptom || "a confirmar"}.\n¿Qué repuesto incluye y cuál es el precio final con colocación, pruebas y garantía?`;
 
   return (
-    <div className="mt-6 space-y-4 rounded-2xl bg-black/25 p-5 text-left">
+    <div className="mt-6 space-y-4 rounded-2xl bg-tc-canvas/25 p-5 text-left">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor={`${id}-model`} className="mb-2 block text-sm font-semibold text-white">Marca y modelo</label>
+          <label htmlFor={`${id}-model`} className="mb-2 block text-sm font-semibold text-tc-paper">Marca y modelo</label>
           <input
             id={`${id}-model`}
             type="text"
@@ -31,16 +31,16 @@ export default function RepairPriceInquiry({
             maxLength={80}
             onChange={(event) => setModel(event.target.value)}
             placeholder="Ej. Samsung A54 o iPhone 13"
-            className="min-h-12 w-full rounded-xl border border-white/25 bg-black px-3 py-3 text-base text-white placeholder:text-[#86868b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="min-h-12 w-full rounded-xl border border-tc-paper/25 bg-tc-canvas px-3 py-3 text-base text-tc-paper placeholder:text-tc-ash focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tc-action"
           />
         </div>
         <div>
-          <label htmlFor={`${id}-symptom`} className="mb-2 block text-sm font-semibold text-white">¿Qué le pasa?</label>
+          <label htmlFor={`${id}-symptom`} className="mb-2 block text-sm font-semibold text-tc-paper">¿Qué le pasa?</label>
           <select
             id={`${id}-symptom`}
             value={symptom}
             onChange={(event) => setSymptom(event.target.value)}
-            className="min-h-12 w-full rounded-xl border border-white/25 bg-black px-3 py-3 text-base text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="min-h-12 w-full rounded-xl border border-tc-paper/25 bg-tc-canvas px-3 py-3 text-base text-tc-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tc-action"
           >
             <option value="">Elegir falla</option>
             {symptoms.map((item) => <option key={item} value={item}>{item}</option>)}
@@ -48,7 +48,7 @@ export default function RepairPriceInquiry({
           </select>
         </div>
       </div>
-      <p className="text-sm leading-6 text-[#a1a1a6]">Podés completar el modelo y la falla ahora o contárnoslos por WhatsApp.</p>
+      <p className="text-sm leading-6 text-tc-ash">Podés completar el modelo y la falla ahora o contárnoslos por WhatsApp.</p>
       <BranchWhatsAppButton
         ctaName={ctaName}
         ctaLocation={ctaLocation}
@@ -57,7 +57,7 @@ export default function RepairPriceInquiry({
       >
         Consultar precio por WhatsApp
       </BranchWhatsAppButton>
-      <p className="text-sm leading-6 text-[#a1a1a6]">Elegís Recoleta o Belgrano antes de abrir el chat.</p>
+      <p className="text-sm leading-6 text-tc-ash">Elegís Recoleta o Belgrano antes de abrir el chat.</p>
     </div>
   );
 }

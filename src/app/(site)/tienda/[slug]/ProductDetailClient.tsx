@@ -185,7 +185,7 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
             <TrackView eventName="view_item" properties={{ currency: "ARS", value: product.retail_price,
                 items: [{ item_id: storeSlugProp || `product-${product.id}`, item_name: product.name, price: product.retail_price, quantity: 1 }] }} />
             {/* Breadcrumb */}
-            <nav aria-label="Ruta de navegación" className="mb-5 flex items-center gap-2 text-sm text-slate-600 sm:mb-8 dark:text-slate-400">
+            <nav aria-label="Ruta de navegación" className="mb-5 flex items-center gap-2 text-sm text-tc-graphite sm:mb-8 dark:text-tc-ash">
                 <Link href="/tienda" className="shrink-0 underline-offset-4 hover:underline">
                     Tienda
                 </Link>
@@ -207,7 +207,7 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
             <div className="grid grid-cols-1 gap-y-5 sm:gap-y-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-12 xl:gap-x-16">
                 {/* Image Gallery */}
                 <div className="min-w-0 space-y-3 lg:row-span-2">
-                    <div className="relative aspect-square overflow-hidden bg-neutral-100">
+                    <div className="relative aspect-square overflow-hidden bg-tc-silk">
                         <div
                             ref={galleryRef}
                             onScroll={onGalleryScroll}
@@ -239,7 +239,7 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                                         onClick={() => goToImage(index)}
                                         aria-label={`Ver foto ${index + 1}`}
                                         aria-pressed={selectedImageIndex === index}
-                                        className="relative h-12 w-12 shrink-0 bg-neutral-100 aria-pressed:ring-2 aria-pressed:ring-primary aria-pressed:ring-offset-2 dark:ring-offset-black sm:h-14 sm:w-14"
+                                        className="relative h-12 w-12 shrink-0 bg-tc-silk aria-pressed:ring-2 aria-pressed:ring-tc-action aria-pressed:ring-offset-2 dark:ring-offset-tc-canvas sm:h-14 sm:w-14"
                                     >
                                         {/* alt vacío: el botón ya dice "Ver foto N" y la foto grande lleva el texto. */}
                                         <StoreImage
@@ -253,11 +253,11 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                                 ))}
                             </div>
                             <div className="flex shrink-0 items-center text-sm tabular-nums">
-                                <button type="button" onClick={prevImage} aria-label="Foto anterior" className="grid h-11 w-11 place-items-center hover:text-primary dark:hover:text-tc-link">
+                                <button type="button" onClick={prevImage} aria-label="Foto anterior" className="grid h-11 w-11 place-items-center hover:text-tc-link-ink dark:hover:text-tc-link">
                                     <ChevronLeft size={20} aria-hidden="true" />
                                 </button>
                                 <span>{selectedImageIndex + 1} / {images.length}</span>
-                                <button type="button" onClick={nextImage} aria-label="Foto siguiente" className="grid h-11 w-11 place-items-center hover:text-primary dark:hover:text-tc-link">
+                                <button type="button" onClick={nextImage} aria-label="Foto siguiente" className="grid h-11 w-11 place-items-center hover:text-tc-link-ink dark:hover:text-tc-link">
                                     <ChevronRight size={20} aria-hidden="true" />
                                 </button>
                             </div>
@@ -271,13 +271,13 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                     <header className="space-y-2 max-lg:order-first">
                         <h1 className="break-words text-2xl font-semibold leading-tight sm:text-3xl">{product.name}</h1>
                         {(product.brand?.name || condition) && (
-                            <p className="flex flex-wrap items-baseline gap-x-2 text-sm text-slate-600 dark:text-slate-400">
+                            <p className="flex flex-wrap items-baseline gap-x-2 text-sm text-tc-graphite dark:text-tc-ash">
                                 {product.brand?.name}
                                 {product.brand?.name && condition && <span aria-hidden="true">·</span>}
                                 {condition}
                             </p>
                         )}
-                        {product.serial_number && <p className="text-sm text-slate-600 dark:text-slate-400">
+                        {product.serial_number && <p className="text-sm text-tc-graphite dark:text-tc-ash">
                             SKU: {product.serial_number}
                         </p>}
                     </header>
@@ -285,7 +285,7 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                     {/* Price */}
                     <div className="lg:space-y-2">
                         <p className="hidden text-3xl font-semibold tabular-nums lg:block">${price}</p>
-                        <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                        <p className="text-sm leading-relaxed text-tc-graphite dark:text-tc-ash">
                             Pagás con Mercado Pago: tarjeta, débito o dinero en cuenta. Las cuotas las ves al pagar.
                         </p>
                     </div>
@@ -294,7 +294,7 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                     {availableColors.length > 0 && (
                         <div className="space-y-3">
                             <label className="text-sm font-medium">
-                                Color: <span className="text-muted-foreground">{selectedColor ? colorNames[selectedColor] || selectedColor : ''}</span>
+                                Color: <span className="text-tc-ash">{selectedColor ? colorNames[selectedColor] || selectedColor : ''}</span>
                             </label>
                             <div className="flex flex-wrap gap-2">
                                 {availableColors.map((color) => (
@@ -305,14 +305,14 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                                         aria-pressed={selectedColor === color}
                                         className={`flex h-11 w-11 items-center justify-center rounded-full border-2 ${
                                             selectedColor === color
-                                                ? 'border-primary'
-                                                : 'border-slate-400'
+                                                ? 'border-tc-action'
+                                                : 'border-tc-steel'
                                         }`}
                                         style={{ backgroundColor: colorMap[color] || '#86868b' }}
                                         title={colorNames[color] || color}
                                     >
                                         {selectedColor === color && (
-                                            <Check className={`w-5 h-5 ${color === 'BLANCO' || color === 'AMARILLO' ? 'text-black' : 'text-white'}`} />
+                                            <Check className={`w-5 h-5 ${color === 'BLANCO' || color === 'AMARILLO' ? 'text-tc-canvas' : 'text-tc-paper'}`} />
                                         )}
                                     </button>
                                 ))}
@@ -324,7 +324,7 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                     {availableSizes.length > 0 && (
                         <div className="space-y-3">
                             <label className="text-sm font-medium">
-                                Tamaño/Capacidad: <span className="text-muted-foreground">{selectedSize || ''}</span>
+                                Tamaño/Capacidad: <span className="text-tc-ash">{selectedSize || ''}</span>
                             </label>
                             <div className="flex flex-wrap gap-2">
                                 {availableSizes.map((size) => (
@@ -332,7 +332,7 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                                         key={size}
                                         onClick={() => setSelectedSize(size)}
                                         aria-pressed={selectedSize === size}
-                                        className="min-h-11 border-b-2 border-transparent px-3 text-sm aria-pressed:border-primary aria-pressed:font-semibold"
+                                        className="min-h-11 border-b-2 border-transparent px-3 text-sm aria-pressed:border-tc-action aria-pressed:font-semibold"
                                     >
                                         {size}
                                     </button>
@@ -347,17 +347,17 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                     {/* Stock Info */}
                     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                         {!sePuedeComprar ? (
-                            <span className="text-sm text-slate-600 dark:text-slate-400">Sin stock</span>
+                            <span className="text-sm text-tc-graphite dark:text-tc-ash">Sin stock</span>
                         ) : stockVisible < 10 ? (
                             // Mismo umbral que el listado: con pocas unidades se avisa, como en MercadoLibre.
-                            <span className="text-sm text-amber-700 dark:text-amber-300">
+                            <span className="text-sm text-tc-warning-ink dark:text-tc-warning">
                                 {stockVisible === 1 ? 'Última unidad' : `Últimas ${stockVisible} unidades`}
                             </span>
                         ) : (
-                            <span className="text-sm text-slate-600 dark:text-slate-400">{stockVisible} unidades disponibles</span>
+                            <span className="text-sm text-tc-graphite dark:text-tc-ash">{stockVisible} unidades disponibles</span>
                         )}
                         {sePuedeComprar && (
-                            <div role="group" aria-label="Cantidad" className="flex items-center rounded-full border border-slate-300 dark:border-white/20">
+                            <div role="group" aria-label="Cantidad" className="flex items-center rounded-full border border-tc-line dark:border-tc-paper/20">
                                 <button type="button" onClick={decrementQuantity} aria-label="Reducir cantidad" disabled={quantity <= 1} className="grid h-11 w-11 place-items-center rounded-full disabled:opacity-40">
                                     <Minus size={16} aria-hidden="true" />
                                 </button>
@@ -372,7 +372,7 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                     {/* Comprar ahora. Debajo de lg queda fijo abajo junto al precio: la galería
                         ocupa la primera pantalla y la compra quedaba fuera de vista. */}
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-                        <div className="tc-buy-bar flex items-center gap-3 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:border-t max-lg:border-white/10 max-lg:bg-black max-lg:pl-4 max-lg:pr-[4.5rem] max-lg:pt-3 max-lg:pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:min-w-40">
+                        <div className="tc-buy-bar flex items-center gap-3 max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:border-t max-lg:border-tc-paper/10 max-lg:bg-tc-canvas max-lg:pl-4 max-lg:pr-[4.5rem] max-lg:pt-3 max-lg:pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:min-w-40">
                             <p className="text-xl font-semibold tabular-nums lg:hidden">${price}</p>
                             {sePuedeComprar ? (
                                     <button type="button" onClick={handleBuyNow} className="tc-btn tc-btn-primary min-h-12 flex-1">
@@ -386,7 +386,7 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                             )}
                         </div>
                         {sePuedeComprar && (
-                            <button type="button" onClick={handleAddToCart} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[#0066cc] underline-offset-4 hover:underline dark:text-tc-link">
+                            <button type="button" onClick={handleAddToCart} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-tc-link-ink underline-offset-4 hover:underline dark:text-tc-link">
                                 <Plus size={16} aria-hidden="true" />
                                 Agregar al carrito
                             </button>
@@ -394,23 +394,23 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                         <button
                             type="button"
                             onClick={handleShare}
-                            className="inline-flex min-h-11 items-center gap-1.5 text-sm text-slate-600 underline-offset-4 hover:underline dark:text-slate-400"
+                            className="inline-flex min-h-11 items-center gap-1.5 text-sm text-tc-graphite underline-offset-4 hover:underline dark:text-tc-ash"
                         >
                             <Share2 size={16} aria-hidden="true" />
                             Compartir
                         </button>
                     </div>
-                    <p role="status" aria-live="polite" className="text-sm text-slate-600 empty:sr-only dark:text-slate-300">
+                    <p role="status" aria-live="polite" className="text-sm text-tc-graphite empty:sr-only dark:text-tc-ash">
                         {feedback}
                     </p>
 
                     {/* Benefits */}
-                    <div className="space-y-3 border-t border-slate-200 pt-5 text-sm dark:border-white/15">
+                    <div className="space-y-3 border-t border-tc-mist pt-5 text-sm dark:border-tc-paper/15">
                         <div className="flex items-start gap-3">
                             <Truck size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
                             <div>
                                 <p>{product.shipping_enabled === false ? "Retiro en el local" : "Envío a todo el país"}</p>
-                                <p className="mt-0.5 text-slate-600 dark:text-slate-400">{product.shipping_enabled === false ? "Este producto no tiene envío" : STORE_SHIPPING_SUMMARY}</p>
+                                <p className="mt-0.5 text-tc-graphite dark:text-tc-ash">{product.shipping_enabled === false ? "Este producto no tiene envío" : STORE_SHIPPING_SUMMARY}</p>
                             </div>
                         </div>
                         <div className="flex items-start gap-3">
@@ -433,11 +433,11 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                 </div>
             </div>
 
-            <div className="mt-10 grid gap-x-12 gap-y-8 border-t border-slate-200 pt-8 lg:mt-14 lg:grid-cols-2 dark:border-white/15">
+            <div className="mt-10 grid gap-x-12 gap-y-8 border-t border-tc-mist pt-8 lg:mt-14 lg:grid-cols-2 dark:border-tc-paper/15">
                 {product.description && (
                     <section aria-labelledby="product-description" className="min-w-0">
                         <h2 id="product-description" className="text-xl font-semibold">Descripción</h2>
-                        <p className="mt-3 max-w-prose whitespace-pre-line leading-relaxed text-slate-700 dark:text-slate-300">
+                        <p className="mt-3 max-w-prose whitespace-pre-line leading-relaxed text-tc-graphite dark:text-tc-ash">
                             {product.description}
                         </p>
                     </section>
@@ -449,9 +449,9 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                         <caption className="sr-only">Datos publicados de {product.name}</caption>
                         <tbody>
                             {buildProductFacts(product).map(([label, value]) => (
-                                <tr key={label} className="border-b border-slate-200 last:border-0 dark:border-white/10">
+                                <tr key={label} className="border-b border-tc-mist last:border-0 dark:border-tc-paper/10">
                                     <th scope="row" className="w-1/3 py-3 pr-4 align-top font-medium">{label}</th>
-                                    <td className="break-words py-3 text-slate-700 dark:text-slate-300">{value}</td>
+                                    <td className="break-words py-3 text-tc-graphite dark:text-tc-ash">{value}</td>
                                 </tr>
                             ))}
                         </tbody>
@@ -461,10 +461,10 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
 
             <section className="mt-8 max-w-prose">
                 <h2 className="text-xl font-semibold">Antes de comprar</h2>
-                <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                <p className="mt-3 text-sm leading-relaxed text-tc-graphite dark:text-tc-ash">
                     ¿Tenés dudas sobre compatibilidad? <a href={BUSINESS_PROFILE.whatsapp} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Consultanos por WhatsApp</a> con el modelo de tu equipo.
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                <p className="mt-2 text-sm leading-relaxed text-tc-graphite dark:text-tc-ash">
                     {product.shipping_enabled === false ? "Solo retiro en el local" : `Retiro en el local o envío a domicilio. ${STORE_SHIPPING_MESSAGE}`}{" "}
                     <Link href="/envios" prefetch={false} className="underline underline-offset-4">Ver envíos y retiro</Link>
                 </p>
@@ -478,7 +478,7 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                         {product.variants.map((variant) => (
                             <div key={variant.id} className="flex min-w-0 items-start gap-3">
                                 {variant.images[0] && (
-                                    <span className="relative block h-[60px] w-[60px] flex-none bg-neutral-100">
+                                    <span className="relative block h-[60px] w-[60px] flex-none bg-tc-silk">
                                         <StoreImage
                                             src={variant.images[0].image_url}
                                             alt={`${product.name} - ${variant.color || ''} ${variant.size || ''}`}
@@ -494,10 +494,10 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                                         {variant.color && variant.size && ' - '}
                                         {variant.size}
                                     </p>
-                                    <p className="text-sm text-slate-600 dark:text-slate-400">
+                                    <p className="text-sm text-tc-graphite dark:text-tc-ash">
                                         SKU: {variant.sku}
                                     </p>
-                                    <p className="text-sm text-slate-600 dark:text-slate-400">
+                                    <p className="text-sm text-tc-graphite dark:text-tc-ash">
                                         {variant.stock > 0 ? `${variant.stock} en stock` : 'Sin stock'}
                                     </p>
                                 </div>

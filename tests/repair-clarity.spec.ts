@@ -93,7 +93,22 @@ for (const width of [320, 390, 1280]) {
     });
 }
 
-test('El botón primario conserva contraste AA en reposo y hover', async ({ page }) => {
+test('Inicio carga las fuentes locales, el video del taller y el mapa a pedido', async ({ page }) => {
+    await page.goto('/');
+    const title = page.getByRole('heading', { level: 1 });
+    await page.evaluate(() => document.fonts.ready);
+    await expect(title).toHaveCSS('font-family', /Barlow Condensed/);
+    await expect(page.locator('body')).toHaveCSS('font-family', /Inter/);
+    expect(await page.evaluate(() => [...document.fonts]
+        .some(font => font.family.includes('Barlow Condensed') && font.status === 'loaded'))).toBe(true);
+    const video = page.locator('#process-caption').locator('..').locator('video');
+    await expect(video.locator('source')).toHaveAttribute('src', '/videos/guias/fpc/resoldadura-conector-fpc.mp4');
+    await expect(page.locator('iframe[title^="Mapa de"]')).toHaveCount(0);
+    await page.getByText('Ver mapa de Recoleta', { exact: true }).click();
+    await expect(page.locator('iframe[title="Mapa de Recoleta"]')).toHaveCount(1);
+});
+
+test('El botón primario conserva contraste de 7:1 en reposo y hover', async ({ page }) => {
     await page.goto('/sucursales');
     const button = page.locator('main .tc-btn-primary').first();
     for (const state of ['normal', 'hover']) {
@@ -113,6 +128,6 @@ test('El botón primario conserva contraste AA en reposo y hover', async ({ page
             const fg = luminance(style.color);
             const bg = luminance(style.backgroundColor);
             return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
-        })).toBeGreaterThanOrEqual(4.5);
+        })).toBeGreaterThanOrEqual(7);
     }
 });

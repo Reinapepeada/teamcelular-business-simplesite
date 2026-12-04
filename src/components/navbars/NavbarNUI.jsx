@@ -112,7 +112,7 @@ export default function NavbarNUI() {
     }
 
     return (
-        <header className="sticky top-0 z-50 w-full bg-black/95 text-[#f5f5f7]">
+        <header className="sticky top-0 z-50 w-full bg-tc-canvas/95 text-tc-silk">
             <div className="mx-auto flex min-h-[52px] w-full max-w-[1200px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center gap-3">
                     <Link href="/" className="flex items-center gap-3 text-inherit">
@@ -151,7 +151,7 @@ export default function NavbarNUI() {
                                 href={item.href}
                                 aria-current={pathname === item.href ? "page" : active ? "location" : undefined}
                                 className={`flex min-h-11 items-center py-2 text-[12px] transition ${
-                                    active ? "text-white" : "text-[#cccccc]/80 hover:text-white"
+                                    active ? "text-tc-paper" : "text-tc-ash hover:text-tc-paper"
                                 }`}
                             >
                                 {item.label}
@@ -170,7 +170,7 @@ export default function NavbarNUI() {
                             type="button"
                             onClick={() => setDesktopMenuOpen((current) => !current)}
                             className={`flex min-h-11 items-center gap-1.5 py-2 text-[12px] transition ${
-                                desktopMenuOpen ? "text-white" : "text-[#cccccc]/80 hover:text-white"
+                                desktopMenuOpen ? "text-tc-paper" : "text-tc-ash hover:text-tc-paper"
                             }`}
                             aria-expanded={desktopMenuOpen}
                             ref={desktopToggleRef}
@@ -184,7 +184,7 @@ export default function NavbarNUI() {
                         </button>
 
                         {desktopMenuOpen ? (
-                            <div id="more-site-links" className="absolute right-0 top-[calc(100%+0.5rem)] z-20 w-60 rounded-[18px] bg-[#1d1d1f] p-2">
+                            <div id="more-site-links" className="absolute right-0 top-[calc(100%+0.5rem)] z-20 w-60 rounded-[18px] bg-tc-charcoal p-2">
                                 <ul className="space-y-1">
                                     {SECONDARY_LINKS.map((item) => {
                                         const active = isActivePath(pathname, item.href);
@@ -201,8 +201,8 @@ export default function NavbarNUI() {
                                                     }}
                                                     className={`flex min-h-11 items-center rounded-xl px-3 py-2 text-sm transition ${
                                                         active
-                                                            ? "bg-slate-100 font-medium text-primary dark:bg-slate-800/70 dark:text-sky-300"
-                                                            : "text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-200 dark:hover:bg-slate-800/70 dark:hover:text-white"
+                                                            ? "bg-tc-smoke font-medium text-tc-link"
+                                                            : "text-tc-ash hover:bg-tc-smoke hover:text-tc-paper"
                                                     }`}
                                                 >
                                                     {item.label}
@@ -234,7 +234,7 @@ export default function NavbarNUI() {
                     <BranchWhatsAppButton
                         ctaName="navbar_whatsapp"
                         ctaLocation="navbar_desktop"
-                        className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-full px-3 text-[12px] text-[#cccccc]/80 transition hover:text-white"
+                        className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-full px-3 text-[12px] text-tc-ash transition hover:text-tc-paper"
                     >
                         <BsWhatsapp className="text-sm" aria-hidden />
                         WhatsApp
@@ -244,7 +244,7 @@ export default function NavbarNUI() {
                 <button
                     type="button"
                     onClick={() => setMobileMenuOpen((current) => !current)}
-                    className="inline-flex min-h-11 min-w-11 items-center justify-center text-xl text-[#f5f5f7] lg:hidden"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center text-xl text-tc-silk lg:hidden"
                     aria-expanded={mobileMenuOpen}
                     ref={mobileToggleRef}
                     aria-controls="mobile-site-menu"
@@ -259,7 +259,7 @@ export default function NavbarNUI() {
                     id="mobile-site-menu"
                     role="navigation"
                     aria-label="Navegación móvil"
-                    className="absolute inset-x-0 top-full h-[calc(100dvh-52px)] overflow-y-auto bg-black px-6 py-6 lg:hidden"
+                    className="absolute inset-x-0 top-full h-[calc(100dvh-52px)] overflow-y-auto bg-tc-canvas px-6 py-6 lg:hidden"
                 >
                     <div className="mx-auto w-full max-w-[100rem] space-y-3">
                         <ul className="space-y-1">
@@ -274,7 +274,7 @@ export default function NavbarNUI() {
                                             aria-current={pathname === item.href ? "page" : active ? "location" : undefined}
                                             onClick={closeMobileMenu}
                                             className={`flex min-h-12 items-center text-[28px] font-semibold transition ${
-                                                active ? "text-white" : "text-[#d2d2d7] hover:text-white"
+                                                active ? "text-tc-paper" : "text-tc-ash hover:text-tc-paper"
                                             }`}
                                         >
                                             {item.label}

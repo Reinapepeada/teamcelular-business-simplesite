@@ -42,12 +42,12 @@ export default function AddToCartButton({ product, storeSlug = null }: AddToCart
                 }}
                 disabled={disabled}
                 aria-label={`${label}: ${product.name}`}
-                className="inline-flex min-h-11 items-center gap-1.5 text-left text-sm font-medium text-[#0066cc] underline-offset-4 enabled:hover:underline disabled:text-slate-600 dark:text-tc-link dark:disabled:text-slate-400"
+                className="inline-flex min-h-11 items-center gap-1.5 text-left text-sm font-medium text-tc-link-ink underline-offset-4 enabled:hover:underline disabled:text-tc-graphite dark:text-tc-link dark:disabled:text-tc-ash"
             >
                 {!disabled && <Plus size={16} aria-hidden="true" className="shrink-0" />}
                 {label}
             </button>
-            <span role="status" aria-live="polite" className="block text-xs text-slate-600 dark:text-slate-400">
+            <span role="status" aria-live="polite" className="block text-xs text-tc-graphite dark:text-tc-ash">
                 {inCart > 0 ? `${inCart} en tu carrito` : ""}
             </span>
         </>

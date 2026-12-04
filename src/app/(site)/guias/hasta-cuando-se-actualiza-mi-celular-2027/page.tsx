@@ -77,10 +77,10 @@ export default function UpdateSupportGuide() {
 
       <GuideSection id="marcas" title="¿Cuántos años promete cada marca?">
         <p>La promesa depende de la gama y del año en que salió el equipo. El Galaxy S22 pierde los parches en 2027. El S24 salió dos años después y los tiene hasta 2031.</p>
-        <dl className="divide-y divide-[#333336] border-y border-[#333336]">
+        <dl className="divide-y divide-tc-smoke border-y border-tc-smoke">
           {POLICIES.map(([brand, policy]) => (
             <div key={brand} className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr]">
-              <dt className="font-semibold text-[#f5f5f7]">{brand}</dt>
+              <dt className="font-semibold text-tc-silk">{brand}</dt>
               <dd>{policy}</dd>
             </div>
           ))}

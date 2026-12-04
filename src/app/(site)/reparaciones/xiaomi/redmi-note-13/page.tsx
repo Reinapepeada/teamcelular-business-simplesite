@@ -167,11 +167,11 @@ export default function RedmiNote13Page() {
 
       <header>
         <span className="tc-eyebrow">Precios cobrados en el taller</span>
-        <h1 className="tc-display mt-6 text-slate-900 dark:text-[#f5f5f7]">
+        <h1 className="tc-display mt-6 text-tc-charcoal dark:text-tc-silk">
           Reparación de Redmi Note 13 en CABA
         </h1>
 
-        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-600 dark:text-[#a1a1a6]">
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-tc-graphite dark:text-tc-ash">
           El cambio de batería del Redmi Note 13 cuesta desde{" "}
           <strong>{formatArsPrice(batteryFrom)}</strong> y el de pantalla OLED desde{" "}
           <strong>{screen ? formatArsPrice(screen.from) : "consultar"}</strong> en Team Celular,
@@ -183,7 +183,7 @@ export default function RedmiNote13Page() {
           número exacto se confirma antes de abrir el equipo.
         </p>
 
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-[#a1a1a6]">
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-tc-graphite dark:text-tc-ash">
           {MULTIBRAND_WARRANTY_MESSAGE}
         </p>
 
@@ -215,18 +215,18 @@ export default function RedmiNote13Page() {
       </header>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
+        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
           ¿Cuánto sale reparar un Redmi Note 13?
         </h2>
-        <div className="mt-6 divide-y divide-slate-700 rounded-[28px] bg-[#1d1d1f]">
+        <div className="mt-6 divide-y divide-tc-graphite rounded-[28px] bg-tc-charcoal">
           {repairs.map((repair) => (
             <div key={repair.name} className="grid gap-2 px-6 py-5 md:grid-cols-[1.1fr_0.6fr_0.6fr]">
               <div>
-                <p className="font-semibold text-[#f5f5f7]">{repair.name}</p>
-                <p className="mt-1 text-sm text-[#a1a1a6]">{repair.detail}</p>
+                <p className="font-semibold text-tc-silk">{repair.name}</p>
+                <p className="mt-1 text-sm text-tc-ash">{repair.detail}</p>
               </div>
-              <p className="text-sm text-[#a1a1a6]">{repair.time}</p>
-              <p className="font-semibold text-primary dark:text-secondary">
+              <p className="text-sm text-tc-ash">{repair.time}</p>
+              <p className="font-semibold text-tc-link-ink dark:text-tc-link">
                 {repair.from === null
                   ? "A consultar"
                   : `${"fixed" in repair ? "" : "desde "}${formatArsPrice(repair.from)}`}
@@ -234,7 +234,7 @@ export default function RedmiNote13Page() {
             </div>
           ))}
         </div>
-        <p className="mt-4 text-sm text-slate-500 dark:text-[#86868b]">
+        <p className="mt-4 text-sm text-tc-graphite dark:text-tc-ash">
           La revisión técnica cuesta {BUSINESS_PROFILE.reviewCostRange} y te la informamos antes de
           hacerla. Si el equipo tiene más de una falla, te lo decimos antes de avanzar.{" "}
           {INSTALLMENTS_MESSAGE}
@@ -242,34 +242,34 @@ export default function RedmiNote13Page() {
       </section>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-semibold text-slate-900 dark:text-[#f5f5f7]">
+        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
           Lo que más vemos en el Redmi Note 13
         </h2>
         <ul className="mt-6 space-y-4">
-          <li className="rounded-[28px] bg-[#1d1d1f] p-6 leading-relaxed text-[#a1a1a6]">
-            <strong className="text-[#f5f5f7]">Batería hinchada.</strong> Es la falla más
+          <li className="rounded-[28px] bg-tc-charcoal p-6 leading-relaxed text-tc-ash">
+            <strong className="text-tc-silk">Batería hinchada.</strong> Es la falla más
             frecuente: cinco de los siete cambios de batería del último año llegaron con la
             batería inflada y la tapa trasera levantada. Si ves la tapa despegada, no lo
             cargues más.
           </li>
-          <li className="rounded-[28px] bg-[#1d1d1f] p-6 leading-relaxed text-[#a1a1a6]">
-            <strong className="text-[#f5f5f7]">No carga o perdió la carga rápida.</strong> El
+          <li className="rounded-[28px] bg-tc-charcoal p-6 leading-relaxed text-tc-ash">
+            <strong className="text-tc-silk">No carga o perdió la carga rápida.</strong> El
             puerto USB-C junta pelusa y deja de hacer contacto. En dos de tres casos alcanzó con
             limpiarlo; el cambio de pin quedó para cuando el conector estaba dañado.
           </li>
-          <li className="rounded-[28px] bg-[#1d1d1f] p-6 leading-relaxed text-[#a1a1a6]">
-            <strong className="text-[#f5f5f7]">Pantalla sin imagen.</strong> Pasa después de
+          <li className="rounded-[28px] bg-tc-charcoal p-6 leading-relaxed text-tc-ash">
+            <strong className="text-tc-silk">Pantalla sin imagen.</strong> Pasa después de
             un golpe o de humedad. Antes de cambiar el módulo confirmamos si es 4G o 5G y
             revisamos que la placa no tenga corrosión.
           </li>
         </ul>
-        <p className="mt-4 text-sm text-slate-500 dark:text-[#a1a1a6]">
+        <p className="mt-4 text-sm text-tc-graphite dark:text-tc-ash">
           Las características de fábrica están en las especificaciones de Xiaomi del{" "}
-          <a href={SPECS["4G"]} className="font-semibold text-primary underline underline-offset-4 dark:text-secondary">
+          <a href={SPECS["4G"]} className="font-semibold text-tc-link-ink underline underline-offset-4 dark:text-tc-link">
             Redmi Note 13
           </a>{" "}
           y del{" "}
-          <a href={SPECS["5G"]} className="font-semibold text-primary underline underline-offset-4 dark:text-secondary">
+          <a href={SPECS["5G"]} className="font-semibold text-tc-link-ink underline underline-offset-4 dark:text-tc-link">
             Redmi Note 13 5G
           </a>
           . No describen la calidad ni el stock del repuesto. Somos un servicio técnico
@@ -277,19 +277,19 @@ export default function RedmiNote13Page() {
         </p>
       </section>
 
-      <section className="mt-12 rounded-[28px] bg-[#1d1d1f] p-8">
-        <h2 className="text-2xl font-semibold text-[#f5f5f7]">Preguntas frecuentes sobre el Redmi Note 13</h2>
+      <section className="mt-12 rounded-[28px] bg-tc-charcoal p-8">
+        <h2 className="text-2xl font-semibold text-tc-silk">Preguntas frecuentes sobre el Redmi Note 13</h2>
         <div className="mt-6"><RepairFaqList items={faqs} /></div>
       </section>
 
       <nav aria-label="Más sobre Xiaomi" className="mt-8 flex flex-wrap gap-4">
-        <Link href="/guias/reparacion-xiaomi-buenos-aires" className="inline-flex min-h-11 items-center font-semibold text-primary hover:underline dark:text-secondary">
+        <Link href="/guias/reparacion-xiaomi-buenos-aires" className="inline-flex min-h-11 items-center font-semibold text-tc-link-ink hover:underline dark:text-tc-link">
           Precios de todos los Xiaomi, Redmi y POCO
         </Link>
-        <Link href="/reparaciones/cambio-bateria-caba" className="inline-flex min-h-11 items-center font-semibold text-primary hover:underline dark:text-secondary">
+        <Link href="/reparaciones/cambio-bateria-caba" className="inline-flex min-h-11 items-center font-semibold text-tc-link-ink hover:underline dark:text-tc-link">
           Cómo revisamos la batería
         </Link>
-        <Link href="/reparaciones/cambio-pin-carga-caba" className="inline-flex min-h-11 items-center font-semibold text-primary hover:underline dark:text-secondary">
+        <Link href="/reparaciones/cambio-pin-carga-caba" className="inline-flex min-h-11 items-center font-semibold text-tc-link-ink hover:underline dark:text-tc-link">
           Cambio de pin de carga
         </Link>
       </nav>

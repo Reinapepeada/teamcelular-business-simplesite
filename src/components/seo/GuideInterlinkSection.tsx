@@ -237,9 +237,9 @@ export default function GuideInterlinkSection({
   const guideKey = toGuideKey(currentGuide);
 
   return (
-    <section className="space-y-5 rounded-3xl border border-slate-200/80 bg-slate-50/90 p-8 dark:border-white/10 dark:bg-slate-950/45">
+    <section className="space-y-5 rounded-3xl border border-tc-mist/80 bg-tc-silk/90 p-8 dark:border-tc-paper/10 dark:bg-tc-canvas/45">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+        <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
           Otras guías que te pueden servir
         </h2>
       </div>
@@ -252,10 +252,10 @@ export default function GuideInterlinkSection({
             ctaName={`guide_related_${guideKey}_${toGuideKey(item.href)}`}
             ctaLocation="guide_article_interlink"
             ctaVariant="secondary"
-            className="rounded-2xl border border-slate-300/80 bg-white/80 p-5 transition hover:-translate-y-0.5 hover:border-primary/40 dark:border-slate-700/70 dark:bg-slate-900/70"
+            className="rounded-2xl border border-tc-line/80 bg-tc-paper/80 p-5 transition hover:-translate-y-0.5 hover:border-tc-action/40 dark:border-tc-graphite/70 dark:bg-tc-charcoal/70"
           >
-            <span className="block font-bold text-primary">{item.title}</span>
-            <span className="mt-2 block text-sm text-slate-700 dark:text-slate-300">
+            <span className="block font-bold text-tc-link-ink dark:text-tc-link">{item.title}</span>
+            <span className="mt-2 block text-sm text-tc-graphite dark:text-tc-ash">
               {item.description}
             </span>
           </TrackedCtaLink>
@@ -268,7 +268,7 @@ export default function GuideInterlinkSection({
           ctaName={`guide_next_budget_${guideKey}`}
           ctaLocation="guide_article_interlink"
           ctaVariant="primary"
-          className="inline-flex min-h-11 items-center justify-center rounded-full bg-secondary px-5 text-sm font-semibold text-white transition hover:bg-secondary/90"
+          className="inline-flex min-h-11 items-center justify-center rounded-full bg-tc-action px-5 text-sm font-semibold text-tc-paper transition hover:bg-tc-action-hover"
         >
           Pedir diagnóstico y presupuesto
         </TrackedCtaLink>
@@ -277,7 +277,7 @@ export default function GuideInterlinkSection({
           ctaName={`guide_next_store_${guideKey}`}
           ctaLocation="guide_article_interlink"
           ctaVariant="secondary"
-          className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-800 transition hover:border-primary/40 hover:text-primary dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+          className="inline-flex min-h-11 items-center justify-center rounded-full border border-tc-line bg-tc-paper px-5 text-sm font-semibold text-tc-smoke transition hover:border-tc-action/40 hover:text-tc-link-ink dark:hover:text-tc-link dark:border-tc-graphite dark:bg-tc-charcoal dark:text-tc-silk"
         >
           Ver repuestos en tienda
         </TrackedCtaLink>
@@ -288,7 +288,7 @@ export default function GuideInterlinkSection({
           ctaVariant="whatsapp"
           external
           target="_blank"
-          className="inline-flex min-h-11 items-center justify-center rounded-full bg-emerald-700 px-5 text-sm font-semibold text-white transition hover:bg-emerald-800"
+          className="inline-flex min-h-11 items-center justify-center rounded-full bg-tc-success-ink px-5 text-sm font-semibold text-tc-paper transition hover:bg-tc-success-hover"
         >
           Hablar por WhatsApp
         </TrackedCtaLink>
