@@ -105,7 +105,7 @@ export default function ReparacionNotebookCabaPage() {
             <ol className="mt-6 grid gap-x-6 gap-y-2 text-[15px] leading-6 text-tc-graphite sm:grid-cols-2">
               {PARTS.map((part) => (
                 <li key={part.n} className="flex gap-3">
-                  <span className="w-5 shrink-0 font-semibold tabular-nums text-tc-link">{part.n}</span>
+                  <span className="w-5 shrink-0 font-semibold tabular-nums text-tc-link-ink">{part.n}</span>
                   {part.label}
                 </li>
               ))}

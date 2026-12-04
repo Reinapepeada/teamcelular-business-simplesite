@@ -358,7 +358,7 @@ export default function PreventiveMaintenanceGuide() {
         {/* Señales de advertencia */}
         <section className="space-y-8 rounded-2xl border border-tc-paper/15 bg-tc-paper/5 p-10 dark:border-tc-paper/10 dark:bg-tc-charcoal/30">
           <div className="flex items-center gap-4">
-            <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-gradient-to-br from-tc-warning to-tc-warning text-3xl text-tc-paper shadow-lg">
+            <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-tc-warning text-3xl text-tc-warning-ink shadow-lg">
               <FaExclamationTriangle />
             </div>
             <h2 className="text-3xl font-bold text-tc-charcoal dark:text-tc-paper">

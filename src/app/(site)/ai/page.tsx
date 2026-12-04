@@ -68,7 +68,7 @@ export default function AiBrandPage() {
         </ul>
         <h3 className="tc-subheading mt-10">Perfiles oficiales</h3>
         <ul className="mt-4 space-y-1 break-words">
-          {BUSINESS_PROFILE.sameAs.map((url) => <li key={url}><a href={url} className="tc-link inline-block py-2">{url}</a></li>)}
+          {BUSINESS_PROFILE.sameAs.map((url) => <li key={url}><a href={url} className="tc-link inline-block max-w-full py-2 [overflow-wrap:anywhere]">{url}</a></li>)}
         </ul>
       </section>
 
