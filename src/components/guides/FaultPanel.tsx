@@ -56,8 +56,8 @@ export default function FaultPanel({ fault }: { fault: FaultPanelData }) {
       </h3>
       {photo ? (
         <figure className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          {/* unoptimized: el archivo ya viene a medida y no pasa por el optimizador de Vercel, que rechaza transformaciones nuevas (402) con la cuota agotada. */}
-          <Image src={photo.src} alt={photo.alt} width={800} height={600} unoptimized className="h-auto w-full rounded-2xl" />
+          {/* Si el optimizador falla, SiteDocument pide el archivo, que ya viene a 800×600. */}
+          <Image src={photo.src} alt={photo.alt} width={800} height={600} sizes="(min-width: 1024px) 320px, 100vw" className="h-auto w-full rounded-2xl" />
           <figcaption className="mt-2 text-sm leading-5 text-[#86868b]">{photo.caption}</figcaption>
         </figure>
       ) : null}
