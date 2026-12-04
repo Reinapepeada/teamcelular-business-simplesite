@@ -93,7 +93,7 @@ for (const width of [320, 390, 1280]) {
     });
 }
 
-test('Inicio carga las fuentes locales, el video del taller y el mapa a pedido', async ({ page }) => {
+test('Inicio carga las fuentes locales, el video del taller y los mapas al acercarse', async ({ page }) => {
     await page.goto('/');
     const title = page.getByRole('heading', { level: 1 });
     await page.evaluate(() => document.fonts.ready);
@@ -104,8 +104,9 @@ test('Inicio carga las fuentes locales, el video del taller y el mapa a pedido',
     const video = page.locator('#process-caption').locator('..').locator('video');
     await expect(video.locator('source')).toHaveAttribute('src', '/videos/guias/fpc/resoldadura-conector-fpc.mp4');
     await expect(page.locator('iframe[title^="Mapa de"]')).toHaveCount(0);
-    await page.getByText('Ver mapa de Recoleta', { exact: true }).click();
-    await expect(page.locator('iframe[title="Mapa de Recoleta"]')).toHaveCount(1);
+    await page.locator('#sucursales').scrollIntoViewIfNeeded();
+    await expect(page.locator('iframe[title="Mapa de Recoleta"]')).toBeVisible();
+    await expect(page.locator('iframe[title="Mapa de Belgrano"]')).toBeVisible();
 });
 
 test('El botón primario conserva contraste de 7:1 en reposo y hover', async ({ page }) => {
