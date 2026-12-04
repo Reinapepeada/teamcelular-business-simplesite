@@ -179,7 +179,7 @@ export default function Home() {
                 <div className="row-start-1 lg:col-start-2">
                     <h2 id="process-title" className="tc-heading">Una reparación bajo el microscopio</h2>
                     <p className="tc-body mt-4">Cuando un celular pierde contacto entre dos placas, la falla puede estar en el flex o en el conector. Revisamos la pieza y sus soldaduras para saber cuál necesita trabajo.</p>
-                    <p className="tc-body mt-3">Con el diagnóstico te explicamos qué encontramos, cuánto cuesta repararlo y qué plazo tiene. Vos decidís si avanzamos. Al entregar el equipo queda registrado el trabajo.</p>
+                    <p className="tc-body mt-3">Con el diagnóstico te decimos si conviene reparar la pieza o cambiarla, cuánto sale y qué plazo tiene. Vos decidís si avanzamos. Al entregar el equipo queda registrado el trabajo.</p>
                     <Link href={FPC_GUIDE.path} className="tc-link mt-3 inline-flex min-h-11 items-center gap-2">Ver las fotos y las pruebas del conector <BsArrowRight aria-hidden /></Link>
                     <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
                         <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="home_process_budget" ctaLocation="home_process" ctaVariant="primary" className="tc-btn tc-btn-primary">
@@ -232,7 +232,7 @@ export default function Home() {
 
             <section aria-labelledby="final-cta-title" className="tc-section tc-reveal text-center">
                 <h2 id="final-cta-title" className="tc-heading mx-auto max-w-3xl">Contanos qué le pasa. Te decimos cómo seguir.</h2>
-                <p className="tc-body mx-auto mt-5 max-w-xl">Incluí marca, modelo y falla. Si podés, sumá una foto. Respondemos {BUSINESS_PROFILE.responseWindow}.</p>
+                <p className="tc-body mx-auto mt-5 max-w-xl">Describí la falla con tus palabras y, si podés, sumá una foto. Con la marca y el modelo te indicamos a qué sucursal acercarte. Respondemos {BUSINESS_PROFILE.responseWindow}.</p>
                 <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="home_bottom_budget" ctaLocation="home_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary mt-8">
                     Pedir presupuesto
                 </TrackedCtaLink>

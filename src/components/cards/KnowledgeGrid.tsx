@@ -1,6 +1,7 @@
 ﻿import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { BsBook } from "react-icons/bs";
 
 interface KnowledgeItem {
   title: string;
@@ -86,7 +87,7 @@ export default function KnowledgeGrid() {
         {ARTICLES.map((article) => (
           <article
             key={article.href}
-            className="group grid grid-cols-[1fr_auto] items-center gap-3 py-4 sm:gap-6 sm:py-5"
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-4 sm:gap-6 sm:py-5"
           >
             <div>
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -98,10 +99,10 @@ export default function KnowledgeGrid() {
             <Link
               href={article.href}
               prefetch={false}
-              aria-label={`Leer ${article.title}`}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-tc-indigo text-tc-paper transition group-hover:translate-x-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tc-indigo"
+              aria-label={`Leer guía: ${article.title}`}
+              className="tc-link inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold"
             >
-              <span aria-hidden>→</span>
+              <BsBook aria-hidden className="text-lg" /> Leer guía
             </Link>
           </article>
         ))}
