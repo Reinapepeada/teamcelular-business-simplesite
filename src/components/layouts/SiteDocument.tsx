@@ -13,6 +13,20 @@ export const siteViewport: Viewport = {
     ],
 };
 
+// Si el optimizador de imágenes falla (Vercel responde 402 con la cuota agotada), la imagen pide el
+// archivo original. Con el optimizador disponible no hace nada. Va en el <head>, antes de cualquier
+// <img>, y escucha en captura porque el error de carga de una imagen no burbujea.
+const IMAGE_FALLBACK_SCRIPT = `addEventListener("error", function (event) {
+  var img = event.target;
+  if (!img || img.tagName !== "IMG") return;
+  var failed = img.currentSrc || img.src;
+  if (failed.indexOf("/_next/image?") < 0) return;
+  var original = new URL(failed, location.href).searchParams.get("url");
+  if (!original) return;
+  img.removeAttribute("srcset");
+  img.src = original;
+}, true);`;
+
 export default function SiteDocument({ children, head }: {
     readonly children: ReactNode;
     readonly head?: ReactNode;
@@ -24,6 +38,7 @@ export default function SiteDocument({ children, head }: {
                 <script id="clear-legacy-admin-session" dangerouslySetInnerHTML={{
                     __html: 'try { localStorage.removeItem("admin_auth_session"); } catch {}',
                 }} />
+                <script id="image-optimizer-fallback" dangerouslySetInnerHTML={{ __html: IMAGE_FALLBACK_SCRIPT }} />
                 <link rel="preload" href="/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" fetchPriority="high" />
                 {head}
             </head>
