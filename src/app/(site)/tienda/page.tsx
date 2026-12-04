@@ -91,7 +91,7 @@ export default async function TiendaPage({
   if (filters.page > 1 && products.length === 0) notFound();
 
   return (
-    <div className="w-full bg-slate-50 dark:bg-slate-800/70 pb-16">
+    <div className="w-full bg-white pb-16 dark:bg-black">
       <div className="mx-auto max-w-screen-2xl px-4 py-3 sm:py-6 sm:px-6 lg:px-8">
         <nav className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
           <Link href="/" className="transition hover:text-primary dark:hover:text-secondary">
@@ -110,11 +110,8 @@ export default async function TiendaPage({
       />
 
       <section className="mx-auto max-w-screen-2xl px-4 pb-4 sm:px-6 sm:pb-8 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 rounded-3xl border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-slate-700/70 dark:bg-slate-900 sm:flex-row sm:items-center sm:px-6 sm:py-5">
+        <div className="flex flex-col justify-between gap-4 py-3 sm:flex-row sm:items-center sm:py-5">
             <div className="space-y-2 sm:space-y-3">
-              <p className="hidden text-xs font-semibold uppercase tracking-[0.2em] text-primary dark:text-secondary sm:block sm:text-sm">
-                Tienda Team Celular
-              </p>
               <h1 className="text-xl font-semibold tracking-tight text-slate-950 dark:text-slate-50 sm:text-3xl">
                 Repuestos y accesorios<span className="hidden sm:inline"> para tu celular</span>
               </h1>

@@ -139,7 +139,7 @@ export default async function CategoryPage({
   );
 
   return (
-    <div className="w-full bg-slate-50 dark:bg-[#1d1d1f] pb-16">
+    <div className="w-full bg-white pb-16 dark:bg-black">
       <div className="mx-auto max-w-screen-2xl px-4 py-6 sm:px-6 lg:px-8">
         <nav className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
           <Link href="/" className="transition hover:text-primary dark:hover:text-secondary">
@@ -163,11 +163,8 @@ export default async function CategoryPage({
       />
 
       <section className="mx-auto max-w-screen-2xl px-4 pb-8 sm:px-6 lg:px-8">
-        <div className="rounded-[2rem] border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 px-6 py-8 sm:px-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary dark:text-secondary">
-            Categoria destacada
-          </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 dark:text-slate-50 sm:text-4xl">
+        <div className="py-3 sm:py-5">
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-950 dark:text-slate-50 sm:text-4xl">
             {content.title}
           </h1>
           <p className="mt-4 max-w-3xl text-base leading-7 text-slate-600 dark:text-slate-400">

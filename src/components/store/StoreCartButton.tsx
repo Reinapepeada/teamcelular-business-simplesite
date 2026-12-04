@@ -25,8 +25,8 @@ export default function StoreCartButton({ triggerRef, loading = false }: {
             className="tc-store-cart-launcher fixed bottom-5 right-5 z-40 inline-flex min-h-14 items-center gap-3 rounded-full bg-slate-950 pl-5 pr-2 text-sm font-semibold text-white shadow-xl ring-1 ring-white/10 transition hover:bg-slate-800"
         >
             <BsBag aria-hidden="true" className="h-5 w-5" />
-            <span>{loading ? "Preparando…" : "Carrito"}</span>
-            <span className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-full bg-primary px-2 text-xs font-bold">{unidades}</span>
+            <span className="tc-cart-label">{loading ? "Preparando…" : "Carrito"}</span>
+            <span className="tc-cart-count inline-flex min-h-10 min-w-10 items-center justify-center rounded-full bg-primary px-2 text-xs font-bold" data-empty={unidades === 0 || undefined}>{unidades}</span>
         </button>
     );
 }

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image, { type ImageProps } from "next/image";
-import { imagenParaOptimizar } from "@/lib/storeCatalog";
+import { fotoPublicaDeProducto } from "@/lib/storeCatalog";
 
 const PLACEHOLDER = "/placeholder.jpg";
 
@@ -23,8 +23,17 @@ export default function StoreImage({ src, alt, className = "", onLoad, onError, 
     const [fallida, setFallida] = useState<string | null>(null);
     const [directa, setDirecta] = useState<string | null>(null);
     const original = fallida === src ? PLACEHOLDER : src;
-    const origen = props.unoptimized || directa === original ? original : imagenParaOptimizar(original);
-    const lista = cargada === origen;
+    const fotoPublica = fotoPublicaDeProducto(original);
+    const origen = fotoPublica ?? original;
+    const sinOptimizar = fotoPublica !== null || props.unoptimized === true || directa === original || original === PLACEHOLDER;
+    const solicitud = `${sinOptimizar ? 'directa' : 'optimizada'}:${origen}`;
+    const lista = cargada === solicitud;
+
+    function recuperarFoto() {
+        if (!sinOptimizar) setDirecta(original);
+        else if (original !== PLACEHOLDER) setFallida(src);
+        else setCargada(solicitud);
+    }
 
     return (
         <>
@@ -33,19 +42,22 @@ export default function StoreImage({ src, alt, className = "", onLoad, onError, 
             )}
             <Image
                 {...props}
+                key={solicitud}
+                ref={imagen => {
+                    // El navegador puede haber recibido el error antes de la hidratación.
+                    if (imagen?.complete && imagen.currentSrc && imagen.naturalWidth === 0) recuperarFoto();
+                }}
                 src={origen}
                 alt={alt}
                 fetchPriority={props.fetchPriority ?? (props.priority ? "high" : undefined)}
-                unoptimized={props.unoptimized ?? directa === original}
+                unoptimized={sinOptimizar}
                 className={`${className} transition-transform duration-300`}
                 onLoad={event => {
-                    setCargada(origen);
+                    setCargada(solicitud);
                     onLoad?.(event);
                 }}
                 onError={event => {
-                    if (origen !== original) setDirecta(original);
-                    else if (original !== PLACEHOLDER) setFallida(src);
-                    else setCargada(origen);
+                    recuperarFoto();
                     onError?.(event);
                 }}
             />

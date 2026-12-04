@@ -141,12 +141,29 @@ body:has(dialog[open]) .tc-glass {
 .prose li + li { margin-top: 0.5rem; }
 .prose a { text-decoration: underline; text-underline-offset: 4px; }
 
-/* La ficha de producto fija precio y compra abajo en mobile y tablet
-   (.tc-buy-bar): el botón del carrito sube para no taparla y el footer reserva
-   su alto. */
+/* En la ficha móvil, la barra reserva su extremo derecho para el botón del carrito. */
 @media (max-width: 1023.98px) {
 	body:has(.tc-buy-bar) .tc-store-cart-launcher {
-		bottom: calc(5.5rem + env(safe-area-inset-bottom));
+		right: 1rem;
+		bottom: calc(.75rem + env(safe-area-inset-bottom));
+		width: 3rem;
+		min-height: 3rem;
+		justify-content: center;
+		padding: 0;
+		background: transparent;
+		box-shadow: none;
+	}
+	body:has(.tc-buy-bar) :is(.tc-cart-label, .tc-cart-count[data-empty]) {
+		display: none;
+	}
+	body:has(.tc-buy-bar) .tc-cart-count {
+		position: absolute;
+		top: 0;
+		right: 0;
+		min-width: 1.125rem;
+		min-height: 1.125rem;
+		padding-inline: .25rem;
+		font-size: .625rem;
 	}
 	body:has(.tc-buy-bar) footer {
 		padding-bottom: calc(5rem + env(safe-area-inset-bottom));
