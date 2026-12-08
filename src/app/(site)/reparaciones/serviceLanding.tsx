@@ -412,24 +412,24 @@ export default function ServiceLandingPage({
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
           <TrackedCtaLink
-            href="/presupuesto-reparacion#solicitar-presupuesto"
-            ctaName="service_hero_budget"
-            ctaLocation={`service_hero_${config.slug}`}
-            ctaVariant="primary"
-            className="tc-btn tc-btn-primary"
-          >
-            {config.budgetCtaLabel ?? "Pedir presupuesto"}
-          </TrackedCtaLink>
-          <TrackedCtaLink
             href={whatsappUrl}
             ctaName="service_hero_whatsapp"
             ctaLocation={`service_hero_${config.slug}`}
             ctaVariant="whatsapp"
             external
             target="_blank"
-            className="tc-link inline-flex min-h-11 items-center gap-2 text-[17px]"
+            className="tc-btn tc-btn-primary"
           >
-            <BsWhatsapp aria-hidden /> WhatsApp directo ›
+            <BsWhatsapp aria-hidden /> Consultar por WhatsApp
+          </TrackedCtaLink>
+          <TrackedCtaLink
+            href="/presupuesto-reparacion#solicitar-presupuesto"
+            ctaName="service_hero_budget"
+            ctaLocation={`service_hero_${config.slug}`}
+            ctaVariant="primary"
+            className="tc-btn tc-btn-ghost"
+          >
+            {config.budgetCtaLabel ?? "Pedir presupuesto"}
           </TrackedCtaLink>
         </div>
         {config.quoteHint && <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-6 text-tc-ash">{config.quoteHint}</p>}

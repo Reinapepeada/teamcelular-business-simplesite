@@ -39,6 +39,10 @@ export default function FpcGuidePage() {
         <h1 className="text-balance text-[clamp(1.75rem,4.5vw,3rem)] font-semibold leading-[1.12] tracking-[-0.025em]">{FPC_GUIDE.title}</h1>
         <GuideByline modifiedTime={FPC_GUIDE.publishedTime} />
       </header>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+        <p>¿Tu celular ya tiene un problema?</p>
+        <TrackedCtaLink href="https://wa.me/5491151034595?text=Hola%20Team%20Celular%2C%20le%C3%AD%20la%20gu%C3%ADa%20de%20flex%20y%20conectores%20FPC%20y%20tengo%20una%20consulta.%20Marca%20y%20modelo%3A" ctaName="fpc_guide_top_whatsapp" ctaLocation="fpc_guide_top" ctaVariant="whatsapp" external className="tc-btn tc-btn-primary">Consultar por WhatsApp</TrackedCtaLink>
+      </div>
       <nav aria-label="En este artículo" className="rounded-[28px] bg-tc-charcoal p-5 sm:p-6">
         <p className="mb-3 text-sm text-tc-ash">Elegí por dónde empezar</p>
         <div className="flex flex-wrap gap-x-6 gap-y-1">

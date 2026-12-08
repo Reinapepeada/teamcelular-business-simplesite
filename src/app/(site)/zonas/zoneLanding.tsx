@@ -252,19 +252,7 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
         <h1 className="tc-display mx-auto mt-3 max-w-4xl">
           {config.heroTitle ?? `Arreglo de celulares en ${displayZone}`}
         </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-pretty text-[19px] leading-[1.42] text-tc-ash sm:text-[21px]">
-          {config.heroIntro}
-        </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
-          <TrackedCtaLink
-            href="/presupuesto-reparacion#solicitar-presupuesto"
-            ctaName="zone_hero_budget"
-            ctaLocation={`zone_hero_${config.slug}`}
-            ctaVariant="primary"
-            className="tc-btn tc-btn-primary"
-          >
-            Pedir presupuesto
-          </TrackedCtaLink>
           <TrackedCtaLink
             href={whatsappUrl}
             ctaName="zone_hero_whatsapp"
@@ -272,14 +260,26 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
             ctaVariant="whatsapp"
             external
             target="_blank"
-            className="tc-link inline-flex min-h-11 items-center gap-2 text-[17px]"
+            className="tc-btn tc-btn-primary"
           >
-            <BsWhatsapp aria-hidden /> WhatsApp directo ›
+            <BsWhatsapp aria-hidden /> Consultar por WhatsApp
+          </TrackedCtaLink>
+          <TrackedCtaLink
+            href="/presupuesto-reparacion#solicitar-presupuesto"
+            ctaName="zone_hero_budget"
+            ctaLocation={`zone_hero_${config.slug}`}
+            ctaVariant="primary"
+            className="tc-btn tc-btn-ghost"
+          >
+            Pedir presupuesto
           </TrackedCtaLink>
           {isPalermo && <a href="#precios" className="tc-link inline-flex min-h-11 items-center text-[17px]">Ver precios de reparación</a>}
         </div>
         <p className="mt-4 text-[14px] text-tc-ash">
           Atención presencial en Recoleta y Belgrano, sin turno.
+        </p>
+        <p className="mx-auto mt-5 max-w-2xl text-pretty text-[19px] leading-[1.42] text-tc-ash sm:text-[21px]">
+          {config.heroIntro}
         </p>
         {/* Salida explicita para la intencion generica: estas paginas de
             barrio venian ranqueando head terms ("reparacion de celulares",
