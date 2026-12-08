@@ -14,7 +14,8 @@ globalThis.fetch = (input, options) => {
         ] }));
     }
     if (!['127.0.0.1', 'localhost', '::1'].includes(url.hostname)) {
-        throw new Error('Las pruebas de comercio solo permiten fetch a loopback');
+        // Rechaza como el fetch real: un throw síncrono deja colgada la segunda llamada deduplicada de un mismo render.
+        return Promise.reject(new Error('Las pruebas de comercio solo permiten fetch a loopback'));
     }
     return original(input, options);
 };
