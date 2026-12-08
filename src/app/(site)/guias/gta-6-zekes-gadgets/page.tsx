@@ -24,7 +24,7 @@ export const metadata = buildWebsiteMetadata({
   title: title + " | Team Celular",
   description,
   ogType: "article",
-  openGraphTitle: "Zeke’s Gadgets, el local de reparaciones de GTA 6",
+  openGraphTitle: "Zeke’s Gadgets, el cartel de reparaciones de GTA 6",
   openGraphImagePath: ogImage,
   openGraphImageAlt: "Zeke’s Gadgets en GTA 6, con el cartel We Do Repairs. Guía de Team Celular.",
 });
@@ -96,7 +96,7 @@ export default function ZekesGadgetsGuide() {
         </p>
         <div className="grid gap-6 sm:grid-cols-2">
           <figure>
-            <Image src={imageDirectory + "/fundas.webp"} alt="Menú Phone Cases de GTA 6 con una funda celeste y opciones de colores" width={960} height={540} sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1000px) 46vw, 464px" className="h-auto w-full rounded-lg border border-tc-smoke" />
+            <Image src={imageDirectory + "/fundas.webp"} alt="Menú Phone Cases de GTA 6 con una funda negra seleccionada y opciones de colores" width={960} height={540} sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1000px) 46vw, 464px" className="h-auto w-full rounded-lg border border-tc-smoke" />
             <figcaption className="mt-2 text-sm leading-6 text-tc-ash">
               Fundas y colores en el menú Phone Cases. Fotograma de <a href="https://www.youtube.com/watch?v=4t4n1Q0yeIg" className="tc-link">Ftug</a>,
               editado por GTA Forever. <a href={license} className="tc-link">CC BY 3.0</a> · © Rockstar Games.
