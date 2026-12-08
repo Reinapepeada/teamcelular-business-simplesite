@@ -5,11 +5,13 @@ import {
   FaMapMarkerAlt,
   FaRegClock,
   FaShieldAlt,
+  FaStar,
   FaTools,
   FaUserCheck,
 } from "react-icons/fa";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
+import { getGoogleReviews } from "@/lib/googleReviews";
 import { getBranch, whatsappUrl as buildWhatsappUrl } from "@/lib/businessProfile";
 import BranchMap from "@/components/cards/BranchMap";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
@@ -102,7 +104,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function SucursalBelgranoPage() {
+export default async function SucursalBelgranoPage() {
+  const place = await getGoogleReviews("belgrano");
   const branch = getBranch("belgrano");
   const whatsappUrl = buildWhatsappUrl(branch.whatsappText, branch.whatsapp);
   // Belgrano has its own line; the schema already declares it, so it must be visible too.
@@ -207,6 +210,14 @@ export default function SucursalBelgranoPage() {
                 Pedir presupuesto
               </Link>
             </div>
+            <ul className="flex flex-wrap gap-x-5 gap-y-3 text-sm text-tc-ash">
+              <li className="flex items-center gap-2"><FaShieldAlt aria-hidden className="text-tc-link" /> {WARRANTY_SUMMARY_MESSAGE}</li>
+              {place && (
+                <li className="flex items-center gap-2">
+                  <FaStar aria-hidden className="text-tc-warning" /> {place.rating.toFixed(1).replace(".", ",")} en Google · {place.user_ratings_total} reseñas
+                </li>
+              )}
+            </ul>
             <p className="max-w-[56ch] text-lg leading-relaxed text-tc-ash">Team Celular Belgrano está en Amenábar 2032, cerca de la estación Juramento de la línea D. Atendemos sin turno de lunes a viernes de 10:30 a 18:00 y reparamos pantalla, batería, carga y placa de iPhone, Samsung, Motorola y Xiaomi. Te informamos el costo de revisión y detallamos el trabajo y su cobertura en el presupuesto.</p>
           </div>
 

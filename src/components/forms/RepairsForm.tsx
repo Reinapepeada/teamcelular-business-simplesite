@@ -234,7 +234,8 @@ export default function RepairsForm() {
 
             <QuoteEstimate model={model} repairTypes={repairTypes} />
 
-            <BranchPreferencePicker value={preferredBranch} onChange={selectBranch} />
+            {/* Sin sede guardada, los botones de envío por sede ya hacen de selector. */}
+            {preferredBranch ? <BranchPreferencePicker value={preferredBranch} onChange={selectBranch} /> : null}
 
             {errorMessage ? (
                 <p
