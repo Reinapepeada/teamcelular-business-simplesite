@@ -71,6 +71,10 @@ export default function InfoGuidePage({ guide, eyebrow, lead, keyPoints, toc, fa
         <div className="space-y-4 text-[17px] text-tc-silk">{lead}</div>
         <div><GuideByline modifiedTime={guide.publishedTime} /><p className="mt-1 text-xs text-tc-ash">Lectura de {guide.readingTime}</p></div>
       </header>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+        <p className="text-tc-silk">¿Tu celular ya tiene un problema?</p>
+        <BranchWhatsAppButton ctaName={`info_guide_top_whatsapp_${guideKey}`} ctaLocation="info_guide_top" message={`Hola Team Celular, leí la guía «${guide.label}» y tengo una consulta. Marca y modelo: __.`} className="tc-btn tc-btn-primary">Consultar por WhatsApp</BranchWhatsAppButton>
+      </div>
       <div className="rounded-[28px] bg-tc-charcoal p-5 sm:p-6">
         <h2 className="text-sm font-semibold text-tc-silk">Si tenés un minuto</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-tc-link">

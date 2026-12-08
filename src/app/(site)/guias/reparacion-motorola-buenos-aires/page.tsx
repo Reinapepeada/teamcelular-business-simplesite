@@ -324,6 +324,16 @@ export default function MotorolaRepairGuidePage() {
               Taller independiente, no service oficial de Motorola. Pantalla Moto E / G desde {formatArsPrice(SCREEN_G.from)},
               en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).
             </p>
+            <TrackedCtaLink
+              href="https://wa.me/5491151034595?text=Hola%20Team%20Celular%2C%20quiero%20consultar%20por%20la%20reparaci%C3%B3n%20de%20mi%20Motorola.%20Modelo%3A"
+              ctaName="motorola_guide_top_whatsapp"
+              ctaLocation="motorola_guide_top"
+              ctaVariant="whatsapp"
+              external
+              className="tc-btn tc-btn-primary"
+            >
+              Consultar por WhatsApp
+            </TrackedCtaLink>
           </header>
           <BrandMark>
             <SiMotorola />

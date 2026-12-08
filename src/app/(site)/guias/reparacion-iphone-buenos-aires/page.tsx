@@ -342,6 +342,16 @@ export default function IphoneRepairGuidePage() {
               Pantalla desde {IPHONE_SCREEN_FROM} y batería desde {IPHONE_BATTERY_FROM}, sin turno
               en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).
             </p>
+            <TrackedCtaLink
+              href="https://wa.me/5491151034595?text=Hola%20Team%20Celular%2C%20quiero%20consultar%20por%20la%20reparaci%C3%B3n%20de%20mi%20iPhone.%20Modelo%3A"
+              ctaName="iphone_guide_top_whatsapp"
+              ctaLocation="iphone_guide_top"
+              ctaVariant="whatsapp"
+              external
+              className="tc-btn tc-btn-primary"
+            >
+              Consultar por WhatsApp
+            </TrackedCtaLink>
           </header>
           <BrandMark>
             <SiApple />
