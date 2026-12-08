@@ -29,12 +29,12 @@ export default async function BannerHome() {
                             Pantalla, batería, carga y placa. Traé tu iPhone, Samsung, Motorola o Xiaomi a Recoleta o Belgrano, sin turno.
                         </p>
                         <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-                            <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="home_hero_budget" ctaLocation="home_hero" ctaVariant="primary" className="tc-btn tc-btn-primary">
-                                Pedir presupuesto
-                            </TrackedCtaLink>
-                            <BranchWhatsAppButton ctaName="home_hero_whatsapp" ctaLocation="home_hero" message="Hola Team Celular, necesito una reparación. Marca y modelo: " className="tc-btn tc-btn-ghost">
+                            <BranchWhatsAppButton ctaName="home_hero_whatsapp" ctaLocation="home_hero" message="Hola Team Celular, necesito una reparación. Marca y modelo: " className="tc-btn tc-btn-primary">
                                 <BsWhatsapp aria-hidden /> Consultar por WhatsApp
                             </BranchWhatsAppButton>
+                            <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="home_hero_budget" ctaLocation="home_hero" ctaVariant="primary" className="tc-btn tc-btn-ghost">
+                                Pedir presupuesto
+                            </TrackedCtaLink>
                         </div>
                         <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm text-tc-ash">
                             <li className="flex items-center gap-2"><BsClipboardCheck aria-hidden className="text-tc-link" /> Presupuesto antes de reparar</li>

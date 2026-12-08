@@ -5,6 +5,7 @@ import {
   FaMapMarkerAlt,
   FaRegClock,
   FaShieldAlt,
+  FaStar,
   FaTools,
   FaUserCheck,
 } from "react-icons/fa";
@@ -14,6 +15,7 @@ import BranchMap from "@/components/cards/BranchMap";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
+import { getGoogleReviews } from "@/lib/googleReviews";
 import RepairPriceTable from "@/components/seo/RepairPriceTable";
 import PriceDateJsonLd from "@/components/seo/PriceDateJsonLd";
 import { POPULAR_REPAIR_PRICES, PRICES_UPDATED_LABEL } from "@/lib/repairPrices";
@@ -102,7 +104,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function SucursalRecoletaPage() {
+export default async function SucursalRecoletaPage() {
+  const place = await getGoogleReviews("recoleta");
   const branch = getBranch("recoleta");
   const whatsappUrl = buildWhatsappUrl(branch.whatsappText, branch.whatsapp);
 
@@ -205,6 +208,14 @@ export default function SucursalRecoletaPage() {
                 Pedir presupuesto
               </Link>
             </div>
+            <ul className="flex flex-wrap gap-x-5 gap-y-3 text-sm text-tc-ash">
+              <li className="flex items-center gap-2"><FaShieldAlt aria-hidden className="text-tc-link" /> {WARRANTY_SUMMARY_MESSAGE}</li>
+              {place && (
+                <li className="flex items-center gap-2">
+                  <FaStar aria-hidden className="text-tc-warning" /> {place.rating.toFixed(1).replace(".", ",")} en Google · {place.user_ratings_total} reseñas
+                </li>
+              )}
+            </ul>
             <p className="max-w-[56ch] text-lg leading-relaxed text-tc-ash">Team Celular Recoleta está en Paraguay 2451, a unas cuadras de Santa Fe y Pueyrredón y de la estación Pueyrredón de la línea D. Atendemos sin turno de lunes a viernes de 10:30 a 18:00 y reparamos pantalla, batería, carga y placa de iPhone, Samsung, Motorola y Xiaomi. Te informamos el costo de revisión y detallamos el trabajo y su cobertura en el presupuesto.</p>
           </div>
 
