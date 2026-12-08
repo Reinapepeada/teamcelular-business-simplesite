@@ -234,7 +234,7 @@ export default function NavbarNUI() {
                     <BranchWhatsAppButton
                         ctaName="navbar_whatsapp"
                         ctaLocation="navbar_desktop"
-                        className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-full px-3 text-[12px] text-tc-ash transition hover:text-tc-paper"
+                        className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-full bg-tc-success-ink px-4 text-[12px] font-semibold text-tc-paper transition hover:brightness-110"
                     >
                         <BsWhatsapp className="text-sm" aria-hidden />
                         WhatsApp

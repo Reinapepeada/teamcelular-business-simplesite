@@ -188,7 +188,6 @@ export default function SucursalRecoletaPage() {
             <h1 className="tc-display">
               Reparación de celulares en Recoleta CABA
             </h1>
-            <p className="max-w-[56ch] text-lg leading-relaxed text-tc-ash">Team Celular Recoleta está en Paraguay 2451, a unas cuadras de Santa Fe y Pueyrredón y de la estación Pueyrredón de la línea D. Atendemos sin turno de lunes a viernes de 10:30 a 18:00 y reparamos pantalla, batería, carga y placa de iPhone, Samsung, Motorola y Xiaomi. Te informamos el costo de revisión y detallamos el trabajo y su cobertura en el presupuesto.</p>
             <div className="flex flex-wrap gap-3">
               <TrackedCtaLink href={whatsappUrl} external target="_blank" directBranch ctaName="branch_recoleta_whatsapp" ctaLocation="branch_recoleta_hero" ctaVariant="whatsapp" className="tc-btn tc-btn-primary">
                 WhatsApp de Recoleta
@@ -206,6 +205,7 @@ export default function SucursalRecoletaPage() {
                 Pedir presupuesto
               </Link>
             </div>
+            <p className="max-w-[56ch] text-lg leading-relaxed text-tc-ash">Team Celular Recoleta está en Paraguay 2451, a unas cuadras de Santa Fe y Pueyrredón y de la estación Pueyrredón de la línea D. Atendemos sin turno de lunes a viernes de 10:30 a 18:00 y reparamos pantalla, batería, carga y placa de iPhone, Samsung, Motorola y Xiaomi. Te informamos el costo de revisión y detallamos el trabajo y su cobertura en el presupuesto.</p>
           </div>
 
           <aside className="md:col-span-2">
