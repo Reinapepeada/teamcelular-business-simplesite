@@ -110,13 +110,69 @@ export const INFO_GUIDES = {
     about: ["Carga inalámbrica Qi2", "MagSafe", "Cargadores inalámbricos para celulares"],
     keywords: ["carga inalambrica qi2", "magsafe 25w", "cargador inalambrico iphone 17", "samsung s26 carga inalambrica"],
   },
+  codigos: {
+    path: "/guias/codigos-para-probar-celular-2027",
+    label: "Códigos para probar el celular",
+    title: "Códigos para probar tu celular en 2027: pantalla y sensores",
+    description: "Qué código abre el menú de prueba en Samsung, Xiaomi y Pixel, qué hacer en Motorola y iPhone, y qué códigos no marcar nunca. Probá antes de pagar un arreglo.",
+    readingTime: "6 min",
+    hubCategory: "Fallas frecuentes",
+    published: "2026-12-08T00:00:00-03:00",
+    about: ["Códigos de diagnóstico de celulares", "Menú de prueba de Samsung", "Diagnóstico de hardware de Android"],
+    keywords: ["codigo para probar celular", "*#0*# samsung", "codigo para probar pantalla", "menu de prueba xiaomi", "diagnostico pixel *#*#7287#*#*"],
+  },
+  whatsapp: {
+    path: "/guias/whatsapp-requisitos-celular-2027",
+    label: "Requisitos de WhatsApp",
+    title: "¿Tu celular sigue teniendo WhatsApp en 2027?",
+    description: "WhatsApp pide Android 6.0 o iOS 15.5 desde el 30 de noviembre de 2026. Cómo ver la versión de tu celular, qué iPhone viejos siguen adentro y cómo pasar los chats.",
+    readingTime: "6 min",
+    published: "2026-12-08T00:00:00-03:00",
+    about: ["Requisitos de WhatsApp", "Versiones de Android e iOS", "Copia de seguridad de WhatsApp"],
+    keywords: ["celulares sin whatsapp 2027", "whatsapp requisitos android", "whatsapp ios 15.5", "mi celular se queda sin whatsapp"],
+  },
+  saludBateria: {
+    path: "/guias/salud-bateria-celular-2027",
+    label: "Salud de la batería",
+    title: "¿Cómo ver la salud de la batería del celular en 2027?",
+    description: "Dónde ver la condición de la batería en iPhone, Samsung y Pixel, cuántos ciclos aguanta cada uno y qué número indica que conviene cambiarla.",
+    readingTime: "6 min",
+    hubCategory: "Reparaciones",
+    published: "2026-12-08T00:00:00-03:00",
+    about: ["Salud de la batería", "Ciclos de carga", "Cambio de batería de celulares"],
+    keywords: ["como ver la salud de la bateria", "condicion de la bateria iphone", "estado de la bateria samsung", "ciclos de bateria pixel"],
+  },
+  calor: {
+    path: "/guias/celular-se-calienta-verano-2027",
+    label: "Celular que se calienta",
+    title: "¿Por qué se calienta el celular? Guía para el verano 2027",
+    description: "Hasta qué temperatura funciona un celular, qué hace cuando se pasa, por qué calienta después de actualizar y cuándo el calor indica una batería o un pin de carga dañados.",
+    readingTime: "6 min",
+    hubCategory: "Fallas frecuentes",
+    published: "2026-12-08T00:00:00-03:00",
+    about: ["Sobrecalentamiento de celulares", "Temperatura de uso de baterías de litio", "Batería hinchada"],
+    keywords: ["por que se calienta mi celular", "celular caliente", "iphone necesita enfriarse", "celular se calienta al cargar"],
+  },
+  celularPerdido: {
+    path: "/guias/encontrar-celular-perdido-robado-2027",
+    label: "Celular perdido o robado",
+    title: "Celular perdido o robado en 2027: cómo encontrarlo y bloquearlo",
+    description: "Cómo ubicar un Android, un iPhone o un Samsung desde la computadora, cuándo borrarlo, cómo bloquear el IMEI con el *910 y qué hacer con WhatsApp.",
+    readingTime: "7 min",
+    published: "2026-12-08T00:00:00-03:00",
+    about: ["Localizar un celular perdido", "Bloqueo de IMEI en Argentina", "Celular robado"],
+    keywords: ["localizar celular", "como encontrar mi celular", "celular robado que hacer", "bloquear imei argentina"],
+  },
 } as const;
 
 export type InfoGuide = (typeof INFO_GUIDES)[keyof typeof INFO_GUIDES] & { publishedTime: string };
 
-export const INFO_GUIDE_LIST: InfoGuide[] = Object.values(INFO_GUIDES).map((guide) => ({ ...guide, publishedTime: PUBLISHED }));
+// Las guías de tandas posteriores llevan su propia fecha en `published`.
+const withDate = (guide: (typeof INFO_GUIDES)[keyof typeof INFO_GUIDES]): InfoGuide => ({ ...guide, publishedTime: "published" in guide ? guide.published : PUBLISHED });
 
-export const infoGuide = (key: keyof typeof INFO_GUIDES): InfoGuide => ({ ...INFO_GUIDES[key], publishedTime: PUBLISHED });
+export const INFO_GUIDE_LIST: InfoGuide[] = Object.values(INFO_GUIDES).map(withDate);
+
+export const infoGuide = (key: keyof typeof INFO_GUIDES): InfoGuide => withDate(INFO_GUIDES[key]);
 
 export function infoGuideMetadata(guide: InfoGuide) {
   const withBrand = `${guide.title} | Team Celular`;
