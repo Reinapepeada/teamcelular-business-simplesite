@@ -66,7 +66,7 @@ export default function ZekesGadgetsGuide() {
       </header>
 
       <figure>
-        <Image src={imageDirectory + "/fachada.webp"} alt="Fachada amarilla de Zeke’s Gadgets con el cartel azul We Do Repairs sobre la entrada" width={1440} height={810} sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1000px) calc(100vw - 48px), 952px" preload className="h-auto w-full rounded-xl" />
+        <Image src={imageDirectory + "/fachada.webp"} alt="Fachada amarilla de Zeke’s Gadgets con el cartel azul We Do Repairs sobre la entrada" width={1440} height={810} unoptimized preload className="h-auto w-full rounded-xl" />
         <figcaption className="mt-3 text-sm leading-6 text-tc-ash">
           La fachada que muestra Rockstar. En la vidriera también hay un horario de atención y carteles de ofertas.
           {" "}<a href={officialVideo} className="tc-link">An Extended Look, 17:50 · © Rockstar Games</a>.
@@ -96,14 +96,14 @@ export default function ZekesGadgetsGuide() {
         </p>
         <div className="grid gap-6 sm:grid-cols-2">
           <figure>
-            <Image src={imageDirectory + "/fundas.webp"} alt="Menú Phone Cases de GTA 6 con una funda negra seleccionada y opciones de colores" width={960} height={540} sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1000px) 46vw, 464px" className="h-auto w-full rounded-lg border border-tc-smoke" />
+            <Image src={imageDirectory + "/fundas.webp"} alt="Menú Phone Cases de GTA 6 con una funda negra seleccionada y opciones de colores" width={960} height={540} unoptimized className="h-auto w-full rounded-lg border border-tc-smoke" />
             <figcaption className="mt-2 text-sm leading-6 text-tc-ash">
               Fundas y colores en el menú Phone Cases. Fotograma de <a href="https://www.youtube.com/watch?v=4t4n1Q0yeIg" className="tc-link">Ftug</a>,
               editado por GTA Forever. <a href={license} className="tc-link">CC BY 3.0</a> · © Rockstar Games.
             </figcaption>
           </figure>
           <figure>
-            <Image src={imageDirectory + "/auriculares.webp"} alt="Jason probándose unos auriculares blancos de vincha frente a la estantería de Zeke’s Gadgets" width={960} height={540} sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1000px) 46vw, 464px" className="h-auto w-full rounded-lg border border-tc-smoke" />
+            <Image src={imageDirectory + "/auriculares.webp"} alt="Jason probándose unos auriculares blancos de vincha frente a la estantería de Zeke’s Gadgets" width={960} height={540} unoptimized className="h-auto w-full rounded-lg border border-tc-smoke" />
             <figcaption className="mt-2 text-sm leading-6 text-tc-ash">
               Jason probándose unos Clef de vincha en Zeke’s Gadgets. Fotograma de <a href="https://www.youtube.com/watch?v=SU-rNiXO9lc" className="tc-link">H4Community</a>,
               editado por GTA Forever. <a href={license} className="tc-link">CC BY 3.0</a> · © Rockstar Games.
