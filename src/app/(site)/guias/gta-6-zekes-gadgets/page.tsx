@@ -16,6 +16,7 @@ const ogImage = imageDirectory + "/opengraph.jpg";
 const officialVideo = "https://www.youtube.com/watch?v=tJbzMqJGH4k&t=1070s";
 const map = "https://gtaforever.com/gta-6/map/electronics/zekes-gadgets/";
 const shopGuide = "https://thegameswiki.com/gta6/wiki/zekes-gadgets";
+const radioGuide = "https://thegameswiki.com/gta6/wiki/how-to-listen-to-music-outside-your-car";
 const license = "https://creativecommons.org/licenses/by/3.0/";
 
 export const metadata = buildWebsiteMetadata({
@@ -40,7 +41,7 @@ const articleSchema = {
   image: [siteUrl + imageDirectory + "/fachada.webp", siteUrl + ogImage],
   author: { "@type": "Organization", name: "Team Celular", url: siteUrl },
   publisher: { "@type": "Organization", name: "Team Celular", url: siteUrl },
-  citation: [officialVideo, map, shopGuide],
+  citation: [officialVideo, map, shopGuide, radioGuide],
 };
 
 export default function ZekesGadgetsGuide() {
@@ -117,9 +118,9 @@ export default function ZekesGadgetsGuide() {
           <li>Comprá unos auriculares en la tienda y salí a la calle.</li>
           <li>En PS5, abrí la rueda con L1 y pasá a los objetos con R1. En Xbox, usá LB y RB.</li>
           <li>Seleccioná el ícono de los auriculares y equipalos con ✕ en PS5 o A en Xbox.</li>
-          <li>Mantené apretada la flecha izquierda de la cruceta para abrir la radio y elegí una estación.</li>
+          <li>Mantené apretada la flecha izquierda de la cruceta para abrir la radio. Prendela con ✕ o A y cambiá de estación con L1/R1 o LB/RB.</li>
         </ol>
-        <p><a href={shopGuide + "#buying-earbuds-and-listening-on-foot"} className="tc-link">Controles y equipamiento en The Games Wiki</a>.</p>
+        <p><a href={radioGuide} className="tc-link">Controles y equipamiento en The Games Wiki</a>.</p>
       </section>
 
       <aside className="space-y-4 border-t border-tc-smoke pt-6">
