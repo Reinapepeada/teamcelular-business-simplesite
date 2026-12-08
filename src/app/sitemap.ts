@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { FPC_GUIDE } from "@/lib/fpcGuide";
 import { REPAIR_CASE } from "@/lib/repairCase";
+import { ZEKES_GUIDE } from "@/lib/zekesGuide";
 import { INFO_GUIDE_LIST } from "@/lib/infoGuides";
 import { PRICES_UPDATED } from "@/lib/repairPrices";
 import { BRAND_GUIDE_LIST, getBrandGuideConfig } from "@/app/(site)/guias/brandGuideConfigs";
@@ -229,6 +230,7 @@ const mainPages = [
 
 // Guias y contenido educativo
 const guidePages = [
+  { path: ZEKES_GUIDE.path.slice(1), priority: 0.6, changeFreq: "monthly" as const },
   { path: FPC_GUIDE.path.slice(1), priority: 0.7, changeFreq: "monthly" as const },
   { path: REPAIR_CASE.path.slice(1), priority: 0.7, changeFreq: "monthly" as const },
   ...INFO_GUIDE_LIST.map((guide) => ({ path: guide.path.slice(1), priority: 0.7, changeFreq: "monthly" as const })),
@@ -379,6 +381,7 @@ const guidePages = [
 // misma constante que usa la página. El resto va sin fecha: una fecha de build
 // igual en todas las URLs hace que Google deje de confiar en el campo.
 const KNOWN_MODIFIED: Record<string, string> = {
+  [ZEKES_GUIDE.path.slice(1)]: ZEKES_GUIDE.publishedTime,
   // Muestran la fecha de la lista de precios.
   "reparaciones/cambio-pantalla-caba": PRICES_UPDATED,
   "sucursales/caba/recoleta": PRICES_UPDATED,
