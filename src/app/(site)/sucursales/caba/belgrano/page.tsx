@@ -190,7 +190,6 @@ export default function SucursalBelgranoPage() {
             <h1 className="tc-display">
               Reparación de celulares en Belgrano CABA
             </h1>
-            <p className="max-w-[56ch] text-lg leading-relaxed text-tc-ash">Team Celular Belgrano está en Amenábar 2032, cerca de la estación Juramento de la línea D. Atendemos sin turno de lunes a viernes de 10:30 a 18:00 y reparamos pantalla, batería, carga y placa de iPhone, Samsung, Motorola y Xiaomi. Te informamos el costo de revisión y detallamos el trabajo y su cobertura en el presupuesto.</p>
             <div className="flex flex-wrap gap-3">
               <TrackedCtaLink href={whatsappUrl} external target="_blank" directBranch ctaName="branch_belgrano_whatsapp" ctaLocation="branch_belgrano_hero" ctaVariant="whatsapp" className="tc-btn tc-btn-primary">
                 WhatsApp de Belgrano
@@ -208,6 +207,7 @@ export default function SucursalBelgranoPage() {
                 Pedir presupuesto
               </Link>
             </div>
+            <p className="max-w-[56ch] text-lg leading-relaxed text-tc-ash">Team Celular Belgrano está en Amenábar 2032, cerca de la estación Juramento de la línea D. Atendemos sin turno de lunes a viernes de 10:30 a 18:00 y reparamos pantalla, batería, carga y placa de iPhone, Samsung, Motorola y Xiaomi. Te informamos el costo de revisión y detallamos el trabajo y su cobertura en el presupuesto.</p>
           </div>
 
           <aside className="md:col-span-2">

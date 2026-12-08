@@ -330,6 +330,16 @@ export default function SamsungRepairGuidePage() {
               Pantalla Galaxy A / M desde {formatArsPrice(SCREEN_A.from)} y S / Ultra desde {formatArsPrice(SCREEN_S.from)},
               en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).
             </p>
+            <TrackedCtaLink
+              href="https://wa.me/5491151034595?text=Hola%20Team%20Celular%2C%20quiero%20consultar%20por%20la%20reparaci%C3%B3n%20de%20mi%20Samsung.%20Modelo%3A"
+              ctaName="samsung_guide_top_whatsapp"
+              ctaLocation="samsung_guide_top"
+              ctaVariant="whatsapp"
+              external
+              className="tc-btn tc-btn-primary"
+            >
+              Consultar por WhatsApp
+            </TrackedCtaLink>
           </header>
           <BrandMark>
             <SiSamsung viewBox="0 10 24 4" className="h-[0.4em] w-[2.4em] lg:h-[0.5em] lg:w-[3em]" />
