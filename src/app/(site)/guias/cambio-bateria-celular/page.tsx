@@ -96,10 +96,10 @@ export const metadata: Metadata = {
     siteName: "Team Celular",
     images: [
       {
-        url: "https://teamcelular.com/opengraph-image.png",
+        url: "https://teamcelular.com/images/taller/pixel-6-pro-cambio-bateria.webp",
         width: 1200,
-        height: 630,
-        alt: "Cambio de bateria de celular en Team Celular",
+        height: 1296,
+        alt: "Pixel 6 Pro abierto para un cambio de batería",
       },
     ],
   },
@@ -107,7 +107,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Cambio de Batería Celular Buenos Aires",
     description: "Cambio de batería con repuesto y plazo confirmados antes de empezar. En 1 a 2 horas con stock.",
-    images: ["https://teamcelular.com/opengraph-image.png"],
+    images: ["https://teamcelular.com/images/taller/pixel-6-pro-cambio-bateria.webp"],
   },
   alternates: {
     canonical: "https://teamcelular.com/guias/cambio-bateria-celular",
@@ -234,7 +234,7 @@ export default function BatteryReplacementGuide() {
         description="Cambio de batería en CABA con repuesto y precio confirmados antes de reparar. Plazo de 1 a 2 horas con stock."
         publishedTime="2024-11-30T00:00:00Z"
         modifiedTime="2026-11-25T00:00:00Z"
-        image="https://teamcelular.com/opengraph-image.png"
+        image="https://teamcelular.com/images/taller/pixel-6-pro-cambio-bateria.webp"
         url="https://teamcelular.com/guias/cambio-bateria-celular"
       />
       <BreadcrumbJsonLd

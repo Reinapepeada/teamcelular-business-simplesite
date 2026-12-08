@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { BsBoxArrowUpRight } from "react-icons/bs";
 import ArticleSchema from "@/components/seo/ArticleSchema";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
@@ -59,7 +60,7 @@ export default function InfoGuidePage({ guide, eyebrow, lead, keyPoints, toc, fa
   const guideKey = guide.path.split("/").at(-1)!.replaceAll("-", "_");
   return (
     <article className="mx-auto w-full max-w-[808px] space-y-10 bg-tc-canvas px-4 py-8 text-tc-ash sm:px-6 sm:py-12 [&_p]:leading-7 [&_li]:leading-7 [&_a:not(.tc-btn)]:text-tc-link [&_a:not(.tc-btn)]:underline [&_a:not(.tc-btn)]:underline-offset-4">
-      <ArticleSchema title={guide.title} description={guide.description} publishedTime={guide.publishedTime} modifiedTime={guide.publishedTime} image={`${siteUrl}/opengraph-image.png`} url={url} about={[...guide.about]} />
+      <ArticleSchema title={guide.title} description={guide.description} publishedTime={guide.publishedTime} modifiedTime={guide.publishedTime} image={guide.image ? `${siteUrl}${guide.image.path}` : undefined} url={url} about={[...guide.about]} />
       <BreadcrumbJsonLd items={[{ name: "Inicio", url: `${siteUrl}/` }, { name: "Guías", url: `${siteUrl}/guias` }, { name: guide.label, url }]} />
       <nav aria-label="Ruta de navegación" className="flex flex-wrap items-center gap-2 text-sm text-tc-ash">
         <Link href="/guias" className="inline-flex min-h-11 items-center">Guías</Link>
@@ -71,6 +72,16 @@ export default function InfoGuidePage({ guide, eyebrow, lead, keyPoints, toc, fa
         <div className="space-y-4 text-[17px] text-tc-silk">{lead}</div>
         <div><GuideByline modifiedTime={guide.publishedTime} /><p className="mt-1 text-xs text-tc-ash">Lectura de {guide.readingTime}</p></div>
       </header>
+      {guide.image?.illustrative && (
+        <Image
+          src={guide.image.path}
+          alt={guide.image.alt}
+          width={guide.image.width}
+          height={guide.image.height}
+          sizes="(max-width: 808px) 100vw, 724px"
+          className="h-auto w-full rounded-xl"
+        />
+      )}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
         <p className="text-tc-silk">¿Tu celular ya tiene un problema?</p>
         <BranchWhatsAppButton ctaName={`info_guide_top_whatsapp_${guideKey}`} ctaLocation="info_guide_top" message={`Hola Team Celular, leí la guía «${guide.label}» y tengo una consulta. Marca y modelo: __.`} className="tc-btn tc-btn-primary">Consultar por WhatsApp</BranchWhatsAppButton>

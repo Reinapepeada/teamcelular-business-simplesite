@@ -33,8 +33,9 @@ export const metadata: Metadata = buildWebsiteMetadata({
   openGraphTitle: "Celular con virus: cómo saberlo y qué hacer | Team Celular",
   openGraphDescription:
     "Qué síntomas son malware, cuáles son batería o placa, y los pasos para limpiar el equipo sin perder datos.",
-  openGraphImagePath: "/opengraph-image.png",
-  openGraphImageAlt: "Diagnóstico de celular con síntomas de virus en Team Celular",
+  openGraphImagePath: "/images/dispositivoshdpro.webp",
+  openGraphImageDimensions: { width: 1600, height: 993 },
+  openGraphImageAlt: "Celular, tablet y computadora sobre una mesa",
   twitterTitle: "Celular con virus: qué hacer | Team Celular",
   twitterDescription:
     "Síntomas reales de malware, pasos para limpiarlo y cuándo el problema es hardware.",
@@ -187,7 +188,7 @@ export default function PhoneVirusGuidePage() {
       readingTime="6 min"
       publishedTime="2026-09-14T00:00:00Z"
       modifiedTime="2026-10-14T00:00:00Z"
-      imagePath="/opengraph-image.png"
+      imagePath="/images/dispositivoshdpro.webp"
       articleAbout={["Malware en celulares", "Seguridad móvil", "Diagnóstico de celulares"]}
       heroPoints={[
         "Publicidad fuera de las apps: casi siempre una app instalada.",

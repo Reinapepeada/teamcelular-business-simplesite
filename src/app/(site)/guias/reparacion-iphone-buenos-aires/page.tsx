@@ -104,10 +104,10 @@ export const metadata: Metadata = {
     locale: "es_AR",
     images: [
       {
-        url: "https://teamcelular.com/opengraph-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Laboratorio de reparación de iPhone en Team Celular",
+        url: "https://teamcelular.com/images/guias/fallas/camara.webp",
+        width: 800,
+        height: 600,
+        alt: "Módulo de cámara junto a un celular abierto",
       },
     ],
     publishedTime: "2024-01-15T00:00:00Z",
@@ -119,7 +119,7 @@ export const metadata: Metadata = {
     title: "Reparación de iPhone en CABA | Team Celular",
     description:
       "Precios de pantalla y batería por modelo de iPhone. Recoleta y Belgrano, sin turno. Consultá el repuesto y el stock antes de venir.",
-    images: ["https://teamcelular.com/opengraph-image.png"],
+    images: ["https://teamcelular.com/images/guias/fallas/camara.webp"],
   },
 };
 
@@ -305,7 +305,7 @@ export default function IphoneRepairGuidePage() {
           "cambio de bateria iPhone",
           "microelectronica para iPhone",
         ]}
-        image="https://teamcelular.com/opengraph-image.png"
+        image="https://teamcelular.com/images/guias/fallas/camara.webp"
         url={PAGE_URL}
       />
 

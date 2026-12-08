@@ -33,7 +33,9 @@ export const metadata = buildWebsiteMetadata({
         "Presupuesto Reparación Celulares en CABA | Team Celular",
     openGraphDescription:
         `Pedí presupuesto para reparar tu celular en Recoleta o Belgrano. ${WARRANTY_SUMMARY_MESSAGE}.`,
-    openGraphImageAlt: "Laboratorio de Team Celular en CABA",
+    openGraphImagePath: "/images/card_atencion_cliente_home.webp",
+    openGraphImageDimensions: { width: 1408, height: 768 },
+    openGraphImageAlt: "Imagen ilustrativa de atención en un mostrador de servicio técnico",
     twitterTitle: "Presupuesto Reparación Celulares CABA | Team Celular",
     twitterDescription:
         "Consultá por WhatsApp: respondemos en hasta 2 horas hábiles. Pantalla, batería, carga y placa en Recoleta y Belgrano.",

@@ -62,10 +62,10 @@ export const metadata: Metadata = {
     locale: "es_AR",
     images: [
       {
-        url: "https://teamcelular.com/opengraph-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Mantenimiento Preventivo de Celulares - Team Celular",
+        url: "https://teamcelular.com/images/guias/fallas/placa.webp",
+        width: 800,
+        height: 600,
+        alt: "Inspección de la placa de un celular bajo microscopio",
       },
     ],
     publishedTime: "2024-04-05T00:00:00Z",
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
     title: "Mantenimiento de Celular: Qué Incluye y Cada Cuánto Hacerlo",
     description:
       "Team Celular, Paraguay 2451 Recoleta CABA. Limpieza interna, revisión de batería y diagnóstico preventivo.",
-    images: ["https://teamcelular.com/opengraph-image.png"],
+    images: ["https://teamcelular.com/images/guias/fallas/placa.webp"],
   },
 };
 
@@ -202,7 +202,7 @@ export default function PreventiveMaintenanceGuide() {
         description="Guía completa de mantenimiento preventivo para smartphones: checklist profesional, cuidado de batería, actualización de software y limpieza especializada."
         publishedTime="2024-04-05T00:00:00Z"
         modifiedTime="2026-11-25T00:00:00Z"
-        image="https://teamcelular.com/opengraph-image.png"
+        image="https://teamcelular.com/images/guias/fallas/placa.webp"
         url={PAGE_URL}
       />
       <article className="w-full max-w-6xl space-y-16">

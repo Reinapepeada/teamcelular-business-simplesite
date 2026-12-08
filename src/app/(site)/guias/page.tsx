@@ -269,8 +269,9 @@ export const metadata: Metadata = {
     openGraphTitle: "Guías de Reparación de Celulares en CABA | Team Celular",
     openGraphDescription:
       "Aprende y decide mejor antes de reparar: guias tecnicas reales por marca, falla y nivel de complejidad.",
-    openGraphImagePath: "/opengraph-image.png",
-    openGraphImageAlt: "Team Celular: guías de reparación de celulares",
+    openGraphImagePath: "/images/guias/fpc/conector-en-placa.webp",
+    openGraphImageDimensions: { width: 1440, height: 1080 },
+    openGraphImageAlt: "Conector de celular visto bajo el microscopio",
     twitterTitle: "Guías de Reparación de Celulares en CABA | Team Celular",
     twitterDescription:
       "Guias claras para iPhone, Samsung y Xiaomi: fallas comunes, criterios tecnicos y siguiente paso recomendado.",
@@ -341,7 +342,7 @@ export default function GuidesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org", "@type": "CollectionPage", name: "Guias tecnicas de reparacion de celulares",
         description: "Centro de guías técnicas de Team Celular — Paraguay 2451 Recoleta y Amenábar 2032 Belgrano, CABA. Reparación por marca, microelectrónica y soporte corporativo.",
-        image: `${SITE_URL}/opengraph-image.png`, provider: { "@id": `${SITE_URL}#organization` },
+        image: `${SITE_URL}/images/guias/fpc/conector-en-placa.webp`, provider: { "@id": `${SITE_URL}#organization` },
         hasPart: ARTICLES.map(article => ({ "@type": "Article", headline: article.title, description: article.description, url: `${SITE_URL}${article.href}`, datePublished: article.datePublished, author: { "@type": "Organization", name: "Team Celular" }, keywords: article.keywords.join(", ") })),
       }) }} />
     </div>

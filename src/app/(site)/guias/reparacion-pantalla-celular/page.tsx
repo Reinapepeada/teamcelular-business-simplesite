@@ -106,10 +106,10 @@ export const metadata: Metadata = {
     siteName: "Team Celular",
     images: [
       {
-        url: "https://teamcelular.com/opengraph-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Cambio de pantalla de celular en Team Celular",
+        url: "https://teamcelular.com/images/guias/fallas/pantalla.webp",
+        width: 800,
+        height: 600,
+        alt: "Módulo de pantalla separado de un celular",
       },
     ],
   },
@@ -117,7 +117,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Cambio de Pantalla Celular Buenos Aires",
     description: `Precios por marca desde ${SCREEN_FROM}. Consultá modelo, repuesto y stock por WhatsApp.`,
-    images: ["https://teamcelular.com/opengraph-image.png"],
+    images: ["https://teamcelular.com/images/guias/fallas/pantalla.webp"],
   },
   // Se canonicalizo hacia /reparaciones/cambio-pantalla-caba y se revirtio:
   // GSC muestra 14% de solapamiento de queries entre ambas (12 de 86). Esta
@@ -274,7 +274,7 @@ export default function ScreenReplacementGuide() {
         description={`Precios de cambio de pantalla desde ${SCREEN_FROM}, según modelo y repuesto. Consulta por WhatsApp en Recoleta y Belgrano.`}
         publishedTime="2024-11-30T00:00:00Z"
         modifiedTime="2026-11-27T00:00:00Z"
-        image="https://teamcelular.com/opengraph-image.png"
+        image="https://teamcelular.com/images/guias/fallas/pantalla.webp"
         url="https://teamcelular.com/guias/reparacion-pantalla-celular"
       />
       <BreadcrumbJsonLd

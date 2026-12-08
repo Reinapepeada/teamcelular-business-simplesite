@@ -18,6 +18,7 @@ import {
 } from "@/lib/catalog";
 import { slugify } from "@/lib/productSlug";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
+import { getPrimaryImage } from "@/services/products";
 
 const SITE_URL = getSiteUrl();
 
@@ -73,6 +74,8 @@ export async function generateMetadata({
   const content = getCategoryContent(category.name);
   const categoryName = content.title;
   const productCount = categoryPage.total;
+  const representativeProduct = categoryPage.products.find((product) => getPrimaryImage(product) !== "/placeholder.jpg");
+  const previewImage = representativeProduct ? getPrimaryImage(representativeProduct) : "/images/cargadores.webp";
 
   const snippetTitle = `${categoryName} en CABA${pagina && ` - ${pagina}`} | Team Celular`;
   // The count keeps each category's snippet distinct instead of shipping one
@@ -94,7 +97,8 @@ export async function generateMetadata({
     },
     openGraphTitle: snippetTitle,
     openGraphDescription: `Team Celular, Paraguay 2451 Recoleta. ${category.name} para celular con asesoramiento real y retiro en CABA.`,
-    openGraphImageAlt: `${category.name} para celulares - Team Celular Recoleta`,
+    openGraphImagePath: previewImage,
+    openGraphImageAlt: representativeProduct?.name ?? "Cargadores y cables para celulares",
     twitterTitle: snippetTitle,
     twitterDescription: `Team Celular, Paraguay 2451 Recoleta. ${category.name} con retiro en Recoleta o envío según producto.`,
   });

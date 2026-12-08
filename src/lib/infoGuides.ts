@@ -9,6 +9,7 @@ const PUBLISHED = "2026-12-01T00:00:00-03:00";
 export const INFO_GUIDES = {
   cargador: {
     path: "/guias/que-cargador-comprar-celular-2027",
+    image: { path: "/images/cargadores.webp", width: 894, height: 858, alt: "Cargadores y cables para celulares" },
     label: "Qué cargador comprar",
     title: "¿Qué cargador comprar para tu celular en 2027?",
     description: "Cuántos vatios acepta cada celular, qué dicen PD y PPS en la etiqueta y qué cable hace falta. Buscá tu modelo y mirá qué cargador le sirve.",
@@ -18,6 +19,7 @@ export const INFO_GUIDES = {
   },
   powerBank: {
     path: "/guias/power-bank-cuantas-cargas-avion-2027",
+    image: { path: "/images/social/power-bank.jpg", width: 724, height: 362, alt: "Ilustración de una batería portátil cargando un celular por USB-C", illustrative: true },
     label: "Power bank: cargas y avión",
     title: "Power bank en 2027: cuántas cargas da y cuál sube al avión",
     description: "Un power bank de 10.000 mAh no carga dos veces un celular de 5.000. Calculá las cargas reales y los Wh que cuentan para llevarlo en el avión.",
@@ -27,6 +29,7 @@ export const INFO_GUIDES = {
   },
   actualizaciones: {
     path: "/guias/hasta-cuando-se-actualiza-mi-celular-2027",
+    image: { path: "/images/social/actualizacion-celular.jpg", width: 724, height: 362, alt: "Ilustración de un celular instalando una actualización", illustrative: true },
     label: "Hasta cuándo se actualiza",
     title: "¿Hasta cuándo se actualiza tu celular? Lista para 2027",
     description: "Años de actualizaciones que promete cada marca y qué modelos se quedan sin parches en 2027. Buscá el tuyo antes de pagar un arreglo o un usado.",
@@ -36,6 +39,7 @@ export const INFO_GUIDES = {
   },
   bateria: {
     path: "/guias/baterias-reemplazables-2027",
+    image: { path: "/images/guias/fallas/bateria.webp", width: 800, height: 600, alt: "Celular abierto con la batería a la vista" },
     label: "Baterías reemplazables 2027",
     title: "Baterías que cambia el usuario: qué empieza en 2027",
     description: "Desde el 18 de febrero de 2027 Europa exige baterías que el usuario pueda sacar. Qué celulares quedan exceptuados y qué cambia en Argentina.",
@@ -45,6 +49,7 @@ export const INFO_GUIDES = {
   },
   huellaPixel: {
     path: "/guias/calibrar-huella-google-pixel",
+    image: { path: "/images/google-pixel-9-hero.webp", width: 1200, height: 900, alt: "Google Pixel 9 sostenido con una mano" },
     label: "Calibrar la huella de un Pixel",
     title: "Cómo calibrar el sensor de huella de un Google Pixel",
     description: "Después de cambiar la pantalla de un Pixel 6 a 8a, 9a o 10a hay que calibrar la huella con la herramienta de Google. Pasos, requisitos y errores.",
@@ -55,6 +60,7 @@ export const INFO_GUIDES = {
   },
   sacarBateria: {
     path: "/guias/como-se-saca-la-bateria-del-celular-2027",
+    image: { path: "/images/taller/pixel-6-pro-cambio-bateria.webp", width: 1200, height: 1296, alt: "Google Pixel 6 Pro abierto y con la batería retirada" },
     label: "Cómo se saca la batería",
     title: "¿Cómo se saca hoy la batería de un celular?",
     description: "En un iPhone 17 se suelta con una pila de 9 voltios, en un 18 Pro va con tornillos y en un Galaxy S25 sale con lengüetas. Qué método usa cada modelo.",
@@ -65,6 +71,7 @@ export const INFO_GUIDES = {
   },
   asistenteIphone: {
     path: "/guias/asistente-de-reparacion-iphone",
+    image: { path: "/images/guias/fallas/pantalla.webp", width: 800, height: 600, alt: "Módulo de pantalla separado de un celular" },
     label: "Asistente de reparación de iPhone",
     title: "¿Qué es el Asistente de reparación del iPhone y cómo se usa?",
     description: "Después de cambiar pantalla, batería o cámara, el iPhone pide terminar la reparación. Pasos del Asistente y qué significan Original, Usada y Desconocida.",
@@ -75,6 +82,7 @@ export const INFO_GUIDES = {
   },
   comprarUsado: {
     path: "/guias/comprar-celular-usado-importado-2027",
+    image: { path: "/images/guias/fpc/conector-en-placa.webp", width: 1440, height: 1080, alt: "Conector de un celular visto bajo microscopio" },
     label: "Comprar un celular usado",
     title: "¿Qué revisar antes de comprar un celular usado en 2027?",
     description: "Nueve controles antes de pagar un usado o un importado: IMEI en ENACOM, cuenta del dueño anterior, piezas, batería, parches, bandas y garantía.",
@@ -84,6 +92,7 @@ export const INFO_GUIDES = {
   },
   modoReparacion: {
     path: "/guias/modo-reparacion-celular-sin-dar-la-clave",
+    image: { path: "/images/taller/pixel-6-pro-cambio-bateria.webp", width: 1200, height: 1296, alt: "Google Pixel 6 Pro abierto en el taller" },
     label: "Modo reparación",
     title: "¿Cómo dejar el celular en el taller sin dar la clave?",
     description: "Pixel y Samsung tienen un modo que esconde fotos y chats mientras reparan el equipo. Cómo activarlo, qué hacer en iPhone y qué copiar antes.",
@@ -94,6 +103,7 @@ export const INFO_GUIDES = {
   },
   esim: {
     path: "/guias/pasar-esim-a-otro-celular-argentina",
+    image: { path: "/images/social/transferencia-esim.jpg", width: 724, height: 362, alt: "Ilustración de la transferencia de una eSIM entre dos celulares", illustrative: true },
     label: "Pasar la eSIM a otro celular",
     title: "¿Cómo pasar tu eSIM a otro celular en Argentina?",
     description: "En Claro y Movistar un cambio de equipo pide una eSIM nueva. Pasos por operador, qué pasa si el celular no prende y qué iPhone no traen bandeja de chip.",
@@ -103,6 +113,7 @@ export const INFO_GUIDES = {
   },
   cargaInalambrica: {
     path: "/guias/carga-inalambrica-qi2-magsafe-2027",
+    image: { path: "/images/google-pixel-9-hero.webp", width: 1200, height: 900, alt: "Google Pixel con un accesorio magnético colocado en la parte trasera" },
     label: "Carga inalámbrica: Qi2 y 25 W",
     title: "Carga inalámbrica en 2027: qué cambia con Qi2 y los 25 W",
     description: "Qué celulares cargan a 25 W sin cable, cuáles necesitan funda magnética y cuáles no tienen carga inalámbrica. Vatios por modelo y qué cargador pedir.",
@@ -112,6 +123,7 @@ export const INFO_GUIDES = {
   },
   codigos: {
     path: "/guias/codigos-para-probar-celular-2027",
+    image: { path: "/images/social/diagnostico-celular.jpg", width: 724, height: 362, alt: "Ilustración de un menú de pruebas de pantalla táctil y audio", illustrative: true },
     label: "Códigos para probar el celular",
     title: "Códigos para probar tu celular en 2027: pantalla y sensores",
     description: "Qué código abre el menú de prueba en Samsung, Xiaomi y Pixel, qué hacer en Motorola y iPhone, y qué códigos no marcar nunca. Probá antes de pagar un arreglo.",
@@ -123,6 +135,7 @@ export const INFO_GUIDES = {
   },
   whatsapp: {
     path: "/guias/whatsapp-requisitos-celular-2027",
+    image: { path: "/images/social/mensajeria-celular.jpg", width: 724, height: 362, alt: "Ilustración de un celular con dos mensajes en pantalla", illustrative: true },
     label: "Requisitos de WhatsApp",
     title: "¿Tu celular sigue teniendo WhatsApp en 2027?",
     description: "WhatsApp pide Android 6.0 o iOS 15.5 desde el 30 de noviembre de 2026. Cómo ver la versión de tu celular, qué iPhone viejos siguen adentro y cómo pasar los chats.",
@@ -133,6 +146,7 @@ export const INFO_GUIDES = {
   },
   saludBateria: {
     path: "/guias/salud-bateria-celular-2027",
+    image: { path: "/images/guias/fallas/bateria.webp", width: 800, height: 600, alt: "Interior de un celular con la batería a la vista" },
     label: "Salud de la batería",
     title: "¿Cómo ver la salud de la batería del celular en 2027?",
     description: "Dónde ver la condición de la batería en iPhone, Samsung y Pixel, cuántos ciclos aguanta cada uno y qué número indica que conviene cambiarla.",
@@ -144,6 +158,7 @@ export const INFO_GUIDES = {
   },
   calor: {
     path: "/guias/celular-se-calienta-verano-2027",
+    image: { path: "/images/guias/fallas/bateria.webp", width: 800, height: 600, alt: "Interior de un celular con la batería a la vista" },
     label: "Celular que se calienta",
     title: "¿Por qué se calienta el celular? Guía para el verano 2027",
     description: "Hasta qué temperatura funciona un celular, qué hace cuando se pasa, por qué calienta después de actualizar y cuándo el calor indica una batería o un pin de carga dañados.",
@@ -155,6 +170,7 @@ export const INFO_GUIDES = {
   },
   celularPerdido: {
     path: "/guias/encontrar-celular-perdido-robado-2027",
+    image: { path: "/images/social/localizar-celular.jpg", width: 724, height: 362, alt: "Ilustración de un mapa con la ubicación de un celular", illustrative: true },
     label: "Celular perdido o robado",
     title: "Celular perdido o robado en 2027: cómo encontrarlo y bloquearlo",
     description: "Cómo ubicar un Android, un iPhone o un Samsung desde la computadora, cuándo borrarlo, cómo bloquear el IMEI con el *910 y qué hacer con WhatsApp.",
@@ -165,7 +181,7 @@ export const INFO_GUIDES = {
   },
 } as const;
 
-export type InfoGuide = (typeof INFO_GUIDES)[keyof typeof INFO_GUIDES] & { publishedTime: string };
+export type InfoGuide = (typeof INFO_GUIDES)[keyof typeof INFO_GUIDES] & { publishedTime: string; image?: { path: string; width: number; height: number; alt: string; illustrative?: boolean } };
 
 // Las guías de tandas posteriores llevan su propia fecha en `published`.
 const withDate = (guide: (typeof INFO_GUIDES)[keyof typeof INFO_GUIDES]): InfoGuide => ({ ...guide, publishedTime: "published" in guide ? guide.published : PUBLISHED });
@@ -182,6 +198,9 @@ export function infoGuideMetadata(guide: InfoGuide) {
     title: withBrand.length <= 62 ? withBrand : guide.title,
     description: guide.description,
     ogType: "article",
+    openGraphImagePath: guide.image?.path,
+    openGraphImageDimensions: guide.image,
+    openGraphImageAlt: guide.image?.alt,
     keywords: [...guide.keywords],
     languages: { "es-AR": guide.path },
   });

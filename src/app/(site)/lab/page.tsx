@@ -37,7 +37,9 @@ export const metadata: Metadata = buildWebsiteMetadata({
   openGraphTitle: "TC Lab · Ensamble SMD/THT y Testing de Placas en Argentina",
   openGraphDescription:
     "TC Lab, división de Team Celular, Paraguay 2451 Recoleta. Ensamble SMD/THT y testing funcional de placas para startups y pymes en Argentina.",
-  openGraphImageAlt: "TC Lab — Ensamble electrónico y testing de placas en Argentina",
+  openGraphImagePath: "/images/reparacion_placa.webp",
+  openGraphImageDimensions: { width: 1408, height: 768 },
+  openGraphImageAlt: "Banco de electrónica con microscopio e instrumentos",
   twitterTitle: "TC Lab · Ensamble SMD/THT y Testing de Placas | Team Celular",
   twitterDescription:
     "TC Lab, Recoleta CABA. Ensamble SMD/THT y testing funcional de PCB para prototipos y series cortas. Startups y empresas en Argentina.",

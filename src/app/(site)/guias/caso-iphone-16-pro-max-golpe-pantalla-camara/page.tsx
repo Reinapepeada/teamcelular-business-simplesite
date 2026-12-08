@@ -13,12 +13,16 @@ export const metadata = buildWebsiteMetadata({
   path: REPAIR_CASE.path,
   title: "Caso real: iPhone 16 Pro Max golpeado | Team Celular",
   description: REPAIR_CASE.description,
+  ogType: "article",
+  openGraphImagePath: "/images/guias/fallas/camara.webp",
+  openGraphImageDimensions: { width: 800, height: 600 },
+  openGraphImageAlt: "Imagen ilustrativa de un módulo de cámara junto a un celular",
 });
 
 export default function IphoneRepairCasePage() {
   return (
     <article className="mx-auto w-full max-w-[1000px] space-y-10 bg-tc-canvas px-4 py-8 text-tc-silk sm:px-6 sm:py-12">
-      <ArticleSchema title={REPAIR_CASE.title} description={REPAIR_CASE.description} publishedTime={REPAIR_CASE.publishedTime} modifiedTime={REPAIR_CASE.publishedTime} image={`${SITE_URL}/opengraph-image.png`} url={PAGE_URL} about={["Reparación de iPhone 16 Pro Max", "Pantalla en corto", "IC de imagen", "Cámara frontal"]} />
+      <ArticleSchema title={REPAIR_CASE.title} description={REPAIR_CASE.description} publishedTime={REPAIR_CASE.publishedTime} modifiedTime={REPAIR_CASE.publishedTime} url={PAGE_URL} about={["Reparación de iPhone 16 Pro Max", "Pantalla en corto", "IC de imagen", "Cámara frontal"]} />
       <BreadcrumbJsonLd items={[{ name: "Inicio", url: `${SITE_URL}/` }, { name: "Guías", url: `${SITE_URL}/guias` }, { name: "Caso de iPhone 16 Pro Max", url: PAGE_URL }]} />
       <nav aria-label="Ruta de navegación" className="flex flex-wrap items-center gap-2 text-sm text-tc-ash">
         <Link href="/guias" className="tc-link inline-flex min-h-11 items-center">Guías</Link>

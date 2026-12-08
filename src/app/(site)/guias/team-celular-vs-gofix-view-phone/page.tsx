@@ -8,7 +8,7 @@ const PATH = "/guias/team-celular-vs-gofix-view-phone";
 const TITLE = "Team Celular vs GoFix y View Phone: reparación en CABA";
 const DESCRIPTION = "Compará Team Celular, GoFix y View Phone en CABA: sucursales, marcas, turnos y garantía. Datos públicos revisados el 15/10/2026.";
 
-export const metadata = buildWebsiteMetadata({ path: PATH, title: TITLE, description: DESCRIPTION, ogType: "article", keywords: ["Team Celular vs GoFix", "alternativa a GoFix", "Team Celular vs View Phone", "reparación celulares Belgrano"], languages: { "es-AR": PATH } });
+export const metadata = buildWebsiteMetadata({ path: PATH, title: TITLE, description: DESCRIPTION, ogType: "article", openGraphImagePath: "/images/reparacion_placa.webp", openGraphImageAlt: "Banco de reparación con herramientas y microscopio", keywords: ["Team Celular vs GoFix", "alternativa a GoFix", "Team Celular vs View Phone", "reparación celulares Belgrano"], languages: { "es-AR": PATH } });
 
 const faq = [
   { question: "¿Qué diferencia hay entre Team Celular, GoFix y View Phone?", answer: "Team Celular atiende varias marcas en Recoleta y Belgrano; GoFix publica una red multimarca con locales en CABA y otras zonas; View Phone se presenta como especialista Apple en Monroe 2810, Belgrano. La elección depende del modelo, la falla, el presupuesto y la sucursal que pueda recibirlo." },

@@ -19,6 +19,8 @@ const WHATSAPP_URL = `${BUSINESS_PROFILE.whatsapp}?text=${encodeURIComponent(
 )}`;
 
 export const metadata = buildWebsiteMetadata({
+  openGraphImagePath: "/images/social/diagnostico-celular.jpg",
+  openGraphImageAlt: "Ilustración de diagnóstico de un celular",
   path: PAGE_PATH,
   title: `Quitar Virus del Celular en CABA desde ${SIMPLE_PRICE}`,
   description: `¿Tu celular se llena de publicidad? Limpieza conservando datos ${SIMPLE_PRICE} o reinstalación con backup ${BACKUP_PRICE}. Recoleta y Belgrano. Consultanos.`,

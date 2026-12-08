@@ -105,10 +105,10 @@ export const metadata: Metadata = {
     locale: "es_AR",
     images: [
       {
-        url: "https://teamcelular.com/opengraph-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Servicio técnico para Xiaomi Redmi y POCO en Team Celular",
+        url: "https://teamcelular.com/images/guia_xiaomi.webp",
+        width: 1376,
+        height: 768,
+        alt: "Celular abierto en un banco de reparación",
       },
     ],
     publishedTime: "2026-03-12T00:00:00Z",
@@ -120,7 +120,7 @@ export const metadata: Metadata = {
     title: "Servicio técnico Xiaomi, Redmi y POCO en CABA | Team Celular",
     description:
       "Team Celular, Paraguay 2451 Recoleta. Pantalla y batería según modelo y stock. Xiaomi, Redmi y POCO.",
-    images: ["https://teamcelular.com/opengraph-image.png"],
+    images: ["https://teamcelular.com/images/guia_xiaomi.webp"],
   },
 };
 
@@ -282,7 +282,7 @@ export default function XiaomiRepairGuidePage() {
           "reparacion de celulares POCO",
           "cambio de pantalla, bateria y USB-C Xiaomi",
         ]}
-        image="https://teamcelular.com/opengraph-image.png"
+        image="https://teamcelular.com/images/guia_xiaomi.webp"
         url={PAGE_URL}
       />
 

@@ -195,7 +195,7 @@ export function buildZoneMetadata(config: ZoneLandingConfig): Metadata {
       "es-AR": `/zonas/${config.slug}`,
     },
     openGraphDescription: config.socialDescription,
-    openGraphImageAlt: `Team Celular - Arreglo de celulares en ${config.zoneName}`,
+    openGraphImagePath: config.heroImage,
     twitterDescription: config.socialDescription,
   });
 }

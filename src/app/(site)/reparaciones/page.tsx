@@ -123,7 +123,9 @@ export const metadata: Metadata = buildWebsiteMetadata({
   openGraphTitle: "Reparaciones por Tipo de Falla en CABA | Team Celular",
   openGraphDescription:
     `Buscá la falla de tu celular y mirá qué incluye la reparación. ${WARRANTY_SUMMARY_MESSAGE}.`,
-  openGraphImageAlt: "Team Celular - Reparaciones en CABA",
+  openGraphImagePath: "/images/guias/fallas/placa.webp",
+  openGraphImageDimensions: { width: 800, height: 600 },
+  openGraphImageAlt: "Inspección de una placa de celular en el banco de trabajo",
   twitterTitle: "Reparaciones por Tipo de Falla en CABA | Team Celular",
   twitterDescription:
     "Pantalla, batería, carga, cámara, audio, mojado y placa.",

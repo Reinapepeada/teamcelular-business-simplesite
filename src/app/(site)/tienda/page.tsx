@@ -71,7 +71,9 @@ export async function generateMetadata({
     openGraphTitle: "Repuestos y Accesorios para Celulares en CABA | Team Celular",
     openGraphDescription:
       "Repuestos, fundas y cargadores con asesoramiento. Retiro en el local o envío a domicilio.",
-    openGraphImageAlt: "Tienda de repuestos para celulares - Team Celular Recoleta",
+    openGraphImagePath: "/images/cargadores.webp",
+    openGraphImageDimensions: { width: 894, height: 858 },
+    openGraphImageAlt: "Cargadores y cables para celulares",
     twitterTitle: "Repuestos y Accesorios para Celulares en CABA | Team Celular",
     twitterDescription: "Team Celular, Paraguay 2451 Recoleta. Validamos compatibilidad por WhatsApp antes de pagar.",
   });
