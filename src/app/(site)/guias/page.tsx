@@ -6,6 +6,7 @@ import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { BRAND_GUIDE_LIST } from "./brandGuideConfigs";
 import { FPC_GUIDE } from "@/lib/fpcGuide";
 import { REPAIR_CASE } from "@/lib/repairCase";
+import { ZEKES_GUIDE } from "@/lib/zekesGuide";
 import { INFO_GUIDE_LIST } from "@/lib/infoGuides";
 import {
   FaApple,
@@ -332,7 +333,10 @@ export default function GuidesPage() {
       </section>
       <aside aria-labelledby="otras-lecturas" className="border-t border-tc-smoke pt-5 text-sm">
         <h2 id="otras-lecturas" className="font-semibold">Otras lecturas</h2>
-        <Link href="/guias/team-celular-vs-gofix-view-phone" className="tc-link mt-2 inline-flex min-h-11 items-center underline underline-offset-4">Comparación de talleres: Team Celular, GoFix y View Phone</Link>
+        <ul className="mt-2">
+          <li><Link href={ZEKES_GUIDE.path} className="tc-link inline-flex min-h-11 items-center underline underline-offset-4">Zeke’s Gadgets, el local con cartel de reparaciones de GTA 6</Link></li>
+          <li><Link href="/guias/team-celular-vs-gofix-view-phone" className="tc-link inline-flex min-h-11 items-center underline underline-offset-4">Comparación de talleres: Team Celular, GoFix y View Phone</Link></li>
+        </ul>
       </aside>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org", "@type": "CollectionPage", name: "Guias tecnicas de reparacion de celulares",
