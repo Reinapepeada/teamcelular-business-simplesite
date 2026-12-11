@@ -54,6 +54,7 @@ export default function UsedPhoneGuide() {
       sources={[
         { href: IMEI_URL, label: "ENACOM: consulta pública de IMEI" },
         { href: "https://support.apple.com/es-lamr/104999", label: "Apple: antes de comprar un iPhone usado (23 de marzo de 2026)" },
+        { href: "https://support.apple.com/es-la/102658", label: "Apple: historial de piezas y servicios del iPhone" },
         { href: "https://support.apple.com/es-lamr/108794", label: "Apple: Bloqueo de activación (4 de mayo de 2026)" },
         { href: "https://support.google.com/android/answer/9459346?hl=es-419", label: "Google: protección del dispositivo después de restablecerlo" },
         { href: "https://www.samsung.com/latin/support/mobile-devices/how-do-i-reset-my-phone-factory-settings/", label: "Samsung: restablecer y Bloqueo FRP (10 de noviembre de 2026)" },
@@ -77,7 +78,13 @@ export default function UsedPhoneGuide() {
           items={[
             { icon: <BsShieldCheck />, title: "IMEI habilitado", detail: <>Marcá *#06#, anotá el número y cargalo en <a href={IMEI_URL} rel="noopener noreferrer">imei.enacom.gob.ar</a>. Sirve «IMEI Válido». ENACOM recomienda pedir que la factura incluya ese IMEI.</> },
             { icon: <BsPersonLock />, title: "Sin cuenta del dueño anterior", detail: <>Un iPhone borrado muestra «Hola». Un Android restablecido no tiene que pedir la cuenta de Google anterior. Los detalles están <a href="#cuentas">más abajo</a>.</> },
-            { icon: <BsTools />, title: "Piezas declaradas", detail: <>En iPhone 12 o posterior, mirá el historial en Configuración &gt; General &gt; Información. Qué significa cada etiqueta lo explica <Link href={INFO_GUIDES.asistenteIphone.path}>la guía del Asistente de reparación</Link>.</> },
+            {
+              icon: <BsTools />,
+              title: "Piezas declaradas",
+              detail: <>
+                <strong>¿Le cambiaron la batería?</strong> Antes de pagar, pedile al vendedor que abra <em>Configuración → General → Información</em> y te muestre el historial de piezas y servicios. Con iOS 15.2 o posterior, podés consultar el historial de la batería en iPhone XR, XS, XS Max, SE de 2.ª y 3.ª generación, en toda la línea iPhone 11 y en los iPhone 12 y posteriores. Si la batería figura como «Desconocida», pedí el comprobante del cambio. Qué significa cada etiqueta lo explica <Link href={INFO_GUIDES.asistenteIphone.path}>la guía del Asistente de reparación</Link>.
+              </>,
+            },
             { icon: <BsBatteryHalf />, title: "Batería", detail: <>Mirá la condición de la batería y, si el modelo los muestra, los ciclos. Con <Link href={`${INFO_GUIDES.bateria.path}#ciclos`}>esta calculadora</Link> estimás cuánto le queda.</> },
             { icon: <BsCloudCheck />, title: "Parches de seguridad", detail: <>Buscá el modelo en <Link href={`${INFO_GUIDES.actualizaciones.path}#buscador`}>la tabla de actualizaciones</Link>. Si pierde los parches en 2027, tenelo en cuenta al negociar el precio.</> },
             { icon: <BsPhone />, title: "Pantalla y táctil", detail: <>Arrastrá un ícono por toda la pantalla: no tiene que soltarse. Subí el brillo al máximo y buscá manchas o líneas.</> },
