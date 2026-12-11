@@ -88,10 +88,10 @@ export const metadata: Metadata = {
     locale: "es_AR",
     images: [
       {
-        url: `${SITE_URL}/opengraph-image.png`,
-        width: 1200,
-        height: 630,
-        alt: "Sucursal Recoleta Team Celular",
+        url: `${SITE_URL}/images/card_atencion_cliente_home.webp`,
+        width: 1408,
+        height: 768,
+        alt: "Imagen ilustrativa de atención en un mostrador de servicio técnico",
       },
     ],
   },
@@ -100,7 +100,7 @@ export const metadata: Metadata = {
     title: "Reparación de Celulares en Recoleta CABA | Team Celular",
     description:
       `Reparación de celulares en Paraguay 2451, Recoleta. Atención sin turno. ${WARRANTY_SUMMARY_MESSAGE}.`,
-    images: [`${SITE_URL}/opengraph-image.png`],
+    images: [`${SITE_URL}/images/card_atencion_cliente_home.webp`],
   },
 };
 
@@ -120,7 +120,6 @@ export default async function SucursalRecoletaPage() {
     url: PAGE_URL,
     telephone: branch.phone,
     email: "teamcelular.arg@gmail.com",
-    image: `${SITE_URL}/opengraph-image.png`,
     address: {
       "@type": "PostalAddress",
       streetAddress: branch.street,

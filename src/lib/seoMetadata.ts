@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 const FALLBACK_SITE_URL = "https://teamcelular.com";
 const DEFAULT_SITE_NAME = "Team Celular";
 const DEFAULT_LOCALE = "es_AR";
-const DEFAULT_OG_IMAGE_PATH = "/opengraph-image.png";
+export const DEFAULT_OG_IMAGE_PATH = "/images/social/taller-team-celular.jpg";
 
 function normalizeSiteUrl(siteUrl: string) {
   return siteUrl.replace(/\/+$/, "");
@@ -65,7 +65,9 @@ export function buildWebsiteMetadata({
   openGraphTitle,
   openGraphDescription,
   openGraphImagePath = DEFAULT_OG_IMAGE_PATH,
-  openGraphImageDimensions = { width: 1200, height: 630 },
+  openGraphImageDimensions = openGraphImagePath === DEFAULT_OG_IMAGE_PATH
+    ? { width: 1200, height: 630 }
+    : null,
   openGraphImageAlt,
   twitterTitle,
   twitterDescription,
@@ -103,7 +105,9 @@ export function buildWebsiteMetadata({
         {
           url: imageUrl,
           ...(openGraphImageDimensions ?? {}),
-          alt: openGraphImageAlt || `${siteName} - ${title}`,
+          alt: openGraphImageAlt ?? (openGraphImagePath === DEFAULT_OG_IMAGE_PATH
+            ? "Conector de celular visto bajo el microscopio del taller"
+            : title),
         },
       ],
     },

@@ -22,6 +22,8 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
  * La posición ya está ganada; lo único que faltaba era el idioma.
  */
 export const metadata: Metadata = buildWebsiteMetadata({
+  openGraphImagePath: "/images/guias/fallas/placa.webp",
+  openGraphImageAlt: "Phone circuit board being inspected under a microscope",
   path: PAGE_PATH,
   title: "Phone Repair Buenos Aires | Same-Day, English Spoken",
   description:

@@ -43,7 +43,6 @@ export const metadata = buildWebsiteMetadata({
     openGraphTitle: "Reparación de Celulares en CABA | Team Celular",
     openGraphDescription:
         `Reparación de celulares en Recoleta y Belgrano, CABA. ${WARRANTY_SUMMARY_MESSAGE}.`,
-    openGraphImageAlt: "Team Celular — Reparación de celulares en CABA",
     twitterTitle: "Reparación de Celulares en CABA | Team Celular",
     twitterDescription:
         "Recoleta y Belgrano, CABA. Diagnóstico previo. Lun–Vie 10:30–18:00.",

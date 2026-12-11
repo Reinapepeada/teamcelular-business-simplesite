@@ -105,10 +105,10 @@ export const metadata: Metadata = {
     locale: "es_AR",
     images: [
       {
-        url: "https://teamcelular.com/opengraph-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Reparación técnica de Motorola en Team Celular, Recoleta CABA",
+        url: "https://teamcelular.com/images/celuPorDentro.webp",
+        width: 1280,
+        height: 935,
+        alt: "Interior de un teléfono con la tapa retirada",
       },
     ],
     publishedTime: "2026-05-08T00:00:00Z",
@@ -120,7 +120,7 @@ export const metadata: Metadata = {
     title: "Reparación de Motorola en CABA | Team Celular",
     description:
       "Team Celular, Paraguay 2451 Recoleta. Pantalla, batería y carga de Motorola según modelo, stock y falla.",
-    images: ["https://teamcelular.com/opengraph-image.png"],
+    images: ["https://teamcelular.com/images/celuPorDentro.webp"],
   },
 };
 
@@ -287,7 +287,7 @@ export default function MotorolaRepairGuidePage() {
           "reparacion de Motorola Edge",
           "cambio de pantalla, bateria y USB-C Motorola",
         ]}
-        image="https://teamcelular.com/opengraph-image.png"
+        image="https://teamcelular.com/images/celuPorDentro.webp"
         url={PAGE_URL}
       />
 

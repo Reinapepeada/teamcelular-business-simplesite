@@ -88,10 +88,10 @@ export const metadata: Metadata = {
     locale: "es_AR",
     images: [
       {
-        url: `${SITE_URL}/opengraph-image.png`,
-        width: 1200,
-        height: 630,
-        alt: "Sucursal Belgrano Team Celular",
+        url: `${SITE_URL}/images/empresaFamiliar.webp`,
+        width: 1280,
+        height: 960,
+        alt: "Integrantes del equipo de Team Celular",
       },
     ],
   },
@@ -100,7 +100,7 @@ export const metadata: Metadata = {
     title: "Reparación de Celulares en Belgrano CABA | Team Celular",
     description:
       `Reparación de celulares en Amenábar 2032, Belgrano. Atención sin turno. ${WARRANTY_SUMMARY_MESSAGE}.`,
-    images: [`${SITE_URL}/opengraph-image.png`],
+    images: [`${SITE_URL}/images/empresaFamiliar.webp`],
   },
 };
 
@@ -122,7 +122,6 @@ export default async function SucursalBelgranoPage() {
     url: PAGE_URL,
     telephone: branch.phone,
     email: "teamcelular.arg@gmail.com",
-    image: `${SITE_URL}/opengraph-image.png`,
     address: {
       "@type": "PostalAddress",
       streetAddress: branch.street,

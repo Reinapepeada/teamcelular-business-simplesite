@@ -24,8 +24,9 @@ export const metadata: Metadata = buildWebsiteMetadata({
   openGraphTitle: "Celular Mojado: Qué Hacer en las Primeras 2 Horas | Team Celular",
   openGraphDescription:
     "Pasos urgentes para minimizar daño por líquidos y decidir cuándo necesitás laboratorio de microelectronica.",
-  openGraphImagePath: "/opengraph-image.png",
-  openGraphImageAlt: "Reparacion de celular mojado en laboratorio",
+  openGraphImagePath: "/images/landings/landing-celular-mojado-caba-hero.webp",
+  openGraphImageDimensions: { width: 1408, height: 768 },
+  openGraphImageAlt: "Ilustración de un celular expuesto a líquido",
   twitterTitle: "Celular Mojado: Qué Hacer en las Primeras 2 Horas",
   twitterDescription:
     "Evita errores comunes y actua rapido para aumentar chances de recuperacion del equipo.",
@@ -146,7 +147,7 @@ export default function WetPhoneGuidePage() {
       readingTime="5 min"
       publishedTime="2026-04-16T00:00:00Z"
       modifiedTime="2026-10-15T00:00:00-03:00"
-      imagePath="/opengraph-image.png"
+      imagePath="/images/landings/landing-celular-mojado-caba-hero.webp"
       heroPoints={[
         "Pasos concretos para minimizar corto y corrosion.",
         "Errores frecuentes que debes evitar desde el minuto uno.",

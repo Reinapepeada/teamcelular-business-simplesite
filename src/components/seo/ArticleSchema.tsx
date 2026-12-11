@@ -6,7 +6,7 @@ interface ArticleSchemaProps {
   description: string;
   publishedTime: string;
   modifiedTime: string;
-  image: string;
+  image?: string;
   url: string;
   reviewedByName?: string;
   about?: string[];

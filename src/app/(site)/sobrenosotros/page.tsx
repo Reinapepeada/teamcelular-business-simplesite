@@ -47,9 +47,9 @@ export const metadata: Metadata = {
         images: [
             {
                 url: "https://teamcelular.com/images/empresaFamiliar.webp",
-                width: 1200,
-                height: 630,
-                alt: "Team Celular - Empresa Familiar",
+                width: 1280,
+                height: 960,
+                alt: "Equipo de Team Celular",
             },
         ],
     },

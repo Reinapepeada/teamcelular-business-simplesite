@@ -25,10 +25,10 @@ export const metadata: Metadata = {
     locale: "es_AR",
     images: [
       {
-        url: `${SITE_URL}/opengraph-image.png`,
+        url: `${SITE_URL}/images/social/taller-team-celular.jpg`,
         width: 1200,
         height: 630,
-        alt: "Team Celular - Política de Devoluciones",
+        alt: "Conector de celular visto bajo el microscopio del taller",
       },
     ],
   },
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     title: "Política de Devoluciones y Reembolsos | Team Celular",
     description:
       "Política de devoluciones, reembolsos y derecho de arrepentimiento para compras en Team Celular (Argentina).",
-    images: [`${SITE_URL}/opengraph-image.png`],
+    images: [`${SITE_URL}/images/social/taller-team-celular.jpg`],
   },
 };
 

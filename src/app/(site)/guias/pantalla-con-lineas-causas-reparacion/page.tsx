@@ -24,8 +24,9 @@ export const metadata: Metadata = buildWebsiteMetadata({
   openGraphTitle: "Pantalla con Líneas en Celular: Causas y Reparación | Team Celular",
   openGraphDescription:
     "Guia para diagnosticar lineas en pantalla y saber cuando conviene cambio de modulo o revision de placa.",
-  openGraphImagePath: "/opengraph-image.png",
-  openGraphImageAlt: "Pantalla con lineas en celular y diagnostico tecnico",
+  openGraphImagePath: "/images/guias/fallas/pantalla.webp",
+  openGraphImageDimensions: { width: 800, height: 600 },
+  openGraphImageAlt: "Pantalla desmontada de un celular",
   twitterTitle: "Pantalla con Líneas: Causas y Reparación | Team Celular",
   twitterDescription:
     "Checklist tecnico para decidir entre reemplazo de display, flex o reparacion de placa.",
@@ -145,7 +146,7 @@ export default function ScreenLinesGuidePage() {
       readingTime="5 min"
       publishedTime="2026-04-16T00:00:00Z"
       modifiedTime="2026-11-25T00:00:00Z"
-      imagePath="/opengraph-image.png"
+      imagePath="/images/guias/fallas/pantalla.webp"
       heroPoints={[
         "Diferencia causa visual vs causa electrica.",
         "Evita reemplazar modulo sin validar placa.",

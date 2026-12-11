@@ -52,6 +52,8 @@ export const metadata: Metadata = buildWebsiteMetadata({
       "redmi note 13 bateria hinchada",
     ],
     languages: { "es-AR": PATH },
+    openGraphImagePath: "/images/guias/fallas/bateria.webp",
+    openGraphImageAlt: "Celular abierto con la batería a la vista",
 });
 
 export default function RedmiNote13Page() {

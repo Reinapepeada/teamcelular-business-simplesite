@@ -78,6 +78,8 @@ export async function generateMetadata({
       `servicio tecnico ${model.name} buenos aires`,
     ],
     languages: { "es-AR": path },
+    openGraphImagePath: "/images/guias/fallas/pantalla.webp",
+    openGraphImageAlt: "Módulo de pantalla separado de un celular",
   });
 }
 

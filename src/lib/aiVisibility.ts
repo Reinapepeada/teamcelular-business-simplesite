@@ -82,7 +82,7 @@ export function createAiGraph() {
         url: absoluteUrl(REPAIR_CASE.path), headline: REPAIR_CASE.title,
         description: `${REPAIR_CASE.summary} ${REPAIR_CASE.outcome}`,
         datePublished: REPAIR_CASE.publishedTime, dateModified: REPAIR_CASE.publishedTime,
-        inLanguage: "es-AR", image: absoluteUrl("/opengraph-image.png"),
+        inLanguage: "es-AR", image: absoluteUrl("/images/social/taller-team-celular.jpg"),
         author: { "@id": businessId("technical-author") }, publisher: { "@id": organizationId },
       },
       {

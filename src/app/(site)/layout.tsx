@@ -71,8 +71,8 @@ export const metadata: Metadata = {
         description:
             "Reparación profesional de celulares con repuestos originales y presupuesto previo. Revisión técnica entre ARS 15.000 y ARS 25.000.",
         images: {
-            url: `${SITE_URL}/opengraph-image.png`,
-            alt: "Team Celular - Servicio Técnico de Celulares en Buenos Aires",
+            url: `${SITE_URL}/images/social/taller-team-celular.jpg`,
+            alt: "Conector de celular visto bajo el microscopio del taller",
         },
     },
     openGraph: {
@@ -86,10 +86,10 @@ export const metadata: Metadata = {
             "Laboratorio especializado en reparación de smartphones, tablets y notebooks con microelectrónica avanzada, repuestos originales y presupuesto previo en Buenos Aires.",
         images: [
             {
-                url: `${SITE_URL}/opengraph-image.png`,
+                url: `${SITE_URL}/images/social/taller-team-celular.jpg`,
                 width: 1200,
                 height: 630,
-                alt: "Team Celular - Laboratorio de Reparación de Celulares en Buenos Aires",
+                alt: "Conector de celular visto bajo el microscopio del taller",
                 type: "image/png",
             },
         ],

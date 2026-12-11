@@ -33,10 +33,10 @@ export const metadata: Metadata = {
     locale: "es_AR",
     images: [
       {
-        url: `${SITE_URL}/opengraph-image.png`,
-        width: 1200,
-        height: 630,
-        alt: "Sucursales Team Celular",
+        url: `${SITE_URL}/images/card_atencion_cliente_home.webp`,
+        width: 1408,
+        height: 768,
+        alt: "Imagen ilustrativa de un mostrador de servicio técnico",
       },
     ],
   },
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Sucursales Team Celular en CABA",
     description: "Ubicaciones oficiales para reparacion y soporte tecnico.",
-    images: [`${SITE_URL}/opengraph-image.png`],
+    images: [`${SITE_URL}/images/card_atencion_cliente_home.webp`],
   },
 };
 

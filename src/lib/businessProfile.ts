@@ -180,7 +180,6 @@ export function branchLocalBusiness(branch: (typeof BRANCHES)[number]) {
     url: absoluteUrl(branch.url),
     telephone: branch.phone,
     email: BUSINESS_PROFILE.email,
-    image: `${SITE_URL}/opengraph-image.png`,
     priceRange: "$$",
     parentOrganization: { "@id": businessId("organization") },
     areaServed: [{ "@type": "AdministrativeArea", name: "Ciudad Autonoma de Buenos Aires" }],

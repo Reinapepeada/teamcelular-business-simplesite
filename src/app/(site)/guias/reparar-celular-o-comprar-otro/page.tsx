@@ -9,7 +9,7 @@ const PATH = "/guias/reparar-celular-o-comprar-otro";
 const TITLE = "¿Conviene reparar el celular o comprar otro? Guía en CABA";
 const DESCRIPTION = `Compará reparación y reemplazo según falla, costo total, estado y datos. Revisión de placa ${formatArsPrice(PLACA_REVISION_PRICE)} en Team Celular, Recoleta y Belgrano.`;
 
-export const metadata = buildWebsiteMetadata({ path: PATH, title: TITLE, description: DESCRIPTION, ogType: "article", keywords: ["conviene reparar celular o comprar otro", "vale la pena cambiar pantalla celular", "reparar placa o cambiar celular", "cambiar batería o comprar celular"], languages: { "es-AR": PATH } });
+export const metadata = buildWebsiteMetadata({ path: PATH, title: TITLE, description: DESCRIPTION, ogType: "article", openGraphImagePath: "/images/reparacion_placa.webp", openGraphImageAlt: "Banco de reparación con herramientas y microscopio", keywords: ["conviene reparar celular o comprar otro", "vale la pena cambiar pantalla celular", "reparar placa o cambiar celular", "cambiar batería o comprar celular"], languages: { "es-AR": PATH } });
 
 const faq = [
   { question: "¿Cuándo conviene reparar un celular en vez de comprar otro?", answer: "Puede convenir cuando la falla está localizada, el resto del equipo funciona para tu uso y el costo total es razonable frente a un reemplazo equivalente. Compará presupuesto, estado de batería y pantalla, soporte de software y tiempo sin equipo. La antigüedad o un porcentaje de precio no deciden por sí solos." },

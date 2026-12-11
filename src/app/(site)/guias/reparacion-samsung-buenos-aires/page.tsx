@@ -112,10 +112,10 @@ export const metadata: Metadata = {
     locale: "es_AR",
     images: [
       {
-        url: "https://teamcelular.com/opengraph-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Reparación de Samsung Galaxy en Team Celular",
+        url: "https://teamcelular.com/images/guias/fallas/placa.webp",
+        width: 800,
+        height: 600,
+        alt: "Inspección de una placa de celular bajo microscopio",
       },
     ],
     publishedTime: "2026-03-12T00:00:00Z",
@@ -127,7 +127,7 @@ export const metadata: Metadata = {
     title: "Reparación de Samsung Galaxy en CABA | Team Celular",
     description:
       "Team Celular, Paraguay 2451 Recoleta. Pantalla y batería según modelo y stock. Galaxy S, A, Note y Z Fold.",
-    images: ["https://teamcelular.com/opengraph-image.png"],
+    images: ["https://teamcelular.com/images/guias/fallas/placa.webp"],
   },
 };
 
@@ -293,7 +293,7 @@ export default function SamsungRepairGuidePage() {
           "cambio de bateria Samsung Galaxy",
           "reparacion de Galaxy S, A, Z Fold y Z Flip",
         ]}
-        image="https://teamcelular.com/opengraph-image.png"
+        image="https://teamcelular.com/images/guias/fallas/placa.webp"
         url={PAGE_URL}
       />
 

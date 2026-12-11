@@ -45,6 +45,10 @@ const SERVICE_IMAGES: Record<string, ServiceImage> = {
     alt: "Extremo de un flex de celular con las pistas que llegan al conector",
     caption: "Detalle del conector de un flex en la mesa de trabajo.",
   },
+  "cambio-tapa-caba": { src: "/images/celuPorDentro.webp", alt: "Celular con la tapa trasera retirada" },
+  "cambio-camara-caba": { src: "/images/landings/landing-cambio-camara-caba-hero.webp" },
+  "recuperacion-celular-mojado-caba": { src: "/images/landings/landing-celular-mojado-caba-hero.webp" },
+  "reparacion-audio-celular-caba": { src: "/images/landings/landing-audio-celular-caba-hero.webp" },
   "reparacion-notebook-caba": { src: "/images/dispositivoshdpro.webp" },
   "reparacion-tablets-caba": { src: "/images/dispositivoshdpro.webp" },
 };
@@ -340,7 +344,8 @@ export function buildServiceMetadata(config: ServiceLandingConfig): Metadata {
     },
     openGraphTitle: config.socialTitle,
     openGraphDescription: config.socialDescription,
-    openGraphImageAlt: `${config.serviceName} - Team Celular`,
+    openGraphImagePath: SERVICE_IMAGES[config.slug]?.src,
+    openGraphImageAlt: SERVICE_IMAGES[config.slug]?.alt,
     twitterTitle: config.socialTitle,
     twitterDescription: config.socialDescription,
   });

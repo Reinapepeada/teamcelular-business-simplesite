@@ -43,10 +43,10 @@ export const metadata: Metadata = {
         locale: "es_AR",
         images: [
             {
-                url: "https://teamcelular.com/opengraph-image.png",
-                width: 1200,
-                height: 630,
-                alt: "Team Celular - Contacto",
+                url: "https://teamcelular.com/images/card_atencion_cliente_home.webp",
+                width: 1408,
+                height: 768,
+                alt: "Imagen ilustrativa de atención en un mostrador de servicio técnico",
             },
         ],
     },
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
         card: "summary_large_image",
         title: "Contacto, horarios y WhatsApp | Team Celular",
         description: "Team Celular en Recoleta y Belgrano, CABA. Direcciones, horarios y WhatsApp de cada sucursal. Consultá repuesto y plazo antes de acercarte.",
-        images: ["https://teamcelular.com/opengraph-image.png"],
+        images: ["https://teamcelular.com/images/card_atencion_cliente_home.webp"],
     },
 };
 

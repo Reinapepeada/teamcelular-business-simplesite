@@ -24,8 +24,9 @@ export const metadata: Metadata = buildWebsiteMetadata({
   openGraphTitle: "Face ID o Touch ID no Funciona: Causas y Solución | Team Celular",
   openGraphDescription:
     "Guia para diagnosticar fallas biometricas en iPhone y decidir reparacion segura con criterio tecnico.",
-  openGraphImagePath: "/opengraph-image.png",
-  openGraphImageAlt: "Diagnostico de Face ID y Touch ID",
+  openGraphImagePath: "/images/guias/fallas/camara.webp",
+  openGraphImageDimensions: { width: 800, height: 600 },
+  openGraphImageAlt: "Detalle del módulo de cámara de un celular",
   twitterTitle: "Face ID o Touch ID no Funciona | Team Celular",
   twitterDescription:
     "Checklist de diagnostico para fallas biometricas antes de invertir en reparacion.",
@@ -145,7 +146,7 @@ export default function FaceIdTouchIdGuidePage() {
       readingTime="6 min"
       publishedTime="2026-04-16T00:00:00Z"
       modifiedTime="2026-08-20T00:00:00Z"
-      imagePath="/opengraph-image.png"
+      imagePath="/images/guias/fallas/camara.webp"
       heroPoints={[
         "Detecta la causa mas probable segun sintomas.",
         "Evita cambios de modulo sin diagnostico previo.",
