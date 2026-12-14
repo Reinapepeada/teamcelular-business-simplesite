@@ -5,6 +5,7 @@ import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { getBranch, whatsappUrl as buildWhatsappUrl } from "@/lib/businessProfile";
 import BranchMap from "@/components/cards/BranchMap";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
+import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_BASE_URL?.trim() || "https://teamcelular.com";
@@ -100,19 +101,14 @@ export default function SucursalesPage() {
             Team Celular tiene dos sucursales en CABA: Paraguay 2451 en Recoleta y
             Amenábar 2032 en Belgrano. Precio y cobertura en el presupuesto. Atención de lunes a viernes 10:30–18:00.
           </p>
+          {/* CRO 2026-12: 0 leads en 17 sesiones orgánicas; el WhatsApp de cada sede estaba debajo y sin medir. */}
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/sucursales/caba/recoleta"
-              className="tc-btn tc-btn-primary"
-            >
-              Ver ficha Recoleta
-            </Link>
-            <Link
-              href="/sucursales/caba/belgrano"
-              className="tc-btn tc-btn-ghost"
-            >
-              Ver ficha Belgrano
-            </Link>
+            <TrackedCtaLink href={buildWhatsappUrl(recoleta.whatsappText, recoleta.whatsapp)} external target="_blank" directBranch ctaName="branches_recoleta_whatsapp" ctaLocation="branches_hero" ctaVariant="whatsapp" className="tc-btn tc-btn-primary">
+              WhatsApp de Recoleta
+            </TrackedCtaLink>
+            <TrackedCtaLink href={buildWhatsappUrl(belgrano.whatsappText, belgrano.whatsapp)} external target="_blank" directBranch ctaName="branches_belgrano_whatsapp" ctaLocation="branches_hero" ctaVariant="whatsapp" className="tc-btn tc-btn-primary">
+              WhatsApp de Belgrano
+            </TrackedCtaLink>
             <Link
               href="/contacto"
               className="tc-btn tc-btn-ghost"
@@ -147,14 +143,9 @@ export default function SucursalesPage() {
             >
               Ver ficha de sucursal
             </Link>
-            <a
-              href={buildWhatsappUrl(recoleta.whatsappText, recoleta.whatsapp)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-tc-success-ink/50 px-6 py-3 text-sm font-semibold text-tc-success-ink transition hover:bg-tc-success-soft dark:text-tc-success dark:hover:bg-tc-success/10"
-            >
+            <TrackedCtaLink href={buildWhatsappUrl(recoleta.whatsappText, recoleta.whatsapp)} external target="_blank" directBranch ctaName="branches_recoleta_whatsapp" ctaLocation="branches_card" ctaVariant="whatsapp" className="rounded-full border border-tc-success-ink/50 px-6 py-3 text-sm font-semibold text-tc-success-ink transition hover:bg-tc-success-soft dark:text-tc-success dark:hover:bg-tc-success/10">
               Cotizar en Recoleta
-            </a>
+            </TrackedCtaLink>
             <a href={recoleta.mapUrl} target="_blank" rel="noopener noreferrer" className="tc-link inline-flex min-h-11 items-center underline underline-offset-4">Cómo llegar a Recoleta</a>
           </div>
         </article>
@@ -182,14 +173,9 @@ export default function SucursalesPage() {
             >
               Ver ficha de sucursal
             </Link>
-            <a
-              href={buildWhatsappUrl(belgrano.whatsappText, belgrano.whatsapp)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-tc-success-ink/50 px-6 py-3 text-sm font-semibold text-tc-success-ink transition hover:bg-tc-success-soft dark:text-tc-success dark:hover:bg-tc-success/10"
-            >
+            <TrackedCtaLink href={buildWhatsappUrl(belgrano.whatsappText, belgrano.whatsapp)} external target="_blank" directBranch ctaName="branches_belgrano_whatsapp" ctaLocation="branches_card" ctaVariant="whatsapp" className="rounded-full border border-tc-success-ink/50 px-6 py-3 text-sm font-semibold text-tc-success-ink transition hover:bg-tc-success-soft dark:text-tc-success dark:hover:bg-tc-success/10">
               Cotizar en Belgrano
-            </a>
+            </TrackedCtaLink>
             <a href={belgrano.mapUrl} target="_blank" rel="noopener noreferrer" className="tc-link inline-flex min-h-11 items-center underline underline-offset-4">Cómo llegar a Belgrano</a>
           </div>
         </article>

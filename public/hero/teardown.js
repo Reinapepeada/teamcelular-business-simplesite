@@ -609,7 +609,8 @@ export function mount(canvas, { accent = '#1766f2', poster = false, onReady } = 
   const onMove = ev => { mx = ev.clientX / innerWidth * 2 - 1; my = ev.clientY / innerHeight * 2 - 1; };
   const onOver = ev => { pointer = { x: ev.clientX, y: ev.clientY }; fastUntil = performance.now() + 1500; kick(); };
   const onLeave = () => { pointer = {}; };
-  const onClick = ev => { choose(hitAt(ev.clientX, ev.clientY)); fastUntil = performance.now() + 1500; kick(); };
+  // INP: el raycast y el render que recompila materiales corren después del próximo pintado, fuera del clic.
+  const onClick = ev => { const x = ev.clientX, y = ev.clientY; requestAnimationFrame(() => setTimeout(() => { if (!visible) return; choose(hitAt(x, y)); fastUntil = performance.now() + 1500; kick(); }, 0)); };
   const ro = new ResizeObserver(() => { layout(); kick(); });
   const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; kick(); });
   addEventListener('pointermove', onMove, { passive: true });
