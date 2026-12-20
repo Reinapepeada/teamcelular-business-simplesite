@@ -19,6 +19,25 @@ export function IconSteps({ steps, numbered = true }: { steps: { icon: ReactNode
   );
 }
 
+/** Dónde está la causa: una fila de etapas con la probable resaltada. El texto lo repite para quien no ve el color. */
+export function CauseTrack({ label, steps, active }: { label: string; steps: string[]; active: string[] }) {
+  return (
+    <div>
+      <p className="text-sm text-tc-ash">{label}</p>
+      <ol className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+        {steps.map((step, index) => (
+          <li key={step} className="inline-flex items-center gap-2">
+            {index > 0 ? <BsArrowRight aria-hidden className="text-tc-steel" /> : null}
+            <span className={`rounded-full px-3 py-1 font-semibold ${active.includes(step) ? "bg-tc-link text-tc-canvas" : "bg-tc-smoke text-tc-ash"}`}>
+              {step}{active.includes(step) ? <span className="sr-only"> (probable)</span> : null}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 /**
  * Esquema de bloques con iconos. Con `arrows` muestra una secuencia; sin
  * flechas, opciones lado a lado. Es un dibujo hecho en HTML: no es una foto.

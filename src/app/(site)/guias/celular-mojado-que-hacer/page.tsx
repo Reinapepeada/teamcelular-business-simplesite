@@ -4,6 +4,10 @@ import HighIntentGuidePage, {
   type GuideItem,
   type GuideRelatedLink,
 } from "@/components/seo/HighIntentGuidePage";
+import { BsLightningCharge, BsPhone, BsPower, BsShop, BsSim, BsThermometerHigh, BsXOctagon } from "react-icons/bs";
+import GuideChecklist from "@/components/guides/GuideChecklist";
+import { FlowDiagram } from "@/components/guides/GuideVisuals";
+import { PLACA_REVISION_PRICE, formatArsPrice } from "@/lib/repairPrices";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 
 const SITE_URL = getSiteUrl();
@@ -23,12 +27,12 @@ export const metadata: Metadata = buildWebsiteMetadata({
   ],
   openGraphTitle: "Celular Mojado: Qué Hacer en las Primeras 2 Horas | Team Celular",
   openGraphDescription:
-    "Pasos urgentes para minimizar daño por líquidos y decidir cuándo necesitás laboratorio de microelectronica.",
+    "Pasos urgentes para reducir el daño por líquidos y saber cuándo hace falta el laboratorio de microelectrónica.",
   openGraphImagePath: "/opengraph-image.png",
-  openGraphImageAlt: "Reparacion de celular mojado en laboratorio",
+  openGraphImageAlt: "Reparación de celular mojado en laboratorio",
   twitterTitle: "Celular Mojado: Qué Hacer en las Primeras 2 Horas",
   twitterDescription:
-    "Evita errores comunes y actua rapido para aumentar chances de recuperacion del equipo.",
+    "Evitá los errores comunes y actuá rápido para recuperar el equipo.",
   languages: {
     "es-AR": PAGE_PATH,
   },
@@ -38,45 +42,45 @@ const symptoms: GuideItem[] = [
   {
     title: "Pantalla con manchas o parpadeo",
     description:
-      "El liquido en display o conectores puede generar lineas, brillo irregular o touch inestable.",
+      "El líquido en el display o en los conectores puede dejar líneas, brillo irregular o un táctil inestable.",
   },
   {
     title: "No enciende o reinicia solo",
     description:
-      "Puede haber corto temporal o daño en circuito de energia por humedad interna.",
+      "Puede haber un corto temporal o daño en el circuito de energía por la humedad interna.",
   },
   {
     title: "Audio distorsionado",
     description:
-      "Parlante y microfono suelen degradarse rapido si no se secan y limpian correctamente.",
+      "El parlante y el micrófono se degradan rápido si no se secan y limpian bien.",
   },
   {
-    title: "Carga erratica tras mojarse",
+    title: "Carga errática después de mojarse",
     description:
-      "El puerto de carga puede quedar con residuos y corrosion, afectando energia y datos.",
+      "El puerto de carga puede quedar con residuos y corrosión, y fallar la carga o los datos.",
   },
 ];
 
 const diagnostics: GuideItem[] = [
   {
-    title: "Evaluacion de ingreso de liquido",
+    title: "Por dónde entró el líquido",
     description:
-      "Analizamos por donde entro el liquido y que modulos tienen mayor riesgo de corrosion.",
+      "Revisamos por dónde entró el líquido y qué partes tienen más riesgo de corrosión.",
   },
   {
-    title: "Limpieza quimica especializada",
+    title: "Limpieza química",
     description:
-      "Aplicamos limpieza tecnica para remover residuos conductivos y detener corrosion activa.",
+      "Limpiamos la placa para sacar los residuos que conducen electricidad y frenar la corrosión.",
   },
   {
     title: "Secado controlado de componentes",
     description:
-      "No usamos metodos caseros. Se realiza secado en condiciones seguras para placa y conectores.",
+      "Secamos la placa y los conectores en condiciones seguras, sin métodos caseros.",
   },
   {
     title: "Prueba de encendido y consumo",
     description:
-      "Validamos estabilidad electrica para decidir si alcanza mantenimiento o requiere micro soldadura.",
+      "Medimos el consumo para decidir si alcanza con la limpieza o hace falta microsoldadura.",
   },
 ];
 
@@ -84,7 +88,7 @@ const planSteps: GuideItem[] = [
   {
     title: "Apagar el equipo de inmediato",
     description:
-      "No intentes cargarlo ni forzarlo a encender. Cortar energia reduce riesgo de corto.",
+      "No intentes cargarlo ni prenderlo. Sin energía, baja el riesgo de un corto.",
   },
   {
     title: "Retirar funda y accesorios",
@@ -94,12 +98,12 @@ const planSteps: GuideItem[] = [
   {
     title: "Evitar remedios caseros",
     description:
-      "No uses arroz, secador caliente ni alcohol comun. Pueden agravar el daño interno.",
+      "No uses arroz, secador caliente ni alcohol común. Pueden agravar el daño interno.",
   },
   {
-    title: "Llevarlo a diagnostico tecnico",
+    title: "Llevarlo a revisar",
     description:
-      "Cuanto antes ingrese al laboratorio, mayor probabilidad de recuperar funciones y datos.",
+      "Cuanto antes llegue al laboratorio, más chances hay de recuperar funciones y datos.",
   },
 ];
 
@@ -107,17 +111,17 @@ const faq: GuideFaqItem[] = [
   {
     question: "¿Sirve poner el celular mojado en arroz?",
     answer:
-      "No es confiable. El arroz no elimina corrosion en placa y puede dejar residuos en puertos o rejillas.",
+      "No. El arroz no frena la corrosión en la placa y puede dejar restos en los puertos o las rejillas.",
   },
   {
     question: "Si vuelve a prender, ¿igual conviene revisarlo?",
     answer:
-      "Si. Muchos equipos funcionan unas horas y fallan despues por corrosion progresiva en conectores o pistas.",
+      "Sí. Muchos equipos funcionan unas horas y fallan después, cuando la corrosión avanza en conectores o pistas.",
   },
   {
     question: "¿El agua dulce y la salada afectan igual?",
     answer:
-      "No. El agua salada acelera corrosion y suele ser mas agresiva para circuitos y soldaduras.",
+      "No. El agua salada acelera la corrosión y es más agresiva con los circuitos y las soldaduras.",
   },
   {
     question: "¿En cuánto tiempo hay que actuar?",
@@ -128,11 +132,36 @@ const faq: GuideFaqItem[] = [
 
 const relatedLinks: GuideRelatedLink[] = [
   { href: "/reparaciones/recuperacion-celular-mojado-caba", label: "Diagnóstico y reparación de celular mojado en CABA" },
-  { href: "/reparaciones/reparacion-placa-caba", label: "Servicio de reparacion de placa" },
-  { href: "/guias/pin-de-carga-suelto-solucion", label: "Pin de carga con sulfato" },
+  { href: "/reparaciones/reparacion-placa-caba", label: "Servicio de reparación de placa" },
   { href: "/guias/pin-de-carga-suelto-solucion", label: "Pin de carga dañado: cómo saberlo" },
-  { href: "/presupuesto-reparacion#solicitar-presupuesto", label: "Pedir diagnostico urgente" },
+  { href: "/presupuesto-reparacion#solicitar-presupuesto", label: "Pedir diagnóstico urgente" },
 ];
+
+function FirstMinutes() {
+  return (
+    <section className="space-y-6">
+      <h2 className="tc-heading !text-[clamp(1.5rem,3.5vw,2.25rem)]">¿Qué hacer apenas se te moja el celular?</h2>
+      <GuideChecklist
+        title="Tildá a medida que lo hacés"
+        items={[
+          { icon: <BsPower />, title: "Apagalo", detail: "No lo prendas para probar si anda. Sin energía, baja el riesgo de un corto." },
+          { icon: <BsPhone />, title: "Sacale la funda y los accesorios", detail: "Desconectá cables, auriculares y cargador." },
+          { icon: <BsSim />, title: "No fuerces la bandeja SIM", detail: "En iPhone, esperá a que esté seco antes de abrirla. En otros modelos, seguí las instrucciones del fabricante." },
+          { icon: <BsShop />, title: "Traelo a revisar", detail: `Cuanto antes llegue al laboratorio, más chances hay de recuperar funciones y datos. Si hace falta revisar la placa, cuesta ${formatArsPrice(PLACA_REVISION_PRICE)} y el informe sale en hasta 72 horas hábiles.` },
+        ]}
+      />
+      <FlowDiagram
+        arrows={false}
+        caption="Tres remedios que circulan y no conviene usar con un celular mojado."
+        nodes={[
+          { icon: <BsXOctagon />, title: "Arroz", text: "No frena la corrosión y puede dejar restos en los puertos." },
+          { icon: <BsThermometerHigh />, title: "Secador caliente", text: "El calor puede agravar el daño interno." },
+          { icon: <BsLightningCharge />, title: "Cargarlo", text: "Con humedad adentro, la carga puede provocar un corto." },
+        ]}
+      />
+    </section>
+  );
+}
 
 export default function WetPhoneGuidePage() {
   return (
@@ -140,17 +169,17 @@ export default function WetPhoneGuidePage() {
       siteUrl={SITE_URL}
       pagePath={PAGE_PATH}
       pageLabel="Celular mojado"
-      title="Celular mojado: que hacer en las primeras 2 horas"
+      title="Celular mojado: qué hacer en las primeras 2 horas"
       heroDescription="Si se te mojó el celular: apagalo, no lo cargues y no lo metas en arroz ni le pases secador. La corrosión puede avanzar aunque el equipo prenda. Team Celular, en Paraguay 2451 Recoleta y Amenábar 2032 Belgrano (CABA), evalúa el daño bajo microscopio. Confirmamos el plazo según el estado del equipo; si requiere revisión de placa, el informe lleva hasta 72 horas hábiles."
-      badge="Emergencia tecnica"
+      badge="Emergencia técnica"
       readingTime="5 min"
       publishedTime="2026-04-16T00:00:00Z"
-      modifiedTime="2026-10-15T00:00:00-03:00"
+      modifiedTime="2026-12-20T00:00:00-03:00"
       imagePath="/opengraph-image.png"
       heroPoints={[
-        "Pasos concretos para minimizar corto y corrosion.",
-        "Errores frecuentes que debes evitar desde el minuto uno.",
-        "Criterios para decidir si requiere laboratorio avanzado.",
+        "Apagalo y no lo cargues: sin energía baja el riesgo de un corto.",
+        "Arroz, secador y alcohol común pueden empeorar el daño.",
+        "Aunque vuelva a prender, la corrosión puede seguir avanzando.",
       ]}
       symptomsTitle="¿Cuáles son las señales de daño por líquidos?"
       symptomsDescription="No todos los síntomas aparecen al instante. Estas pistas ayudan a anticipar complicaciones."
@@ -161,9 +190,11 @@ export default function WetPhoneGuidePage() {
       planTitle="¿Qué hacer si el celular se mojó?"
       planDescription="Este orden reduce riesgos y mejora probabilidades de recuperación del equipo."
       planSteps={planSteps}
+      priceTable={<FirstMinutes />}
+      priceTablePosition="after-hero"
       faq={faq}
       relatedLinks={relatedLinks}
-      whatsappText="Hola Team Celular, vi la guia de celular mojado y necesito ayuda urgente con mi equipo"
+      whatsappText="Hola Team Celular, vi la guía de celular mojado y necesito ayuda urgente con mi equipo"
     />
   );
 }

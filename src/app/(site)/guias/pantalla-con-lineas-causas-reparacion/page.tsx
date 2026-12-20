@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import HighIntentGuidePage, {
   type GuideFaqItem,
   type GuideItem,
   type GuideRelatedLink,
 } from "@/components/seo/HighIntentGuidePage";
+import BandTable from "@/components/guides/BandTable";
+import ChoicePanels from "@/components/guides/ChoicePanels";
+import { CauseTrack } from "@/components/guides/GuideVisuals";
+import { REVIEW_COST_MESSAGE, SCREEN_BATTERY_TIMING_MESSAGE } from "@/lib/copyStandards";
+import { PLACA_REVISION_PRICE, POPULAR_REPAIR_PRICES, PRICES_UPDATED_LABEL, formatArsPrice } from "@/lib/repairPrices";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 
 const SITE_URL = getSiteUrl();
@@ -23,133 +29,180 @@ export const metadata: Metadata = buildWebsiteMetadata({
   ],
   openGraphTitle: "Pantalla con Líneas en Celular: Causas y Reparación | Team Celular",
   openGraphDescription:
-    "Guia para diagnosticar lineas en pantalla y saber cuando conviene cambio de modulo o revision de placa.",
+    "Guía para diagnosticar líneas en pantalla y saber cuándo conviene cambiar el módulo o revisar la placa.",
   openGraphImagePath: "/opengraph-image.png",
-  openGraphImageAlt: "Pantalla con lineas en celular y diagnostico tecnico",
+  openGraphImageAlt: "Pantalla con líneas en celular y diagnóstico técnico",
   twitterTitle: "Pantalla con Líneas: Causas y Reparación | Team Celular",
   twitterDescription:
-    "Checklist tecnico para decidir entre reemplazo de display, flex o reparacion de placa.",
+    "Cómo decidir entre cambiar el display, revisar el flex o reparar la placa.",
   languages: {
     "es-AR": PAGE_PATH,
   },
 });
 
+const ORIGINS = ["Pantalla", "Flex", "Placa"];
+
 const symptoms: GuideItem[] = [
   {
-    title: "Lineas verticales o horizontales",
+    title: "Líneas verticales u horizontales",
     description:
-      "Suelen aparecer despues de golpes, presion o flex fatigado. Pueden ser fijas o intermitentes.",
+      "Suelen aparecer después de un golpe, de presión sobre la pantalla o con el flex fatigado. Pueden ser fijas o aparecer y desaparecer.",
   },
   {
     title: "Parpadeo de pantalla",
     description:
-      "El brillo cambia solo o titila. Puede indicar dano de panel o problema de alimentacion en placa.",
+      "El brillo cambia solo o la imagen titila. Puede ser daño del panel o un problema de alimentación en la placa.",
   },
   {
     title: "Zonas sin imagen",
     description:
-      "Parte del display queda negra o con color alterado, incluso cuando el touch sigue respondiendo.",
+      "Parte de la pantalla queda negra o con el color alterado, aunque el táctil siga respondiendo.",
   },
   {
-    title: "Touch erratico junto a lineas",
+    title: "Táctil errático junto a las líneas",
     description:
-      "Cuando falla imagen y tactil en simultaneo, suele haber compromiso de modulo completo.",
+      "Cuando fallan la imagen y el táctil a la vez, suele estar dañado el módulo completo.",
   },
+];
+
+// Mismo contenido que `symptoms`, ordenado para el selector: qué ves, dónde suele estar la causa y qué hacemos.
+const SYMPTOM_PANELS = [
+  { label: "Líneas", origin: ["Pantalla", "Flex"], heading: "Panel dañado o flex fatigado", body: symptoms[0].description, action: "Revisamos imagen y táctil por zonas, y el flex y sus conectores. Si el panel está dañado, se cambia el módulo. Si es la conexión, a veces alcanza con ajustarla." },
+  { label: "Parpadeo", origin: ["Pantalla", "Placa"], heading: "Panel o alimentación en placa", body: symptoms[1].description, action: "Probamos con un módulo de referencia. Si con un módulo sano sigue titilando, se revisa el circuito de imagen en la placa." },
+  { label: "Zonas negras o con otro color", origin: ["Pantalla"], heading: "Panel dañado", body: symptoms[2].description, action: "Se cambia el módulo y se prueban brillo, color y táctil antes de entregarlo." },
+  { label: "Líneas y táctil que falla", origin: ["Pantalla"], heading: "Módulo completo", body: symptoms[3].description, action: "Se cambia el módulo de pantalla, que trae el vidrio, el táctil y el display juntos." },
 ];
 
 const diagnostics: GuideItem[] = [
   {
-    title: "Prueba visual y tactil por zonas",
+    title: "Prueba visual y táctil por zonas",
     description:
-      "Mapeamos donde falla la imagen y el tactil para definir si el problema esta en panel o conexion.",
+      "Marcamos dónde falla la imagen y dónde el táctil para saber si el problema está en el panel o en la conexión.",
   },
   {
     title: "Chequeo de flex y conectores",
     description:
-      "Se revisa integridad de conectores, presion de contacto y estado del flex de display.",
+      "Revisamos el estado de los conectores, la presión de contacto y el flex del display.",
   },
   {
-    title: "Test con modulo de referencia",
+    title: "Prueba con un módulo de referencia",
     description:
-      "Cuando aplica, se compara con modulo de prueba para confirmar si la placa esta estable.",
+      "Cuando se puede, conectamos un módulo sano para confirmar si la placa funciona bien.",
   },
   {
-    title: "Revision de linea de video en placa",
+    title: "Revisión de la línea de video en placa",
     description:
-      "Si persiste la falla con modulo sano, se analiza circuito de imagen en microelectronica.",
+      "Si la falla sigue con un módulo sano, el circuito de imagen se revisa en el laboratorio de microelectrónica.",
   },
 ];
 
 const planSteps: GuideItem[] = [
   {
-    title: "Definir origen del dano",
+    title: "Ubicar el origen del daño",
     description:
-      "Primero se identifica si la falla viene de display, flex o placa para no sobrediagnosticar.",
+      "Primero se define si la falla viene del display, del flex o de la placa, para no cambiar piezas de más.",
   },
   {
-    title: "Reemplazo de modulo cuando corresponde",
+    title: "Cambio de módulo cuando corresponde",
     description:
-      "Si el panel esta comprometido, se instala modulo de calidad y se valida brillo, color y touch.",
+      "Si el panel está dañado, se instala un módulo nuevo y se prueban brillo, color y táctil.",
   },
   {
     title: "Ajuste de conectores o flex",
     description:
-      "En casos leves se corrige conexion sin cambio completo de pantalla.",
+      "En los casos leves se corrige la conexión sin cambiar la pantalla completa.",
   },
   {
-    title: "Escalar a placa solo si hace falta",
+    title: "Placa solo si hace falta",
     description:
-      "Si la falla no depende del display, se avanza con reparacion de microelectronica.",
+      "Si la falla no depende del display, se pasa a la reparación de microelectrónica.",
   },
 ];
 
+const screenPrices = POPULAR_REPAIR_PRICES.filter((price) => price.name.startsWith("Cambio de pantalla"));
+
 const faq: GuideFaqItem[] = [
   {
-    question: "Siempre hay que cambiar la pantalla cuando aparecen lineas?",
+    question: "¿Siempre hay que cambiar la pantalla cuando aparecen líneas?",
     answer:
-      "No siempre. En algunos equipos la causa es flex o conector. Por eso conviene diagnostico antes de comprar modulo.",
+      "No siempre. En algunos equipos la causa es el flex o un conector. Por eso conviene el diagnóstico antes de comprar un módulo.",
   },
   {
-    question: "Puede empeorar si sigo usando el celular asi?",
+    question: "¿Puede empeorar si sigo usando el celular así?",
     answer:
-      "Si. Golpes adicionales o presion sobre el panel pueden expandir lineas y terminar en falla total de imagen.",
+      "Sí. Otro golpe o presión sobre el panel pueden extender las líneas y terminar en una pantalla sin imagen.",
   },
   {
-    question: "Las lineas pueden venir de la placa?",
+    question: "¿Las líneas pueden venir de la placa?",
     answer:
-      "Si, aunque es menos frecuente. Si el modulo esta sano y sigue la falla, se revisa circuito de video en placa.",
+      "Sí, aunque es menos frecuente. Si con un módulo sano la falla sigue, se revisa el circuito de video en la placa.",
   },
   {
-    question: "Cuanto tarda un cambio de pantalla con diagnostico?",
-    answer:
-      "Depende del modelo y stock, pero en muchos casos se resuelve en el dia con pruebas completas de control final.",
+    question: "¿Cuánto tarda un cambio de pantalla con diagnóstico?",
+    answer: SCREEN_BATTERY_TIMING_MESSAGE,
   },
 ];
 
 const relatedLinks: GuideRelatedLink[] = [
-  { href: "/guias/reparacion-pantalla-celular", label: "Guia completa de pantalla" },
+  { href: "/guias/reparacion-pantalla-celular", label: "Guía completa de pantalla" },
   { href: "/reparaciones/cambio-pantalla-caba", label: "Servicio de cambio de pantalla" },
+  { href: "/reparaciones/reparacion-placa-caba", label: "Revisión de placa" },
   { href: "/guias/pin-de-carga-suelto-solucion", label: "Pin de carga dañado: cómo saberlo" },
   { href: "/presupuesto-reparacion#solicitar-presupuesto", label: "Solicitar presupuesto" },
 ];
+
+function SymptomTool() {
+  return (
+    <section className="space-y-6">
+      <h2 className="tc-heading !text-[clamp(1.5rem,3.5vw,2.25rem)]">¿Las líneas vienen de la pantalla, del flex o de la placa?</h2>
+      <ChoicePanels
+        title="Elegí lo que se parece a tu pantalla"
+        legend="Síntoma"
+        name="pantalla-sintoma"
+        options={SYMPTOM_PANELS.map((item) => ({
+          label: item.label,
+          panel: <>
+            <CauseTrack label="Dónde suele estar la causa" steps={ORIGINS} active={item.origin} />
+            <p className="text-xl font-semibold text-tc-silk">{item.heading}</p>
+            <p className="text-tc-ash">{item.body}</p>
+            <p className="text-tc-ash">{item.action}</p>
+          </>,
+        }))}
+      />
+      <div className="space-y-4 rounded-[28px] bg-tc-silk p-5 text-tc-charcoal sm:p-7 [&_a]:text-tc-link-ink [&_a]:underline">
+        <p className="text-xs uppercase tracking-[0.12em]">Precios de Team Celular · Actualizados el {PRICES_UPDATED_LABEL}</p>
+        <h3 className="text-xl font-semibold leading-tight">¿Cuánto sale arreglar una pantalla con líneas?</h3>
+        <BandTable
+          caption="Precio del cambio de pantalla por marca y de la revisión de placa"
+          columns={["Arreglo", "Precio"]}
+          rows={[
+            ...screenPrices.map((price) => [price.href ? <Link key={price.name} href={price.href}>{price.name}</Link> : price.name, `${formatArsPrice(price.from)} a ${formatArsPrice(price.to)}`]),
+            ["Revisión de placa, con informe", formatArsPrice(PLACA_REVISION_PRICE)],
+          ]}
+        />
+        <p className="text-sm">{REVIEW_COST_MESSAGE}</p>
+      </div>
+    </section>
+  );
+}
 
 export default function ScreenLinesGuidePage() {
   return (
     <HighIntentGuidePage
       siteUrl={SITE_URL}
       pagePath={PAGE_PATH}
-      pageLabel="Pantalla con lineas"
-      title="Pantalla con lineas en celular: causas y reparacion"
+      pageLabel="Pantalla con líneas"
+      title="Pantalla con líneas en celular: causas y reparación"
       heroDescription="Team Celular, en Paraguay 2451 Recoleta y Amenábar 2032 Belgrano (CABA), diagnostica líneas en pantalla para identificar la causa real: display, flex o placa. Confirmamos el plazo según el modelo, el stock y el diagnóstico."
-      badge="Decision de reparacion"
+      badge="Decisión de reparación"
       readingTime="5 min"
       publishedTime="2026-04-16T00:00:00Z"
-      modifiedTime="2026-11-25T00:00:00Z"
+      modifiedTime="2026-12-20T00:00:00-03:00"
       imagePath="/opengraph-image.png"
       heroPoints={[
-        "Diferencia causa visual vs causa electrica.",
-        "Evita reemplazar modulo sin validar placa.",
-        "Prioriza una solucion con costo/beneficio real.",
+        "Las líneas pueden venir de la pantalla, del flex o de la placa.",
+        "Antes de cambiar el módulo confirmamos que la placa funcione.",
+        "Elegí tu síntoma abajo y mirá dónde suele estar la causa.",
       ]}
       symptomsTitle="¿Cuáles son los síntomas frecuentes de pantalla con líneas?"
       symptomsDescription="Reconocer el patrón de la falla ayuda a definir mejor el tipo de reparación."
@@ -160,9 +213,11 @@ export default function ScreenLinesGuidePage() {
       planTitle="¿Cómo reparamos la pantalla con líneas?"
       planDescription="Se corrige primero el componente con mayor probabilidad de éxito y menor costo."
       planSteps={planSteps}
+      priceTable={<SymptomTool />}
+      priceTablePosition="after-hero"
       faq={faq}
       relatedLinks={relatedLinks}
-      whatsappText="Hola Team Celular, vi la guia de pantalla con lineas y quiero diagnostico para mi equipo"
+      whatsappText="Hola Team Celular, vi la guía de pantalla con líneas y quiero un diagnóstico para mi equipo"
     />
   );
 }
