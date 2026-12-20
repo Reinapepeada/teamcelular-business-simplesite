@@ -98,7 +98,7 @@ test('Inicio carga las fuentes locales, el video del taller y los mapas al acerc
     const title = page.getByRole('heading', { level: 1 });
     await page.evaluate(() => document.fonts.ready);
     await expect(title).toHaveCSS('font-family', /Big Shoulders/);
-    await expect(page.locator('body')).toHaveCSS('font-family', /Atkinson Hyperlegible Next/);
+    await expect(page.locator('body')).toHaveCSS('font-family', /Hanken Grotesk/);
     expect(await page.evaluate(() => [...document.fonts]
         .some(font => font.family.includes('Big Shoulders') && font.status === 'loaded'))).toBe(true);
     const video = page.locator('#process-caption').locator('..').locator('video');

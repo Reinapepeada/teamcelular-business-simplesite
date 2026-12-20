@@ -14,7 +14,7 @@ colors:
   link-on-light: "#073f87"
   brand-indigo: "#292974"
 typography:
-  family: "Big Shoulders Semibold para títulos y Atkinson Hyperlegible Next para lectura, ambas locales"
+  family: "Big Shoulders Semibold para títulos y Hanken Grotesk para lectura, ambas locales"
   display: { size: "clamp(2.5rem, 7vw, 5rem)", weight: 600, lineHeight: 1.05, tracking: "-0.015em" }
   heading: { size: "clamp(2rem, 4.5vw, 3.5rem)", weight: 600, lineHeight: 1.07, tracking: "-0.005em" }
   subheading: { size: "clamp(1.3rem, 2.4vw, 1.75rem)", weight: 600, lineHeight: 1.14, tracking: "0.007em" }
@@ -41,7 +41,7 @@ Estándar visual para **todas las páginas**. Referencia: página de producto de
 - **Un solo color de link**: `#b5d2ff` sobre negro, `#073f87` sobre bandas claras.
 - **WhatsApp** conserva su verde solo en la barra CTA mobile; en el resto va como link o botón ghost.
 - **Sin sombras.** La profundidad sale del contraste tonal (#000 → #1D1D1F) y del radio 28px.
-- **Títulos** en Big Shoulders Semibold, con texto corrido e interfaz en Atkinson Hyperlegible Next. Ambas familias se sirven desde el sitio.
+- **Títulos** en Big Shoulders Semibold, con texto corrido e interfaz en Hanken Grotesk, elegida porque su cero no lleva barra y los precios se leen limpios. Ambas familias se sirven desde el sitio.
 - **Texto corrido en blanco cálido** `#ECE7DD` (17:1 sobre negro), no en gris.
 
 ## Implementación

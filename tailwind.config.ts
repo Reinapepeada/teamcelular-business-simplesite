@@ -14,8 +14,8 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        // Lectura: Atkinson Hyperlegible Next. Títulos: Big Shoulders (rótulo industrial).
-        sans: ['"Atkinson Hyperlegible Next"', '"Atkinson Fallback"', "sans-serif"],
+        // Lectura: Hanken Grotesk (cero sin barra, por los precios). Títulos: Big Shoulders (rótulo industrial).
+        sans: ['"Hanken Grotesk"', '"Hanken Fallback"', "sans-serif"],
         display: ['"Big Shoulders"', '"Big Shoulders Fallback"', '"Arial Narrow"', "sans-serif"],
       },
       colors: {

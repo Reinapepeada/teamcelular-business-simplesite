@@ -55,7 +55,10 @@ export default async function GoogleReviewsAPI({ branch: slug = "recoleta" }: { 
                             ) : <blockquote cite={review.review_url}><p className="whitespace-pre-line break-words text-[17px] leading-relaxed text-tc-ash">{review.text}</p></blockquote>}
                             <div className="flex min-w-0 flex-col gap-2 md:order-first">
                                 <div className="flex items-center gap-3">
-                                    {review.profile_photo_url && <Image src={review.profile_photo_url} alt={review.author_name} width={40} height={40} className="h-10 w-10 shrink-0 rounded-full object-cover" />}
+                                    {review.profile_photo_url
+                                        ? <Image src={review.profile_photo_url} alt={review.author_name} width={40} height={40} className="h-10 w-10 shrink-0 rounded-full object-cover" />
+                                        // Sin foto en Google, la inicial ocupa su lugar, como en Maps.
+                                        : <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-tc-charcoal font-semibold text-tc-silk">{review.author_name.trim().charAt(0).toUpperCase()}</span>}
                                     <div className="min-w-0">
                                         <p className="break-words font-semibold text-tc-paper">
                                             {review.author_url ? <a href={review.author_url} target="_blank" rel="noopener noreferrer" className="tc-link underline underline-offset-4">{review.author_name}</a> : review.author_name}
