@@ -1,7 +1,8 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { WARRANTY_SUMMARY_MESSAGE } from "@/lib/copyStandards";
 import HeroTeardown from "@/components/banners/HeroTeardown";
-import { BsArrowRight, BsClipboardCheck, BsClock, BsGeoAlt, BsShieldCheck, BsStarFill, BsWhatsapp } from "react-icons/bs";
+import { BsWhatsapp } from "react-icons/bs";
 import { getGoogleReviews } from "@/lib/googleReviews";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
@@ -12,7 +13,7 @@ import { BRAND_REPAIR_PRICES, PLACA_REVISION_PRICE, formatArsPrice } from "@/lib
 // Precio visible junto al CTA: sale de la misma lista que las tablas.
 const rows = Object.values(BRAND_REPAIR_PRICES).flat();
 const fromOf = (kind: string) => Math.min(...rows.filter((row) => row.name.startsWith(kind)).map((row) => row.from));
-const HERO_PRICES = `Pantalla desde ${formatArsPrice(fromOf("Cambio de pantalla"))} · Batería desde ${formatArsPrice(fromOf("Cambio de bateria"))} · Revisión de placa ${formatArsPrice(PLACA_REVISION_PRICE)}`;
+const HERO_PRICES = `La pantalla arranca en ${formatArsPrice(fromOf("Cambio de pantalla"))}, la batería en ${formatArsPrice(fromOf("Cambio de bateria"))} y la revisión de placa cuesta ${formatArsPrice(PLACA_REVISION_PRICE)}.`;
 
 export default async function BannerHome() {
     // Misma lectura cacheada que la sección de opiniones: sin pedido extra.
@@ -28,40 +29,37 @@ export default async function BannerHome() {
                         <p className="mt-5 max-w-[38rem] text-pretty text-[19px] leading-relaxed text-tc-ash">
                             Pantalla, batería, carga y placa. Traé tu iPhone, Samsung, Motorola o Xiaomi a Recoleta o Belgrano, sin turno.
                         </p>
-                        <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+                        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
                             <BranchWhatsAppButton ctaName="home_hero_whatsapp" ctaLocation="home_hero" message="Hola Team Celular, necesito una reparación. Marca y modelo: " className="tc-btn tc-btn-primary">
                                 <BsWhatsapp aria-hidden /> Consultar por WhatsApp
                             </BranchWhatsAppButton>
-                            <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="home_hero_budget" ctaLocation="home_hero" ctaVariant="primary" className="tc-btn tc-btn-ghost">
-                                Pedir presupuesto
+                            <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="home_hero_budget" ctaLocation="home_hero" ctaVariant="primary" className="tc-link inline-flex min-h-11 items-center text-[17px] underline underline-offset-4">
+                                Pedir presupuesto por formulario
                             </TrackedCtaLink>
                         </div>
-                        <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm text-tc-ash">
-                            <li className="flex items-center gap-2"><BsClipboardCheck aria-hidden className="text-tc-link" /> Presupuesto antes de reparar</li>
-                            <li className="flex items-center gap-2"><BsShieldCheck aria-hidden className="text-tc-link" /> <Link href="#faq-title" className="hover:underline">{WARRANTY_SUMMARY_MESSAGE}</Link></li>
-                            {place && (
-                                <li>
-                                    <a href="#opiniones" className="tc-link flex items-center gap-2">
-                                        <BsStarFill aria-hidden className="text-tc-warning" /> {place.rating.toFixed(1).replace(".", ",")} en Google · {place.user_ratings_total} reseñas (Recoleta)
-                                    </a>
-                                </li>
-                            )}
-                        </ul>
-                        <p className="mt-5 text-[15px] text-tc-ash tabular-nums">{HERO_PRICES}</p>
-                        <a href="#precios" className="tc-link mt-1 inline-flex min-h-11 items-center gap-2 text-[17px]">Ver precios por modelo <BsArrowRight aria-hidden /></a>
+                        <p className="mt-6 max-w-[38rem] text-pretty text-[15px] leading-relaxed text-tc-ash">
+                            Te pasamos el presupuesto antes de reparar. <a href="#garantia" className="tc-link hover:underline">{WARRANTY_SUMMARY_MESSAGE}</a>.
+                            {place && <> La sucursal Recoleta tiene {place.rating.toFixed(1).replace(".", ",")} en Google, con <a href="#opiniones" className="tc-link hover:underline">{place.user_ratings_total} reseñas</a>.</>}
+                        </p>
+                        <p className="mt-3 max-w-[38rem] text-pretty text-[15px] leading-relaxed text-tc-ash tabular-nums">
+                            {HERO_PRICES} <a href="#precios" className="tc-link hover:underline">Ver precios por modelo</a>
+                        </p>
                     </div>
                     <figure className="min-w-0">
                         <HeroTeardown />
                     </figure>
                 </div>
-                <div className="mt-8 flex flex-col justify-between gap-3 border-t border-tc-smoke py-4 text-sm text-tc-ash sm:flex-row sm:items-center">
-                    <nav aria-label="Sucursales de reparación" className="flex flex-wrap gap-x-6 gap-y-1">
-                        {BRANCHES.map((branch) => (
-                            <Link key={branch.slug} href={branch.url} className="tc-link inline-flex min-h-11 items-center gap-2"><BsGeoAlt aria-hidden /> {branch.shortName}: {branch.street}</Link>
-                        ))}
-                    </nav>
-                    <p className="flex items-center gap-2"><BsClock aria-hidden /> {BUSINESS_PROFILE.hours.text}</p>
-                </div>
+                <nav aria-label="Sucursales de reparación" className="mt-8 border-t border-tc-smoke py-4">
+                    <p className="text-[15px] leading-relaxed text-tc-ash">
+                        Talleres en{" "}
+                        {BRANCHES.map((branch, index) => (
+                            <Fragment key={branch.slug}>
+                                {index > 0 && (index === BRANCHES.length - 1 ? " y " : ", ")}
+                                <Link href={branch.url} className="tc-link hover:underline">{branch.shortName}, {branch.street}</Link>
+                            </Fragment>
+                        ))}. {BUSINESS_PROFILE.hours.text}.
+                    </p>
+                </nav>
                 <RepairBrandLinks dividers={false} />
             </div>
         </section>

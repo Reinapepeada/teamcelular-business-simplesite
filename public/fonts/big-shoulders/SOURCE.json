@@ -1,0 +1,13 @@
+{
+  "family": "Big Shoulders",
+  "subset": "latin",
+  "license_source": "https://raw.githubusercontent.com/google/fonts/main/ofl/bigshoulders/OFL.txt",
+  "files": [
+    {
+      "name": "semibold-latin.woff2",
+      "source": "https://fonts.gstatic.com/s/bigshoulders/v4/qFdk35CPh40oITJ69S3GFqy5-BQAcbz7z7beObrv_PytqyTi33thrko9luTNB9k0.woff2",
+      "sha256": "e52866485fe8878868dec0e94064d2f67b8652e1878cf89dff2aea5548fc4ff3",
+      "bytes": 14676
+    }
+  ]
+}

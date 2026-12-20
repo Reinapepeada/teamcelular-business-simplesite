@@ -67,7 +67,7 @@ export default function KnowledgeGrid() {
     <section className="grid w-full gap-5 border-y border-tc-line py-7 sm:gap-8 sm:py-10 lg:grid-cols-[0.65fr_1.35fr] lg:gap-12 dark:border-tc-graphite">
       <header>
         <h2 className="text-balance text-3xl font-extrabold tracking-[-0.025em] text-tc-canvas md:text-4xl dark:text-tc-paper">
-          Guías escritas desde el laboratorio
+          Guías del taller por marca y por falla
         </h2>
         <p className="mt-4 max-w-md text-pretty leading-7 text-tc-graphite dark:text-tc-ash">
           Qué revisar, cuándo dejar de usar el equipo y qué datos conviene tener antes de pedir un presupuesto.
@@ -77,7 +77,7 @@ export default function KnowledgeGrid() {
           prefetch={false}
           className="mt-6 inline-flex min-h-11 items-center gap-2 font-bold text-tc-indigo hover:underline dark:text-tc-link"
         >
-          Ver todas las guías <span aria-hidden>→</span>
+          Ver todas las guías
         </Link>
         <figure className="mt-5 max-w-lg">
           <Image src="/images/guias/fallas/placa.webp" alt="Técnico de Team Celular frente al microscopio de inspección de placas" width={800} height={600} sizes="(min-width: 1024px) 365px, (min-width: 640px) 512px, 100vw" className="h-auto w-full rounded-2xl" />

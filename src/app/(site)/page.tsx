@@ -8,13 +8,12 @@ import KnowledgeGrid from "@/components/cards/KnowledgeGrid";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import BranchMap from "@/components/cards/BranchMap";
-import RepairFaqList from "@/components/repairs/RepairFaqList";
 import ScreenQuoteDetails from "@/components/repairs/ScreenQuoteDetails";
 import { BRANCHES, BUSINESS_PROFILE } from "@/lib/businessProfile";
-import { REVIEW_COST_MESSAGE, SCREEN_BATTERY_TIMING_MESSAGE, WARRANTY_SUMMARY_MESSAGE } from "@/lib/copyStandards";
-import { HOME_FAQS as faqs } from "@/lib/homeFaqs";
+import { WARRANTY_SUMMARY_MESSAGE } from "@/lib/copyStandards";
+import { HOME_FAQS as faqs, type HomeFaq } from "@/lib/homeFaqs";
 import { buildWebsiteMetadata } from "@/lib/seoMetadata";
-import { BRAND_REPAIR_PRICES, PLACA_REVISION_PRICE, PRICES_UPDATED_LABEL, formatArsPrice } from "@/lib/repairPrices";
+import { BRAND_REPAIR_PRICES, PRICES_UPDATED_LABEL, formatArsPrice } from "@/lib/repairPrices";
 import { IPHONE_MODELS, IPHONE_PRICES_UPDATED, screenPriceLabel } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 
 // Precios citables de la home: salen de las mismas fuentes que las tablas.
@@ -70,6 +69,25 @@ const priorityRepairs = [
     },
 ];
 
+// Cada pregunta frecuente se responde en el bloque donde aparece la duda, a la vista.
+// El FAQPage de arriba lista las mismas preguntas y respuestas.
+function Answers({ section, light = false, className = "" }: {
+    readonly section: HomeFaq["section"];
+    readonly light?: boolean;
+    readonly className?: string;
+}) {
+    return (
+        <dl className={`space-y-5 ${className}`}>
+            {faqs.map((faq, index) => faq.section === section && (
+                <div key={faq.question} id={faq.id} data-faq-index={index + 1} className="scroll-mt-24">
+                    <dt className={`font-display text-[22px] font-semibold leading-tight ${light ? "text-tc-charcoal" : "text-tc-silk"}`}>{faq.question}</dt>
+                    <dd className={`mt-1.5 max-w-[65ch] text-[16px] leading-relaxed ${light ? "text-tc-graphite" : "text-tc-ash"}`}>{faq.answer}</dd>
+                </div>
+            ))}
+        </dl>
+    );
+}
+
 export default function Home() {
     const prices = [
         ["Pantalla iPhone 13", iphone13?.screen ? screenPriceLabel(iphone13) : "Consultar"],
@@ -99,14 +117,9 @@ export default function Home() {
 
             <section aria-labelledby="repairs-title" className="tc-section">
                 <div className="tc-reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                    <h2 id="repairs-title" className="tc-heading max-w-2xl">Empezá por lo que le pasa al equipo</h2>
-                    <Link href="/reparaciones" className="tc-link inline-flex items-center gap-1 text-[17px]">
-                        Todas las reparaciones <BsArrowRight aria-hidden className="text-sm" />
-                    </Link>
+                    <h2 id="repairs-title" className="tc-heading max-w-2xl">Pantalla, batería y carga: lo que más nos traen</h2>
+                    <Link href="/reparaciones" className="tc-link inline-flex min-h-11 items-center text-[17px]">Todas las reparaciones</Link>
                 </div>
-                <p className="tc-body mt-4 max-w-xl">
-                    Estas son las consultas más frecuentes. Si la falla no encaja, no adivines: escribinos y la revisamos.
-                </p>
                 <div className="mt-8 grid items-center gap-7 lg:grid-cols-2 lg:gap-14">
                     <figure>
                         <Image
@@ -117,17 +130,21 @@ export default function Home() {
                         />
                         <figcaption className="mt-2 text-sm text-tc-ash">Cambio de batería de un Google Pixel 6 Pro en el taller.</figcaption>
                     </figure>
-                    <div className="divide-y divide-tc-smoke">
-                        {priorityRepairs.map(({ icon: Icon, ...repair }) => (
-                            <Link key={repair.href} href={repair.href} className="group grid grid-cols-[auto_1fr_auto] items-start gap-4 py-5">
-                                <Icon className="mt-1 text-2xl text-tc-link" aria-hidden />
-                                <div>
-                                    <h3 className="tc-subheading group-hover:underline">{repair.title}</h3>
-                                    <p className="tc-body mt-1">{repair.description}</p>
-                                </div>
-                                <BsArrowRight aria-hidden className="mt-2 text-tc-link" />
-                            </Link>
-                        ))}
+                    <div>
+                        <div className="divide-y divide-tc-smoke">
+                            {priorityRepairs.map(({ icon: Icon, ...repair }) => (
+                                <Link key={repair.href} href={repair.href} className="group grid grid-cols-[auto_1fr_auto] items-start gap-4 py-5">
+                                    <Icon className="mt-1 text-2xl text-tc-link" aria-hidden />
+                                    <div>
+                                        <h3 className="tc-subheading group-hover:underline">{repair.title}</h3>
+                                        <p className="tc-body mt-1">{repair.description}</p>
+                                    </div>
+                                    <BsArrowRight aria-hidden className="mt-2 text-tc-link" />
+                                </Link>
+                            ))}
+                        </div>
+                        <p className="tc-body mt-5 border-t border-tc-smoke pt-5">Si la falla no encaja en ninguna, no adivines: escribinos y la revisamos.</p>
+                        <Answers section="reparaciones" className="mt-5" />
                     </div>
                 </div>
             </section>
@@ -142,12 +159,12 @@ export default function Home() {
                         <p className="mt-3 max-w-lg text-sm leading-6 text-tc-graphite">
                             Precios orientativos en pesos argentinos. iPhone: vigentes a {IPHONE_PRICES_UPDATED}; Samsung y Motorola: al {PRICES_UPDATED_LABEL}.
                         </p>
-                        <p className="mt-4 max-w-lg text-[15px] leading-6 text-tc-graphite">{SCREEN_BATTERY_TIMING_MESSAGE}</p>
+                        <Answers section="precios" light className="mt-6 max-w-lg" />
                         <ScreenQuoteDetails light />
                         <div className="mt-6 flex flex-col gap-2 text-[17px] text-tc-link-ink">
-                            <Link href="/guias/reparacion-iphone-buenos-aires#costos-reparacion-iphone" className="hover:underline">Precios de iPhone por modelo ›</Link>
-                            <Link href="/guias/reparacion-samsung-buenos-aires#costos-reparacion-samsung" className="hover:underline">Precios de pantalla y batería Samsung ›</Link>
-                            <Link href="/guias/reparacion-motorola-buenos-aires" className="hover:underline">Precios de Motorola ›</Link>
+                            <Link href="/guias/reparacion-iphone-buenos-aires#costos-reparacion-iphone" className="hover:underline">Precios de iPhone por modelo</Link>
+                            <Link href="/guias/reparacion-samsung-buenos-aires#costos-reparacion-samsung" className="hover:underline">Precios de pantalla y batería Samsung</Link>
+                            <Link href="/guias/reparacion-motorola-buenos-aires" className="hover:underline">Precios de Motorola</Link>
                         </div>
                     </div>
                     <div className="rounded-[28px] bg-tc-paper p-5 sm:p-8">
@@ -159,7 +176,7 @@ export default function Home() {
                             </div>
                         ))}
                     </dl>
-                    <p className="mt-5 border-t border-tc-line pt-4 text-sm leading-6 text-tc-graphite">Revisión técnica: {BUSINESS_PROFILE.reviewCostRange}. Revisión de placa: {formatArsPrice(PLACA_REVISION_PRICE)}, descontable si se repara. Te informamos el costo antes del ingreso.</p>
+                    <Answers section="revision" light className="mt-5 border-t border-tc-line pt-5" />
                     </div>
                 </div>
             </section>
@@ -180,13 +197,14 @@ export default function Home() {
                     <h2 id="process-title" className="tc-heading">Una reparación bajo el microscopio</h2>
                     <p className="tc-body mt-4">Cuando un celular pierde contacto entre dos placas, la falla puede estar en el flex o en el conector. Revisamos la pieza y sus soldaduras para saber cuál necesita trabajo.</p>
                     <p className="tc-body mt-3">Con el diagnóstico te decimos si conviene reparar la pieza o cambiarla, cuánto sale y qué plazo tiene. Vos decidís si avanzamos. Al entregar el equipo queda registrado el trabajo.</p>
-                    <Link href={FPC_GUIDE.path} className="tc-link mt-3 inline-flex min-h-11 items-center gap-2">Ver las fotos y las pruebas del conector <BsArrowRight aria-hidden /></Link>
+                    <Link href={FPC_GUIDE.path} className="tc-link mt-3 inline-flex min-h-11 items-center">Ver las fotos y las pruebas del conector</Link>
+                    <Answers section="proceso" className="mt-6 border-t border-tc-smoke pt-6" />
                     <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
                         <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="home_process_budget" ctaLocation="home_process" ctaVariant="primary" className="tc-btn tc-btn-primary">
                             Contar la falla
                         </TrackedCtaLink>
-                        <BranchWhatsAppButton ctaName="home_process_whatsapp" ctaLocation="home_process" message="Hola Team Celular, quiero consultar por una falla." className="tc-link inline-flex min-h-11 items-center gap-1 text-[17px]">
-                            Consultar por WhatsApp <BsArrowRight aria-hidden className="text-sm" />
+                        <BranchWhatsAppButton ctaName="home_process_whatsapp" ctaLocation="home_process" message="Hola Team Celular, quiero consultar por una falla." className="tc-link inline-flex min-h-11 items-center text-[17px]">
+                            Consultar por WhatsApp
                         </BranchWhatsAppButton>
                     </div>
                 </div>
@@ -196,33 +214,26 @@ export default function Home() {
                 <GoogleReviewsAPI />
             </div>
 
-            <section aria-labelledby="faq-title" className="tc-section">
-                <h2 id="faq-title" className="tc-heading">Antes de traer el equipo</h2>
-                <div className="mt-8">
-                    <RepairFaqList items={faqs} />
-                </div>
-            </section>
-
             <section id="sucursales" aria-labelledby="locations-title" className="tc-section scroll-mt-24">
-                <h2 id="locations-title" className="tc-heading">¿Dónde reparar un celular cerca de vos?</h2>
-                <p className="tc-body mt-4">Lunes a viernes de 10:30 a 18:00, sin turno.</p>
-                <div className="tc-stagger mt-10 grid gap-5 md:grid-cols-2">
-                    {BRANCHES.map((branch) => (
-                        <div key={branch.slug} className="tc-card flex flex-col gap-5 !p-3">
-                            <BranchMap
-                                address={`${branch.street}, ${branch.neighborhood}, CABA`}
-                                name={branch.shortName}
-                                className="!rounded-[20px] !border-0"
-                            />
-                            <div className="flex flex-wrap items-center justify-between gap-2 px-4 pb-4">
-                                <p className="text-[17px]">
-                                    <span className="font-semibold">{branch.shortName}</span>
-                                    <span className="text-tc-ash"> — {branch.street}, {branch.neighborhood}.</span>
-                                </p>
-                                <Link href={branch.url} className="tc-link text-[17px]">Cómo llegar ›</Link>
-                            </div>
-                        </div>
-                    ))}
+                <h2 id="locations-title" className="tc-heading">Dos talleres: Recoleta y Belgrano</h2>
+                <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-14">
+                    <ul className="divide-y divide-tc-smoke border-y border-tc-smoke lg:order-2">
+                        {BRANCHES.map((branch) => (
+                            <li key={branch.slug} className="grid gap-4 py-6 sm:grid-cols-[1fr_1.4fr] sm:items-center sm:gap-8">
+                                <div>
+                                    <p className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-none">{branch.shortName}</p>
+                                    <p className="tc-body mt-3">{branch.street}, {branch.neighborhood}.</p>
+                                    <Link href={branch.url} className="tc-link mt-1 inline-flex min-h-11 items-center text-[17px]">Cómo llegar</Link>
+                                </div>
+                                <BranchMap
+                                    address={`${branch.street}, ${branch.neighborhood}, CABA`}
+                                    name={branch.shortName}
+                                    className="!rounded-[20px] !border-0"
+                                />
+                            </li>
+                        ))}
+                    </ul>
+                    <Answers section="sucursales" />
                 </div>
             </section>
 
@@ -231,7 +242,7 @@ export default function Home() {
             </div>
 
             <section aria-labelledby="final-cta-title" className="tc-section tc-reveal text-center">
-                <h2 id="final-cta-title" className="tc-heading mx-auto max-w-3xl">Contanos qué le pasa. Te decimos cómo seguir.</h2>
+                <h2 id="final-cta-title" className="tc-heading mx-auto max-w-3xl">Pedí presupuesto con marca, modelo y falla</h2>
                 <p className="tc-body mx-auto mt-5 max-w-xl">Describí la falla con tus palabras y, si podés, sumá una foto. Con la marca y el modelo te indicamos a qué sucursal acercarte. Respondemos {BUSINESS_PROFILE.responseWindow}.</p>
                 <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="home_bottom_budget" ctaLocation="home_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary mt-8">
                     Pedir presupuesto

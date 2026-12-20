@@ -3,30 +3,41 @@
 @tailwind utilities;
 
 /* La fuente comparte la hoja principal: una hoja extra bloqueaba el pintado
-   aunque la foto LCP ya estuviera descargada. Mismas métricas que next/font. */
+   aunque la foto LCP ya estuviera descargada. Las métricas de respaldo se
+   midieron en Chromium contra Arial (ancho de una frase del sitio y ascenso y
+   descenso de cada fuente), como hace next/font. */
 @font-face {
-	font-family: "Inter";
-	src: url("/fonts/inter/inter-latin.woff2") format("woff2");
+	font-family: "Atkinson Hyperlegible Next";
+	src: url("/fonts/atkinson-hyperlegible-next/latin.woff2") format("woff2");
 	font-display: swap;
-	font-weight: 100 900;
+	font-weight: 200 800;
 	font-style: normal;
 }
 
 @font-face {
-	font-family: "Inter Fallback";
+	font-family: "Atkinson Fallback";
 	src: local("Arial");
-	ascent-override: 89.79%;
-	descent-override: 22.36%;
+	ascent-override: 100.79%;
+	descent-override: 32.91%;
 	line-gap-override: 0%;
-	size-adjust: 107.89%;
+	size-adjust: 97.23%;
 }
 
 @font-face {
-	font-family: "Barlow Condensed";
-	src: url("/fonts/barlow-condensed/semibold-latin.woff2") format("woff2");
+	font-family: "Big Shoulders";
+	src: url("/fonts/big-shoulders/semibold-latin.woff2") format("woff2");
 	font-display: swap;
 	font-weight: 600;
 	font-style: normal;
+}
+
+@font-face {
+	font-family: "Big Shoulders Fallback";
+	src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial");
+	ascent-override: 127.74%;
+	descent-override: 27.1%;
+	line-gap-override: 0%;
+	size-adjust: 77.5%;
 }
 
 @layer base {

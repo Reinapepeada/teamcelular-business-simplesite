@@ -14,8 +14,9 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Inter"', '"Inter Fallback"', "sans-serif"],
-        display: ['"Barlow Condensed"', '"Arial Narrow"', "sans-serif"],
+        // Lectura: Atkinson Hyperlegible Next. Títulos: Big Shoulders (rótulo industrial).
+        sans: ['"Atkinson Hyperlegible Next"', '"Atkinson Fallback"', "sans-serif"],
+        display: ['"Big Shoulders"', '"Big Shoulders Fallback"', '"Arial Narrow"', "sans-serif"],
       },
       colors: {
         // Tokens que antes ponia el plugin de NextUI, con sus valores del tema
@@ -47,7 +48,8 @@ const config: Config = {
           paper: "#ffffff",
           silk: "#f5f5f7",
           mist: "#e6e8eb",
-          ash: "#d9dadd",
+          // Texto corrido sobre negro: blanco cálido, 17:1 (el gris #d9dadd se leía apagado).
+          ash: "#ece7dd",
           line: "#d2d2d7",
           steel: "#86868b",
           charcoal: "#1d1d1f",

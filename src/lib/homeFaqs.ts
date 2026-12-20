@@ -3,29 +3,42 @@ import { PLACA_REVISION_PRICE, formatArsPrice } from "@/lib/repairPrices";
 import { SAME_DAY_FAQ } from "@/lib/workshopStats";
 
 // Una sola fuente para el contenido visible de la home y la ficha para IA.
-export const HOME_FAQS = [
+// `section`: bloque de la home donde se responde, junto a la duda.
+export type HomeFaq = {
+    section: "reparaciones" | "precios" | "revision" | "proceso" | "sucursales";
+    id?: string;
+    question: string;
+    answer: string;
+};
+
+export const HOME_FAQS: HomeFaq[] = [
     {
+        section: "sucursales",
         question: "¿Tienen servicio técnico de celulares cerca?",
         answer: "Team Celular tiene dos talleres en CABA: Paraguay 2451 (Recoleta) y Amenábar 2032 (Belgrano). El tiempo de viaje depende de tu punto de partida, el transporte y el tránsito. Consultá el recorrido en el mapa de cada sucursal antes de salir.",
     },
     {
+        section: "sucursales",
         question: "¿Dónde arreglar el celular en CABA?",
         answer: "Podés acercarte a cualquiera de las dos sucursales de lunes a viernes de 10:30 a 18:00, sin turno. Te informamos el costo de la revisión antes de ingresar el equipo y el presupuesto antes de repararlo.",
     },
     {
+        section: "reparaciones",
         question: "¿Qué marcas reparan?",
         answer: "Trabajamos con iPhone, Samsung, Motorola, Xiaomi y la mayoría de las marcas actuales. Si tu modelo es poco común, consultanos disponibilidad antes de acercarte.",
     },
     {
+        section: "sucursales",
         question: "¿Hacen retiro dentro de CABA?",
         answer: "Sí, con moto, de lunes a viernes. Cuesta ARS 15.000 y el horario depende del barrio: escribinos y lo coordinamos.",
     },
-    { question: "¿Cuánto tarda un presupuesto?", answer: BUDGET_RESPONSE_MESSAGE },
+    { section: "proceso", question: "¿Cuánto tarda un presupuesto?", answer: BUDGET_RESPONSE_MESSAGE },
     {
+        section: "revision",
         question: "¿La revisión técnica tiene costo?",
         answer: `${REVIEW_COST_MESSAGE} La revisión de placa cuesta ${formatArsPrice(PLACA_REVISION_PRICE)} y se descuenta si se repara. Te informamos el costo antes de ingresar el equipo.`,
     },
-    { question: "¿Cuánto tarda un cambio de pantalla o batería?", answer: SCREEN_BATTERY_TIMING_MESSAGE },
-    SAME_DAY_FAQ,
-    { question: "¿Qué cubre la garantía?", answer: WARRANTY_SCOPE_MESSAGE },
+    { section: "precios", question: "¿Cuánto tarda un cambio de pantalla o batería?", answer: SCREEN_BATTERY_TIMING_MESSAGE },
+    { section: "precios", ...SAME_DAY_FAQ },
+    { section: "proceso", id: "garantia", question: "¿Qué cubre la garantía?", answer: WARRANTY_SCOPE_MESSAGE },
 ];
