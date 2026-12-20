@@ -317,6 +317,14 @@ main :is(p, li, dt, dd) { overflow-wrap: break-word; }
 	.tc-btn-ghost:hover { background: var(--tc-graphite); color: var(--tc-paper); }
 	.tc-link { color: var(--tc-link); }
 	.tc-link:hover { text-decoration: underline; }
+	/* Imagen sin marco: los cuatro bordes se funden con el fondo de la sección. */
+	.tc-fade-edges {
+		--tc-fade: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+		-webkit-mask-image: var(--tc-fade);
+		-webkit-mask-composite: source-in;
+		mask-image: var(--tc-fade);
+		mask-composite: intersect;
+	}
 	.tc-glass {
 		background: color-mix(in srgb, var(--tc-charcoal) 96%, transparent);
 		-webkit-backdrop-filter: blur(20px) saturate(1);

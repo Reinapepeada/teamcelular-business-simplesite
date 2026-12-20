@@ -93,7 +93,7 @@ El cliente necesita identificar el servicio, entender las condiciones y elegir c
 - Optimizar assets para web, reservar su proporción y priorizar solo la imagen inicial. No añadir carruseles, video o animación para reemplazar información útil.
 - Conservar precios, plazos, direcciones y garantías desde sus fuentes del proyecto. Humanizar no autoriza inventar testimonios, resultados, certificaciones ni nuevas condiciones comerciales.
 
-Las ilustraciones de pantalla y USB-C del 23/10/2026 son originales generadas para estas páginas, exportadas a WebP y reutilizadas. Sus fuentes PNG se conservan fuera del repositorio; no se retiraron marcas de agua de terceros.
+Las ilustraciones de pantalla y USB-C del 23/10/2026 son originales generadas para estas páginas, exportadas a WebP y reutilizadas. Sus fuentes PNG se conservan fuera del repositorio; no se retiraron marcas de agua de terceros. La ilustración de la mesa de trabajo del hero de la home (20/12/2026) se generó con ChatGPT. Por decisión del usuario va sin pie; el texto alternativo dice que es una ilustración.
 
 ## Tienda y carrito
 

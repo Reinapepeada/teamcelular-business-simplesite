@@ -123,12 +123,12 @@ export default function Home() {
                 <div className="mt-8 grid items-center gap-7 lg:grid-cols-2 lg:gap-14">
                     <figure>
                         <Image
-                            src="/images/taller/pixel-6-pro-cambio-bateria.webp"
-                            alt="Pixel 6 Pro abierto en la mesa del taller con la pantalla levantada y la batería retirada"
-                            width={1200} height={1296} sizes="(min-width: 1024px) 540px, 100vw"
+                            src="/images/guias/fpc/placa-carga-flex.webp"
+                            alt="Placa inferior de un celular abierto junto a dos extremos de flex"
+                            width={1280} height={1280} sizes="(min-width: 1024px) 540px, 100vw"
                             className="aspect-[5/4] w-full rounded-2xl object-cover"
                         />
-                        <figcaption className="mt-2 text-sm text-tc-ash">Cambio de batería de un Google Pixel 6 Pro en el taller.</figcaption>
+                        <figcaption className="mt-2 text-sm text-tc-ash">La placa de carga y sus conexiones, fotografiadas en el taller.</figcaption>
                     </figure>
                     <div>
                         <div className="divide-y divide-tc-smoke">
