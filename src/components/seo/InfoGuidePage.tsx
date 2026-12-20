@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BsBoxArrowUpRight } from "react-icons/bs";
 import ArticleSchema from "@/components/seo/ArticleSchema";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import BrandMark from "@/components/guides/BrandMark";
 import GuideByline from "@/components/seo/GuideByline";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
@@ -41,9 +42,11 @@ export function ShopNote({ title, children }: { title: string; children: ReactNo
   );
 }
 
-export default function InfoGuidePage({ guide, eyebrow, lead, keyPoints, toc, faq, links, sources, related, children }: {
+export default function InfoGuidePage({ guide, eyebrow, mark, lead, keyPoints, toc, faq, links, sources, related, children }: {
   guide: InfoGuide;
   eyebrow: string;
+  /** Logo de la marca en la esquina de la cabecera, para las guías de una sola marca. */
+  mark?: ReactNode;
   lead: ReactNode;
   keyPoints: string[];
   toc: { href: string; label: string }[];
@@ -59,14 +62,15 @@ export default function InfoGuidePage({ guide, eyebrow, lead, keyPoints, toc, fa
   const guideKey = guide.path.split("/").at(-1)!.replaceAll("-", "_");
   return (
     <article className="mx-auto w-full max-w-[808px] space-y-10 bg-tc-canvas px-4 py-8 text-tc-ash sm:px-6 sm:py-12 [&_p]:leading-7 [&_li]:leading-7 [&_a:not(.tc-btn)]:text-tc-link [&_a:not(.tc-btn)]:underline [&_a:not(.tc-btn)]:underline-offset-4">
-      <ArticleSchema title={guide.title} description={guide.description} publishedTime={guide.publishedTime} modifiedTime={guide.publishedTime} image={`${siteUrl}/opengraph-image.png`} url={url} about={[...guide.about]} />
+      <ArticleSchema title={guide.title} description={guide.description} publishedTime={guide.publishedTime} modifiedTime={guide.publishedTime} image={`${siteUrl}${"image" in guide ? guide.image : "/opengraph-image.png"}`} url={url} about={[...guide.about]} />
       <BreadcrumbJsonLd items={[{ name: "Inicio", url: `${siteUrl}/` }, { name: "Guías", url: `${siteUrl}/guias` }, { name: guide.label, url }]} />
       <nav aria-label="Ruta de navegación" className="flex flex-wrap items-center gap-2 text-sm text-tc-ash">
         <Link href="/guias" className="inline-flex min-h-11 items-center">Guías</Link>
         <span aria-hidden>/</span><span aria-current="page">{guide.label}</span>
       </nav>
-      <header className="space-y-5">
+      <header className={`space-y-5 ${mark ? "relative lg:pr-36" : ""}`}>
         <p className="tc-eyebrow">{eyebrow}</p>
+        {mark ? <BrandMark>{mark}</BrandMark> : null}
         <h1 className="text-balance text-[clamp(1.75rem,4.5vw,3rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-tc-silk">{guide.title}</h1>
         <div className="space-y-4 text-[17px] text-tc-silk">{lead}</div>
         <div><GuideByline modifiedTime={guide.publishedTime} /><p className="mt-1 text-xs text-tc-ash">Lectura de {guide.readingTime}</p></div>

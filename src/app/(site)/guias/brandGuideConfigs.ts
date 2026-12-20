@@ -181,6 +181,10 @@ const BRAND_GUIDE_SEEDS: BrandGuideSeed[] = [
           "Sí. El origen del equipo no cambia el trabajo técnico. Lo que sí cambia es la disponibilidad del repuesto según el modelo, y eso lo confirmamos antes de que lo dejes.",
       },
     ],
+    extraRelatedLinks: [
+      { href: "/guias/cambio-bateria-google-pixel-por-donde-se-abre", label: "Por dónde se abre cada Pixel para cambiar la batería" },
+      { href: "/guias/calibrar-huella-google-pixel", label: "Calibrar la huella de un Pixel" },
+    ],
     brand: "Google Pixel",
     badge: "Android premium",
     imagePath: "/images/google-pixel-9-hero.webp",

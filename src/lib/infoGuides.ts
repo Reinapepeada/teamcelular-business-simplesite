@@ -71,6 +71,8 @@ export const INFO_GUIDES = {
     readingTime: "4 min",
     hubCategory: "Reparaciones",
     published: "2026-12-20T00:00:00-03:00",
+    // Foto propia del taller para el Article; sin `image`, la guía usa la imagen general del sitio.
+    image: "/images/taller/pixel-6-pro-cambio-bateria.webp",
     about: ["Cambio de batería de Google Pixel", "Apertura de celulares", "Reparación de Google Pixel"],
     keywords: ["cambiar bateria pixel", "como abrir un pixel", "bateria pixel 7a tapa trasera", "bateria pixel 9 sin sacar pantalla", "pixel fold dos baterias"],
   },
