@@ -3,7 +3,7 @@ import InfoGuidePage, { DataBand, GuideSection, ShopNote } from "@/components/se
 import BandTable from "@/components/guides/BandTable";
 import ChoiceAdvisor, { type AdvisorOption } from "@/components/guides/ChoiceAdvisor";
 import { getBrandGuideConfig } from "@/app/(site)/guias/brandGuideConfigs";
-import { infoGuide, infoGuideMetadata } from "@/lib/infoGuides";
+import { INFO_GUIDES, infoGuide, infoGuideMetadata } from "@/lib/infoGuides";
 import { formatArsPrice } from "@/lib/repairPrices";
 
 const guide = infoGuide("huellaPixel");
@@ -68,6 +68,7 @@ export default function PixelFingerprintGuide() {
         { href: PIXEL_GUIDE, label: "Reparación de Google Pixel en Buenos Aires" },
         { href: "/reparaciones/cambio-pantalla-caba", label: "Cambio de pantalla en CABA" },
         { href: "/guias/reparacion-pantalla-celular", label: "Pantalla original, OLED o InCell" },
+        { href: INFO_GUIDES.aperturaPixel.path, label: "Por dónde se abre un Pixel" },
       ]}
     >
       <GuideSection id="cuando" title="¿Cuándo hay que calibrar la huella?">

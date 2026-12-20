@@ -63,6 +63,17 @@ export const INFO_GUIDES = {
     about: ["Cambio de batería de celulares", "Adhesivo de liberación eléctrica", "Reparabilidad de celulares"],
     keywords: ["como se saca la bateria de un celular", "bateria iphone 17 adhesivo 9 voltios", "cambiar bateria iphone 16", "bateria con tornillos iphone 17 pro"],
   },
+  aperturaPixel: {
+    path: "/guias/cambio-bateria-google-pixel-por-donde-se-abre",
+    label: "Por dónde se abre un Pixel",
+    title: "¿Por dónde se abre un Pixel para cambiar la batería?",
+    description: "Pixel 3, 4, 7a, 8a, 9, 9a, 10 y 10a se abren por la tapa trasera. Los demás, por la pantalla. Tabla por modelo de nuestro taller, con los Fold.",
+    readingTime: "4 min",
+    hubCategory: "Reparaciones",
+    published: "2026-12-20T00:00:00-03:00",
+    about: ["Cambio de batería de Google Pixel", "Apertura de celulares", "Reparación de Google Pixel"],
+    keywords: ["cambiar bateria pixel", "como abrir un pixel", "bateria pixel 7a tapa trasera", "bateria pixel 9 sin sacar pantalla", "pixel fold dos baterias"],
+  },
   asistenteIphone: {
     path: "/guias/asistente-de-reparacion-iphone",
     label: "Asistente de reparación de iPhone",

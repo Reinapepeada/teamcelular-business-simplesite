@@ -134,7 +134,7 @@ const BRAND_GUIDE_SEEDS: BrandGuideSeed[] = [
         {
           title: "Te avisamos antes de abrirlo",
           description:
-            "En la mayoría de los Pixel hay que levantar la pantalla para llegar a la batería, y en ese paso la pantalla puede dañarse. Te lo decimos antes de empezar. El Pixel 7a es la excepción.",
+            "En los Pixel 6, 7 y 8, y en sus Pro y el 6a, hay que levantar la pantalla para llegar a la batería, y en ese paso la pantalla puede dañarse. Te lo decimos antes de empezar. Los 7a, 8a, 9, 9a, 10 y 10a se abren por la tapa trasera.",
         },
         {
           title: "La pantalla llega en el día",
@@ -168,7 +168,7 @@ const BRAND_GUIDE_SEEDS: BrandGuideSeed[] = [
       {
         question: "¿Se puede dañar la pantalla al cambiar la batería de un Google Pixel?",
         answer:
-          "Puede pasar. En la mayoría de los Pixel hay que levantar la pantalla para llegar a la batería, y en ese paso la pantalla puede dañarse; te lo avisamos antes de empezar. El Pixel 7a es la excepción. Si hay que cambiar la pantalla, el repuesto está en nuestro depósito y llega a la sede el mismo día.",
+          "Puede pasar en los modelos que se abren por la pantalla: Pixel 6, 6 Pro, 6a, 7, 7 Pro, 8 y 8 Pro. Al levantarla para llegar a la batería puede dañarse; te lo avisamos antes de empezar. Los 7a, 8a, 9, 9a, 10 y 10a se abren por la tapa trasera y la pantalla no se toca. Si hay que cambiar la pantalla, el repuesto está en nuestro depósito y llega a la sede el mismo día.",
       },
       {
         question: "¿Google tiene servicio técnico de Pixel en Argentina?",

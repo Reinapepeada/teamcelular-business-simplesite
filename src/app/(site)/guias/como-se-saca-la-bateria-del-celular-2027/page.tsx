@@ -70,6 +70,7 @@ export default function BatteryRemovalGuide() {
         { href: "/reparaciones/cambio-bateria-caba", label: "Cambio de batería en CABA" },
         { href: INFO_GUIDES.bateria.path, label: "Baterías reemplazables 2027" },
         { href: INFO_GUIDES.huellaPixel.path, label: "Calibrar la huella de un Pixel" },
+        { href: INFO_GUIDES.aperturaPixel.path, label: "Por dónde se abre un Pixel" },
         { href: "/guias/reparacion-iphone-buenos-aires", label: "Reparación de iPhone en Buenos Aires" },
       ]}
     >
