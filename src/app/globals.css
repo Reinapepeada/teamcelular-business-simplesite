@@ -356,6 +356,7 @@ main :is(p, li, dt, dd) { overflow-wrap: break-word; }
 		}
 		.tc-stagger > :nth-child(2) { animation-range: entry 8% cover 34%; }
 		.tc-stagger > :nth-child(3) { animation-range: entry 16% cover 40%; }
+		.tc-stagger > :nth-child(4) { animation-range: entry 24% cover 46%; }
 		.tc-zoom {
 			animation: tc-zoom linear both;
 			animation-timeline: view();
@@ -407,4 +408,45 @@ main :is(p, li, dt, dd) { overflow-wrap: break-word; }
 		/* La ultima frase queda visible hasta que la tarjeta se va. */
 		.tc-phrases > p:nth-child(3) { animation-name: tc-phrase-last; animation-range: contain 61% contain 90%; }
 	}
+}
+
+/* ---- Home: íconos que se dibujan y pasos ----
+   Mismo criterio que el bloque de movimiento: el estado estático es el final.
+   Sin scroll-driven animations o con reduced-motion, todo se ve completo y quieto. */
+@keyframes tc-draw { from { stroke-dashoffset: 1; } }
+@keyframes tc-charge { from { transform: scaleX(.1); } }
+@keyframes tc-zap { 0%, 100% { opacity: 1; } 30% { opacity: .2; } 50% { opacity: 1; } 70% { opacity: .35; } }
+@keyframes tc-grow-x { from { transform: scaleX(0); } }
+@keyframes tc-grow-y { from { transform: scaleY(0); } }
+
+.tc-icon { view-timeline-name: --tc-icon; overflow: visible; }
+.tc-icon-draw, .tc-icon-crack { stroke-dasharray: 1; }
+.tc-icon-glass { opacity: 0; }
+.tc-icon-fill { transform-box: fill-box; transform-origin: left center; }
+.tc-steps { view-timeline-name: --tc-steps; }
+.tc-steps-line { transform-origin: top left; }
+
+@media (prefers-reduced-motion: no-preference) {
+	/* Hover de la fila: la pantalla se arregla y el rayo titila. */
+	.tc-icon-crack, .tc-icon-glass { transition: opacity .35s ease; }
+	.group:hover .tc-icon-crack, .group:focus-visible .tc-icon-crack { opacity: 0; }
+	.group:hover .tc-icon-glass, .group:focus-visible .tc-icon-glass { opacity: .16; }
+	.group:hover .tc-icon-zap, .group:focus-visible .tc-icon-zap { animation: tc-zap .7s ease-out; }
+
+	@supports (animation-timeline: view()) {
+		.tc-icon-draw { animation: tc-draw linear both; animation-timeline: --tc-icon; animation-range: entry 30% cover 40%; }
+		.tc-icon-crack { animation: tc-draw linear both; animation-timeline: --tc-icon; animation-range: cover 35% cover 55%; }
+		/* La batería se carga mientras bajás. */
+		.tc-icon-fill { animation: tc-charge linear both; animation-timeline: --tc-icon; animation-range: entry 60% cover 55%; }
+
+		/* Pasos: la línea avanza y cada ícono se dibuja en orden. */
+		.tc-steps .tc-icon-draw { animation-timeline: --tc-steps; animation-range: entry 35% cover 40%; }
+		.tc-steps li:nth-child(2) .tc-icon-draw { animation-range: entry 45% cover 45%; }
+		.tc-steps li:nth-child(3) .tc-icon-draw { animation-range: entry 55% cover 50%; }
+		.tc-steps li:nth-child(4) .tc-icon-draw { animation-range: entry 65% cover 55%; }
+		.tc-steps-line { animation: tc-grow-y linear both; animation-timeline: --tc-steps; animation-range: entry 35% cover 55%; }
+	}
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) { .tc-steps-line { animation-name: tc-grow-x; } }
 }

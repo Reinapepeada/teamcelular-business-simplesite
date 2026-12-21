@@ -14,7 +14,7 @@ export default async function BannerHome() {
         <section className="w-full bg-tc-canvas text-tc-silk">
             <div className="mx-auto max-w-[1200px] px-4 pt-10 sm:px-6 sm:pt-16">
                 <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
-                    <div>
+                    <div className="tc-intro">
                         <h1 className="text-balance text-[clamp(2.85rem,6vw,5.5rem)] font-semibold leading-[1.02]">
                             Reparación de celulares en CABA
                         </h1>

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FPC_GUIDE } from "@/lib/fpcGuide";
-import { BsBatteryHalf, BsLightningCharge, BsPhone } from "react-icons/bs";
+import { BatteryIcon, ChargePortIcon, InspectIcon, ScreenIcon, ScrewdriverIcon, ShopIcon, WarrantyIcon } from "@/components/icons/RepairIcons";
 import BannerHome from "@/components/banners/BannerHome";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import KnowledgeGrid from "@/components/cards/KnowledgeGrid";
@@ -52,21 +52,33 @@ const priorityRepairs = [
         title: "Pantalla",
         description: "Vidrio roto, líneas o touch sin respuesta. Confirmamos modelo y calidad de módulo antes de cotizar.",
         href: "/reparaciones/cambio-pantalla-caba",
-        icon: BsPhone,
+        icon: ScreenIcon,
     },
     {
         title: "Batería",
         description: "Poca autonomía, apagados o temperatura anormal. Primero revisamos el consumo del equipo.",
         href: "/reparaciones/cambio-bateria-caba",
-        icon: BsBatteryHalf,
+        icon: BatteryIcon,
     },
     {
         title: "Puerto de carga",
         description: "Falso contacto, carga lenta o cable que no reconoce. Evitá forzarlo: puede agravar la falla.",
         href: "/reparaciones/cambio-pin-carga-caba",
-        icon: BsLightningCharge,
+        icon: ChargePortIcon,
     },
 ];
+
+const steps = [
+    { Icon: ShopIcon, title: "Traés el equipo", text: `Sin turno. ${BUSINESS_PROFILE.hours.text}.` },
+    { Icon: InspectIcon, title: "Lo revisamos", text: "Te decimos qué tiene y cuánto sale antes de arreglarlo." },
+    { Icon: ScrewdriverIcon, title: "Lo reparamos", text: "Muchos arreglos salen en el día. El plazo te lo decimos antes." },
+    { Icon: WarrantyIcon, title: "Te lo llevás", text: `Con garantía escrita de hasta ${BUSINESS_PROFILE.warrantyDays} días.` },
+];
+
+// Cifras fijas y resaltadas: un número que cambia mientras se lee confunde.
+function Figure({ children }: { readonly children: React.ReactNode }) {
+    return <strong className="font-semibold text-tc-link">{children}</strong>;
+}
 
 // Cada pregunta frecuente se responde en el bloque donde aparece la duda, a la vista.
 // El FAQPage de arriba lista las mismas preguntas y respuestas.
@@ -114,6 +126,14 @@ export default function Home() {
 
             <BannerHome />
 
+            <section aria-label="Team Celular en números" className="tc-section grid gap-4 lg:grid-cols-[1fr_3fr] lg:gap-14">
+                <p className="text-[17px] text-tc-ash">Desde el taller</p>
+                <p className="tc-reveal text-pretty text-[clamp(1.75rem,3.4vw,2.75rem)] font-semibold leading-[1.2] text-tc-silk">
+                    Hace más de <Figure>15 años</Figure> que reparamos celulares. En el último año entregamos <Figure>7 de cada 10</Figure> pines de carga el mismo día.
+                    Y cada arreglo lleva garantía escrita de hasta <Figure>{BUSINESS_PROFILE.warrantyDays} días</Figure>.
+                </p>
+            </section>
+
             <section aria-labelledby="repairs-title" className="tc-section">
                 <div className="tc-reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <h2 id="repairs-title" className="tc-heading max-w-2xl">Pantalla, batería y carga: lo que más nos traen</h2>
@@ -125,21 +145,21 @@ export default function Home() {
                             src="/images/landings/cambio-bateria-concepto-20261220.webp"
                             alt="Ilustración de una batería nueva junto a una hinchada, mientras una espátula despega el adhesivo dentro de un celular abierto"
                             width={1254} height={1254} sizes="(min-width: 1024px) 540px, 100vw"
-                            className="tc-fade-edges aspect-square w-full object-cover lg:aspect-[3/2]"
+                            className="tc-fade-edges tc-zoom aspect-square w-full object-cover lg:aspect-[3/2]"
                         />
                         {/* En móvil va una sola imagen para no alargar la sección. */}
                         <Image
                             src="/images/landings/puerto-carga-concepto-20261220.webp"
                             alt="Ilustración de una pinza y un soldador fino sobre el conector de carga USB-C de un celular abierto"
                             width={1254} height={1254} sizes="540px"
-                            className="tc-fade-edges hidden aspect-[3/2] w-full object-cover object-[center_65%] lg:block"
+                            className="tc-fade-edges tc-zoom hidden aspect-[3/2] w-full object-cover object-[center_65%] lg:block"
                         />
                     </div>
                     <div>
                         <div className="divide-y divide-tc-smoke">
                             {priorityRepairs.map(({ icon: Icon, ...repair }) => (
                                 <Link key={repair.href} href={repair.href} className="group grid grid-cols-[auto_1fr] items-start gap-4 py-5">
-                                    <Icon className="mt-1 text-2xl text-tc-link" aria-hidden />
+                                    <Icon className="h-10 w-10 text-tc-link" />
                                     <div>
                                         <h3 className="tc-subheading group-hover:underline">{repair.title}</h3>
                                         <p className="tc-body mt-1">{repair.description}</p>
@@ -181,6 +201,27 @@ export default function Home() {
                     </p>
                     <Answers section="revision" light className="mt-5 border-t border-tc-line pt-5" />
                     </div>
+                </div>
+            </section>
+
+            <section aria-labelledby="steps-title" className="tc-section">
+                <h2 id="steps-title" className="tc-heading tc-reveal max-w-2xl">Qué pasa con tu celular desde que lo dejás</h2>
+                <div className="tc-steps relative mt-12">
+                    {/* Línea que une los pasos: vertical en móvil, horizontal en escritorio. */}
+                    <span aria-hidden className="tc-steps-line absolute bottom-0 left-6 top-6 w-px bg-gradient-to-b from-tc-link/70 to-transparent lg:bottom-auto lg:right-0 lg:h-px lg:w-auto lg:bg-gradient-to-r" />
+                    <ol className="relative grid gap-10 lg:grid-cols-4 lg:gap-8">
+                        {steps.map(({ Icon, title, text }) => (
+                            <li key={title} className="grid content-start grid-cols-[3rem_1fr] gap-x-5 lg:grid-cols-1 lg:gap-y-5">
+                                <span className="flex h-12 w-12 items-center justify-center bg-tc-canvas text-tc-link">
+                                    <Icon className="h-10 w-10" />
+                                </span>
+                                <div>
+                                    <h3 className="tc-subheading">{title}</h3>
+                                    <p className="tc-body mt-1">{text}</p>
+                                </div>
+                            </li>
+                        ))}
+                    </ol>
                 </div>
             </section>
 
@@ -249,7 +290,7 @@ export default function Home() {
                     src="/images/landings/celular-reparado-concepto-20261220.webp"
                     alt="Ilustración de un celular cerrado y encendido sobre la mesa de trabajo, con las herramientas a un costado"
                     width={1254} height={1254} sizes="(min-width: 1024px) 540px, 100vw"
-                    className="tc-fade-edges aspect-square w-full object-cover lg:order-2"
+                    className="tc-fade-edges tc-zoom aspect-square w-full object-cover lg:order-2"
                 />
                 <div>
                 <h2 id="final-cta-title" className="tc-heading max-w-3xl">Pedí presupuesto con marca, modelo y falla</h2>
