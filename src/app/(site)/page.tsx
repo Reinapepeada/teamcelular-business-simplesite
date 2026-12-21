@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FPC_GUIDE } from "@/lib/fpcGuide";
-import { BsArrowRight, BsBatteryHalf, BsLightningCharge, BsPhone } from "react-icons/bs";
+import { BsBatteryHalf, BsLightningCharge, BsPhone } from "react-icons/bs";
 import BannerHome from "@/components/banners/BannerHome";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import KnowledgeGrid from "@/components/cards/KnowledgeGrid";
@@ -139,13 +139,12 @@ export default function Home() {
                     <div>
                         <div className="divide-y divide-tc-smoke">
                             {priorityRepairs.map(({ icon: Icon, ...repair }) => (
-                                <Link key={repair.href} href={repair.href} className="group grid grid-cols-[auto_1fr_auto] items-start gap-4 py-5">
+                                <Link key={repair.href} href={repair.href} className="group grid grid-cols-[auto_1fr] items-start gap-4 py-5">
                                     <Icon className="mt-1 text-2xl text-tc-link" aria-hidden />
                                     <div>
                                         <h3 className="tc-subheading group-hover:underline">{repair.title}</h3>
                                         <p className="tc-body mt-1">{repair.description}</p>
                                     </div>
-                                    <BsArrowRight aria-hidden className="mt-2 text-tc-link" />
                                 </Link>
                             ))}
                         </div>
@@ -187,8 +186,9 @@ export default function Home() {
                 </div>
             </section>
 
-            <section aria-labelledby="process-title" className="tc-section grid items-center gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
-                <figure className="min-w-0 lg:col-start-1 lg:row-start-1">
+            <section aria-labelledby="process-title" className="tc-section grid items-center gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-14">
+                {/* El video acompaña el texto mientras se lee, en vez de quedar centrado con aire arriba. */}
+                <figure className="min-w-0 lg:sticky lg:top-28 lg:col-start-1 lg:row-start-1">
                     <video controls playsInline preload="none" width={1280} height={720}
                         poster="/images/guias/fpc/resoldadura-conector-poster.jpg"
                         aria-label="Resoldadura de un conector bajo microscopio" aria-describedby="process-caption"
