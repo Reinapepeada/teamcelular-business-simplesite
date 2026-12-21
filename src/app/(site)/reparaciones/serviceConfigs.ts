@@ -10,7 +10,7 @@ import { INSTALLMENTS_MESSAGE } from "@/lib/copyStandards";
 // "desde" el piso del modelo: el iPhone 13 tiene una opción de pantalla más económica.
 const IPHONE_13 = IPHONE_MODELS.find((m) => m.slug === "13");
 const IPHONE_13_SCREEN = IPHONE_13 ? screenPriceLabel(IPHONE_13) : "A consultar";
-const IPHONE_13_BATTERY = IPHONE_MODELS.find((m) => m.slug === "13")?.battery ?? 125000;
+const IPHONE_13_BATTERY = IPHONE_MODELS.find((m) => m.slug === "13")?.battery ?? 95000;
 const PLACA_REVISION = formatArsPrice(PLACA_REVISION_PRICE);
 const IPHONE_BATTERY_FROM = Math.min(
   ...IPHONE_MODELS.map((m) => m.battery).filter((v): v is number => v !== null),

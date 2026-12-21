@@ -90,7 +90,7 @@ function Answers({ section, light = false, className = "" }: {
 export default function Home() {
     const prices = [
         ["Pantalla iPhone 13", iphone13?.screen ? screenPriceLabel(iphone13) : "Consultar"],
-        ["Batería iPhone 13", iphone13?.battery ? formatArsPrice(iphone13.battery) : "Consultar"],
+        ["Batería iPhone 13", iphone13?.battery ? `desde ${formatArsPrice(iphone13.battery)}` : "Consultar"],
         ["Pantalla Samsung Galaxy A", `desde ${formatArsPrice(samsungA.from)}`],
         ["Pantalla Motorola Moto G", `desde ${formatArsPrice(motoG.from)}`],
     ];
@@ -218,7 +218,7 @@ export default function Home() {
             </div>
 
             <section id="sucursales" aria-labelledby="locations-title" className="tc-section scroll-mt-24">
-                <h2 id="locations-title" className="tc-heading">Dos talleres: Recoleta y Belgrano</h2>
+                <h2 id="locations-title" className="tc-heading">¿Dónde reparar un celular cerca de vos?</h2>
                 <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-14">
                     <ul className="divide-y divide-tc-smoke border-y border-tc-smoke lg:order-2">
                         {BRANCHES.map((branch) => (
