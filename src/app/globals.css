@@ -410,21 +410,18 @@ main :is(p, li, dt, dd) { overflow-wrap: break-word; }
 	}
 }
 
-/* ---- Home: íconos que se dibujan y pasos ----
+/* ---- Home: íconos que se dibujan (los pasos tienen su bloque al final) ----
    Mismo criterio que el bloque de movimiento: el estado estático es el final.
    Sin scroll-driven animations o con reduced-motion, todo se ve completo y quieto. */
 @keyframes tc-draw { from { stroke-dashoffset: 1; } }
 @keyframes tc-charge { from { transform: scaleX(.1); } }
 @keyframes tc-zap { 0%, 100% { opacity: 1; } 30% { opacity: .2; } 50% { opacity: 1; } 70% { opacity: .35; } }
-@keyframes tc-grow-x { from { transform: scaleX(0); } }
 @keyframes tc-grow-y { from { transform: scaleY(0); } }
 
 .tc-icon { view-timeline-name: --tc-icon; overflow: visible; }
 .tc-icon-draw, .tc-icon-crack { stroke-dasharray: 1; }
 .tc-icon-glass { opacity: 0; }
 .tc-icon-fill { transform-box: fill-box; transform-origin: left center; }
-.tc-steps { view-timeline-name: --tc-steps; }
-.tc-steps-line { transform-origin: top left; }
 
 @media (prefers-reduced-motion: no-preference) {
 	/* Hover de la fila: la pantalla se arregla y el rayo titila. */
@@ -438,17 +435,7 @@ main :is(p, li, dt, dd) { overflow-wrap: break-word; }
 		.tc-icon-crack { animation: tc-draw linear both; animation-timeline: --tc-icon; animation-range: cover 35% cover 55%; }
 		/* La batería se carga mientras bajás. */
 		.tc-icon-fill { animation: tc-charge linear both; animation-timeline: --tc-icon; animation-range: entry 60% cover 55%; }
-
-		/* Pasos: la línea avanza y cada ícono se dibuja en orden. */
-		.tc-steps .tc-icon-draw { animation-timeline: --tc-steps; animation-range: entry 35% cover 40%; }
-		.tc-steps li:nth-child(2) .tc-icon-draw { animation-range: entry 45% cover 45%; }
-		.tc-steps li:nth-child(3) .tc-icon-draw { animation-range: entry 55% cover 50%; }
-		.tc-steps li:nth-child(4) .tc-icon-draw { animation-range: entry 65% cover 55%; }
-		.tc-steps-line { animation: tc-grow-y linear both; animation-timeline: --tc-steps; animation-range: entry 35% cover 55%; }
 	}
-}
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-	@supports (animation-timeline: view()) { .tc-steps-line { animation-name: tc-grow-x; } }
 }
 
 /* ---- Isotipo animado (components/brand/AnimatedIsotipo.tsx) ----
@@ -476,4 +463,68 @@ main :is(p, li, dt, dd) { overflow-wrap: break-word; }
 		.tc-mark-trace path { animation: tc-draw linear both; animation-timeline: --tc-mark; animation-range: entry 0% cover 40%; }
 		.tc-mark-fill { animation: tc-mark-in linear both; animation-timeline: --tc-mark; animation-range: cover 30% cover 45%; }
 	}
+}
+
+/* ---- Pasos animados (components/brand/RepairStoryPhone.tsx y PlayOnView.tsx) ----
+   «Del mostrador a tu WhatsApp», 6 s, una sola vez al entrar en pantalla:
+   0-1 s llega roto, 1-2 s diagnóstico, 2-3,5 s cambio de pantalla, 3,5-4,5 s arranque, 4,5-6 s aviso.
+   Cada paso de la lista se enciende cuando la animación llega a él.
+   Sin atributo data-anim (sin JS o con movimiento reducido) se ve el cuadro final, quieto.
+   Solo se animan transform, opacity y stroke-dashoffset. */
+.tc-ps { overflow: visible; }
+.tc-ps-old, .tc-ps-scan, .tc-ps-flash, .tc-ps-logo, .tc-ps-sheen { opacity: 0; }
+.tc-ps-old, .tc-ps-new, .tc-ps-mark, .tc-ps-pulse, .tc-ps-logo, .tc-ps-batt { transform-box: fill-box; transform-origin: center; }
+.tc-ps-batt { transform-origin: left center; }
+.tc-story-fill { transform-origin: top; }
+.tc-story-step:nth-child(1) { --tc-step: 0s; --tc-next: .55s; }
+.tc-story-step:nth-child(2) { --tc-step: 1s; --tc-next: 1.55s; }
+.tc-story-step:nth-child(3) { --tc-step: 2s; --tc-next: 4.05s; }
+.tc-story-step:nth-child(4) { --tc-step: 4.5s; }
+
+@keyframes tc-ps-glitch { 0% { opacity: 1; } 20% { opacity: .15; } 35% { opacity: 1; } 55% { opacity: .3; } 75% { opacity: .9; } 100% { opacity: .45; } }
+@keyframes tc-ps-scan { 0% { opacity: 0; transform: translateY(0); } 12%, 88% { opacity: 1; } 100% { opacity: 0; transform: translateY(560px); } }
+@keyframes tc-ps-mark-in { from { opacity: 0; transform: scale(.3); } }
+@keyframes tc-ps-pulse { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(2.2); } }
+@keyframes tc-ps-out {
+	0% { opacity: 1; transform: none; }
+	25% { opacity: 1; transform: translateY(-2%) scale(1.03); }
+	100% { opacity: 0; transform: translate(-46%, -6%) rotate(-11deg) scale(1.03); }
+}
+@keyframes tc-ps-in {
+	0% { opacity: 0; transform: translate(46%, -5%) rotate(9deg) scale(1.03); }
+	70% { opacity: 1; transform: translateX(-1%) scale(1.01); }
+	100% { opacity: 1; transform: none; }
+}
+@keyframes tc-ps-flash { 0% { opacity: 0; stroke-dashoffset: 0; } 15%, 75% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -1; } }
+@keyframes tc-ps-fade-in { from { opacity: 0; } }
+@keyframes tc-ps-logo { 0% { opacity: 0; transform: scale(.82); } 28% { opacity: 1; transform: scale(1); } 72% { opacity: 1; transform: scale(1.02); } 100% { opacity: 0; transform: scale(1.06); } }
+@keyframes tc-ps-rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes tc-ps-charge { from { transform: scaleX(.06); } }
+@keyframes tc-ps-note { from { opacity: 0; transform: translateY(-18px) scale(.94); } }
+@keyframes tc-ps-sheen { 0% { transform: translateX(0); } 28%, 100% { transform: translateX(560px); } }
+@keyframes tc-story-ring { from { opacity: 0; transform: scale(.6); } }
+/* Igual que tc-draw, pero con otro nombre: así Chrome crea una animación nueva por tiempo
+   en vez de heredar el avance de la que iba con el scroll (que la dejaba sin dibujar). */
+@keyframes tc-story-draw { from { stroke-dashoffset: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+	.tc-story[data-anim] .tc-ps-glitch { animation: tc-ps-glitch 1s steps(1) .2s both; }
+	.tc-story[data-anim] .tc-ps-scan { animation: tc-ps-scan 1s ease-in-out 1s both; }
+	.tc-story[data-anim] .tc-ps-mark { animation: tc-ps-mark-in .35s cubic-bezier(.3, 1.4, .5, 1) both; }
+	.tc-story[data-anim] .tc-ps-pulse { animation: tc-ps-pulse .9s ease-out 3 both; }
+	.tc-story[data-anim] .tc-ps-old { animation: tc-ps-out .9s ease-in-out 2s both; }
+	.tc-story[data-anim] .tc-ps-new { animation: tc-ps-in .75s cubic-bezier(.22, 1, .36, 1) 2.55s both; }
+	.tc-story[data-anim] .tc-ps-flash { animation: tc-ps-flash .8s ease-out 3.25s both; }
+	.tc-story[data-anim] .tc-ps-on { animation: tc-ps-fade-in .5s ease-out 3.5s both; }
+	.tc-story[data-anim] .tc-ps-glow { animation: tc-ps-fade-in .9s ease-out 3.6s both; }
+	.tc-story[data-anim] .tc-ps-logo { animation: tc-ps-logo 1.05s ease-out 3.55s both; }
+	.tc-story[data-anim] .tc-ps-lock { animation: tc-ps-rise .5s ease-out 4.45s both; }
+	.tc-story[data-anim] .tc-ps-batt { animation: tc-ps-charge .8s cubic-bezier(.3, 0, .2, 1) 3.75s both; }
+	.tc-story[data-anim] .tc-ps-note { animation: tc-ps-note .65s cubic-bezier(.2, 1.1, .3, 1) 4.5s both; }
+	.tc-story[data-anim] .tc-ps-sheen { opacity: 1; animation: tc-ps-sheen 7s ease-in-out 6.2s infinite both; }
+	.tc-story[data-anim] .tc-story-ring { animation: tc-story-ring .5s cubic-bezier(.3, 1.4, .5, 1) var(--tc-step) both; }
+	.tc-story[data-anim] .tc-story-step .tc-icon-draw { animation: tc-story-draw .7s ease-out var(--tc-step) both; }
+	.tc-story[data-anim] .tc-story-fill { animation: tc-grow-y .45s ease-in-out var(--tc-next) both; }
+	/* Antes de entrar en pantalla todo queda quieto en el primer cuadro. */
+	.tc-story[data-anim="ready"] * { animation-play-state: paused !important; }
 }

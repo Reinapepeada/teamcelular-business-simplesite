@@ -4,6 +4,8 @@ import { FPC_GUIDE } from "@/lib/fpcGuide";
 import { BatteryIcon, ChargePortIcon, InspectIcon, ScreenIcon, ScrewdriverIcon, ShopIcon, WarrantyIcon } from "@/components/icons/RepairIcons";
 import BannerHome from "@/components/banners/BannerHome";
 import AnimatedIsotipo from "@/components/brand/AnimatedIsotipo";
+import PlayOnView from "@/components/brand/PlayOnView";
+import RepairStoryPhone from "@/components/brand/RepairStoryPhone";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import KnowledgeGrid from "@/components/cards/KnowledgeGrid";
 import LoopVideo from "@/components/cards/LoopVideo";
@@ -234,23 +236,29 @@ export default function Home() {
 
             <section aria-labelledby="steps-title" className="tc-section">
                 <h2 id="steps-title" className="tc-heading tc-reveal max-w-2xl">Qué pasa con tu celular desde que lo dejás</h2>
-                <div className="tc-steps relative mt-12">
-                    {/* Línea que une los pasos: vertical en móvil, horizontal en escritorio. */}
-                    <span aria-hidden className="tc-steps-line absolute bottom-0 left-6 top-6 w-px bg-gradient-to-b from-tc-link/70 to-transparent lg:bottom-auto lg:right-0 lg:h-px lg:w-auto lg:bg-gradient-to-r" />
-                    <ol className="relative grid gap-10 lg:grid-cols-4 lg:gap-8">
-                        {steps.map(({ Icon, title, text }) => (
-                            <li key={title} className="grid content-start grid-cols-[3rem_1fr] gap-x-5 lg:grid-cols-1 lg:gap-y-5">
-                                <span className="flex h-12 w-12 items-center justify-center bg-tc-canvas text-tc-link">
-                                    <Icon className="h-10 w-10" />
+                {/* El celular cuenta lo mismo que los pasos y cada paso se enciende cuando la animación llega a él. */}
+                <PlayOnView className="tc-story mt-12 grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+                    <RepairStoryPhone />
+                    <ol className="grid gap-10">
+                        {steps.map(({ Icon, title, text }, i) => (
+                            <li key={title} className="tc-story-step relative grid grid-cols-[3.5rem_1fr] items-start gap-x-5">
+                                {i < steps.length - 1 && (
+                                    <span aria-hidden className="absolute -bottom-8 left-7 top-16 w-0.5 -translate-x-1/2 bg-tc-smoke">
+                                        <span className="tc-story-fill block h-full w-full bg-tc-electric" />
+                                    </span>
+                                )}
+                                <span className="relative flex h-14 w-14 items-center justify-center rounded-full border border-tc-smoke bg-tc-canvas text-tc-link">
+                                    <span aria-hidden className="tc-story-ring absolute -inset-px rounded-full border-2 border-tc-electric bg-tc-electric/15 shadow-[0_0_28px_rgba(47,107,255,0.55)]" />
+                                    <Icon className="relative h-9 w-9" />
                                 </span>
-                                <div>
+                                <div className="pt-2.5">
                                     <h3 className="tc-subheading">{title}</h3>
                                     <p className="tc-body mt-1">{text}</p>
                                 </div>
                             </li>
                         ))}
                     </ol>
-                </div>
+                </PlayOnView>
             </section>
 
             <section aria-labelledby="process-title" className="tc-section grid items-center gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-14">
