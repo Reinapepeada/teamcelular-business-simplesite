@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { WARRANTY_SUMMARY_MESSAGE } from "@/lib/copyStandards";
 import { BsWhatsapp } from "react-icons/bs";
+import { FaRegCalendarCheck } from "react-icons/fa";
 import { getGoogleReviews } from "@/lib/googleReviews";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
@@ -28,21 +29,21 @@ export default async function BannerHome() {
                             <BranchWhatsAppButton ctaName="home_hero_whatsapp" ctaLocation="home_hero" message="Hola Team Celular, necesito una reparación. Marca y modelo: " className="tc-btn tc-btn-primary">
                                 <BsWhatsapp aria-hidden /> Consultar por WhatsApp
                             </BranchWhatsAppButton>
-                            <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="home_hero_budget" ctaLocation="home_hero" ctaVariant="primary" className="tc-link inline-flex min-h-11 items-center text-[17px] underline underline-offset-4">
-                                Pedir presupuesto por formulario
+                            <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="home_hero_budget" ctaLocation="home_hero" ctaVariant="primary" className="tc-link inline-flex min-h-11 items-center gap-2 text-[17px] hover:no-underline">
+                                <FaRegCalendarCheck aria-hidden /> Pedir presupuesto por formulario
                             </TrackedCtaLink>
                         </div>
                         {place && (
                             <div className="mt-7 flex items-center gap-4">
                                 {faces.length > 0 && (
-                                    <span aria-hidden className="flex -space-x-3">
+                                    <span aria-hidden className="flex shrink-0 -space-x-3">
                                         {faces.map((review) => review.profile_photo_url
                                             ? <Image key={review.review_url} src={review.profile_photo_url} alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover ring-2 ring-tc-canvas" />
                                             // Sin foto en Google, la inicial ocupa su lugar, como en Maps.
                                             : <span key={review.review_url} className="flex h-11 w-11 items-center justify-center rounded-full bg-tc-action font-semibold text-tc-paper ring-2 ring-tc-canvas">{review.author_name.trim().charAt(0).toUpperCase()}</span>)}
                                     </span>
                                 )}
-                                <div>
+                                <div className="min-w-0">
                                     <p className="flex items-center gap-2">
                                         <span aria-hidden className="text-[22px] font-semibold leading-none tabular-nums text-tc-silk">{place.rating.toFixed(1).replace(".", ",")}</span>
                                         <StarRating rating={place.rating} />
