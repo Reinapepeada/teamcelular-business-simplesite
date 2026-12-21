@@ -3,7 +3,7 @@ import { FaRegStar, FaStar, FaStarHalfAlt } from "react-icons/fa";
 import { getGoogleReviews } from "@/lib/googleReviews";
 import { getBranch } from "@/lib/businessProfile";
 
-function StarRating({ rating }: { rating: number }) {
+export function StarRating({ rating }: { rating: number }) {
     return (
         <span role="img" aria-label={`${rating.toLocaleString("es-AR")} de 5 estrellas`} className="inline-flex gap-1 text-tc-warning">
             {[1, 2, 3, 4, 5].map(index => {
