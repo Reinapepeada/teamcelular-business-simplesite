@@ -1,21 +1,35 @@
 import Link from "next/link";
-import { BsFacebook, BsInstagram, BsWhatsapp } from "react-icons/bs";
+import type { IconType } from "react-icons";
+import { BsBuilding, BsCpu, BsFacebook, BsInstagram, BsPhone, BsShieldCheck } from "react-icons/bs";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
-import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import { REPAIR_BRANDS } from "@/components/repairs/RepairBrandLinks";
 import { BRANCHES, BUSINESS_PROFILE } from "@/lib/businessProfile";
 
-// Sin columnas: las marcas van con su logo y el resto en una fila de enlaces.
-const links = [
-  { name: "Reparación de placa", href: "/reparaciones/reparacion-placa-caba" },
+// Mismos destinos que el pie anterior (enlazado interno para SEO), agrupados en columnas parejas.
+const repairs: { name: string; href: string; Icon: IconType; wide?: boolean }[] = [
+  ...REPAIR_BRANDS.map(({ label, slug, Icon }) => ({
+    name: `Reparación de ${label}`,
+    href: `/guias/reparacion-${slug}-buenos-aires`,
+    Icon,
+    wide: slug === "samsung",
+  })),
+  { name: "Reparación de celulares", href: "/", Icon: BsPhone },
+  { name: "Reparación de placa", href: "/reparaciones/reparacion-placa-caba", Icon: BsCpu },
+  { name: "Reparación para empresas", href: "/guias/soporte-empresas-servicio-tecnico", Icon: BsBuilding },
+  { name: "Mantenimiento preventivo", href: "/guias/mantenimiento-preventivo-celulares", Icon: BsShieldCheck },
+];
+
+const help = [
   { name: "Todas las reparaciones", href: "/reparaciones" },
-  { name: "Pedir presupuesto", href: "/presupuesto-reparacion" },
-  { name: "Servicio técnico para empresas", href: "/guias/soporte-empresas-servicio-tecnico" },
-  { name: "Mantenimiento preventivo", href: "/guias/mantenimiento-preventivo-celulares" },
-  { name: "Guías", href: "/guias" },
-  { name: "Sucursales", href: "/sucursales" },
+  { name: "Todas las guías", href: "/guias" },
+  { name: "Solicitar presupuesto", href: "/presupuesto-reparacion" },
   { name: "Tienda online", href: "/tienda" },
+];
+
+const company = [
   { name: "Sobre nosotros", href: "/sobrenosotros" },
+  { name: "Sucursales", href: "/sucursales" },
+  { name: "Contacto", href: "/contacto" },
   { name: "Información oficial de la marca", href: "/ai" },
 ];
 
@@ -43,138 +57,161 @@ const LOGOTIPO_PATHS = [
 
 const link = "text-tc-ash underline-offset-4 transition-colors hover:text-tc-link hover:underline";
 const tapLink = `${link} inline-flex min-h-11 items-center`;
+const heading = "font-display text-[22px] font-semibold leading-none text-tc-silk";
+// Ícono en una casilla fija: el texto de todos los enlaces de la columna arranca en la misma línea.
+const iconSlot = "inline-flex w-9 shrink-0 justify-center text-tc-silk";
 
 export default function FooterNUI() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="mt-16 w-full overflow-hidden border-t border-tc-smoke bg-tc-canvas text-[17px] text-tc-ash">
+    <footer className="mt-16 w-full overflow-hidden border-t border-tc-smoke bg-tc-canvas text-[16px] text-tc-ash sm:text-[17px]">
       <div className="mx-auto w-full max-w-[1200px] px-4 pt-14 sm:px-6">
-        {/* En la home las sucursales ya están arriba con sus mapas: el pie no las repite ahí (data-home-branches). */}
-        <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr_1fr] lg:gap-14 [:root:has([data-home-branches])_&]:lg:grid-cols-1">
-          <div>
-            <p className="text-balance font-display text-[clamp(1.9rem,3.2vw,2.6rem)] font-semibold leading-[1.08] text-tc-silk">
-              Reparamos celulares en Buenos Aires hace más de 15 años.
-            </p>
-            {/* div y no p: el botón de WhatsApp trae su <dialog>, que no puede ir dentro de un párrafo. */}
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <BranchWhatsAppButton
-                ctaName="footer_whatsapp"
-                ctaLocation="footer_socials"
-                ariaLabel="Elegir sucursal y abrir WhatsApp"
-                className="tc-btn tc-btn-primary"
-              >
-                <BsWhatsapp aria-hidden /> Escribinos por WhatsApp
-              </BranchWhatsAppButton>
-              <TrackedCtaLink
-                href="mailto:teamcelular.arg@gmail.com"
-                ctaName="footer_email"
-                ctaLocation="footer_contact"
-                ctaVariant="email"
-                external
-                className={`${link} break-all`}
-              >
-                teamcelular.arg@gmail.com
-              </TrackedCtaLink>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:gap-x-10">
+          <nav aria-label="Reparaciones" className="col-span-2 lg:col-span-1">
+            <h2 className={heading}>Reparaciones</h2>
+            <ul className="mt-4 grid sm:grid-cols-2 lg:grid-cols-1">
+              {repairs.map(({ name, href, Icon, wide }) => (
+                <li key={href}>
+                  <Link href={href} prefetch={false} className={`${tapLink} gap-2.5 leading-snug`}>
+                    <span className={iconSlot}>
+                      {/* Samsung es un logo apaisado: viewBox recortado, como en RepairBrandLinks. */}
+                      <Icon aria-hidden viewBox={wide ? "0 9 24 6" : undefined} className={wide ? "h-[9px] w-9" : "h-5 w-5"} />
+                    </span>
+                    {name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Ayuda">
+            <h2 className={heading}>Ayuda</h2>
+            <ul className="mt-4">
+              {help.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} prefetch={false} className={`${tapLink} leading-snug`}>{item.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Team Celular">
+            <h2 className={heading}>Team Celular</h2>
+            <ul className="mt-4">
+              {company.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} prefetch={false} className={`${tapLink} leading-snug`}>{item.name}</Link>
+                </li>
+              ))}
+              <li>
+                {/* Unico enlace interno a la version en ingles: sin el, la pagina solo es
+                    alcanzable por hreflang y sitemap, sin PageRank interno que la sostenga. */}
+                <Link href="/en/phone-repair-buenos-aires" prefetch={false} lang="en" hrefLang="en" className={`${tapLink} leading-snug`}>Phone repair in English</Link>
+              </li>
+            </ul>
+          </nav>
+
+          <div className="col-span-2 lg:col-span-1">
+            <h2 className={heading}>Contacto</h2>
+            <div className="mt-4 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-1">
+              <ul>
+                <li>
+                  <TrackedCtaLink
+                    href="mailto:teamcelular.arg@gmail.com"
+                    ctaName="footer_email"
+                    ctaLocation="footer_contact"
+                    ctaVariant="email"
+                    external
+                    className={`${tapLink} break-all`}
+                  >
+                    teamcelular.arg@gmail.com
+                  </TrackedCtaLink>
+                </li>
+                <li>
+                  {/* Con ancla: desde /contacto un href igual a la página actual no hacía nada (rage clicks). */}
+                  <Link href="/contacto#ubicacion" prefetch={false} className={tapLink}>Ver ubicación</Link>
+                </li>
+                <li>
+                  <TrackedCtaLink
+                    href="https://www.instagram.com/teamcelular.ar/"
+                    ctaName="footer_instagram"
+                    ctaLocation="footer_socials"
+                    ctaVariant="instagram"
+                    external
+                    target="_blank"
+                    className={`${tapLink} gap-2.5`}
+                  >
+                    <BsInstagram aria-hidden className="h-5 w-5 text-tc-silk" /> Instagram
+                  </TrackedCtaLink>
+                </li>
+                <li>
+                  <a href="https://www.facebook.com/TeamCelular/" target="_blank" rel="noopener noreferrer" className={`${tapLink} gap-2.5`}>
+                    <BsFacebook aria-hidden className="h-5 w-5 text-tc-silk" /> Facebook
+                  </a>
+                </li>
+              </ul>
+
+              {/* En la home las sucursales ya están arriba con sus mapas: el pie no las repite ahí (data-home-branches). */}
+              <div className="grid grid-cols-2 gap-x-6 lg:grid-cols-1 [:root:has([data-home-branches])_&]:hidden">
+                {BRANCHES.map((branch) => (
+                  <div key={branch.slug} className="mt-5">
+                    <p className="font-semibold text-tc-silk">{branch.shortName}</p>
+                    <p className="mt-1 leading-relaxed">
+                      {branch.street}
+                      <br />
+                      {BUSINESS_PROFILE.hours.text}
+                    </p>
+                    <TrackedCtaLink
+                      href={`tel:${branch.phone.replace(/[^+\d]/g, "")}`}
+                      ctaName="footer_phone"
+                      ctaLocation="footer_contact"
+                      ctaVariant="phone"
+                      external
+                      className={tapLink}
+                    >
+                      {branch.phone}
+                    </TrackedCtaLink>
+                    <br />
+                    <Link href={branch.url} prefetch={false} className={tapLink}>Cómo llegar</Link>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-
-          {BRANCHES.map((branch) => (
-            <div key={branch.slug} className="border-t border-tc-smoke pt-6 lg:border-0 lg:pt-1 [:root:has([data-home-branches])_&]:hidden">
-              <p className="font-display text-[28px] font-semibold leading-none text-tc-silk">{branch.shortName}</p>
-              <p className="mt-3 leading-relaxed">
-                {branch.street}
-                <br />
-                {BUSINESS_PROFILE.hours.text}
-              </p>
-              <p className="mt-1 flex flex-wrap gap-x-5">
-                <TrackedCtaLink
-                  href={`tel:${branch.phone.replace(/[^+\d]/g, "")}`}
-                  ctaName="footer_phone"
-                  ctaLocation="footer_contact"
-                  ctaVariant="phone"
-                  external
-                  className={tapLink}
-                >
-                  {branch.phone}
-                </TrackedCtaLink>
-                <Link href={branch.url} prefetch={false} className={tapLink}>Cómo llegar</Link>
-              </p>
-            </div>
-          ))}
         </div>
 
-        <nav aria-label="Más de Team Celular" className="mt-12 border-t border-tc-smoke pt-5">
-          <div className="flex flex-wrap items-center gap-x-8">
-            {REPAIR_BRANDS.map(({ label, slug, Icon }) => (
-              <Link key={slug} href={`/guias/reparacion-${slug}-buenos-aires`} prefetch={false}
-                aria-label={`Reparación de ${label}`} title={`Reparación de ${label}`}
-                className="inline-flex min-h-12 min-w-11 items-center justify-center text-tc-silk transition-colors hover:text-tc-link">
-                {/* viewBox explícito, como en RepairBrandLinks: Samsung es un logo apaisado. */}
-                <Icon aria-hidden viewBox={slug === "samsung" ? "0 9 24 6" : "0 0 24 24"} className={slug === "samsung" ? "h-5 w-[5rem]" : "h-7 w-7"} />
-              </Link>
-            ))}
-          </div>
-          <div className="mt-2 flex flex-wrap gap-x-6">
-          {links.map((item) => (
-            <Link key={item.href} href={item.href} prefetch={false} className={tapLink}>{item.name}</Link>
-          ))}
-          {/* Con ancla: desde /contacto un href igual a la página actual no hacía nada (rage clicks). */}
-          <Link href="/contacto#ubicacion" prefetch={false} className={tapLink}>Ver ubicación</Link>
-          {/* Unico enlace interno a la version en ingles: sin el, la pagina solo es
-              alcanzable por hreflang y sitemap, sin PageRank interno que la sostenga. */}
-          <Link href="/en/phone-repair-buenos-aires" prefetch={false} lang="en" hrefLang="en" className={tapLink}>Phone repair in English</Link>
-          </div>
-        </nav>
-
-        {/* El logotipo grande cierra la página, apagado y fundido hacia abajo; el nombre ya está escrito arriba. */}
+        {/* El logotipo grande cierra la página, apagado y fundido hacia abajo. */}
         <svg aria-hidden viewBox="138 1001 1762 176" fill="currentColor"
-          className="tc-reveal mx-auto mb-8 mt-12 block h-auto w-full max-w-[1100px] text-tc-graphite [mask-image:linear-gradient(to_bottom,#000_25%,transparent)]">
+          className="tc-reveal mx-auto mb-8 mt-14 block h-auto w-full max-w-[1100px] text-tc-graphite [mask-image:linear-gradient(to_bottom,#000_25%,transparent)]">
           {LOGOTIPO_PATHS.map((d) => <path key={d} d={d} />)}
         </svg>
 
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-tc-smoke py-4 text-[15px]">
           <p className="flex flex-wrap items-center gap-x-5">
-            <span>© {currentYear} Team Celular</span>
+            {/* En celular el © va solo en su línea y los cuatro legales juntos debajo. */}
+            <span className="basis-full sm:basis-auto">© {currentYear} Team Celular</span>
             {legal.map((item) => (
               <Link key={item.href} href={item.href} prefetch={false} className={tapLink}>{item.name}</Link>
             ))}
           </p>
-          <div className="flex items-center gap-x-5">
-            <TrackedCtaLink
-              href="https://www.instagram.com/teamcelular.ar/"
-              ctaName="footer_instagram"
-              ctaLocation="footer_socials"
-              ctaVariant="instagram"
-              external
-              target="_blank"
-              ariaLabel="Instagram de Team Celular"
-              className={`${link} inline-flex min-h-11 min-w-11 items-center justify-center text-2xl`}
-            >
-              <BsInstagram aria-hidden />
-            </TrackedCtaLink>
-            <a href="https://www.facebook.com/TeamCelular/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Team Celular"
-              className={`${link} inline-flex min-h-11 min-w-11 items-center justify-center text-2xl`}>
-              <BsFacebook aria-hidden />
-            </a>
-            <a
-              href="https://qr.afip.gob.ar/?qr=JdurW7uYf0XPjAi2k6j3MA,,"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Ver información fiscal de Team Celular en AFIP"
-              className="shrink-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tc-paper"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element -- imagen oficial alojada por AFIP */}
-              <img
-                src="https://www.afip.gob.ar/images/f960/DATAWEB.jpg"
-                alt="Formulario 960 Data Fiscal AFIP"
-                width="55"
-                height="74"
-                loading="lazy"
-                className="h-auto w-[44px]"
-              />
-            </a>
-          </div>
+          <a
+            href="https://qr.afip.gob.ar/?qr=JdurW7uYf0XPjAi2k6j3MA,,"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ver información fiscal de Team Celular en AFIP"
+            className="shrink-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tc-paper"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element -- imagen oficial alojada por AFIP */}
+            <img
+              src="https://www.afip.gob.ar/images/f960/DATAWEB.jpg"
+              alt="Formulario 960 Data Fiscal AFIP"
+              width="55"
+              height="74"
+              loading="lazy"
+              className="h-auto w-[44px]"
+            />
+          </a>
         </div>
       </div>
     </footer>
