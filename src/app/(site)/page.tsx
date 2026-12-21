@@ -129,7 +129,8 @@ export default function Home() {
             <BannerHome />
 
             <section aria-label="Team Celular en números" className="tc-section grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
-                <div className="relative mx-auto w-44 sm:w-56 lg:w-72">
+                {/* Corrido a la izquierda en móvil: los pines suman ancho a la izquierda y el cuadrado se veía descentrado. */}
+                <div className="relative mx-auto w-44 max-lg:-translate-x-[6%] sm:w-56 lg:w-72">
                     {/* Halo azul fijo detrás del isotipo: brillo sin filtros que repinten en cada cuadro. */}
                     <div aria-hidden className="tc-halo absolute -inset-1/4 rounded-full bg-[radial-gradient(closest-side,rgb(47_107_255/0.45),transparent)]" />
                     <AnimatedIsotipo className="relative h-auto w-full" />
