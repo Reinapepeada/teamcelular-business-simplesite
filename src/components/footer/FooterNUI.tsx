@@ -50,7 +50,8 @@ export default function FooterNUI() {
   return (
     <footer className="mt-16 w-full overflow-hidden border-t border-tc-smoke bg-tc-canvas text-[17px] text-tc-ash">
       <div className="mx-auto w-full max-w-[1200px] px-4 pt-14 sm:px-6">
-        <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr_1fr] lg:gap-14">
+        {/* En la home las sucursales ya están arriba con sus mapas: el pie no las repite ahí (data-home-branches). */}
+        <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr_1fr] lg:gap-14 [:root:has([data-home-branches])_&]:lg:grid-cols-1">
           <div>
             <p className="text-balance font-display text-[clamp(1.9rem,3.2vw,2.6rem)] font-semibold leading-[1.08] text-tc-silk">
               Reparamos celulares en Buenos Aires hace más de 15 años.
@@ -79,7 +80,7 @@ export default function FooterNUI() {
           </div>
 
           {BRANCHES.map((branch) => (
-            <div key={branch.slug} className="border-t border-tc-smoke pt-6 lg:border-0 lg:pt-1">
+            <div key={branch.slug} className="border-t border-tc-smoke pt-6 lg:border-0 lg:pt-1 [:root:has([data-home-branches])_&]:hidden">
               <p className="font-display text-[28px] font-semibold leading-none text-tc-silk">{branch.shortName}</p>
               <p className="mt-3 leading-relaxed">
                 {branch.street}

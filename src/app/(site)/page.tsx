@@ -266,7 +266,8 @@ export default function Home() {
                 <GoogleReviewsAPI />
             </div>
 
-            <section id="sucursales" aria-labelledby="locations-title" className="tc-section scroll-mt-24">
+            {/* data-home-branches: el pie oculta sus sucursales en la home, porque acá ya están con los mapas. */}
+            <section id="sucursales" data-home-branches aria-labelledby="locations-title" className="tc-section scroll-mt-24">
                 <h2 id="locations-title" className="tc-heading">¿Dónde reparar un celular cerca de vos?</h2>
                 <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-14">
                     <ul className="divide-y divide-tc-smoke border-y border-tc-smoke lg:order-2">
