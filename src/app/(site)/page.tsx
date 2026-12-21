@@ -131,7 +131,7 @@ export default function Home() {
             <section aria-label="Team Celular en números" className="tc-section grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
                 <div className="relative mx-auto w-44 sm:w-56 lg:w-72">
                     {/* Halo azul fijo detrás del isotipo: brillo sin filtros que repinten en cada cuadro. */}
-                    <div aria-hidden className="absolute -inset-1/4 rounded-full bg-[radial-gradient(closest-side,rgb(47_107_255/0.4),transparent)]" />
+                    <div aria-hidden className="tc-halo absolute -inset-1/4 rounded-full bg-[radial-gradient(closest-side,rgb(47_107_255/0.45),transparent)]" />
                     <AnimatedIsotipo className="relative h-auto w-full" />
                 </div>
                 <p className="tc-reveal text-pretty text-[clamp(1.75rem,3.4vw,2.75rem)] font-semibold leading-[1.2] text-tc-silk">

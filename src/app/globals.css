@@ -455,15 +455,23 @@ main :is(p, li, dt, dd) { overflow-wrap: break-word; }
    Quieto: isotipo azul completo con los pines encendidos. */
 @keyframes tc-mark-in { from { opacity: 0; } }
 @keyframes tc-current { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes tc-pad { 0%, 100% { opacity: .3; } 10% { opacity: 1; } 35% { opacity: .3; } }
+/* El pin se enciende cuando llega la chispa de su pista (mismo ciclo y retraso). */
+@keyframes tc-pad { 0%, 100% { opacity: 1; } 30%, 88% { opacity: .3; } }
+@keyframes tc-spark { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1; } }
+@keyframes tc-sheen { 0% { transform: translateX(0); } 30%, 100% { transform: translateX(2300px); } }
+@keyframes tc-halo { 50% { opacity: .6; transform: scale(1.1); } }
 .tc-mark { view-timeline-name: --tc-mark; overflow: visible; }
 .tc-mark-trace path { stroke-dasharray: 1; }
-.tc-mark-current { display: none; }
+.tc-mark-wire { opacity: .35; }
+.tc-mark-current, .tc-mark-spark, .tc-mark-sheen-wrap { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-	.tc-mark-current { display: inline; }
+	.tc-mark-current, .tc-mark-spark, .tc-mark-sheen-wrap { display: inline; }
 	.tc-mark-current path { stroke-dasharray: .05 .95; animation: tc-current 4s linear infinite; }
 	.tc-mark-current path + path { animation-delay: -2s; }
 	.tc-mark-pads circle { animation: tc-pad 3.5s ease-in-out infinite; }
+	.tc-mark-spark { stroke-dasharray: .14 .86; animation: tc-spark 3.5s linear infinite; }
+	.tc-mark-sheen { animation: tc-sheen 7s ease-in-out infinite 1s; }
+	.tc-halo { animation: tc-halo 6s ease-in-out infinite; }
 	@supports (animation-timeline: view()) {
 		.tc-mark-trace path { animation: tc-draw linear both; animation-timeline: --tc-mark; animation-range: entry 0% cover 40%; }
 		.tc-mark-fill { animation: tc-mark-in linear both; animation-timeline: --tc-mark; animation-range: cover 30% cover 45%; }
