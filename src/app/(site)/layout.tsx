@@ -7,6 +7,7 @@ import { getSiteUrl } from "@/lib/seoMetadata";
 import Script from "next/script";
 import { GA4_INIT_SCRIPT } from "@/lib/analytics/ga4";
 import JourneyAnalytics from "@/components/analytics/JourneyAnalytics";
+import RevealOnView from "@/components/brand/RevealOnView";
 
 const SITE_URL = getSiteUrl();
 
@@ -127,6 +128,7 @@ export default function SiteLayout({ children }: { readonly children: React.Reac
             <MainLayout>{children}</MainLayout>
             <Plugins />
             <JourneyAnalytics />
+            <RevealOnView />
         </SiteDocument>
     );
 }

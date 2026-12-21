@@ -80,8 +80,9 @@ export const IPHONE_MODELS: IphoneModelPrice[] = [
     slug: "13",
     name: "iPhone 13",
     screen: 249900,
-    battery: 125000,
-    // Confirmado por el negocio el 15/11/2026.
+    // Batería: $95.000, confirmada por el negocio el 20/12/2026.
+    battery: 95000,
+    // Pantalla: confirmada por el negocio el 15/11/2026.
     screenQuality: "Soft OLED",
     screenAlternative: {
       quality: "Incell con trasplante de IC",

@@ -35,7 +35,7 @@ test('Sucursales ofrece teléfonos y Maps propios sin JavaScript', async ({ brow
 test('Los testimonios seleccionan hasta tres reseñas de cinco estrellas y conservan la reputación global', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 900 });
     await page.goto('/sucursales/caba/recoleta');
-    const section = page.locator('article').filter({ has: page.getByRole('heading', { name: 'Lo que dicen nuestros clientes', exact: true }) });
+    const section = page.locator('article').filter({ has: page.getByRole('heading', { name: 'Reseñas en Google de Recoleta', exact: true }) });
     const authors = section.locator('article p.font-semibold');
     await expect(authors).toHaveText(['Cliente ficticio A', 'Cliente ficticio B', 'Cliente ficticio C']);
     await expect(section.getByRole('img', { name: '5 de 5 estrellas', exact: true })).toHaveCount(3);

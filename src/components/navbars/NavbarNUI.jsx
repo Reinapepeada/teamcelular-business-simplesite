@@ -114,7 +114,8 @@ export default function NavbarNUI() {
     return (
         <header className="sticky top-0 z-50 w-full bg-tc-canvas/95 text-tc-silk">
             <div className="mx-auto flex min-h-[52px] w-full max-w-[1200px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-                <div className="flex items-center gap-3">
+                {/* Logo y secciones juntos a la izquierda; a la derecha solo las acciones. */}
+                <div className="flex items-center gap-10">
                     <Link href="/" className="flex items-center gap-3 text-inherit">
                         <div className="hidden sm:block">
                             {/* Sin precarga: en móvil este logo está oculto. */}
@@ -138,8 +139,6 @@ export default function NavbarNUI() {
                             />
                         </div>
                     </Link>
-
-                </div>
 
                 <nav aria-label="Navegación principal" className="hidden items-center gap-7 lg:flex">
                     {MAIN_LINKS.map((item) => {
@@ -215,8 +214,9 @@ export default function NavbarNUI() {
                         ) : null}
                     </div>
                 </nav>
+                </div>
 
-                <div className="hidden items-center gap-2 sm:flex">
+                <div className="hidden items-center gap-5 sm:flex">
                     <Link
                         href={BUDGET_URL}
                         onClick={() =>
@@ -234,7 +234,7 @@ export default function NavbarNUI() {
                     <BranchWhatsAppButton
                         ctaName="navbar_whatsapp"
                         ctaLocation="navbar_desktop"
-                        className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-full bg-tc-success-ink px-4 text-[12px] font-semibold text-tc-paper transition hover:brightness-110"
+                        className="tc-link inline-flex min-h-11 items-center gap-1.5 text-[12px]"
                     >
                         <BsWhatsapp className="text-sm" aria-hidden />
                         WhatsApp

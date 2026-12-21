@@ -7,22 +7,22 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const width of [320, 390, 1280]) {
-    test(`Inicio: lectura breve, FAQ por teclado y oferta accesible a ${width}px`, async ({ page }) => {
+    test(`Inicio: lectura breve, preguntas respondidas a la vista y oferta accesible a ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
         await page.goto('/');
         await page.screenshot({ path: test.info().outputPath(`inicio-${width}.png`) });
         await expect(page.locator('h1')).toHaveCount(1);
         await expect(page.getByRole('navigation', { name: 'Reparaciones por marca' }).getByRole('link')).toHaveCount(4);
         expect((await page.locator('#repairs-title').boundingBox())!.y).toBeLessThan(1600);
-        await expect(page.locator('#precios')).toContainText('Revisión técnica: ARS 15.000 a ARS 25.000');
-        const faq = page.locator('#faq-title').locator('..').locator('details').first();
-        await faq.locator('summary').focus();
-        await page.keyboard.press('Enter');
-        await expect(faq).toHaveAttribute('open', '');
-        await expect(faq.locator('p')).toBeVisible();
+        await expect(page.locator('#precios')).toContainText('suele variar entre ARS 15.000 y ARS 25.000');
+        // Cada pregunta se responde a la vista en su bloque, sin acordeón, y coincide con el FAQPage.
+        await expect(page.locator('details[data-faq-index]')).toHaveCount(0);
+        const answer = page.locator('[data-faq-index="1"] dd');
+        await expect(answer).toBeVisible();
         const schema = await page.locator('script[type="application/ld+json"]').allTextContents();
         const data = schema.map(value => JSON.parse(value)).find(value => value['@type'] === 'FAQPage');
-        expect(data.mainEntity[0].acceptedAnswer.text).toBe(await faq.locator('p').textContent());
+        expect(data.mainEntity).toHaveLength(await page.locator('[data-faq-index]').count());
+        expect(data.mainEntity[0].acceptedAnswer.text).toBe(await answer.textContent());
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     });
 
@@ -66,10 +66,12 @@ test('La información de presupuesto y las FAQ funcionan sin JavaScript', async 
     const page = await context.newPage();
     await page.route('**/*', route => ['127.0.0.1', 'localhost'].includes(new URL(route.request().url()).hostname) ? route.continue() : route.abort());
     await page.goto('http://127.0.0.1:3100/');
+    await expect(page.locator('a[href="/presupuesto-reparacion#solicitar-presupuesto"]').first()).toBeVisible();
+    // El desplegable de comparación vive en la página de pantalla, no en la home.
+    await page.goto('http://127.0.0.1:3100/reparaciones/cambio-pantalla-caba');
     const summary = page.getByText('Qué comparar al cambiar la pantalla', { exact: true });
     await summary.click();
     await expect(page.getByText('Módulo completo.', { exact: true })).toBeVisible();
-    await expect(page.locator('a[href="/presupuesto-reparacion#solicitar-presupuesto"]').first()).toBeVisible();
     await context.close();
 });
 
@@ -97,12 +99,17 @@ test('Inicio carga las fuentes locales, el video del taller y los mapas al acerc
     await page.goto('/');
     const title = page.getByRole('heading', { level: 1 });
     await page.evaluate(() => document.fonts.ready);
-    await expect(title).toHaveCSS('font-family', /Barlow Condensed/);
-    await expect(page.locator('body')).toHaveCSS('font-family', /Inter/);
+    await expect(title).toHaveCSS('font-family', /Big Shoulders/);
+    await expect(page.locator('body')).toHaveCSS('font-family', /Hanken Grotesk/);
     expect(await page.evaluate(() => [...document.fonts]
-        .some(font => font.family.includes('Barlow Condensed') && font.status === 'loaded'))).toBe(true);
+        .some(font => font.family.includes('Big Shoulders') && font.status === 'loaded'))).toBe(true);
     const video = page.locator('#process-caption').locator('..').locator('video');
+    // Arranca con el recorte en bucle y sin barra; al tocarlo pasa al video completo con controles.
+    await expect(video.locator('source')).toHaveAttribute('src', '/videos/guias/fpc/resoldadura-conector-fpc-loop.mp4');
+    await expect(video).not.toHaveAttribute('controls', /.*/);
+    await page.getByRole('button', { name: 'Ver el video completo' }).click();
     await expect(video.locator('source')).toHaveAttribute('src', '/videos/guias/fpc/resoldadura-conector-fpc.mp4');
+    await expect(video).toHaveAttribute('controls', '');
     await expect(page.locator('iframe[title^="Mapa de"]')).toHaveCount(0);
     await page.locator('#sucursales').scrollIntoViewIfNeeded();
     await expect(page.locator('iframe[title="Mapa de Recoleta"]')).toBeVisible();

@@ -6,7 +6,7 @@ colors:
   charcoal: "#1D1D1F"
   smoke: "#333336"
   graphite: "#383B40"
-  ash: "#D9DADD"
+  ash: "#ECE7DD"
   silk: "#F5F5F7"
   action: "#1547a0"
   action-hover: "#103676"
@@ -14,7 +14,7 @@ colors:
   link-on-light: "#073f87"
   brand-indigo: "#292974"
 typography:
-  family: "Barlow Condensed Semibold para títulos e Inter para lectura, ambas locales"
+  family: "Big Shoulders Semibold para títulos y Hanken Grotesk para lectura, ambas locales"
   display: { size: "clamp(2.5rem, 7vw, 5rem)", weight: 600, lineHeight: 1.05, tracking: "-0.015em" }
   heading: { size: "clamp(2rem, 4.5vw, 3.5rem)", weight: 600, lineHeight: 1.07, tracking: "-0.005em" }
   subheading: { size: "clamp(1.3rem, 2.4vw, 1.75rem)", weight: 600, lineHeight: 1.14, tracking: "0.007em" }
@@ -41,7 +41,8 @@ Estándar visual para **todas las páginas**. Referencia: página de producto de
 - **Un solo color de link**: `#b5d2ff` sobre negro, `#073f87` sobre bandas claras.
 - **WhatsApp** conserva su verde solo en la barra CTA mobile; en el resto va como link o botón ghost.
 - **Sin sombras.** La profundidad sale del contraste tonal (#000 → #1D1D1F) y del radio 28px.
-- **Títulos** en Barlow Condensed Semibold, con texto corrido e interfaz en Inter. Ambas familias se sirven desde el sitio.
+- **Títulos** en Big Shoulders Semibold, con texto corrido e interfaz en Hanken Grotesk, elegida porque su cero no lleva barra y los precios se leen limpios. Ambas familias se sirven desde el sitio.
+- **Texto corrido en blanco cálido** `#ECE7DD` (17:1 sobre negro), no en gris.
 
 ## Implementación
 
@@ -56,17 +57,17 @@ Estándar visual para **todas las páginas**. Referencia: página de producto de
 | `tc-display` | H1 de hero |
 | `tc-heading` | H2 de sección |
 | `tc-subheading` | Título de card |
-| `tc-body` | Párrafo gris (#D9DADD) |
+| `tc-body` | Párrafo blanco cálido (#ECE7DD) |
 | `tc-card` | Card #1D1D1F, radio 28px, padding 28px |
 | `tc-btn tc-btn-primary` | CTA índigo en píldora |
 | `tc-btn tc-btn-ghost` | Acción secundaria (fondo smoke) |
-| `tc-link` | Link índigo claro, se acompaña de `›` o `BsArrowRight` |
+| `tc-link` | Link azul claro. La flecha `BsArrowRight` va solo en filas enteras que llevan a otra página |
 | `tc-glass` | Barra flotante sobre fotografía |
 
 ## Ritmo de página
 
 1. Hero compacto: H1 → bajada breve → CTA primario + WhatsApp → imagen de apoyo. En escritorio puede dividirse en dos columnas. Evitar secuencias de scroll que demoren llegar a precios o servicios.
-2. Secciones negras con `tc-heading` a la izquierda y link a la derecha; grilla de 3 `tc-card`.
+2. Cada sección con una forma propia según lo que muestra: lista, tabla, cita, mapa o video. No repetir título, bajada gris y grilla de tarjetas. El título dice lo que muestra la sección.
 3. Una banda clara (#F5F5F7, texto #1D1D1F) por página para datos duros (precios, tablas).
 4. Cierre centrado con un único CTA primario.
 
@@ -85,14 +86,14 @@ El cliente necesita identificar el servicio, entender las condiciones y elegir c
 - Una acción primaria por bloque. Los accesos a precios, llamada y Maps son secundarios; no competir con varios botones rellenos.
 - Una idea por párrafo, con frases directas en español rioplatense. Usar palabras del cliente, como «no carga» o «pantalla con líneas», y explicar los términos técnicos cuando sean necesarios.
 - Los iconos acompañan etiquetas. Reutilizar Bootstrap Icons y, para las marcas, Simple Icons ya instalado. No usar logos como avales ni como sustituto del nombre accesible.
-- Usar `details` y `summary` para FAQ, proceso y comparaciones extensas. Deben funcionar sin JavaScript, por teclado, con foco visible y objetivos de al menos 44 px.
+- Responder cada pregunta frecuente a la vista, en el bloque donde surge la duda, sin acordeón. Usar `details` y `summary` para proceso y comparaciones extensas. Deben funcionar sin JavaScript, por teclado, con foco visible y objetivos de al menos 44 px.
 - Costos de revisión, garantía, disponibilidad, restricciones y fecha de precios quedan cerca de la oferta. No esconder una condición necesaria para decidir en un desplegable.
 - Mantener párrafos legibles, con contraste mínimo de 7:1 y ancho aproximado de 65 caracteres. Revisar 320, 390 y 1280 px; tablas y precios no deben ensanchar toda la página.
 - Las imágenes generadas son ilustraciones de componentes, con pie y texto alternativo claros. No presentarlas como fotos del local, personal, repuestos disponibles o reparaciones realizadas. Las fotos reales siguen siendo la evidencia de trabajo.
 - Optimizar assets para web, reservar su proporción y priorizar solo la imagen inicial. No añadir carruseles, video o animación para reemplazar información útil.
 - Conservar precios, plazos, direcciones y garantías desde sus fuentes del proyecto. Humanizar no autoriza inventar testimonios, resultados, certificaciones ni nuevas condiciones comerciales.
 
-Las ilustraciones de pantalla y USB-C del 23/10/2026 son originales generadas para estas páginas, exportadas a WebP y reutilizadas. Sus fuentes PNG se conservan fuera del repositorio; no se retiraron marcas de agua de terceros.
+Las ilustraciones de pantalla y USB-C del 23/10/2026 son originales generadas para estas páginas, exportadas a WebP y reutilizadas. Sus fuentes PNG se conservan fuera del repositorio; no se retiraron marcas de agua de terceros. Las ilustraciones de la home del 20/12/2026 (laboratorio con microscopio en el hero, del 21/12/2026; cambio de batería y puerto de carga en reparaciones, diagnóstico en guías y celular terminado en el cierre) se generaron con ChatGPT y se pasaron a luz fría: se quitó la dominante amarilla sin bajar la saturación, para que el aluminio se vea plateado y los colores sigan vivos. Por decisión del usuario van sin pie; el texto alternativo dice que son ilustraciones.
 
 ## Tienda y carrito
 

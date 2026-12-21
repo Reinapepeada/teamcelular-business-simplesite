@@ -9,7 +9,7 @@ export const siteViewport: Viewport = {
     maximumScale: 5,
     themeColor: [
         { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-        { media: "(prefers-color-scheme: dark)", color: "#0f172a" },
+        { media: "(prefers-color-scheme: dark)", color: "#000000" },
     ],
 };
 
@@ -39,8 +39,8 @@ export default function SiteDocument({ children, head }: {
                     __html: 'try { localStorage.removeItem("admin_auth_session"); } catch {}',
                 }} />
                 <script id="image-optimizer-fallback" dangerouslySetInnerHTML={{ __html: IMAGE_FALLBACK_SCRIPT }} />
-                <link rel="preload" href="/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" fetchPriority="high" />
-                <link rel="preload" href="/fonts/barlow-condensed/semibold-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+                <link rel="preload" href="/fonts/hanken-grotesk/latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" fetchPriority="high" />
+                <link rel="preload" href="/fonts/big-shoulders/semibold-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
                 {head}
             </head>
             <body className="font-sans bg-tc-canvas text-tc-silk antialiased">

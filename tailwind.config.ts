@@ -14,8 +14,9 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Inter"', '"Inter Fallback"', "sans-serif"],
-        display: ['"Barlow Condensed"', '"Arial Narrow"', "sans-serif"],
+        // Lectura: Hanken Grotesk (cero sin barra, por los precios). Títulos: Big Shoulders (rótulo industrial).
+        sans: ['"Hanken Grotesk"', '"Hanken Fallback"', "sans-serif"],
+        display: ['"Big Shoulders"', '"Big Shoulders Fallback"', '"Arial Narrow"', "sans-serif"],
       },
       colors: {
         // Tokens que antes ponia el plugin de NextUI, con sus valores del tema
@@ -47,7 +48,8 @@ const config: Config = {
           paper: "#ffffff",
           silk: "#f5f5f7",
           mist: "#e6e8eb",
-          ash: "#d9dadd",
+          // Texto corrido sobre negro: blanco cálido, 17:1 (el gris #d9dadd se leía apagado).
+          ash: "#ece7dd",
           line: "#d2d2d7",
           steel: "#86868b",
           charcoal: "#1d1d1f",
@@ -60,6 +62,8 @@ const config: Config = {
           "link-ink": "#073f87",
           "link-soft": "#e2edff",
           indigo: "#292974",
+          // Azul eléctrico de la marca sobre negro: brillo del isotipo animado.
+          electric: "#2f6bff",
           success: "#abeac1",
           "success-ink": "#185337",
           "success-hover": "#103f2a",
