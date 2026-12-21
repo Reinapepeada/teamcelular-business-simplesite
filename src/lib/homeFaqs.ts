@@ -1,6 +1,5 @@
 import { BUDGET_RESPONSE_MESSAGE, REVIEW_COST_MESSAGE, SCREEN_BATTERY_TIMING_MESSAGE, WARRANTY_SCOPE_MESSAGE } from "@/lib/copyStandards";
 import { PLACA_REVISION_PRICE, formatArsPrice } from "@/lib/repairPrices";
-import { SAME_DAY_FAQ } from "@/lib/workshopStats";
 
 // Una sola fuente para el contenido visible de la home y la ficha para IA.
 // `section`: bloque de la home donde se responde, junto a la duda.
@@ -39,6 +38,11 @@ export const HOME_FAQS: HomeFaq[] = [
         answer: `${REVIEW_COST_MESSAGE} La revisión de placa cuesta ${formatArsPrice(PLACA_REVISION_PRICE)} y se descuenta si se repara. Te informamos el costo antes de ingresar el equipo.`,
     },
     { section: "precios", question: "¿Cuánto tarda un cambio de pantalla o batería?", answer: SCREEN_BATTERY_TIMING_MESSAGE },
-    { section: "precios", ...SAME_DAY_FAQ },
+    {
+        section: "precios",
+        // Versión corta de SAME_DAY_FAQ (workshopStats.ts, misma fuente): 59 de 83 pines y 59 de 113 baterías.
+        question: "¿Reparan el celular en el momento?",
+        answer: "Muchas veces, sí. En el último año entregamos en el día 7 de cada 10 arreglos de pin de carga y la mitad de los cambios de batería. El plazo te lo confirmamos al cotizar.",
+    },
     { section: "proceso", id: "garantia", question: "¿Qué cubre la garantía?", answer: WARRANTY_SCOPE_MESSAGE },
 ];

@@ -8,7 +8,6 @@ import KnowledgeGrid from "@/components/cards/KnowledgeGrid";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import BranchMap from "@/components/cards/BranchMap";
-import ScreenQuoteDetails from "@/components/repairs/ScreenQuoteDetails";
 import { BRANCHES, BUSINESS_PROFILE } from "@/lib/businessProfile";
 import { WARRANTY_SUMMARY_MESSAGE } from "@/lib/copyStandards";
 import { HOME_FAQS as faqs, type HomeFaq } from "@/lib/homeFaqs";
@@ -161,11 +160,7 @@ export default function Home() {
                         <p className="mt-5 max-w-lg text-pretty text-[19px] leading-[1.42] text-tc-graphite">
                             El modelo y el repuesto definen el precio. Te lo confirmamos antes de reparar.
                         </p>
-                        <p className="mt-3 max-w-lg text-sm leading-6 text-tc-graphite">
-                            Precios orientativos en pesos argentinos. iPhone: vigentes a {IPHONE_PRICES_UPDATED}; Samsung y Motorola: al {PRICES_UPDATED_LABEL}.
-                        </p>
                         <Answers section="precios" light className="mt-6 max-w-lg" />
-                        <ScreenQuoteDetails light />
                         <div className="mt-6 flex flex-col gap-2 text-[17px] text-tc-link-ink">
                             <Link href="/guias/reparacion-iphone-buenos-aires#costos-reparacion-iphone" className="hover:underline">Precios de iPhone por modelo</Link>
                             <Link href="/guias/reparacion-samsung-buenos-aires#costos-reparacion-samsung" className="hover:underline">Precios de pantalla y batería Samsung</Link>
@@ -181,6 +176,9 @@ export default function Home() {
                             </div>
                         ))}
                     </dl>
+                    <p className="mt-4 text-sm leading-6 text-tc-graphite">
+                        Precios orientativos en pesos argentinos. iPhone: vigentes a {IPHONE_PRICES_UPDATED}; Samsung y Motorola: al {PRICES_UPDATED_LABEL}.
+                    </p>
                     <Answers section="revision" light className="mt-5 border-t border-tc-line pt-5" />
                     </div>
                 </div>
@@ -202,7 +200,6 @@ export default function Home() {
                 <div className="row-start-1 lg:col-start-2">
                     <h2 id="process-title" className="tc-heading">Una reparación bajo el microscopio</h2>
                     <p className="tc-body mt-4">Cuando un celular pierde contacto entre dos placas, la falla puede estar en el flex o en el conector. Revisamos la pieza y sus soldaduras para saber cuál necesita trabajo.</p>
-                    <p className="tc-body mt-3">Con el diagnóstico te decimos si conviene reparar la pieza o cambiarla, cuánto sale y qué plazo tiene. Vos decidís si avanzamos. Al entregar el equipo queda registrado el trabajo.</p>
                     <Link href={FPC_GUIDE.path} className="tc-link mt-3 inline-flex min-h-11 items-center">Ver las fotos y las pruebas del conector</Link>
                     <Answers section="proceso" className="mt-6 border-t border-tc-smoke pt-6" />
                     <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -252,11 +249,11 @@ export default function Home() {
                     src="/images/landings/celular-reparado-concepto-20261220.webp"
                     alt="Ilustración de un celular cerrado y encendido sobre la mesa de trabajo, con las herramientas a un costado"
                     width={1254} height={1254} sizes="(min-width: 1024px) 540px, 100vw"
-                    className="tc-fade-edges aspect-square w-full object-cover"
+                    className="tc-fade-edges aspect-square w-full object-cover lg:order-2"
                 />
                 <div>
                 <h2 id="final-cta-title" className="tc-heading max-w-3xl">Pedí presupuesto con marca, modelo y falla</h2>
-                <p className="tc-body mt-5 max-w-xl">Describí la falla con tus palabras y, si podés, sumá una foto. Con la marca y el modelo te indicamos a qué sucursal acercarte. Respondemos {BUSINESS_PROFILE.responseWindow}.</p>
+                <p className="tc-body mt-5 max-w-xl">Contanos qué le pasa al equipo. Si tenés una foto, sumala. Respondemos {BUSINESS_PROFILE.responseWindow}.</p>
                 <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="home_bottom_budget" ctaLocation="home_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary mt-8">
                     Pedir presupuesto
                 </TrackedCtaLink>

@@ -66,10 +66,12 @@ test('La información de presupuesto y las FAQ funcionan sin JavaScript', async 
     const page = await context.newPage();
     await page.route('**/*', route => ['127.0.0.1', 'localhost'].includes(new URL(route.request().url()).hostname) ? route.continue() : route.abort());
     await page.goto('http://127.0.0.1:3100/');
+    await expect(page.locator('a[href="/presupuesto-reparacion#solicitar-presupuesto"]').first()).toBeVisible();
+    // El desplegable de comparación vive en la página de pantalla, no en la home.
+    await page.goto('http://127.0.0.1:3100/reparaciones/cambio-pantalla-caba');
     const summary = page.getByText('Qué comparar al cambiar la pantalla', { exact: true });
     await summary.click();
     await expect(page.getByText('Módulo completo.', { exact: true })).toBeVisible();
-    await expect(page.locator('a[href="/presupuesto-reparacion#solicitar-presupuesto"]').first()).toBeVisible();
     await context.close();
 });
 
