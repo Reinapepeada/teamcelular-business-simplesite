@@ -19,8 +19,6 @@ const links = [
   { name: "Sucursales", href: "/sucursales" },
   { name: "Tienda online", href: "/tienda" },
   { name: "Sobre nosotros", href: "/sobrenosotros" },
-  // Con ancla: desde /contacto un href igual a la página actual no hacía nada (rage clicks).
-  { name: "Contacto", href: "/contacto#ubicacion" },
   { name: "Información oficial de la marca", href: "/ai" },
 ];
 
@@ -97,6 +95,8 @@ export default function FooterNUI() {
           {links.map((item) => (
             <Link key={item.href} href={item.href} prefetch={false} className={tapLink}>{item.name}</Link>
           ))}
+          {/* Con ancla: desde /contacto un href igual a la página actual no hacía nada (rage clicks). */}
+          <Link href="/contacto#ubicacion" prefetch={false} className={tapLink}>Ver ubicación</Link>
           {/* Unico enlace interno a la version en ingles: sin el, la pagina solo es
               alcanzable por hreflang y sitemap, sin PageRank interno que la sostenga. */}
           <Link href="/en/phone-repair-buenos-aires" prefetch={false} lang="en" hrefLang="en" className={tapLink}>Phone repair in English</Link>
