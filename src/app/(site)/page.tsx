@@ -5,6 +5,7 @@ import { BatteryIcon, ChargePortIcon, InspectIcon, ScreenIcon, ScrewdriverIcon, 
 import BannerHome from "@/components/banners/BannerHome";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import KnowledgeGrid from "@/components/cards/KnowledgeGrid";
+import LoopVideo from "@/components/cards/LoopVideo";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import BranchMap from "@/components/cards/BranchMap";
@@ -228,14 +229,15 @@ export default function Home() {
             <section aria-labelledby="process-title" className="tc-section grid items-center gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-14">
                 {/* El video acompaña el texto mientras se lee, en vez de quedar centrado con aire arriba. */}
                 <figure className="min-w-0 lg:sticky lg:top-28 lg:col-start-1 lg:row-start-1">
-                    <video controls playsInline preload="none" width={1280} height={720}
+                    <LoopVideo
+                        loopSrc="/videos/guias/fpc/resoldadura-conector-fpc-loop.mp4"
+                        fullSrc="/videos/guias/fpc/resoldadura-conector-fpc.mp4"
                         poster="/images/guias/fpc/resoldadura-conector-poster.jpg"
-                        aria-label="Resoldadura de un conector bajo microscopio" aria-describedby="process-caption"
-                        className="h-auto w-full rounded-2xl bg-tc-charcoal">
-                        <source src="/videos/guias/fpc/resoldadura-conector-fpc.mp4" type="video/mp4" />
-                        <track kind="descriptions" src="/videos/guias/fpc/resoldadura-conector-fpc.vtt" srcLang="es" label="Descripción en español" />
-                        <a href="/videos/guias/fpc/resoldadura-conector-fpc.mp4">Abrir el video del taller</a>
-                    </video>
+                        trackSrc="/videos/guias/fpc/resoldadura-conector-fpc.vtt"
+                        label="Resoldadura de un conector bajo microscopio"
+                        describedBy="process-caption"
+                        playLabel="Ver el video completo"
+                    />
                     <figcaption id="process-caption" className="mt-2 text-sm text-tc-ash">El técnico repasa las uniones que fijan el conector a la placa. Video del taller, 50 segundos, sin audio.</figcaption>
                 </figure>
                 <div className="row-start-1 lg:col-start-2">

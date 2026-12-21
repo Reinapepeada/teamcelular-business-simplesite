@@ -104,7 +104,12 @@ test('Inicio carga las fuentes locales, el video del taller y los mapas al acerc
     expect(await page.evaluate(() => [...document.fonts]
         .some(font => font.family.includes('Big Shoulders') && font.status === 'loaded'))).toBe(true);
     const video = page.locator('#process-caption').locator('..').locator('video');
+    // Arranca con el recorte en bucle y sin barra; al tocarlo pasa al video completo con controles.
+    await expect(video.locator('source')).toHaveAttribute('src', '/videos/guias/fpc/resoldadura-conector-fpc-loop.mp4');
+    await expect(video).not.toHaveAttribute('controls', /.*/);
+    await page.getByRole('button', { name: 'Ver el video completo' }).click();
     await expect(video.locator('source')).toHaveAttribute('src', '/videos/guias/fpc/resoldadura-conector-fpc.mp4');
+    await expect(video).toHaveAttribute('controls', '');
     await expect(page.locator('iframe[title^="Mapa de"]')).toHaveCount(0);
     await page.locator('#sucursales').scrollIntoViewIfNeeded();
     await expect(page.locator('iframe[title="Mapa de Recoleta"]')).toBeVisible();
