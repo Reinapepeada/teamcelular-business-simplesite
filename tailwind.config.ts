@@ -62,6 +62,8 @@ const config: Config = {
           "link-ink": "#073f87",
           "link-soft": "#e2edff",
           indigo: "#292974",
+          // Azul eléctrico de la marca sobre negro: brillo del isotipo animado.
+          electric: "#2f6bff",
           success: "#abeac1",
           "success-ink": "#185337",
           "success-hover": "#103f2a",

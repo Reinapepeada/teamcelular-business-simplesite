@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FPC_GUIDE } from "@/lib/fpcGuide";
 import { BatteryIcon, ChargePortIcon, InspectIcon, ScreenIcon, ScrewdriverIcon, ShopIcon, WarrantyIcon } from "@/components/icons/RepairIcons";
 import BannerHome from "@/components/banners/BannerHome";
+import AnimatedIsotipo from "@/components/brand/AnimatedIsotipo";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import KnowledgeGrid from "@/components/cards/KnowledgeGrid";
 import LoopVideo from "@/components/cards/LoopVideo";
@@ -127,8 +128,12 @@ export default function Home() {
 
             <BannerHome />
 
-            <section aria-label="Team Celular en números" className="tc-section grid gap-4 lg:grid-cols-[1fr_3fr] lg:gap-14">
-                <p className="text-[17px] text-tc-ash">Desde el taller</p>
+            <section aria-label="Team Celular en números" className="tc-section grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+                <div className="relative mx-auto w-44 sm:w-56 lg:w-72">
+                    {/* Halo azul fijo detrás del isotipo: brillo sin filtros que repinten en cada cuadro. */}
+                    <div aria-hidden className="absolute -inset-1/4 rounded-full bg-[radial-gradient(closest-side,rgb(47_107_255/0.4),transparent)]" />
+                    <AnimatedIsotipo className="relative h-auto w-full" />
+                </div>
                 <p className="tc-reveal text-pretty text-[clamp(1.75rem,3.4vw,2.75rem)] font-semibold leading-[1.2] text-tc-silk">
                     Hace más de <Figure>15 años</Figure> que reparamos celulares. En el último año entregamos <Figure>7 de cada 10</Figure> pines de carga el mismo día.
                     Y cada arreglo lleva garantía escrita de hasta <Figure>{BUSINESS_PROFILE.warrantyDays} días</Figure>.

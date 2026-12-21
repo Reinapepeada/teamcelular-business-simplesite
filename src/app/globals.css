@@ -450,3 +450,22 @@ main :is(p, li, dt, dd) { overflow-wrap: break-word; }
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
 	@supports (animation-timeline: view()) { .tc-steps-line { animation-name: tc-grow-x; } }
 }
+
+/* ---- Isotipo animado (components/brand/AnimatedIsotipo.tsx) ----
+   Quieto: isotipo azul completo con los pines encendidos. */
+@keyframes tc-mark-in { from { opacity: 0; } }
+@keyframes tc-current { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes tc-pad { 0%, 100% { opacity: .3; } 10% { opacity: 1; } 35% { opacity: .3; } }
+.tc-mark { view-timeline-name: --tc-mark; overflow: visible; }
+.tc-mark-trace path { stroke-dasharray: 1; }
+.tc-mark-current { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+	.tc-mark-current { display: inline; }
+	.tc-mark-current path { stroke-dasharray: .05 .95; animation: tc-current 4s linear infinite; }
+	.tc-mark-current path + path { animation-delay: -2s; }
+	.tc-mark-pads circle { animation: tc-pad 3.5s ease-in-out infinite; }
+	@supports (animation-timeline: view()) {
+		.tc-mark-trace path { animation: tc-draw linear both; animation-timeline: --tc-mark; animation-range: entry 0% cover 40%; }
+		.tc-mark-fill { animation: tc-mark-in linear both; animation-timeline: --tc-mark; animation-range: cover 30% cover 45%; }
+	}
+}
