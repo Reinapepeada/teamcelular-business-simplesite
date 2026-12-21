@@ -477,3 +477,30 @@ main :is(p, li, dt, dd) { overflow-wrap: break-word; }
 		.tc-mark-fill { animation: tc-mark-in linear both; animation-timeline: --tc-mark; animation-range: cover 30% cover 45%; }
 	}
 }
+
+/* ---- Celular animado del cierre (components/brand/AnimatedPhone.tsx) ----
+   Quieto: celular encendido con el isotipo, sin grietas y con las pistas tenues.
+   Reusa tc-draw, tc-mark-in, tc-current, tc-spark, tc-pad y tc-sheen del isotipo. */
+@keyframes tc-phone-boot { from { opacity: 0; transform: scale(.8); } }
+@keyframes tc-phone-heal { from { opacity: .9; stroke-dashoffset: 0; } to { opacity: 0; stroke-dashoffset: 1; } }
+@keyframes tc-phone-glow { 50% { opacity: .72; } }
+.tc-phone { view-timeline-name: --tc-phone; overflow: visible; }
+.tc-phone-outline, .tc-phone-cracks path { stroke-dasharray: 1; }
+.tc-phone-cracks { opacity: 0; }
+.tc-phone-logo { transform-box: fill-box; transform-origin: center; }
+.tc-phone-spark, .tc-phone-sheen-wrap, .tc-phone-current { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+	.tc-phone-spark, .tc-phone-sheen-wrap, .tc-phone-current { display: inline; }
+	.tc-phone-spark { stroke-dasharray: .16 .84; animation: tc-spark 3.6s linear infinite; }
+	.tc-phone-pads circle { animation: tc-pad 3.6s ease-in-out infinite; }
+	.tc-phone-sheen { animation: tc-sheen 7s ease-in-out infinite 2s; }
+	.tc-phone-glow { animation: tc-phone-glow 5s ease-in-out infinite; }
+	.tc-phone-current { stroke-dasharray: .05 .95; animation: tc-current 3s linear infinite; }
+	@supports (animation-timeline: view()) {
+		.tc-phone-outline { animation: tc-draw linear both; animation-timeline: --tc-phone; animation-range: cover 5% cover 28%; }
+		.tc-phone-body { animation: tc-mark-in linear both; animation-timeline: --tc-phone; animation-range: cover 22% cover 32%; }
+		.tc-phone-cracks { animation: tc-phone-heal linear both; animation-timeline: --tc-phone; animation-range: cover 32% cover 40%; }
+		.tc-phone-screen { animation: tc-mark-in linear both; animation-timeline: --tc-phone; animation-range: cover 38% cover 44%; }
+		.tc-phone-logo { animation: tc-phone-boot ease-out both; animation-timeline: --tc-phone; animation-range: cover 42% cover 48%; }
+	}
+}

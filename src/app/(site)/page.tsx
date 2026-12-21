@@ -4,12 +4,14 @@ import { FPC_GUIDE } from "@/lib/fpcGuide";
 import { BatteryIcon, ChargePortIcon, InspectIcon, ScreenIcon, ScrewdriverIcon, ShopIcon, WarrantyIcon } from "@/components/icons/RepairIcons";
 import BannerHome from "@/components/banners/BannerHome";
 import AnimatedIsotipo from "@/components/brand/AnimatedIsotipo";
+import AnimatedPhone from "@/components/brand/AnimatedPhone";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import KnowledgeGrid from "@/components/cards/KnowledgeGrid";
 import LoopVideo from "@/components/cards/LoopVideo";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import BranchMap from "@/components/cards/BranchMap";
+import { REPAIR_BRANDS } from "@/components/repairs/RepairBrandLinks";
 import { BRANCHES, BUSINESS_PROFILE } from "@/lib/businessProfile";
 import { WARRANTY_SUMMARY_MESSAGE } from "@/lib/copyStandards";
 import { HOME_FAQS as faqs, type HomeFaq } from "@/lib/homeFaqs";
@@ -84,15 +86,19 @@ function Figure({ children }: { readonly children: React.ReactNode }) {
 
 // Cada pregunta frecuente se responde en el bloque donde aparece la duda, a la vista.
 // El FAQPage de arriba lista las mismas preguntas y respuestas.
-function Answers({ section, light = false, className = "" }: {
-    readonly section: HomeFaq["section"];
+// swipe: en celular las preguntas van en una fila que se desliza, para no alargar la sección; en compu, lista.
+function Answers({ section, light = false, swipe = false, className = "" }: {
+    readonly section: HomeFaq["section"] | readonly HomeFaq["section"][];
     readonly light?: boolean;
+    readonly swipe?: boolean;
     readonly className?: string;
 }) {
+    const sections: readonly HomeFaq["section"][] = typeof section === "string" ? [section] : section;
     return (
-        <dl className={`space-y-5 ${className}`}>
-            {faqs.map((faq, index) => faq.section === section && (
-                <div key={faq.question} id={faq.id} data-faq-index={index + 1} className="scroll-mt-24">
+        <dl className={`${swipe ? "max-lg:-mx-4 max-lg:flex max-lg:snap-x max-lg:snap-mandatory max-lg:scroll-px-4 max-lg:gap-3 max-lg:overflow-x-auto max-lg:px-4 max-lg:pb-3 sm:max-lg:-mx-6 sm:max-lg:scroll-px-6 sm:max-lg:px-6 lg:space-y-5" : "space-y-5"} ${className}`}>
+            {sections.flatMap((s) => faqs.filter((faq) => faq.section === s)).map((faq) => (
+                <div key={faq.question} id={faq.id} data-faq-index={faqs.indexOf(faq) + 1}
+                    className={`scroll-mt-24 ${swipe ? "max-lg:w-[85%] max-lg:max-w-sm max-lg:shrink-0 max-lg:snap-start max-lg:rounded-2xl max-lg:bg-tc-paper max-lg:p-5" : ""}`}>
                     <dt className={`font-display text-[22px] font-semibold leading-tight ${light ? "text-tc-charcoal" : "text-tc-silk"}`}>{faq.question}</dt>
                     <dd className={`mt-1.5 max-w-[65ch] text-[16px] leading-relaxed ${light ? "text-tc-graphite" : "text-tc-ash"}`}>{faq.answer}</dd>
                 </div>
@@ -181,32 +187,48 @@ export default function Home() {
             </section>
 
             <section id="precios" aria-labelledby="prices-title" className="w-full scroll-mt-24 bg-tc-silk text-tc-charcoal">
-                <div className="tc-section grid gap-10 lg:grid-cols-2 lg:items-center">
-                    <div>
+                {/* En celular: precios primero, después las preguntas en fila deslizable y las marcas. En compu, dos columnas. */}
+                <div className="tc-section grid gap-6 max-lg:!py-12 lg:grid-cols-2 lg:gap-x-10">
+                    <div className="lg:col-start-1 lg:row-start-1">
                         <h2 id="prices-title" className="tc-heading !text-tc-charcoal">¿Cuánto sale reparar un celular en CABA?</h2>
                         <p className="mt-5 max-w-lg text-pretty text-[19px] leading-[1.42] text-tc-graphite">
                             El modelo y el repuesto definen el precio. Te lo confirmamos antes de reparar.
                         </p>
-                        <Answers section="precios" light className="mt-6 max-w-lg" />
-                        <div className="mt-6 flex flex-col gap-2 text-[17px] text-tc-link-ink">
-                            <Link href="/guias/reparacion-iphone-buenos-aires#costos-reparacion-iphone" className="hover:underline">Precios de iPhone por modelo</Link>
-                            <Link href="/guias/reparacion-samsung-buenos-aires#costos-reparacion-samsung" className="hover:underline">Precios de pantalla y batería Samsung</Link>
-                            <Link href="/guias/reparacion-motorola-buenos-aires" className="hover:underline">Precios de Motorola</Link>
-                        </div>
                     </div>
-                    <div className="rounded-[28px] bg-tc-paper p-5 sm:p-8">
+                    <div className="rounded-[28px] bg-tc-paper p-4 sm:p-8 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-center">
                     <dl>
                         {prices.map(([label, value]) => (
-                            <div key={label} className="grid gap-1 border-b border-tc-line py-4 first:pt-0 last:border-0 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-4">
-                                <dt className="text-[17px] text-tc-graphite">{label}</dt>
-                                <dd className="text-[21px] font-semibold tabular-nums">{value}</dd>
+                            <div key={label} className="grid grid-cols-[1fr_auto] items-baseline gap-4 border-b border-tc-line py-3 first:pt-0 last:border-0 sm:py-4">
+                                <dt className="text-balance text-[16px] text-tc-graphite sm:text-[17px]">{label}</dt>
+                                {/* "desde" más chico: deja lugar al rubro para que entre en una línea en el celular. */}
+                                <dd className="whitespace-nowrap text-[19px] font-semibold tabular-nums sm:text-[21px]">
+                                    {value.startsWith("desde ") ? <><span className="text-[15px] font-normal text-tc-graphite">desde</span> {value.slice(6)}</> : value}
+                                </dd>
                             </div>
                         ))}
                     </dl>
                     <p className="mt-4 text-sm leading-6 text-tc-graphite">
                         Precios orientativos en pesos argentinos. iPhone: vigentes a {IPHONE_PRICES_UPDATED}; Samsung y Motorola: al {PRICES_UPDATED_LABEL}.
                     </p>
-                    <Answers section="revision" light className="mt-5 border-t border-tc-line pt-5" />
+                    </div>
+                    <Answers section={["precios", "revision"]} light swipe className="lg:col-start-1 lg:row-start-2 lg:max-w-lg" />
+                    {/* Logo y no palabra, como en el pie: el nombre completo queda en aria-label y title. */}
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 lg:col-start-1 lg:row-start-3">
+                        <p className="text-[17px] text-tc-graphite">Precios por marca:</p>
+                        {[
+                            { slug: "iphone", href: "/guias/reparacion-iphone-buenos-aires#costos-reparacion-iphone", label: "Precios de iPhone por modelo" },
+                            { slug: "samsung", href: "/guias/reparacion-samsung-buenos-aires#costos-reparacion-samsung", label: "Precios de pantalla y batería Samsung" },
+                            { slug: "motorola", href: "/guias/reparacion-motorola-buenos-aires", label: "Precios de Motorola" },
+                        ].map(({ slug, href, label }) => {
+                            const Icon = REPAIR_BRANDS.find((brand) => brand.slug === slug)!.Icon;
+                            return (
+                                <Link key={slug} href={href} aria-label={label} title={label}
+                                    className="inline-flex min-h-11 items-center text-tc-charcoal transition-colors hover:text-tc-link-ink">
+                                    <Icon aria-hidden viewBox={slug === "samsung" ? "0 9 24 6" : "0 0 24 24"}
+                                        className={slug === "samsung" ? "h-5 w-[4.5rem]" : "h-7 w-7"} />
+                                </Link>
+                            );
+                        })}
                     </div>
                 </div>
             </section>
@@ -295,12 +317,11 @@ export default function Home() {
             </div>
 
             <section aria-labelledby="final-cta-title" className="tc-section tc-reveal grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-                <Image
-                    src="/images/landings/celular-reparado-concepto-20261220.webp"
-                    alt="Ilustración de un celular cerrado y encendido sobre la mesa de trabajo, con las herramientas a un costado"
-                    width={1254} height={1254} sizes="(min-width: 1024px) 540px, 100vw"
-                    className="tc-fade-edges tc-zoom aspect-square w-full object-cover lg:order-2"
-                />
+                <div className="relative mx-auto w-full max-w-[540px] lg:order-2">
+                    {/* Halo azul fijo detrás del celular: brillo sin filtros que repinten en cada cuadro. */}
+                    <div aria-hidden className="tc-halo absolute inset-[6%] rounded-full bg-[radial-gradient(closest-side,rgb(47_107_255/0.4),transparent)]" />
+                    <AnimatedPhone className="relative h-auto w-full" />
+                </div>
                 <div>
                 <h2 id="final-cta-title" className="tc-heading max-w-3xl">Pedí presupuesto con marca, modelo y falla</h2>
                 <p className="tc-body mt-5 max-w-xl">Contanos qué le pasa al equipo. Si tenés una foto, sumala. Respondemos {BUSINESS_PROFILE.responseWindow}.</p>
