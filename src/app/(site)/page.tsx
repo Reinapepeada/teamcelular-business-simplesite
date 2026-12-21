@@ -4,7 +4,6 @@ import { FPC_GUIDE } from "@/lib/fpcGuide";
 import { BatteryIcon, ChargePortIcon, InspectIcon, ScreenIcon, ScrewdriverIcon, ShopIcon, WarrantyIcon } from "@/components/icons/RepairIcons";
 import BannerHome from "@/components/banners/BannerHome";
 import AnimatedIsotipo from "@/components/brand/AnimatedIsotipo";
-import AnimatedPhone from "@/components/brand/AnimatedPhone";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import KnowledgeGrid from "@/components/cards/KnowledgeGrid";
 import LoopVideo from "@/components/cards/LoopVideo";
@@ -317,11 +316,12 @@ export default function Home() {
             </div>
 
             <section aria-labelledby="final-cta-title" className="tc-section tc-reveal grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-                <div className="relative mx-auto w-full max-w-[540px] lg:order-2">
-                    {/* Halo azul fijo detrás del celular: brillo sin filtros que repinten en cada cuadro. */}
-                    <div aria-hidden className="tc-halo absolute inset-[6%] rounded-full bg-[radial-gradient(closest-side,rgb(47_107_255/0.4),transparent)]" />
-                    <AnimatedPhone className="relative h-auto w-full" />
-                </div>
+                <Image
+                    src="/images/landings/celular-reparado-concepto-20261220.webp"
+                    alt="Ilustración de un celular cerrado y encendido sobre la mesa de trabajo, con las herramientas a un costado"
+                    width={1254} height={1254} sizes="(min-width: 1024px) 540px, 100vw"
+                    className="tc-fade-edges tc-zoom aspect-square w-full object-cover lg:order-2"
+                />
                 <div>
                 <h2 id="final-cta-title" className="tc-heading max-w-3xl">Pedí presupuesto con marca, modelo y falla</h2>
                 <p className="tc-body mt-5 max-w-xl">Contanos qué le pasa al equipo. Si tenés una foto, sumala. Respondemos {BUSINESS_PROFILE.responseWindow}.</p>
