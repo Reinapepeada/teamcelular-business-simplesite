@@ -174,9 +174,9 @@ export default function Home() {
                 </div>
             </section>
 
-            <section aria-label="Team Celular en números" className="tc-section grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+            <section aria-label="Team Celular en números" className="tc-section grid items-center gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
                 {/* Corrido a la izquierda en móvil: los pines suman ancho a la izquierda y el cuadrado se veía descentrado. */}
-                <div className="relative mx-auto w-44 max-lg:-translate-x-[6%] sm:w-56 lg:w-72">
+                <div className="relative mx-auto w-44 max-lg:-translate-x-[6%] sm:w-56 lg:order-2 lg:w-72">
                     {/* Halo azul fijo detrás del isotipo: brillo sin filtros que repinten en cada cuadro. */}
                     <div aria-hidden className="tc-halo absolute -inset-1/4 rounded-full bg-[radial-gradient(closest-side,rgb(47_107_255/0.45),transparent)]" />
                     <AnimatedIsotipo className="relative h-auto w-full" />
@@ -261,9 +261,9 @@ export default function Home() {
                 </PlayOnView>
             </section>
 
-            <section aria-labelledby="process-title" className="tc-section grid items-center gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-14">
+            <section aria-labelledby="process-title" className="tc-section grid items-center gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-start lg:gap-14">
                 {/* El video acompaña el texto mientras se lee, en vez de quedar centrado con aire arriba. */}
-                <figure className="min-w-0 lg:sticky lg:top-28 lg:col-start-1 lg:row-start-1">
+                <figure className="min-w-0 lg:sticky lg:top-28 lg:col-start-2 lg:row-start-1">
                     <LoopVideo
                         loopSrc="/videos/guias/fpc/resoldadura-conector-fpc-loop.mp4"
                         fullSrc="/videos/guias/fpc/resoldadura-conector-fpc.mp4"
@@ -275,7 +275,7 @@ export default function Home() {
                     />
                     <figcaption id="process-caption" className="mt-2 text-sm text-tc-ash">El técnico repasa las uniones que fijan el conector a la placa. Video del taller, 50 segundos, sin audio.</figcaption>
                 </figure>
-                <div className="row-start-1 lg:col-start-2">
+                <div className="row-start-1 lg:col-start-1">
                     <h2 id="process-title" className="tc-heading">Una reparación bajo el microscopio</h2>
                     <p className="tc-body mt-4">Cuando un celular pierde contacto entre dos placas, la falla puede estar en el flex o en el conector. Revisamos la pieza y sus soldaduras para saber cuál necesita trabajo.</p>
                     <Link href={FPC_GUIDE.path} className="tc-link mt-3 inline-flex min-h-11 items-center">Ver las fotos y las pruebas del conector</Link>
