@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { IconType } from "react-icons";
-import { BsBuilding, BsCpu, BsFacebook, BsInstagram, BsPhone, BsShieldCheck } from "react-icons/bs";
+import { BsBuilding, BsCpu, BsFacebook, BsGeoAltFill, BsInstagram, BsPhone, BsShieldCheck } from "react-icons/bs";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { REPAIR_BRANDS } from "@/components/repairs/RepairBrandLinks";
 import { BRANCHES, BUSINESS_PROFILE } from "@/lib/businessProfile";
@@ -67,6 +67,31 @@ export default function FooterNUI() {
   return (
     <footer className="mt-16 w-full overflow-hidden border-t border-tc-smoke bg-tc-canvas text-[16px] text-tc-ash sm:text-[17px]">
       <div className="mx-auto w-full max-w-[1200px] px-4 pt-14 sm:px-6">
+        {/* Sucursales en una línea, arriba y resumidas, con acceso a la ficha de cada sede.
+            En la home ya están con sus mapas: el pie no las repite ahí (data-home-branches). */}
+        <div className="mb-12 flex flex-wrap items-center gap-x-10 gap-y-2 border-b border-tc-smoke pb-6 text-[15px] [:root:has([data-home-branches])_&]:hidden">
+          {BRANCHES.map((branch) => (
+            <p key={branch.slug} className="flex flex-wrap items-center gap-x-3">
+              <BsGeoAltFill aria-hidden className="h-4 w-4 text-tc-electric" />
+              <span className="font-semibold text-tc-silk">{branch.shortName}</span>
+              <span>{branch.street}</span>
+              <TrackedCtaLink
+                href={`tel:${branch.phone.replace(/[^+\d]/g, "")}`}
+                ctaName="footer_phone"
+                ctaLocation="footer_contact"
+                ctaVariant="phone"
+                external
+                className={tapLink}
+              >
+                {branch.phone}
+              </TrackedCtaLink>
+              <Link href={branch.url} prefetch={false} className="group inline-flex min-h-11 items-center">
+                <span className="rounded-full border border-tc-smoke px-3 py-1 text-tc-link transition-colors group-hover:border-tc-link">Ver sede</span>
+              </Link>
+            </p>
+          ))}
+          <p>{BUSINESS_PROFILE.hours.text}</p>
+        </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:gap-x-10">
           <nav aria-label="Reparaciones" className="col-span-2 lg:col-span-1">
             <h2 className={heading}>Reparaciones</h2>
@@ -152,31 +177,6 @@ export default function FooterNUI() {
                 </li>
               </ul>
 
-              {/* En la home las sucursales ya están arriba con sus mapas: el pie no las repite ahí (data-home-branches). */}
-              <div className="grid grid-cols-2 gap-x-6 lg:grid-cols-1 [:root:has([data-home-branches])_&]:hidden">
-                {BRANCHES.map((branch) => (
-                  <div key={branch.slug} className="mt-5">
-                    <p className="font-semibold text-tc-silk">{branch.shortName}</p>
-                    <p className="mt-1 leading-relaxed">
-                      {branch.street}
-                      <br />
-                      {BUSINESS_PROFILE.hours.text}
-                    </p>
-                    <TrackedCtaLink
-                      href={`tel:${branch.phone.replace(/[^+\d]/g, "")}`}
-                      ctaName="footer_phone"
-                      ctaLocation="footer_contact"
-                      ctaVariant="phone"
-                      external
-                      className={tapLink}
-                    >
-                      {branch.phone}
-                    </TrackedCtaLink>
-                    <br />
-                    <Link href={branch.url} prefetch={false} className={tapLink}>Cómo llegar</Link>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </div>
