@@ -59,8 +59,8 @@ export default async function BannerHome() {
                     </div>
                     <figure className="min-w-0">
                         <Image
-                            src="/images/landings/mesa-reparacion-concepto-20261220.webp"
-                            alt="Ilustración de un celular abierto sobre una mesa de trabajo negra, con la pantalla levantada y una pinza sobre un conector"
+                            src="/images/landings/laboratorio-concepto-20261221.webp"
+                            alt="Ilustración de una mesa de laboratorio con un microscopio estéreo sobre un celular abierto, una estación de soldadura y herramientas de precisión"
                             width={1254} height={1254} priority
                             sizes="(min-width: 1200px) 520px, (min-width: 1024px) 44vw, 100vw"
                             className="tc-fade-edges aspect-square w-full object-cover"
