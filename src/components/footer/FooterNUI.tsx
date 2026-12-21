@@ -1,15 +1,13 @@
+import Image from "next/image";
 import Link from "next/link";
-import { BsWhatsapp } from "react-icons/bs";
+import { BsFacebook, BsInstagram, BsWhatsapp } from "react-icons/bs";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
+import { REPAIR_BRANDS } from "@/components/repairs/RepairBrandLinks";
 import { BRANCHES, BUSINESS_PROFILE } from "@/lib/businessProfile";
 
-// Una fila de enlaces, sin columnas: cada destino aparece una sola vez.
+// Sin columnas: las marcas van con su logo y el resto en una fila de enlaces.
 const links = [
-  { name: "Reparación de iPhone", href: "/guias/reparacion-iphone-buenos-aires" },
-  { name: "Reparación de Samsung", href: "/guias/reparacion-samsung-buenos-aires" },
-  { name: "Reparación de Xiaomi", href: "/guias/reparacion-xiaomi-buenos-aires" },
-  { name: "Reparación de Motorola", href: "/guias/reparacion-motorola-buenos-aires" },
   { name: "Reparación de placa", href: "/reparaciones/reparacion-placa-caba" },
   { name: "Todas las reparaciones", href: "/reparaciones" },
   { name: "Pedir presupuesto", href: "/presupuesto-reparacion" },
@@ -91,7 +89,18 @@ export default function FooterNUI() {
           ))}
         </div>
 
-        <nav aria-label="Más de Team Celular" className="mt-12 flex flex-wrap gap-x-6 border-t border-tc-smoke pt-5">
+        <nav aria-label="Más de Team Celular" className="mt-12 border-t border-tc-smoke pt-5">
+          <div className="flex flex-wrap items-center gap-x-8">
+            {REPAIR_BRANDS.map(({ label, slug, Icon }) => (
+              <Link key={slug} href={`/guias/reparacion-${slug}-buenos-aires`} prefetch={false}
+                aria-label={`Reparación de ${label}`} title={`Reparación de ${label}`}
+                className="inline-flex min-h-12 min-w-11 items-center justify-center text-tc-silk transition-colors hover:text-tc-link">
+                {/* viewBox explícito, como en RepairBrandLinks: Samsung es un logo apaisado. */}
+                <Icon aria-hidden viewBox={slug === "samsung" ? "0 9 24 6" : "0 0 24 24"} className={slug === "samsung" ? "h-5 w-[5rem]" : "h-7 w-7"} />
+              </Link>
+            ))}
+          </div>
+          <div className="mt-2 flex flex-wrap gap-x-6">
           {links.map((item) => (
             <Link key={item.href} href={item.href} prefetch={false} className={tapLink}>{item.name}</Link>
           ))}
@@ -100,12 +109,19 @@ export default function FooterNUI() {
           {/* Unico enlace interno a la version en ingles: sin el, la pagina solo es
               alcanzable por hreflang y sitemap, sin PageRank interno que la sostenga. */}
           <Link href="/en/phone-repair-buenos-aires" prefetch={false} lang="en" hrefLang="en" className={tapLink}>Phone repair in English</Link>
+          </div>
         </nav>
 
-        {/* La marca grande cierra la página; el nombre ya está escrito en el resto del pie. */}
-        <p aria-hidden className="tc-reveal mt-10 select-none whitespace-nowrap bg-gradient-to-b from-tc-graphite to-tc-canvas bg-clip-text text-center font-display text-[clamp(3.5rem,16.5vw,13.5rem)] font-semibold uppercase leading-[0.82] text-transparent">
-          Team Celular
-        </p>
+        {/* El imagotipo grande cierra la página, apagado y fundido hacia abajo; el nombre ya está escrito arriba. */}
+        <Image
+          src="/images/brand/imagotipo-dark.png"
+          alt=""
+          aria-hidden
+          width={1725}
+          height={591}
+          sizes="(min-width: 1200px) 1100px, 92vw"
+          className="tc-reveal mx-auto mt-10 h-auto w-full max-w-[1100px] select-none opacity-25 [mask-image:linear-gradient(to_bottom,#000_35%,transparent)]"
+        />
 
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-tc-smoke py-4 text-[15px]">
           <p className="flex flex-wrap items-center gap-x-5">
@@ -122,11 +138,15 @@ export default function FooterNUI() {
               ctaVariant="instagram"
               external
               target="_blank"
-              className={tapLink}
+              ariaLabel="Instagram de Team Celular"
+              className={`${link} inline-flex min-h-11 min-w-11 items-center justify-center text-2xl`}
             >
-              Instagram
+              <BsInstagram aria-hidden />
             </TrackedCtaLink>
-            <a href="https://www.facebook.com/TeamCelular/" target="_blank" rel="noopener noreferrer" className={tapLink}>Facebook</a>
+            <a href="https://www.facebook.com/TeamCelular/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Team Celular"
+              className={`${link} inline-flex min-h-11 min-w-11 items-center justify-center text-2xl`}>
+              <BsFacebook aria-hidden />
+            </a>
             <a
               href="https://qr.afip.gob.ar/?qr=JdurW7uYf0XPjAi2k6j3MA,,"
               target="_blank"

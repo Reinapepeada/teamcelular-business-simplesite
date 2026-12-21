@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SiApple, SiMotorola, SiSamsung, SiXiaomi } from "react-icons/si";
 
-const brands = [
+export const REPAIR_BRANDS = [
   { label: "iPhone", slug: "iphone", Icon: SiApple },
   { label: "Samsung", slug: "samsung", Icon: SiSamsung },
   { label: "Motorola", slug: "motorola", Icon: SiMotorola },
@@ -12,7 +12,7 @@ const brands = [
 export default function RepairBrandLinks({ dividers = true }: { readonly dividers?: boolean }) {
   return (
     <nav aria-label="Reparaciones por marca" className={`tc-stagger grid grid-cols-4 gap-2 py-6 sm:py-8${dividers ? " border-y border-tc-smoke" : ""}`}>
-      {brands.map(({ label, slug, Icon }) => (
+      {REPAIR_BRANDS.map(({ label, slug, Icon }) => (
         <Link key={slug} href={`/guias/reparacion-${slug}-buenos-aires`}
           className="group flex min-h-24 flex-col items-center justify-center gap-3 rounded-2xl text-tc-silk transition-colors hover:text-tc-link focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tc-link sm:min-h-32">
           {/* viewBox siempre explícito: con undefined el SVG pierde el suyo y el logo queda a 24 px. */}
