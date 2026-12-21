@@ -80,7 +80,7 @@ export default function KnowledgeGrid() {
           Ver todas las guías
         </Link>
         <figure className="mt-5 max-w-lg">
-          <Image src="/images/guias/fallas/placa.webp" alt="Técnico de Team Celular frente al microscopio de inspección de placas" width={800} height={600} sizes="(min-width: 1024px) 365px, (min-width: 640px) 512px, 100vw" className="h-auto w-full rounded-2xl" />
+          <Image src="/images/landings/diagnostico-placa-concepto-20261220.webp" alt="Ilustración de un diagnóstico con las puntas de un multímetro sobre la placa de un celular abierto" width={1254} height={1254} sizes="(min-width: 1024px) 365px, (min-width: 640px) 512px, 100vw" className="tc-fade-edges h-auto w-full" />
         </figure>
       </header>
       <div className="divide-y divide-tc-line border-y border-tc-line dark:divide-tc-graphite dark:border-tc-graphite">
