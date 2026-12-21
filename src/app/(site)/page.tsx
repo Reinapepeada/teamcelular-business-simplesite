@@ -135,19 +135,6 @@ export default function Home() {
 
             <BannerHome />
 
-            <section aria-label="Team Celular en números" className="tc-section grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
-                {/* Corrido a la izquierda en móvil: los pines suman ancho a la izquierda y el cuadrado se veía descentrado. */}
-                <div className="relative mx-auto w-44 max-lg:-translate-x-[6%] sm:w-56 lg:w-72">
-                    {/* Halo azul fijo detrás del isotipo: brillo sin filtros que repinten en cada cuadro. */}
-                    <div aria-hidden className="tc-halo absolute -inset-1/4 rounded-full bg-[radial-gradient(closest-side,rgb(47_107_255/0.45),transparent)]" />
-                    <AnimatedIsotipo className="relative h-auto w-full" />
-                </div>
-                <p className="tc-reveal text-pretty text-[clamp(1.75rem,3.4vw,2.75rem)] font-semibold leading-[1.2] text-tc-silk">
-                    Hace más de <Figure>15 años</Figure> que reparamos celulares. En el último año entregamos <Figure>7 de cada 10</Figure> pines de carga el mismo día.
-                    Y cada arreglo lleva garantía escrita de hasta <Figure>{BUSINESS_PROFILE.warrantyDays} días</Figure>.
-                </p>
-            </section>
-
             <section aria-labelledby="repairs-title" className="tc-section">
                 <div className="tc-reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <h2 id="repairs-title" className="tc-heading max-w-2xl">Pantalla, batería y carga: lo que más nos traen</h2>
@@ -185,6 +172,19 @@ export default function Home() {
                         <Answers section="reparaciones" className="mt-5" />
                     </div>
                 </div>
+            </section>
+
+            <section aria-label="Team Celular en números" className="tc-section grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+                {/* Corrido a la izquierda en móvil: los pines suman ancho a la izquierda y el cuadrado se veía descentrado. */}
+                <div className="relative mx-auto w-44 max-lg:-translate-x-[6%] sm:w-56 lg:w-72">
+                    {/* Halo azul fijo detrás del isotipo: brillo sin filtros que repinten en cada cuadro. */}
+                    <div aria-hidden className="tc-halo absolute -inset-1/4 rounded-full bg-[radial-gradient(closest-side,rgb(47_107_255/0.45),transparent)]" />
+                    <AnimatedIsotipo className="relative h-auto w-full" />
+                </div>
+                <p className="tc-reveal text-pretty text-[clamp(1.75rem,3.4vw,2.75rem)] font-semibold leading-[1.2] text-tc-silk">
+                    Hace más de <Figure>15 años</Figure> que reparamos celulares. En el último año entregamos <Figure>7 de cada 10</Figure> pines de carga el mismo día.
+                    Y cada arreglo lleva garantía escrita de hasta <Figure>{BUSINESS_PROFILE.warrantyDays} días</Figure>.
+                </p>
             </section>
 
             <section id="precios" aria-labelledby="prices-title" className="w-full scroll-mt-24 bg-tc-silk text-tc-charcoal">
