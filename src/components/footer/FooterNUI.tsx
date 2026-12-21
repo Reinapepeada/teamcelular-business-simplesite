@@ -67,6 +67,11 @@ export default function FooterNUI() {
   return (
     <footer className="mt-16 w-full overflow-hidden border-t border-tc-smoke bg-tc-canvas text-[16px] text-tc-ash sm:text-[17px]">
       <div className="mx-auto w-full max-w-[1200px] px-4 pt-14 sm:px-6">
+        {/* El logotipo grande abre el pie, apagado y fundido hacia abajo; el resto se lee debajo. */}
+        <svg aria-hidden viewBox="138 1001 1762 176" fill="currentColor"
+          className="tc-reveal mx-auto mb-10 block h-auto w-full max-w-[1100px] text-tc-graphite [mask-image:linear-gradient(to_bottom,#000_25%,transparent)]">
+          {LOGOTIPO_PATHS.map((d) => <path key={d} d={d} />)}
+        </svg>
         {/* Sucursales en una línea, arriba y resumidas, con acceso a la ficha de cada sede.
             En la home ya están con sus mapas: el pie no las repite ahí (data-home-branches). */}
         <div className="mb-12 flex flex-wrap items-center gap-x-10 gap-y-2 border-b border-tc-smoke pb-6 text-[15px] [:root:has([data-home-branches])_&]:hidden">
@@ -181,13 +186,8 @@ export default function FooterNUI() {
           </div>
         </div>
 
-        {/* El logotipo grande cierra la página, apagado y fundido hacia abajo. */}
-        <svg aria-hidden viewBox="138 1001 1762 176" fill="currentColor"
-          className="tc-reveal mx-auto mb-8 mt-14 block h-auto w-full max-w-[1100px] text-tc-graphite [mask-image:linear-gradient(to_bottom,#000_25%,transparent)]">
-          {LOGOTIPO_PATHS.map((d) => <path key={d} d={d} />)}
-        </svg>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-tc-smoke py-4 text-[15px]">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 mt-14 border-t border-tc-smoke py-4 text-[15px]">
           <p className="flex flex-wrap items-center gap-x-5">
             {/* En celular el © va solo en su línea y los cuatro legales juntos debajo. */}
             <span className="basis-full sm:basis-auto">© {currentYear} Team Celular</span>
