@@ -39,8 +39,8 @@ const faqs = [
     a: "Sí. Mandanos por WhatsApp marca, modelo y qué le pasa, y te confirmamos precio y si hay repuesto antes de que vayas.",
   },
   {
-    q: "¿Qué reparaciones hacen en la sucursal Belgrano?",
-    a: "Pantalla, batería, pin de carga, cámara, microelectrónica y recuperación por agua. Te confirmamos el costo de revisión y el plazo según la falla antes de avanzar.",
+    q: "¿Reparan iPhone en Belgrano?",
+    a: "Sí. Cambiamos pantalla, batería y pin de carga de iPhone. Somos un servicio técnico independiente, no el oficial de Apple.",
   },
   {
     q: "¿Dan garantía escrita en Belgrano?",
@@ -269,7 +269,7 @@ export default async function SucursalBelgranoPage() {
       </section>
 
       <section className="mt-16">
-        <RepairPriceTable brand="celular" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} />
+        <RepairPriceTable brand="celular" title="¿Cuánto sale el arreglo de un celular en Belgrano?" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} />
       </section>
 
       <section className="mt-16">
@@ -282,7 +282,7 @@ export default async function SucursalBelgranoPage() {
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {[
             "Cambio de pantalla y módulo display",
-            "Cambio de batería",
+            "Cambio de batería y de cámara",
             "Reparación de pin de carga",
             "Microelectrónica y reparación de placa",
             "Recuperación por agua o humedad",

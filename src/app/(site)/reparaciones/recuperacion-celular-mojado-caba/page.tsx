@@ -19,9 +19,10 @@ export default function RecuperacionCelularMojadoCabaPage() {
             <p className="tc-eyebrow">Revisión y presupuesto</p>
             <h2 className="tc-heading mt-3">¿Cuánto cuesta reparar un celular mojado?</h2>
             <p className="tc-body mt-5">
-              No hay un precio único: depende del modelo, del ingreso de líquido y
-              de qué componentes estén afectados. Te informamos el costo de
-              revisión antes de ingresar el equipo. Preguntar por WhatsApp no tiene costo.
+              La revisión cuesta de {BUSINESS_PROFILE.reviewCostRange} y te
+              confirmamos el valor antes de ingresar el equipo. El arreglo no
+              tiene un precio único: depende del modelo y de los componentes
+              afectados. Preguntar por WhatsApp no tiene costo.
             </p>
           </div>
           <div className="overflow-x-auto rounded-[28px] bg-tc-charcoal px-5 sm:px-7">
@@ -121,7 +122,7 @@ export default function RecuperacionCelularMojadoCabaPage() {
           <a href="https://support.apple.com/es-la/102643" className="tc-link" target="_blank" rel="noopener noreferrer">indicaciones de Apple para esa alerta</a>:
           no es lo mismo que confirmar líquido dentro del equipo.
         </p>
-        <p className="mt-6 text-[14px] text-tc-ash">Contenido actualizado el <time dateTime="2026-10-15">15 de octubre de 2026</time>.</p>
+        <p className="mt-6 text-[14px] text-tc-ash">Contenido actualizado el <time dateTime="2026-12-22">22 de diciembre de 2026</time>.</p>
       </section>
     </ServiceLandingPage>
   );

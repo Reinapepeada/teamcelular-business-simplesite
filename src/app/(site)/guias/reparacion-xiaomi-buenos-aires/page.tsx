@@ -68,7 +68,7 @@ const MODIFIED_TIME = "2026-12-03T00:00:00Z";
 export const metadata: Metadata = {
   title: "Servicio Técnico Xiaomi, Redmi y POCO en CABA | Precios",
   description:
-    `Servicio técnico Xiaomi, Redmi y POCO en Recoleta y Belgrano. Pantalla desde ${formatArsPrice(BRAND_REPAIR_PRICES.xiaomi[0].from)} y batería desde ${formatArsPrice(BRAND_REPAIR_PRICES.xiaomi[2].from)}, en 2-4 h.`,
+    `Servicio técnico Xiaomi, Redmi y POCO en CABA, sin ser service oficial. Pantalla desde ${formatArsPrice(SCREEN_REDMI.from)} y batería desde ${formatArsPrice(BATTERY_REDMI.from)}, en Recoleta y Belgrano.`,
   keywords: [
     "reparacion xiaomi buenos aires",
     "service xiaomi caba",
@@ -115,7 +115,7 @@ export const metadata: Metadata = {
     ],
     publishedTime: "2026-03-12T00:00:00Z",
     modifiedTime: MODIFIED_TIME,
-    section: "Guias Tecnicas",
+    section: "Guías Técnicas",
   },
   twitter: {
     card: "summary_large_image",
@@ -231,7 +231,7 @@ const faq = [
   {
     question: "¿Es un servicio oficial Xiaomi?",
     answer:
-      "No somos un centro oficial Xiaomi. Somos un laboratorio técnico independiente en CABA y detallamos por escrito diagnóstico, repuesto, tiempo estimado y garantía antes de avanzar.",
+      "No. Team Celular es un taller independiente de CABA, no un service oficial ni autorizado de Xiaomi. Si tu equipo está en garantía de fábrica, consultá primero con Xiaomi o con el comercio donde lo compraste. Fuera de garantía, te pasamos por escrito diagnóstico, repuesto, plazo y cobertura antes de reparar.",
   },
   {
     question: "¿Cuánto tarda reparar un Xiaomi con pantalla rota?",
@@ -265,7 +265,7 @@ const faq = [
   {
     question: "¿Cuánto cuesta el diagnóstico si no hago la reparación?",
     answer:
-      "La revisión técnica va de $15.000 a $25.000, según la falla; la revisión de placa cuesta $45.000 y su informe se entrega en hasta 72 horas hábiles. Informamos el costo antes de abrir el equipo y se descuenta si aceptás la reparación. Si requiere arreglo de placa, lleva semanas y confirmamos precio y plazo por escrito.",
+      `La revisión técnica va de $15.000 a $25.000, según la falla; la revisión de placa cuesta ${formatArsPrice(PLACA_REVISION_PRICE)} y su informe se entrega en hasta 72 horas hábiles. Informamos el costo antes de abrir el equipo y se descuenta si aceptás la reparación. Si requiere arreglo de placa, lleva semanas y confirmamos precio y plazo por escrito.`,
   },
 ];
 
@@ -274,16 +274,16 @@ export default function XiaomiRepairGuidePage() {
     <>
     <div className="flex w-full justify-center px-4 py-8 sm:py-12">
       <ArticleSchema
-        title="Reparacion de Xiaomi en Buenos Aires | Servicio Tecnico Team Celular"
+        title="Reparación de Xiaomi en Buenos Aires | Servicio Técnico Team Celular"
         description="Reparación de Xiaomi, Redmi y POCO con informe de revisión de placa en hasta 72 horas hábiles, arreglo por presupuesto."
         publishedTime="2026-03-12T00:00:00Z"
         modifiedTime={MODIFIED_TIME}
         about={[
-          "reparacion de Xiaomi en Buenos Aires",
-          "service tecnico Xiaomi en CABA",
-          "reparacion de Redmi Note",
-          "reparacion de celulares POCO",
-          "cambio de pantalla, bateria y USB-C Xiaomi",
+          "reparación de Xiaomi en Buenos Aires",
+          "servicio técnico Xiaomi en CABA",
+          "reparación de Redmi Note",
+          "reparación de celulares POCO",
+          "cambio de pantalla, batería y USB-C Xiaomi",
         ]}
         image="https://teamcelular.com/opengraph-image.png"
         url={PAGE_URL}
@@ -293,8 +293,8 @@ export default function XiaomiRepairGuidePage() {
         <BreadcrumbJsonLd
           items={[
             { name: "Inicio", url: `${SITE_URL}/` },
-            { name: "Guias", url: `${SITE_URL}/guias` },
-            { name: "Reparacion de Xiaomi", url: PAGE_URL },
+            { name: "Guías", url: `${SITE_URL}/guias` },
+            { name: "Reparación de Xiaomi", url: PAGE_URL },
           ]}
         />
 
@@ -319,7 +319,7 @@ export default function XiaomiRepairGuidePage() {
               Reparación de Xiaomi, Redmi y POCO en Buenos Aires
             </h1>
             <p className="max-w-[65ch] text-base leading-relaxed text-tc-ash sm:text-lg">
-              Servicio técnico independiente, no service oficial de Xiaomi. Pantalla Redmi y POCO desde {formatArsPrice(SCREEN_REDMI.from)},
+              Servicio técnico independiente de Xiaomi en CABA, no service oficial. Pantalla Redmi y POCO desde {formatArsPrice(SCREEN_REDMI.from)},
               en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).
             </p>
             <TrackedCtaLink
@@ -507,9 +507,15 @@ export default function XiaomiRepairGuidePage() {
             ¿Dónde reparar un Xiaomi, Redmi o POCO en Buenos Aires?
           </h2>
           <p className="max-w-[65ch] text-[17px] leading-relaxed text-tc-ash">
-            Team Celular repara Xiaomi, Redmi y POCO en dos sedes de CABA: Paraguay 2451, Recoleta, y Amenábar 2032, Belgrano.
+            Team Celular repara Xiaomi, Redmi y POCO en dos sucursales de CABA: Paraguay 2451, Recoleta, y Amenábar 2032, Belgrano.
             Somos un servicio técnico independiente, no un centro oficial de Xiaomi.
             Con repuesto en stock, pantalla, batería o carga USB-C salen en 1 a 4 horas según el trabajo.
+          </p>
+          <p className="max-w-[65ch] text-[17px] leading-relaxed text-tc-ash">
+            ¿El service oficial ya te pasó un presupuesto?{" "}
+            <Link href="/guias/presupuesto-service-oficial-segunda-opinion" className="tc-link font-semibold">
+              Cómo pedir una segunda opinión
+            </Link>
           </p>
           <ul aria-label="Sucursales para reparar tu Xiaomi" className="divide-y divide-tc-smoke border-y border-tc-smoke">
             {BRANCHES.map((branch) => (

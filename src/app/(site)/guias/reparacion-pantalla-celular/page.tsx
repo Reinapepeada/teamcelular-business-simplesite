@@ -10,12 +10,13 @@ import ClosingCta from "@/components/brand/ClosingCta";
 import Rows from "@/components/brand/Rows";
 import { faqPageJsonLd, serializeJsonLd } from "@/lib/jsonLd";
 import { REVIEW_COST_MESSAGE, SCREEN_WARRANTY_MESSAGE } from "@/lib/copyStandards";
+import { INFO_GUIDES } from "@/lib/infoGuides";
 import GuideByline from "@/components/seo/GuideByline";
 import RepairPriceTable from "@/components/seo/RepairPriceTable";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import RepairPriceInquiry from "@/components/repairs/RepairPriceInquiry";
 import { BRAND_REPAIR_PRICES, PRICES_UPDATED_LABEL, formatArsPrice } from "@/lib/repairPrices";
-import { IPHONE_MODELS, IPHONE_MODELS_WITH_PAGE, IPHONE_PRICES_UPDATED, lowestScreenPrice } from "@/app/(site)/reparaciones/iphone/iphoneModels";
+import { IPHONE_MODELS, IPHONE_MODELS_WITH_PAGE, IPHONE_PRICES_UPDATED, getIphoneModel, lowestScreenPrice, screenOptionsText } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 
 const SITE_URL = process.env.NEXT_PUBLIC_BASE_URL?.trim() || "https://teamcelular.com";
 
@@ -56,12 +57,14 @@ const screenRange = (brand: string) => {
   const { from, to } = BRAND_REPAIR_PRICES[brand][0];
   return `de ${formatArsPrice(from)} a ${formatArsPrice(to)}`;
 };
-const SCREEN_ANSWER = `En Team Celular (Recoleta y Belgrano, CABA), cambiar la pantalla de un celular cuesta ${screenRange("samsung")} en Samsung Galaxy A y M, ${screenRange("motorola")} en Motorola Moto E y G, y ${screenRange("xiaomi")} en Xiaomi Redmi, Note y POCO.`;
+const SCREEN_ANSWER = `En Team Celular (Recoleta y Belgrano, CABA), arreglar la pantalla de un celular cuesta ${screenRange("samsung")} en Samsung Galaxy A y M, ${screenRange("motorola")} en Motorola Moto E y G, y ${screenRange("xiaomi")} en Xiaomi Redmi, Note y POCO.`;
+// Único modelo con las dos calidades confirmadas por el negocio: sirve de ejemplo.
+const IPHONE_13 = getIphoneModel("13")!;
 
 export const metadata: Metadata = {
   title: "Cambio de Pantalla de Celular: Precios por Marca en CABA",
   description:
-    `Cambio de pantalla desde ${SCREEN_FROM}, según modelo y repuesto. Compará precios por marca. Sin turno en Recoleta y Belgrano.`,
+    `Arreglar la pantalla del celular sale desde ${SCREEN_FROM}. Precios por marca y modelo, y qué cambia entre original, OLED e InCell. Recoleta y Belgrano.`,
   keywords: [
     "cambio pantalla celular Buenos Aires",
     "pantalla iPhone original",
@@ -194,7 +197,7 @@ const quickAnswers = [
   {
     question: "¿Cambio de pantalla y cambio de módulo es lo mismo?",
     answer:
-      "En la mayoría de los celulares actuales, sí. El vidrio, el táctil y el display vienen pegados de fábrica en una sola pieza llamada módulo, así que cambiar la pantalla es cambiar el módulo completo. En Team Celular siempre cambiamos el módulo entero: separar solo el vidrio tiene riesgo de dañar el display y muchas veces cuesta casi lo mismo.",
+      "En la mayoría de los celulares actuales, sí. El vidrio, el táctil y el display vienen pegados de fábrica en una sola pieza llamada módulo, así que cambiar la pantalla es cambiar el módulo completo. En Team Celular siempre cambiamos el módulo entero: separar solo el vidrio tiene riesgo de dañar el display y muchas veces cuesta casi lo mismo. Por eso, si falla el táctil del módulo, el arreglo sale lo mismo que cambiar la pantalla.",
   },
   {
     question: "¿Cuando se cambia la pantalla se borra todo?",
@@ -220,7 +223,7 @@ const faqScreen = [
   },
   {
     question: "¿Cuánto tiempo tarda el cambio de pantalla?",
-    answer: "De 2 a 4 horas si el repuesto está en stock. Si hay que pedirlo, de 24 a 48 horas. Podés esperar en Recoleta o Belgrano.",
+    answer: "De 2 a 4 horas si el repuesto está en stock. Si hay que pedirlo, te confirmamos el plazo al cotizar.",
   },
   {
     question: "¿La pantalla nueva viene con garantía?",
@@ -247,7 +250,7 @@ export default function ScreenReplacementGuide() {
         title="Cambio de pantalla de celular: precios por marca en CABA"
         description={`Precios de cambio de pantalla desde ${SCREEN_FROM}, según modelo y repuesto. Consulta por WhatsApp en Recoleta y Belgrano.`}
         publishedTime="2024-11-30T00:00:00Z"
-        modifiedTime="2026-11-27T00:00:00Z"
+        modifiedTime="2026-12-22T00:00:00Z"
         image="https://teamcelular.com/opengraph-image.png"
         url="https://teamcelular.com/guias/reparacion-pantalla-celular"
       />
@@ -272,13 +275,16 @@ export default function ScreenReplacementGuide() {
             <div>
               <p className="text-pretty text-[19px] leading-relaxed text-tc-ash">
                 {SCREEN_ANSWER}{" "}
-                El precio depende del modelo y del repuesto; no todas las pantallas cuestan lo mismo.
-                Te confirmamos el valor, las funciones del repuesto y el stock antes de reparar.
-                Con repuesto disponible, el cambio suele llevar de 2 a 4 horas.
+                El precio cambia por el modelo y por la calidad del repuesto.
+                Con repuesto en stock, el cambio suele llevar de 2 a 4 horas.
               </p>
               <p className="mt-4 text-[15px] text-tc-ash">Paraguay 2451, Recoleta · Amenábar 2032, Belgrano.</p>
-              <Link href="#precios-pantalla" className="tc-link mt-3 inline-flex min-h-11 items-center text-[17px] underline underline-offset-4">Ver precios por marca y modelo</Link>
-              <div className="mt-3"><GuideByline modifiedTime="2026-11-27T00:00:00Z" tone="light" /></div>
+              <div className="mt-3 flex flex-col items-start text-[17px]">
+                <Link href="/reparaciones/cambio-pantalla-caba" className="tc-link inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Ver el servicio de cambio de pantalla en CABA</Link>
+                <Link href="#precios-pantalla" className="tc-link inline-flex min-h-11 items-center underline underline-offset-4">Ver precios por marca y modelo</Link>
+                <Link href="#comparar-pantallas" className="tc-link inline-flex min-h-11 items-center underline underline-offset-4">Comparar original, OLED e InCell</Link>
+              </div>
+              <div className="mt-3"><GuideByline modifiedTime="2026-12-22T00:00:00Z" tone="light" /></div>
             </div>
             <div>
           <RepairPriceInquiry
@@ -304,7 +310,7 @@ export default function ScreenReplacementGuide() {
                 prices={group.prices}
                 updatedLabel={group.updatedLabel}
                 title={group.title}
-                timingText={index === 0 ? "El cambio suele llevar de 2 a 4 horas con repuesto en stock. Confirmá disponibilidad y plazo para tu modelo." : ""}
+                timingText={index === 0 ? "El cambio suele llevar de 2 a 4 horas con repuesto en stock. Confirmá disponibilidad y plazo para tu modelo." : group.id === "iphone" ? "Donde hay dos valores, el menor es la referencia con pantalla InCell y el mayor, el precio con la otra opción de pantalla." : ""}
                 showIntroduction={index === 0}
               />
               <Link href={group.href} className="inline-flex min-h-11 items-center font-semibold text-tc-link-ink underline underline-offset-4 dark:text-tc-link">Ver reparaciones de {group.brand}</Link>
@@ -327,7 +333,7 @@ export default function ScreenReplacementGuide() {
               El cambio de pantalla no borra los datos. Antes de reparar revisamos si el daño está en el
               módulo, en el flex o en la placa, y te confirmamos el precio. El plazo depende del stock y del diagnóstico.
             </p>
-            <Link href="/reparaciones/cambio-pantalla-caba" className="tc-link mt-4 inline-flex min-h-11 items-center text-[17px]">Ver precio para tu modelo ›</Link>
+            <Link href="/reparaciones/cambio-pantalla-caba" className="tc-link mt-4 inline-flex min-h-11 items-center text-[17px]">Cómo trabajamos el cambio de pantalla ›</Link>
           </div>
           <Rows stacked items={quickAnswers.map(({ question, answer }) => ({ title: question, text: answer }))} />
         </section>
@@ -347,6 +353,10 @@ export default function ScreenReplacementGuide() {
             <p className="tc-body mt-6">
               ¿Se rompió el vidrio de atrás? Es otro trabajo: mirá el{" "}
               <Link href="/reparaciones/cambio-tapa-caba" className="tc-link underline underline-offset-4">cambio de tapa trasera</Link>.
+              Si ves rayas o la imagen titila, leé{" "}
+              <Link href="/guias/pantalla-con-lineas-causas-reparacion" className="tc-link underline underline-offset-4">por qué salen líneas en la pantalla</Link>.
+              Para saber si falla el táctil, probalo con los{" "}
+              <Link href={INFO_GUIDES.codigos.path} className="tc-link underline underline-offset-4">códigos de prueba de tu marca</Link>.
             </p>
           </div>
         </section>
@@ -359,9 +369,9 @@ export default function ScreenReplacementGuide() {
             { label: "Qué conviene comprobar", values: ["Origen, condición, compatibilidad y proceso de configuración.", "Proveedor, ajuste, brillo y funciones para el modelo.", "Ajuste, terminación y condiciones de uso para el modelo.", "Compatibilidad, brillo, contraste y funciones frente al panel de fábrica."] },
             { label: "Cuándo compararla", values: ["Si priorizás una pieza de procedencia original verificable.", "Si el modelo trae OLED y querés evaluar una alternativa OLED.", "Si existe una opción para tu modelo y querés comparar su costo y condiciones.", "Si priorizás presupuesto y aceptás las diferencias explicadas para tu equipo."] },
             { label: "Lo que no asegura el nombre", values: ["Que sea nueva, que esté configurada o que no tenga desgaste previo.", "Funciones idénticas al original ni calibración automática.", "Un precio o una resistencia universal frente a Soft OLED.", "Equivalencia a OLED ni un resultado igual en todos los modelos."] },
-            { label: "Precio instalado", values: ["Pedir cotización por modelo y condición.", "Pedir cotización por modelo y proveedor.", "Pedir cotización por modelo y proveedor.", "Pedir cotización por modelo y proveedor."] },
           ]} />
-          <p className="tc-body max-w-[75ch]">No todos los iPhone traen OLED: por ejemplo, el <a href="https://www.apple.com/la/iphone/compare/?modelList=iphone-11,iphone-11-pro" className="tc-link underline underline-offset-4" rel="noopener noreferrer">iPhone 11 común usa LCD y el 11 Pro usa OLED</a>. En Android también cambia según el modelo exacto. No recomendamos una tecnología por el nombre de una familia completa. Los precios por marca de esta guía son referencias del catálogo publicado; no son un tarifario de cada calidad de panel.</p>
+          <p className="tc-body max-w-[75ch]">Así cambia el precio en un {IPHONE_13.name}. {screenOptionsText(IPHONE_13)}</p>
+          <p className="tc-body max-w-[75ch]">No todos los iPhone traen OLED: por ejemplo, el <a href="https://www.apple.com/la/iphone/compare/?modelList=iphone-11,iphone-11-pro" className="tc-link underline underline-offset-4" rel="noopener noreferrer">iPhone 11 común usa LCD y el 11 Pro usa OLED</a>. En Android también cambia según el modelo exacto. No recomendamos una tecnología por el nombre de una familia completa. Los rangos de Android de esta guía son referencias del catálogo publicado; no son un tarifario de cada calidad de panel.</p>
           <BranchWhatsAppButton ctaName="screen_comparison_whatsapp" ctaLocation="screen_comparison_after_table" message="Hola Team Celular, quiero comparar pantallas original, OLED o InCell para mi equipo. Marca y modelo: __. Falla: __. Quiero saber el precio instalado y las funciones de cada opción." className="tc-btn tc-btn-primary w-full sm:w-auto">Comparar opciones para mi modelo</BranchWhatsAppButton>
           <h3 className="tc-subheading pt-4">¿Original significa nuevo y sin avisos?</h3>
           <p className="tc-body max-w-[75ch]">No necesariamente. Pedí que se aclare si la pieza es nueva, retirada de otro equipo o reacondicionada. Una pantalla reacondicionada puede conservar un panel original con otras partes reemplazadas; la palabra original, sola, no explica ese trabajo ni el estado del conjunto. La configuración necesaria depende del iPhone y de la pieza utilizada.</p>

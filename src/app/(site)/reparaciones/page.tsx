@@ -6,9 +6,14 @@ import ClosingCta from "@/components/brand/ClosingCta";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { REVIEW_COST_MESSAGE, WARRANTY_SCOPE_MESSAGE, WARRANTY_SUMMARY_MESSAGE } from "@/lib/copyStandards";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
+import { PLACA_REVISION_PRICE, formatArsPrice } from "@/lib/repairPrices";
 import { IPHONE_MODELS_WITH_PAGE, getIphoneModel } from "./iphone/iphoneModels";
+import { SERVICE_CONFIGS } from "./serviceConfigs";
 
 const SITE_URL = getSiteUrl();
+
+// Mismo piso que publica la página de cada servicio.
+const priceFrom = (slug: string) => `desde ${formatArsPrice(SERVICE_CONFIGS[slug].priceFrom!)}`;
 
 const REPAIR_SERVICES = [
   {
@@ -20,25 +25,25 @@ const REPAIR_SERVICES = [
   {
     title: "Cambio de batería",
     description:
-      "Se descarga al mediodía, se apaga con 20% o está hinchada. En la mayoría de los modelos sale en el día.",
+      `Se descarga al mediodía, se apaga con 20% o está hinchada. Sale ${priceFrom("cambio-bateria-caba")}, según marca y modelo.`,
     href: "/reparaciones/cambio-bateria-caba",
   },
   {
     title: "Batería de iPhone",
     description:
-      "Precio de cada modelo, del iPhone 11 al 16 Pro Max. Tarda 1 a 2 horas si el repuesto está en stock.",
+      `Precio de cada modelo, del iPhone 11 al 16 Pro Max, ${priceFrom("cambio-bateria-iphone-caba")}. Tarda 1 a 2 horas si el repuesto está en stock.`,
     href: "/reparaciones/cambio-bateria-iphone-caba",
   },
   {
     title: "Cambio de pantalla",
     description:
-      "Vidrio astillado, líneas, manchas o touch que no responde. Cambiamos el módulo completo, nunca solo el vidrio.",
+      `Vidrio astillado, líneas, manchas o touch que no responde. Cambiamos el módulo completo, ${priceFrom("cambio-pantalla-caba")}.`,
     href: "/reparaciones/cambio-pantalla-caba",
   },
   {
     title: "Pin de carga",
     description:
-      "Carga solo si movés el cable, carga lento o no reconoce el cargador. Primero vemos si es el pin o la placa.",
+      `Carga solo si movés el cable, carga lento o no reconoce el cargador. El cambio de pin sale ${priceFrom("cambio-pin-carga-caba")}.`,
     href: "/reparaciones/cambio-pin-carga-caba",
   },
   {
@@ -62,7 +67,7 @@ const REPAIR_SERVICES = [
   {
     title: "Revisión de placa",
     description:
-      "No prende, se reinicia solo o quedó en loop. Revisión de placa por $45.000, que se descuenta si se repara.",
+      `No prende, se reinicia solo o quedó en loop. Revisión de placa por ${formatArsPrice(PLACA_REVISION_PRICE)}, que se descuenta si se repara.`,
     href: "/reparaciones/reparacion-placa-caba",
   },
   {
@@ -86,7 +91,7 @@ const REPAIR_SERVICES = [
   {
     title: "Tablets e iPad",
     description:
-      "Vidrio o pantalla rota, batería que no dura o tablet que no carga. Revisión y presupuesto antes de reparar.",
+      `Vidrio o pantalla rota, batería que no dura o tablet que no carga. Arreglos ${priceFrom("reparacion-tablets-caba")}, con presupuesto antes de reparar.`,
     href: "/reparaciones/reparacion-tablets-caba",
   },
 ];
@@ -119,7 +124,7 @@ export const metadata: Metadata = buildWebsiteMetadata({
   path: "/reparaciones",
   title: "Reparaciones de Celular por Tipo de Falla en CABA",
   description:
-    `Pantalla, batería, pin de carga y placa en CABA. Consultá tiempos y qué incluye cada reparación. ${WARRANTY_SUMMARY_MESSAGE}.`,
+    `¿Cuánto sale arreglar tu celular? Pantalla ${priceFrom("cambio-pantalla-caba")}, batería ${priceFrom("cambio-bateria-caba")} y pin de carga ${priceFrom("cambio-pin-carga-caba")}. Recoleta y Belgrano, sin turno.`,
   robots: {
     index: true,
     follow: true,
@@ -312,7 +317,7 @@ export default function ReparacionesPage() {
         }}
       />
     </section>
-      <ClosingCta title="¿Lo querés tener arreglado hoy?" text="Mandanos marca, modelo y qué le pasa. Pantalla y batería suelen salir en 2 a 4 horas si el repuesto está en stock.">
+      <ClosingCta title="¿Lo querés tener arreglado hoy?" text="Mandanos marca, modelo y qué le pasa. La pantalla suele salir en 2 a 4 horas y la batería en 1 a 2, si el repuesto está en stock.">
         <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="reparaciones_bottom_budget" ctaLocation="reparaciones_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary">
           Pedir presupuesto
         </TrackedCtaLink>

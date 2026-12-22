@@ -20,7 +20,7 @@ const faq = [
   { question: "¿Qué significa «Desconocida» en una pieza del iPhone?", answer: "Que la pieza no es original, no está verificada ni vinculada, no funciona como se espera o fue modificada. El Asistente de reparación no la convierte en original: la etiqueta queda. Apple avisa que puede afectar el valor de canje." },
   { question: "¿Sirve una pantalla o una batería sacada de otro iPhone?", answer: "Sí, si es original y del mismo modelo. Desde iOS 18 los iPhone 15 y posteriores la configuran y la muestran como «Usada». Si el iPhone de origen quedó con el bloqueo de activación, la pieza no se puede terminar de configurar." },
   { question: "¿En qué iPhone funciona el Asistente de reparación?", answer: "En iPhone 12 y posteriores, con la última versión de iOS, wifi y más de 20 % de batería. Los modelos anteriores muestran menos piezas en el historial: el iPhone 11, batería y pantalla; los XR, XS y SE, solo la batería." },
-  { question: "¿Cuánto sale cambiar la pantalla o la batería de un iPhone en Team Celular?", answer: `El cambio de pantalla de iPhone 11 a 17 va de ${formatArsPrice(iphoneScreen.from)} a ${formatArsPrice(iphoneScreen.to)}, y el de batería de ${formatArsPrice(iphoneBattery.from)} a ${formatArsPrice(iphoneBattery.to)}. ${IPHONE_PARTS_WARRANTY_MESSAGE}` },
+  { question: "¿Cuánto sale cambiar la pantalla o la batería de un iPhone en Team Celular?", answer: `El cambio de pantalla de iPhone 11 a 17 va de ${formatArsPrice(iphoneScreen.from)} a ${formatArsPrice(iphoneScreen.to)}, y el de batería de iPhone 11 a 16, de ${formatArsPrice(iphoneBattery.from)} a ${formatArsPrice(iphoneBattery.to)}. ${IPHONE_PARTS_WARRANTY_MESSAGE}` },
 ];
 
 export default function IphoneRepairAssistantGuide() {
@@ -50,7 +50,7 @@ export default function IphoneRepairAssistantGuide() {
         { href: `${APPLE}/102658`, label: "Apple: historial de piezas y servicio", note: "Qué piezas muestra cada modelo de iPhone." },
         { href: `${APPLE}/120610`, label: "Apple: si una pieza está bloqueada en otra cuenta", note: "Qué puede hacer el dueño anterior." },
         { href: `${APPLE}/101944`, label: "Apple: modo de diagnóstico del iPhone", note: "Pruebas de pantalla, audio, cámara y Face ID en iPhone 14 y posteriores." },
-        { href: "https://www.icloud.com/find", label: "iCloud: Buscar", note: "Donde el dueño anterior elimina un equipo de su cuenta." },
+        { href: "https://www.icloud.com/find", label: "iCloud: Encontrar", note: "Donde el dueño anterior elimina un equipo de su cuenta." },
       ]}
       sources={[
         { href: `${APPLE}/120579`, label: "Apple: Asistente de reparación (20 de noviembre de 2026)" },
@@ -120,7 +120,7 @@ export default function IphoneRepairAssistantGuide() {
         ]} />
         <p>En todos los casos, Apple agrega que una pieza desconocida puede afectar el valor de canje. La diferencia entre un módulo original y uno alternativo la mostramos en <Link href="/guias/reparacion-pantalla-celular#comparar-pantallas">pantalla original, OLED o InCell</Link>.</p>
         <ShopNote title="Pantalla y batería de iPhone en Team Celular">
-          <p>Antes de reparar te explicamos qué mensaje va a mostrar el equipo con el repuesto que elijas. El cambio de pantalla de iPhone 11 a 17 va de {formatArsPrice(iphoneScreen.from)} a {formatArsPrice(iphoneScreen.to)}; el de batería, de {formatArsPrice(iphoneBattery.from)} a {formatArsPrice(iphoneBattery.to)}.</p>
+          <p>Antes de reparar te explicamos qué mensaje va a mostrar el equipo con el repuesto que elijas. El cambio de pantalla de iPhone 11 a 17 va de {formatArsPrice(iphoneScreen.from)} a {formatArsPrice(iphoneScreen.to)}; el de batería de iPhone 11 a 16, de {formatArsPrice(iphoneBattery.from)} a {formatArsPrice(iphoneBattery.to)}.</p>
           <p>{BRAND_WORKSHOPS.iphone.notes[0].description} {IPHONE_PARTS_WARRANTY_MESSAGE} Más datos en <Link href="/guias/reparacion-iphone-buenos-aires">reparación de iPhone en Buenos Aires</Link>.</p>
         </ShopNote>
       </GuideSection>

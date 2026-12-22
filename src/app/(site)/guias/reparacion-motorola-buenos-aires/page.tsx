@@ -68,7 +68,7 @@ const MODIFIED_TIME = "2026-12-03T00:00:00Z";
 export const metadata: Metadata = {
   title: "Servicio Técnico Motorola en CABA | Precios",
   description:
-    "Servicio técnico Motorola en CABA, sin ser service oficial: Moto G y Edge en Recoleta y Belgrano. Pantalla desde $69.900 en 2-4 h.",
+    `Servicio técnico Motorola en CABA, sin ser service oficial: Moto G y Edge en Recoleta y Belgrano. Pantalla desde ${formatArsPrice(SCREEN_G.from)} en 2-4 h con stock.`,
   keywords: [
     "reparacion motorola buenos aires",
     "service motorola caba",
@@ -231,7 +231,7 @@ const faq = [
   {
     question: "¿Es un servicio oficial Motorola?",
     answer:
-      "No somos un centro oficial Motorola. Somos un laboratorio técnico independiente en CABA y detallamos por escrito diagnóstico, repuesto, tiempo estimado y garantía antes de avanzar.",
+      "No. Team Celular es un taller independiente de CABA, no un service oficial ni autorizado de Motorola. Si tu equipo está en garantía de fábrica, consultá primero con Motorola o con el comercio donde lo compraste. Fuera de garantía, te pasamos por escrito diagnóstico, repuesto, plazo y cobertura antes de reparar.",
   },
   {
     question: "¿Cuánto tarda el cambio de pantalla de un Motorola Moto G?",
@@ -265,7 +265,7 @@ const faq = [
   {
     question: "¿Cuánto cuesta el diagnóstico si no avanzo con la reparación?",
     answer:
-      "La revisión técnica va de $15.000 a $25.000, según la falla; la revisión de placa cuesta $45.000 y su informe se entrega en hasta 72 horas hábiles. Informamos el costo antes de abrir el equipo y se descuenta si aceptás la reparación. Si requiere arreglo de placa, lleva semanas y confirmamos precio y plazo por escrito.",
+      `La revisión técnica va de $15.000 a $25.000, según la falla; la revisión de placa cuesta ${formatArsPrice(PLACA_REVISION_PRICE)} y su informe se entrega en hasta 72 horas hábiles. Informamos el costo antes de abrir el equipo y se descuenta si aceptás la reparación. Si requiere arreglo de placa, lleva semanas y confirmamos precio y plazo por escrito.`,
   },
   {
     question: "¿Atienden todos los modelos de Motorola?",
@@ -284,11 +284,11 @@ export default function MotorolaRepairGuidePage() {
         publishedTime="2026-05-08T00:00:00Z"
         modifiedTime={MODIFIED_TIME}
         about={[
-          "reparacion de Motorola en Buenos Aires",
-          "service tecnico Motorola en CABA",
-          "reparacion de Moto G",
-          "reparacion de Motorola Edge",
-          "cambio de pantalla, bateria y USB-C Motorola",
+          "reparación de Motorola en Buenos Aires",
+          "servicio técnico Motorola en CABA",
+          "reparación de Moto G",
+          "reparación de Motorola Edge",
+          "cambio de pantalla, batería y USB-C Motorola",
         ]}
         image="https://teamcelular.com/opengraph-image.png"
         url={PAGE_URL}
@@ -324,7 +324,7 @@ export default function MotorolaRepairGuidePage() {
               Reparación de Motorola en Buenos Aires
             </h1>
             <p className="max-w-[65ch] text-base leading-relaxed text-tc-ash sm:text-lg">
-              Servicio técnico independiente, no service oficial de Motorola. Pantalla Moto E / G desde {formatArsPrice(SCREEN_G.from)},
+              Servicio técnico independiente de Motorola en CABA, no service oficial. Pantalla Moto E / G desde {formatArsPrice(SCREEN_G.from)},
               en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).
             </p>
             <TrackedCtaLink
@@ -513,9 +513,15 @@ export default function MotorolaRepairGuidePage() {
             ¿Dónde reparar un Motorola en Buenos Aires?
           </h2>
           <p className="max-w-[65ch] text-[17px] leading-relaxed text-tc-ash">
-            Team Celular repara Motorola en dos sedes de CABA: Paraguay 2451, Recoleta, y Amenábar 2032, Belgrano.
+            Team Celular repara Motorola en dos sucursales de CABA: Paraguay 2451, Recoleta, y Amenábar 2032, Belgrano.
             Somos un servicio técnico independiente, no un centro oficial de Motorola.
             Con repuesto en stock, pantalla, batería o carga USB-C salen en 1 a 4 horas según el trabajo.
+          </p>
+          <p className="max-w-[65ch] text-[17px] leading-relaxed text-tc-ash">
+            ¿El service oficial ya te pasó un presupuesto?{" "}
+            <Link href="/guias/presupuesto-service-oficial-segunda-opinion" className="tc-link font-semibold">
+              Cómo pedir una segunda opinión
+            </Link>
           </p>
           <ul aria-label="Sucursales para reparar tu Motorola" className="divide-y divide-tc-smoke border-y border-tc-smoke">
             {BRANCHES.map((branch) => (
@@ -523,6 +529,9 @@ export default function MotorolaRepairGuidePage() {
                 <Link href={branch.url} className="tc-link inline-flex min-h-11 items-center font-semibold">
                   {branch.shortName}: {branch.street}
                 </Link>
+                <a href={`tel:${branch.phone.replace(/[^+\d]/g, "")}`} className="tc-link inline-flex min-h-11 items-center text-sm">
+                  Teléfono: {branch.phone}
+                </a>
                 <a href={branch.mapUrl} className="tc-link inline-flex min-h-11 items-center text-sm">
                   Cómo llegar a {branch.shortName}
                 </a>

@@ -134,7 +134,7 @@ export default function WirelessChargingGuide() {
 
       <GuideSection id="no-carga" title="¿Y si dejó de cargar por cable y solo carga sin cable?" icon={<BsBatteryCharging />}>
         <p>Entonces el problema está en el puerto, y la base inalámbrica lo está tapando. Muchas veces es pelusa compactada al fondo del pin de carga, que se resuelve con una limpieza.</p>
-        <p>En Team Celular la limpieza con microscopio cuesta de {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.from)} a {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.to)}. Si el conector está gastado, el cambio va de {formatArsPrice(CHARGING_PORT_PRICE.from)} a {formatArsPrice(CHARGING_PORT_PRICE.to)} según el modelo. La <Link href="/guias/pin-de-carga-suelto-solucion">guía del pin de carga</Link> ayuda a distinguir un caso del otro.</p>
+        <p>En Team Celular la limpieza con microscopio cuesta de {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.from)} a {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.to)}. Si el conector está gastado, el <Link href="/reparaciones/cambio-pin-carga-caba">cambio de pin de carga</Link> va de {formatArsPrice(CHARGING_PORT_PRICE.from)} a {formatArsPrice(CHARGING_PORT_PRICE.to)} según el modelo. La <Link href="/guias/pin-de-carga-suelto-solucion">guía del pin de carga</Link> ayuda a distinguir un caso del otro.</p>
         <p>Con un accesorio enchufado al puerto, un iPhone baja la carga inalámbrica a 7,5 W. Si notás que carga lento sobre la base, desconectá lo que tenga puesto.</p>
       </GuideSection>
     </InfoGuidePage>

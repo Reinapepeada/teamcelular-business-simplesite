@@ -15,6 +15,7 @@ import {
   normalizeCatalogFilters,
   type CatalogSearchParams,
 } from "@/lib/catalog";
+import { BUSINESS_PROFILE } from "@/lib/businessProfile";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { STORE_SHIPPING_MESSAGE } from "@/lib/storeShipping";
 
@@ -31,7 +32,7 @@ const storeFaqs = [
   },
   {
     question: "¿Hacen envíos o solo retiro en sucursal?",
-    answer: `Retiro en el local o envío a domicilio. ${STORE_SHIPPING_MESSAGE}`,
+    answer: `Hacemos las dos cosas: enviamos por correo a todo el país o retirás gratis en ${BUSINESS_PROFILE.primaryAddress.street}, ${BUSINESS_PROFILE.primaryAddress.neighborhood}. Algunos productos solo se retiran y la ficha lo indica. ${STORE_SHIPPING_MESSAGE}`,
   },
   {
     question: "¿Qué pasa si no encuentro el repuesto exacto?",
@@ -61,7 +62,7 @@ export async function generateMetadata({
   return buildWebsiteMetadata({
     path: canonicalPath,
     title: `Repuestos y Accesorios para Celulares en CABA${pagina && ` - ${pagina}`} | Team Celular`,
-    description: `${pagina && `${pagina}. `}Repuestos, fundas y cargadores para celular. Retiro en el local o envío a domicilio. Consultanos por compatibilidad antes de comprar.`,
+    description: `${pagina && `${pagina}. `}Cargadores, cables, auriculares y power banks. Envío a todo el país o retiro en Recoleta. ¿Buscás un repuesto? Consultanos la compatibilidad.`,
     robots: {
       index: shouldIndex,
       follow: true,
@@ -71,7 +72,7 @@ export async function generateMetadata({
     },
     openGraphTitle: "Repuestos y Accesorios para Celulares en CABA | Team Celular",
     openGraphDescription:
-      "Repuestos, fundas y cargadores con asesoramiento. Retiro en el local o envío a domicilio.",
+      "Cargadores, cables, auriculares y power banks. Envío a todo el país o retiro en Recoleta.",
     openGraphImageAlt: "Tienda de repuestos para celulares - Team Celular Recoleta",
     twitterTitle: "Repuestos y Accesorios para Celulares en CABA | Team Celular",
     twitterDescription: "Team Celular, Paraguay 2451 Recoleta. Validamos compatibilidad por WhatsApp antes de pagar.",
@@ -117,7 +118,7 @@ export default async function TiendaPage({
                 Repuestos y accesorios<span className="hidden sm:inline"> para tu celular</span>
               </h1>
               <p className="text-sm leading-6 text-tc-graphite dark:text-tc-ash">
-                Retiro en el local o envío a domicilio
+                Envío a todo el país o retiro en Recoleta
               </p>
             </div>
                 <TrackedCtaLink
@@ -163,6 +164,15 @@ export default async function TiendaPage({
                 Te ayudamos a validar compatibilidad por marca y modelo antes de pagar. Si el cambio no conviene, te derivamos al servicio de reparación.
               </p>
               <div className="flex flex-wrap gap-2">
+                <Link href="/reparaciones/cambio-pantalla-caba" className="tc-link inline-flex min-h-11 items-center pr-4 text-[15px]">
+                  Cambio de pantalla
+                </Link>
+                <Link href="/reparaciones/cambio-bateria-caba" className="tc-link inline-flex min-h-11 items-center pr-4 text-[15px]">
+                  Cambio de batería
+                </Link>
+                <Link href="/reparaciones/cambio-pin-carga-caba" className="tc-link inline-flex min-h-11 items-center pr-4 text-[15px]">
+                  Cambio de pin de carga
+                </Link>
                 <Link href="/guias/reparacion-iphone-buenos-aires" className="tc-link inline-flex min-h-11 items-center pr-4 text-[15px]">
                   Guía iPhone
                 </Link>

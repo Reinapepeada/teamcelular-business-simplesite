@@ -157,6 +157,10 @@ export default function ReparacionNotebookCabaPage() {
               Si el problema es solo que está lenta, mirá primero la pregunta del SSD más abajo. Para fallas de encendido, leé cómo trabajamos la{" "}
               <Link href="/reparaciones/reparacion-placa-caba" className="tc-link">reparación de placa</Link>.
             </p>
+            <p lang="en">
+              Need laptop repair in Buenos Aires?{" "}
+              <Link href="/en/phone-repair-buenos-aires" hrefLang="en" className="tc-link">See prices and how it works in English</Link>.
+            </p>
           </div>
         </div>
       </section>

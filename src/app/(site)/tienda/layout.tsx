@@ -6,16 +6,14 @@ export const maxDuration = 30;
 export const metadata: Metadata = {
   title: "Repuestos y Accesorios para Celulares | Team Celular",
   description:
-    "Compra accesorios, fundas, cargadores, cables y repuestos para celulares con envio a todo CABA. Productos de calidad con garantia en Team Celular Buenos Aires.",
+    "Cargadores, cables, auriculares y power banks con envío a todo el país o retiro en Recoleta. Si buscás un repuesto, consultanos la compatibilidad.",
   keywords: [
     "tienda celulares Buenos Aires",
     "accesorios celular online",
-    "comprar fundas celular CABA",
-    "cargadores originales",
+    "cargadores para celulares",
     "cables USB-C Lightning",
-    "protector pantalla vidrio templado",
     "repuestos celulares Argentina",
-    "auriculares inalambricos",
+    "auriculares inalámbricos",
   ],
   alternates: {
     canonical: "https://teamcelular.com/tienda",
@@ -23,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Tienda Online | Team Celular Buenos Aires",
     description:
-      "Accesorios y repuestos de calidad para tu celular con envio a todo CABA",
+      "Accesorios para tu celular con envío a todo el país o retiro en Recoleta.",
     type: "website",
     url: "https://teamcelular.com/tienda",
     locale: "es_AR",
@@ -39,7 +37,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Tienda Online | Team Celular",
-    description: "Accesorios y repuestos de calidad para tu celular",
+    description: "Accesorios para tu celular con envío a todo el país o retiro en Recoleta.",
     images: ["https://teamcelular.com/opengraph-image.png"],
   },
 };

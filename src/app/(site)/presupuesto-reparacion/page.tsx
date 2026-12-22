@@ -6,7 +6,8 @@ import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import { BUDGET_RESPONSE_MESSAGE, REVIEW_COST_MESSAGE, SCREEN_BATTERY_TIMING_MESSAGE, WARRANTY_SCOPE_MESSAGE, WARRANTY_SUMMARY_MESSAGE } from "@/lib/copyStandards";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import GuideByline from "@/components/seo/GuideByline";
-import { PRICES_UPDATED } from "@/lib/repairPrices";
+import { INFO_GUIDES } from "@/lib/infoGuides";
+import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, PLACA_REVISION_PRICE, PRICES_UPDATED, formatArsPrice } from "@/lib/repairPrices";
 import { FaWhatsapp } from "react-icons/fa";
 import { BsCheckCircleFill } from "react-icons/bs";
 
@@ -70,12 +71,16 @@ const promises = [
 
 const faqs = [
     {
+        question: "¿Cuánto sale arreglar un celular?",
+        answer: `Depende del modelo y de la falla. El cambio de pantalla arranca en ${formatArsPrice(BRAND_REPAIR_PRICES.samsung[0].from)}, el de batería en ${formatArsPrice(BATTERY_PRICE_FLOOR)} y el de pin de carga en ${formatArsPrice(CHARGING_PORT_PRICE.from)}.`,
+    },
+    {
         question: "¿Cuánto demora el presupuesto?",
         answer: BUDGET_RESPONSE_MESSAGE,
     },
     {
         question: "¿La revisión técnica tiene costo?",
-        answer: `Sí. ${REVIEW_COST_MESSAGE} Te lo informamos antes de ingresar el equipo.`,
+        answer: `Sí. ${REVIEW_COST_MESSAGE} La revisión de placa cuesta ${formatArsPrice(PLACA_REVISION_PRICE)}, se cobra aunque no se repare y se descuenta si se repara. Te lo informamos antes de ingresar el equipo.`,
     },
     {
         question: "¿Qué garantía ofrecen?",
@@ -168,9 +173,17 @@ export default function PresupuestoReparacionPage() {
                 </section>
 
                 <section className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-                    <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk sm:text-3xl">
-                        Preguntas frecuentes
-                    </h2>
+                    <div>
+                        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk sm:text-3xl">
+                            Preguntas frecuentes
+                        </h2>
+                        <Link href="/reparaciones/cambio-pantalla-caba" className="tc-link mt-3 inline-flex min-h-11 items-center underline underline-offset-4">
+                            Ver cuánto sale arreglar la pantalla
+                        </Link>
+                        <Link href={INFO_GUIDES.modoReparacion.path} className="tc-link flex min-h-11 w-fit items-center underline underline-offset-4">
+                            Cómo dejar el celular sin dar la clave
+                        </Link>
+                    </div>
                     <div className="divide-y divide-tc-mist dark:divide-tc-graphite/70">
                         {faqs.map((faq) => (
                             <details key={faq.question} className="group py-4 first:pt-0">
@@ -215,6 +228,7 @@ export default function PresupuestoReparacionPage() {
                             url: PAGE_URL,
                             areaServed: [
                                 { "@type": "City", name: "Recoleta" },
+                                { "@type": "City", name: "Belgrano" },
                                 { "@type": "City", name: "CABA" },
                                 { "@type": "City", name: "Buenos Aires" },
                             ],
@@ -225,7 +239,7 @@ export default function PresupuestoReparacionPage() {
                                 availability: "https://schema.org/InStock",
                                 url: PAGE_URL,
                                 description:
-                                    "Revision tecnica arancelada. Rango informado antes del ingreso del equipo.",
+                                    "Revisión técnica arancelada. Rango informado antes del ingreso del equipo.",
                                 priceSpecification: {
                                     "@type": "PriceSpecification",
                                     priceCurrency: "ARS",

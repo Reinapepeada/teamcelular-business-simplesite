@@ -19,7 +19,7 @@ const PAGE_URL = `${SITE_URL}/sucursales`;
 export const metadata: Metadata = {
   title: "Sucursales Team Celular en CABA | Recoleta y Belgrano",
   description:
-    "Sucursales Team Celular en CABA: Paraguay 2451, Recoleta, y Amenábar 2032, Belgrano. Lunes a viernes de 10:30 a 18:00, sin turno.",
+    "Servicio técnico de celulares cerca tuyo en CABA: Paraguay 2451 (Recoleta) y Amenábar 2032 (Belgrano). Lunes a viernes de 10:30 a 18:00, sin turno.",
   alternates: {
     canonical: PAGE_URL,
     languages: {
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Sucursales Team Celular en CABA",
     description:
-      "Ubicaciones oficiales de Team Celular para diagnostico y reparacion.",
+      "Servicio técnico de celulares en CABA: Paraguay 2451 (Recoleta) y Amenábar 2032 (Belgrano), sin turno.",
     url: PAGE_URL,
     type: "website",
     locale: "es_AR",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Sucursales Team Celular en CABA",
-    description: "Ubicaciones oficiales para reparacion y soporte tecnico.",
+    description: "Servicio técnico de celulares en CABA: Paraguay 2451 (Recoleta) y Amenábar 2032 (Belgrano), sin turno.",
     images: [`${SITE_URL}/opengraph-image.png`],
   },
 };
@@ -120,8 +120,8 @@ export default function SucursalesPage() {
             Sucursales Team Celular en CABA
           </h1>
           <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-tc-ash">
-            Team Celular tiene dos sucursales en CABA: Paraguay 2451 en Recoleta y
-            Amenábar 2032 en Belgrano. Precio y cobertura en el presupuesto. Atención de lunes a viernes 10:30–18:00.
+            Elegí el servicio técnico de celulares que te quede más cerca: Paraguay 2451, en Recoleta, o
+            Amenábar 2032, en Belgrano. Atendemos sin turno, de lunes a viernes de 10:30 a 18:00.
           </p>
           {/* CRO 2026-12: 0 leads en 17 sesiones orgánicas; el WhatsApp de cada sede estaba debajo y sin medir. */}
           <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -213,7 +213,10 @@ export default function SucursalesPage() {
           Desde Balvanera / Once
         </Link>
       </nav>
-      <p className="text-center text-sm">
+      <p className="flex flex-wrap items-center justify-center gap-x-5 text-sm">
+        <Link href="/" className="tc-link inline-flex min-h-11 items-center underline underline-offset-4">
+          Reparación de celulares en CABA
+        </Link>
         <Link href="/en/phone-repair-buenos-aires" hrefLang="en" lang="en" className="tc-link inline-flex min-h-11 items-center underline underline-offset-4">
           Phone repair in English
         </Link>

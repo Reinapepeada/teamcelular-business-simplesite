@@ -142,7 +142,7 @@ export const ARTICLES = [
     readingTime: "5 min",
     Icon: FaBatteryFull,
     datePublished: "2024-11-30",
-    keywords: ["cambio bateria", "bateria certificada", "autonomia celular"],
+    keywords: ["cambio bateria", "bateria gastada", "autonomia celular"],
   },
   {
     title: "Pin de carga dañado: cómo saberlo y solución",
@@ -171,7 +171,7 @@ export const ARTICLES = [
     description:
       "Cómo saber si la falla viene del sensor, del flex o de la placa.",
     href: "/guias/face-id-touch-id-no-funciona",
-    category: "Diagnostico avanzado",
+    category: "Diagnóstico avanzado",
     readingTime: "6 min",
     Icon: FaApple,
     datePublished: "2026-04-16",

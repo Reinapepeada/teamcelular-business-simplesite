@@ -45,7 +45,7 @@ export default function UsedPhoneGuide() {
       faq={faq}
       links={[
         { href: IMEI_URL, label: "ENACOM: consulta de IMEI", note: "Dice si el equipo está habilitado o bloqueado." },
-        { href: "https://www.icloud.com/find", label: "iCloud: Buscar", note: "Donde el vendedor elimina el iPhone de su cuenta." },
+        { href: "https://www.icloud.com/find", label: "iCloud: Encontrar", note: "Donde el vendedor elimina el iPhone de su cuenta." },
         { href: "https://checkcoverage.apple.com", label: "Apple: consultar la cobertura", note: "Garantía de un iPhone por número de serie." },
         { href: "https://www.samsung.com/ar/support/warranty/", label: "Samsung Argentina: garantía", note: "Condiciones y alcance dentro del país." },
         { href: "https://www.afip.gob.ar/viajeros/ayuda/franquicia.asp", label: "ARCA: franquicia para viajeros", note: "Montos libres de impuestos al volver del exterior." },
@@ -69,6 +69,7 @@ export default function UsedPhoneGuide() {
         { href: INFO_GUIDES.asistenteIphone.path, label: "Asistente de reparación de iPhone" },
         { href: "/guias/reparar-celular-o-comprar-otro", label: "Reparar o comprar otro celular" },
         { href: INFO_GUIDES.celularPerdido.path, label: "Celular perdido o robado: cómo bloquearlo" },
+        { href: INFO_GUIDES.esim.path, label: "Pasar la eSIM a otro celular" },
         { href: "/presupuesto-reparacion", label: "Presupuesto de reparación" },
         { href: "/guias/reparacion-iphone-buenos-aires#costos-reparacion-iphone", label: "Precios de iPhone por modelo" },
       ]}
@@ -89,7 +90,7 @@ export default function UsedPhoneGuide() {
             },
             { icon: <BsBatteryHalf />, title: "Batería", detail: <>Mirá la condición de la batería y, si el modelo los muestra, los ciclos. Con <Link href={`${INFO_GUIDES.bateria.path}#ciclos`}>esta calculadora</Link> estimás cuánto le queda.</> },
             { icon: <BsCloudCheck />, title: "Parches de seguridad", detail: <>Buscá el modelo en <Link href={`${INFO_GUIDES.actualizaciones.path}#buscador`}>la tabla de actualizaciones</Link>. Si pierde los parches en 2027, tenelo en cuenta al negociar el precio.</> },
-            { icon: <BsPhone />, title: "Pantalla y táctil", detail: <>Arrastrá un ícono por toda la pantalla: no tiene que soltarse. Subí el brillo al máximo y buscá manchas o líneas.</> },
+            { icon: <BsPhone />, title: "Pantalla y táctil", detail: <>Arrastrá un ícono por toda la pantalla: no tiene que soltarse. Subí el brillo al máximo y buscá manchas o líneas. En Samsung, Xiaomi y Pixel también podés usar los <Link href={INFO_GUIDES.codigos.path}>códigos de prueba</Link>.</> },
             { icon: <BsSearch />, title: "Cámaras, sonido y carga", detail: <>Sacá una foto con cada cámara, grabá un audio, hacé una llamada y enchufalo. En iPhone 14 o posterior podés usar el modo de diagnóstico de Apple.</> },
             { icon: <BsBroadcast />, title: "Bandas, si es importado", detail: <>Buscá las bandas 28 y 4 en la ficha del modelo exacto. Está explicado <a href="#importado">más abajo</a>.</> },
             { icon: <BsFileEarmarkText />, title: "Factura y garantía", detail: <>Pedí comprobante con el IMEI. En un comercio, un usado tiene tres meses de garantía legal.</> },

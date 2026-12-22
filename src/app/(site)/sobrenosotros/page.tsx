@@ -11,13 +11,12 @@ import { TECHNICAL_AUTHOR, businessId } from "@/lib/businessProfile";
 export const metadata: Metadata = {
     title: "Sobre Team Celular | Laboratorio en Recoleta, CABA",
     description:
-        "Team Celular, Paraguay 2451 Recoleta. Laboratorio familiar, 15+ años en reparación de celulares y microelectrónica con presupuesto antes de reparar.",
+        "Team Celular repara celulares y placas hace más de 15 años. Taller familiar con locales en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032), CABA.",
     keywords: [
         "sobre team celular",
         "empresa familiar reparacion celulares",
         "15 años experiencia técnica",
         "laboratorio microelectronica caba",
-        "servicio tecnico certificado",
         "historia team celular",
     ],
     alternates: {
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: "Sobre Team Celular | Laboratorio de Celulares en Recoleta",
         description:
-            "Team Celular, Paraguay 2451 Recoleta CABA. Laboratorio familiar con más de 15 años en reparación de celulares y microelectrónica con presupuesto previo.",
+            "Team Celular repara celulares y placas hace más de 15 años. Taller familiar con locales en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032), CABA.",
         type: "website",
         url: "https://teamcelular.com/sobrenosotros",
         locale: "es_AR",
@@ -42,7 +41,7 @@ export const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         title: "Sobre Team Celular | Laboratorio en Recoleta, CABA",
-        description: "Laboratorio familiar en Paraguay 2451 Recoleta. Más de 15 años en reparación de celulares y microelectrónica con presupuesto previo.",
+        description: "Team Celular repara celulares y placas hace más de 15 años. Taller familiar con locales en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032), CABA.",
         images: ["https://teamcelular.com/images/empresaFamiliar.webp"],
     },
 };
@@ -122,8 +121,8 @@ const differentiators = [
         description: "Laboratorio preparado para reparaciones finas y controles reales.",
     },
     {
-        title: "Repuestos de confianza",
-        description: "Trabajamos con proveedores certificados y alternativas premium.",
+        title: "Repuestos identificados",
+        description: "Te decimos qué repuesto es y qué opciones hay para tu modelo antes de colocarlo.",
     },
     {
         title: "Empresa familiar",
@@ -216,6 +215,10 @@ export default function SobreNosotrosPage() {
                         <p>
                             Especialidades: {TECHNICAL_AUTHOR.knowsAbout.join(" · ")}. Escribe y revisa las{" "}
                             <Link href="/guias" className="text-tc-link-ink underline underline-offset-4">guías técnicas</Link> del sitio.
+                        </p>
+                        <p>
+                            También atiende en inglés:{" "}
+                            <Link href="/en/phone-repair-buenos-aires" hrefLang="en" lang="en" className="text-tc-link-ink underline underline-offset-4">phone repair in Buenos Aires</Link>.
                         </p>
                         <a href={TECHNICAL_AUTHOR.sameAs[0]} target="_blank" rel="noopener noreferrer me" className="inline-flex min-h-11 items-center text-tc-link-ink underline underline-offset-4">
                             Perfil en LinkedIn

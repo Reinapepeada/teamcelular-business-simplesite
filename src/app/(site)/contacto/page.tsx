@@ -1,13 +1,14 @@
 import RepairFaqList from "@/components/repairs/RepairFaqList";
 import ClosingCta from "@/components/brand/ClosingCta";
-import { WARRANTY_SCOPE_MESSAGE } from "@/lib/copyStandards";
+import { REVIEW_COST_MESSAGE, SCREEN_BATTERY_TIMING_MESSAGE, WARRANTY_SCOPE_MESSAGE } from "@/lib/copyStandards";
+import { PLACA_REVISION_PRICE, formatArsPrice } from "@/lib/repairPrices";
 import type { Metadata } from "next";
 import Link from "next/link";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import BranchMap from "@/components/cards/BranchMap";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
-import { getBranch, whatsappUrl } from "@/lib/businessProfile";
+import { BRANCHES, getBranch, whatsappUrl } from "@/lib/businessProfile";
 import {
     FaBus,
     FaClock,
@@ -24,7 +25,7 @@ import {
 export const metadata: Metadata = {
     title: "Contacto, horarios y WhatsApp | Team Celular",
     description:
-        "Dos sucursales en CABA: Paraguay 2451 (Recoleta) y Amenábar 2032 (Belgrano). WhatsApp +54 11 5103-4595, lun–vie 10:30–18:00.",
+        `Recoleta: Paraguay 2451, tel. ${getBranch("recoleta").phone}. Belgrano: Amenábar 2032, tel. ${getBranch("belgrano").phone}. Lunes a viernes de 10:30 a 18:00, sin turno.`,
     keywords: [
         "contacto team celular",
         "reparación celulares recoleta",
@@ -69,14 +70,14 @@ const contactMethods = [
         description: "Precio y stock en hasta 2 h hábiles",
         href: whatsappUrl(),
     },
-    {
+    ...BRANCHES.map((branch) => ({
         icon: FaPhone,
         title: "Teléfono",
-        label: "Teléfono de Recoleta",
-        value: "+54 11 5103-4595",
+        label: `Teléfono de ${branch.shortName}`,
+        value: branch.phone,
         description: "Llamadas de 10:30 a 18:00",
-        href: "tel:+5491151034595",
-    },
+        href: `tel:${branch.phone.replace(/[^+\d]/g, "")}`,
+    })),
     {
         icon: FaEnvelope,
         title: "Email",
@@ -142,12 +143,12 @@ const repairFaqs = [
     {
         question: "¿La revisión técnica tiene costo?",
         answer:
-            "Sí. La revisión técnica suele variar entre ARS 15.000 y ARS 25.000 según marca, modelo y tipo de falla. Te lo confirmamos antes de ingresar el equipo.",
+            `Sí. ${REVIEW_COST_MESSAGE} La revisión de placa cuesta ${formatArsPrice(PLACA_REVISION_PRICE)}, se cobra aunque no se repare y se descuenta si se repara. Te lo informamos antes de ingresar el equipo.`,
     },
     {
         question: "¿Cuánto tarda una reparación típica?",
         answer:
-            "Pantalla o batería suelen resolverse en el día, con repuesto en stock y según el diagnóstico. Para placa, el informe se entrega en hasta 72 horas hábiles; si el arreglo es de un chip, lleva semanas. Confirmamos precio y plazo antes de empezar.",
+            `${SCREEN_BATTERY_TIMING_MESSAGE} Para placa, el informe se entrega en hasta 72 horas hábiles y el arreglo lleva semanas, con precio y plazo por escrito.`,
     },
     {
         question: "¿Ofrecen garantía?",
@@ -339,7 +340,7 @@ export default function ContactoPage() {
                     ))}
                 </section>
 
-                <section className="grid gap-6 md:grid-cols-3">
+                <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                     {contactMethods.map((method) => {
                         const Icon = method.icon;
                         const external =
@@ -355,7 +356,7 @@ export default function ContactoPage() {
 
                         return (
                             <TrackedCtaLink
-                                key={method.title}
+                                key={method.label}
                                 href={method.href}
                                 ctaName={`contact_${ctaVariant}`}
                                 ctaLocation="contact_methods"

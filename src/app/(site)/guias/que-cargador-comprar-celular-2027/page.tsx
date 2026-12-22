@@ -13,6 +13,7 @@ export const metadata = infoGuideMetadata(guide);
 const faq = [
   { question: "¿Qué cargador necesita un iPhone 17?", answer: "Uno USB-C de 40 W o más. Con ese cargador, Apple informa 50 % de batería en unos 20 minutos para el iPhone 17, el 17 Pro y el 17 Pro Max. El iPhone Air y el 17e piden 20 W o más y llegan al 50 % en unos 30 minutos. Ninguno trae cargador en la caja: viene el cable." },
   { question: "¿Qué significa PPS en un cargador?", answer: "Es una función del estándar USB Power Delivery que le permite al cargador ajustar la tensión en pasos de 20 milivoltios. Samsung la exige para su carga súper rápida: avisa que puede no activarse si el cargador no tiene PPS." },
+  { question: "¿Cómo se llama la ficha chica del cargador?", answer: "Si es ovalada y entra de los dos lados, es USB-C, la que usan los Android actuales y los iPhone desde el 15. Si tiene un lado más angosto y entra de una sola manera, es micro-USB, la de los Android más viejos. La de los iPhone 14 y anteriores se llama Lightning." },
   { question: "¿Un cargador de más vatios daña el celular?", answer: "No. El celular y el cargador acuerdan la potencia antes de empezar, y el celular toma solo la que acepta. Samsung lo dice de su cargador de 60 W: los Galaxy anteriores cargan a su velocidad máxima." },
   { question: "¿Los Motorola vienen con cargador?", answer: "Los que Motorola vende en Argentina, sí. Las fichas oficiales del moto g67 y del g77 listan un cargador de 33 W, la del edge 70 uno de 68 W y la del edge 70 pro uno de 90 W." },
   { question: "¿Por qué mi celular carga lento con un cargador rápido?", answer: "Revisá primero el cable y después el pin de carga. Si el cargador no tiene PPS, un Samsung no activa la carga súper rápida. Y si el cable entra flojo, muchas veces hay pelusa compactada al fondo del pin, que se resuelve con una limpieza." },
@@ -54,6 +55,7 @@ export default function ChargerGuide() {
       related={[
         { href: "/tienda/categoria/cargador", label: "Cargadores en la tienda" },
         { href: INFO_GUIDES.powerBank.path, label: "Power bank: cargas y avión" },
+        { href: INFO_GUIDES.cargaInalambrica.path, label: "Carga inalámbrica Qi2 y MagSafe" },
         { href: "/guias/pin-de-carga-suelto-solucion", label: "Pin de carga dañado" },
         { href: INFO_GUIDES.bateria.path, label: "Baterías reemplazables 2027" },
       ]}
@@ -89,7 +91,7 @@ export default function ChargerGuide() {
 
       <GuideSection id="carga-lento" title="¿Y si carga lento con el cargador correcto?">
         <p>Probá otro cable y otro enchufe. Si sigue igual, mirá el pin de carga con una linterna. Cuando el cable entra flojo o no hace tope, muchas veces hay pelusa compactada al fondo.</p>
-        <p>No la saques con una aguja ni con un clip: los contactos se doblan. En Team Celular la limpieza con microscopio cuesta de {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.from)} a {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.to)}. Si el pin está gastado, el cambio va de {formatArsPrice(CHARGING_PORT_PRICE.from)} a {formatArsPrice(CHARGING_PORT_PRICE.to)} según el modelo.</p>
+        <p>No la saques con una aguja ni con un clip: los contactos se doblan. En Team Celular la limpieza con microscopio cuesta de {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.from)} a {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.to)}. Si el pin está gastado, el <Link href="/reparaciones/cambio-pin-carga-caba">cambio de pin de carga</Link> va de {formatArsPrice(CHARGING_PORT_PRICE.from)} a {formatArsPrice(CHARGING_PORT_PRICE.to)} según el modelo.</p>
         <p>La <Link href="/guias/pin-de-carga-suelto-solucion">guía del pin de carga</Link> explica cómo distinguir un conector sucio de uno dañado. Si el celular carga rápido pero se descarga en pocas horas, el problema es otro: leé <Link href={INFO_GUIDES.bateria.path}>la guía de baterías para 2027</Link>.</p>
       </GuideSection>
     </InfoGuidePage>

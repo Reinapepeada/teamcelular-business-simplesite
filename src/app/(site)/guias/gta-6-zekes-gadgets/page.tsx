@@ -10,7 +10,7 @@ import ClosingCta from "@/components/brand/ClosingCta";
 const { path, publishedTime } = ZEKES_GUIDE;
 const imageDirectory = "/images/guias/zekes-gadgets";
 const title = "Zeke’s Gadgets en GTA 6, el local con cartel de reparaciones";
-const description = "Encontrá Zeke’s Gadgets en GTA 6, mirá el cartel «We Do Repairs» y aprendé a comprar fundas y escuchar la radio a pie con auriculares.";
+const description = "Zeke’s Gadgets queda en Excelsior Plaza, Hamlet, al norte de Key Lento. Qué vende el local de GTA 6 y cómo escuchar la radio a pie con auriculares.";
 const siteUrl = getSiteUrl();
 const articleUrl = siteUrl + path;
 const ogImage = imageDirectory + "/opengraph.jpg";

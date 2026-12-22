@@ -11,6 +11,7 @@ import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 
 const SITE_URL = getSiteUrl();
 const PAGE_URL = `${SITE_URL}${FPC_GUIDE.path}`;
+const MODIFIED_TIME = "2026-12-22T00:00:00-03:00";
 
 export const metadata = buildWebsiteMetadata({
   path: FPC_GUIDE.path,
@@ -25,7 +26,7 @@ export const metadata = buildWebsiteMetadata({
 export default function FpcGuidePage() {
   return (
     <article className="mx-auto w-full max-w-[808px] space-y-9 bg-tc-canvas px-4 py-8 text-tc-silk sm:px-6 sm:py-12">
-      <ArticleSchema title={FPC_GUIDE.title} description={FPC_GUIDE.description} publishedTime={FPC_GUIDE.publishedTime} modifiedTime={FPC_GUIDE.publishedTime} image={`${SITE_URL}${FPC_GUIDE.image}`} url={PAGE_URL} about={["Flex de interconexión", "Conectores FPC", "Diagnóstico de celulares"]} />
+      <ArticleSchema title={FPC_GUIDE.title} description={FPC_GUIDE.description} publishedTime={FPC_GUIDE.publishedTime} modifiedTime={MODIFIED_TIME} image={`${SITE_URL}${FPC_GUIDE.image}`} url={PAGE_URL} about={["Flex de interconexión", "Conectores FPC", "Diagnóstico de celulares"]} />
       <VideoSchema name="Limpieza del conector de un flex bajo microscopio" description="Un cepillo trabaja sobre el conector del extremo de un flex. Fragmento sin audio de una etapa del proceso; no documenta el diagnóstico completo ni la prueba final del equipo." contentPath={FPC_GUIDE.video} thumbnailPath={FPC_GUIDE.poster} uploadDate={FPC_GUIDE.publishedTime} duration="PT25S" />
       <VideoSchema name="Resoldadura de un conector FPC bajo microscopio" description="Trabajo de resoldadura sobre las uniones de un conector montado en placa. Fragmento del proceso de laboratorio, sin audio; las pruebas funcionales se realizan por separado." contentPath="/videos/guias/fpc/resoldadura-conector-fpc.mp4" thumbnailPath="/images/guias/fpc/resoldadura-conector-poster.jpg" uploadDate={FPC_GUIDE.publishedTime} duration="PT50S" />
       <VideoSchema name="Comprobación de la pantalla del equipo en el taller" description="El teléfono se muestra encendido y se interactúa con la pantalla. Fragmento sin audio de la comprobación; no muestra todas las pruebas de carga, señal ni estabilidad." contentPath="/videos/guias/fpc/comprobacion-equipo.mp4" thumbnailPath="/images/guias/fpc/comprobacion-equipo-poster.jpg" uploadDate={FPC_GUIDE.publishedTime} duration="PT12.983S" />
@@ -37,7 +38,8 @@ export default function FpcGuidePage() {
       <header className="space-y-5">
         <p className="tc-eyebrow">Conexiones internas · Fotos del laboratorio</p>
         <h1 className="text-balance text-[clamp(1.75rem,4.5vw,3rem)] font-semibold leading-[1.12] tracking-[-0.025em]">{FPC_GUIDE.title}</h1>
-        <GuideByline modifiedTime={FPC_GUIDE.publishedTime} />
+        <p className="text-[17px] leading-7 text-tc-ash">El FPC de un celular es un circuito impreso flexible: una lámina fina con pistas que une partes del teléfono. En el taller le decimos flex. Hay flex de carga, de pantalla y de botones; el que une las dos placas se suele llamar flex main.</p>
+        <GuideByline modifiedTime={MODIFIED_TIME} />
       </header>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
         <p>¿Tu celular ya tiene un problema?</p>
@@ -52,7 +54,7 @@ export default function FpcGuidePage() {
           <a href="#resoldadura" className="tc-link inline-flex min-h-11 items-center gap-2"><BsPlayCircle aria-hidden />Ver la resoldadura</a>
         </div>
       </nav>
-        <p className="leading-7 text-tc-ash">Una falla en una conexión interna puede provocar problemas de carga, de pantalla o apagados repentinos. El síntoma depende del equipo y de las líneas afectadas. En los equipos que tienen una placa de carga separada de la placa principal, un flex une ambos conjuntos. El flexible, sus conectores y las uniones con la placa son puntos distintos que hay que revisar antes de decidir qué reparar.</p>
+        <p className="leading-7 text-tc-ash">En los equipos que tienen una placa de carga separada de la placa principal, un flex une ambos conjuntos. El flexible, sus conectores y las uniones con la placa son puntos distintos que hay que revisar antes de decidir qué reparar.</p>
         <p className="leading-7 text-tc-ash">En Team Celular, en CABA, usamos el microscopio para observar estas piezas. Las fotos y los videos de este artículo muestran el flex dentro del equipo y el trabajo sobre sus conectores. Incluimos tres reparaciones de Samsung Galaxy A34, A54 y A70 con sus importes, para explicar por qué identificar la falla cambia el trabajo que corresponde hacer.</p>
         <figure className="space-y-3">
           <Image src="/images/guias/fpc/conector-en-placa.webp" alt="Conector montado sobre la placa de un celular, junto a los blindajes metálicos, visto bajo microscopio." width={1440} height={1080} sizes="(max-width: 767px) calc(100vw - 32px), 760px" priority className="h-auto w-full rounded-xl" />
@@ -71,9 +73,9 @@ export default function FpcGuidePage() {
         <p className="leading-7">Una reparación se considera resuelta cuando se recupera la función que fallaba y se comprueba el equipo. Más abajo mostramos el proceso y explicamos qué debe revisarse antes de dar el trabajo por terminado.</p>
       </section>
       <section id="conexion" className="scroll-mt-24 space-y-5">
-        <h2 className="tc-heading !text-2xl flex items-start gap-3"><BsCpu aria-hidden className="mt-1 shrink-0 text-tc-link" />¿Qué es el flex de interconexión?</h2>
-        <p className="leading-7 text-tc-ash">Es un circuito flexible que conecta partes del teléfono. En este artículo nos centramos en el que une la placa principal —también llamada main board— con la placa de carga.</p>
+        <h2 className="tc-heading !text-2xl flex items-start gap-3"><BsCpu aria-hidden className="mt-1 shrink-0 text-tc-link" />¿Qué es el flex de un celular y qué significa FPC?</h2>
         <p className="leading-7 text-tc-ash">FPC son las siglas de <em>Flexible Printed Circuit</em>: circuito impreso flexible. En el taller también se usa “conector FPC” para nombrar la conexión de ese flexible con la placa. Existen diferentes diseños, por eso el modelo del equipo importa al identificar el repuesto y la forma de conectarlo.</p>
+        <p className="leading-7 text-tc-ash">En esta guía nos centramos en el flex de interconexión, el que une la placa principal (main board) con la placa de carga.</p>
         <p className="leading-7 text-tc-ash">Conviene distinguir tres elementos: el cuerpo del flex, el conector que lleva en su extremo y el conector montado en la placa. Un daño en cualquiera de ellos puede interrumpir la conexión, pero no se repara de la misma manera. Si el diagnóstico confirma que falla el cuerpo del flex, corresponde un <Link href="/reparaciones/cambio-flex-caba" className="tc-link underline underline-offset-4">cambio de flex</Link>.</p>
         <figure className="rounded-[28px] bg-tc-charcoal p-5 sm:p-7">
           <div className="grid items-center gap-4 text-center sm:grid-cols-[1fr_auto_1fr_auto_1fr]">
@@ -107,8 +109,8 @@ export default function FpcGuidePage() {
         <p className="leading-7 text-tc-ash">Si la dificultad está en el puerto externo, podés consultar nuestra <Link href="/guias/pin-de-carga-suelto-solucion" className="tc-link underline underline-offset-4">guía sobre fallas del pin de carga</Link>.</p>
       </section>
       <section id="danos" className="scroll-mt-24 space-y-5">
-        <h2 className="tc-heading !text-2xl flex items-start gap-3"><BsCpu aria-hidden className="mt-1 shrink-0 text-tc-link" />¿Qué puede fallar en esta conexión?</h2>
-        <p className="leading-7 text-tc-ash">El daño puede estar en las pistas del flexible, en los contactos del conector o en la unión de este con la placa. Por ejemplo, un flex puede tener una pista interrumpida aunque su conector siga encastrando. También puede ocurrir lo contrario: el flexible está en condiciones, pero el conector de la placa tiene un problema.</p>
+        <h2 className="tc-heading !text-2xl flex items-start gap-3"><BsCpu aria-hidden className="mt-1 shrink-0 text-tc-link" />¿Qué pasa si se rompe el flex o su conector?</h2>
+        <p className="leading-7 text-tc-ash">El celular puede dejar de cargar, <Link href="/guias/pantalla-con-lineas-causas-reparacion" className="tc-link underline underline-offset-4">mostrar líneas o quedarse sin imagen</Link>, o apagarse de golpe, según qué líneas se corten. El daño puede estar en las pistas del flexible, en los contactos del conector o en la unión de este con la placa. Por ejemplo, un flex puede tener una pista interrumpida aunque su conector siga encastrando. También puede ocurrir lo contrario: el flexible está en condiciones, pero el conector de la placa tiene un problema.</p>
         <p className="leading-7 text-tc-ash">La forma de conectar y desconectar estas piezas también importa. Un encastre desalineado o un esfuerzo sobre el conector puede dañar contactos o partes de su estructura. Los fabricantes incluyen precauciones específicas de manipulación para evitar esos daños; no todos los conectores se retiran de la misma manera. <a href="https://www.hirose.com/en/product/series/DF37" className="tc-link underline underline-offset-4">Catálogo y precauciones de Hirose (serie DF37)</a>.</p>
         <p className="leading-7 text-tc-ash">Por eso, que una pieza entre en su lugar no demuestra que la conexión eléctrica funcione correctamente.</p>
         <figure className="space-y-3">
@@ -137,7 +139,7 @@ export default function FpcGuidePage() {
       </section>
       <section id="reparacion" className="scroll-mt-24 space-y-5">
         <h2 className="tc-heading !text-2xl flex items-start gap-3"><BsTools aria-hidden className="mt-1 shrink-0 text-tc-link" />¿Cuándo se cambia el flex y cuándo se trabaja sobre la placa?</h2>
-        <p className="leading-7 text-tc-ash">Si el daño está limitado al flexible y los conectores de las placas están en condiciones, puede corresponder reemplazar el flex por uno compatible.</p>
+        <p className="leading-7 text-tc-ash">Si el daño está limitado al flexible y los conectores de las placas están en condiciones, el arreglo es <Link href="/reparaciones/cambio-flex-caba" className="tc-link underline underline-offset-4">cambiar el flex</Link> por uno compatible.</p>
         <p className="leading-7 text-tc-ash">Si el problema está en un conector soldado a la placa, cambiar solamente el flex no lo resuelve. Hay que evaluar el estado del conector, sus puntos de soldadura y las pistas de esa zona. Según el daño, puede requerirse un trabajo de microsoldadura.</p>
         <p className="leading-7 text-tc-ash">Son intervenciones distintas, con presupuestos y plazos que dependen del equipo y del diagnóstico. Una falla localizada en la conexión tampoco implica automáticamente que haya que reemplazar la placa completa.</p>
         <p className="leading-7 text-tc-ash">Podés conocer cómo recibimos y evaluamos estos trabajos en <Link href="/reparaciones/reparacion-placa-caba" className="tc-link underline underline-offset-4">diagnóstico y reparación de placa</Link>.</p>

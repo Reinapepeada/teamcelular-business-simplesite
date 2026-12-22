@@ -6,7 +6,7 @@ import ChoiceAdvisor, { type AdvisorOption } from "@/components/guides/ChoiceAdv
 import { IconSteps } from "@/components/guides/GuideVisuals";
 import { REVIEW_COST_MESSAGE } from "@/lib/copyStandards";
 import { INFO_GUIDES, infoGuide, infoGuideMetadata } from "@/lib/infoGuides";
-import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, formatArsPrice } from "@/lib/repairPrices";
+import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, PLACA_REVISION_PRICE, formatArsPrice } from "@/lib/repairPrices";
 
 const guide = infoGuide("codigos");
 const SCREEN_FLOOR = BRAND_REPAIR_PRICES.samsung[0].from;
@@ -23,6 +23,7 @@ const BRANDS: AdvisorOption[] = [
 
 const faq = [
   { question: "¿Cuál es el código para probar la pantalla de un Samsung?", answer: "*#0*#, marcado en la app Teléfono de Samsung. Tocá Red, Green o Blue para ver la pantalla de un solo color y encontrar pixeles muertos, y Touch para dibujar sobre una grilla y ver si el táctil responde en toda la superficie." },
+  { question: "¿Cuál es el código para probar el táctil del celular?", answer: "En Samsung, *#0*# y después Touch: pasá el dedo por toda la grilla. En Xiaomi, Redmi y POCO, *#*#6484#*#* y la prueba del táctil. Si una zona no se pinta, el táctil no responde ahí y casi siempre hay que cambiar la pantalla." },
   { question: "¿Por qué no me funciona el código *#0*#?", answer: "Hay tres causas comunes. Lo marcaste en la app Teléfono de Google en vez de la de Samsung, tenés activado el Bloqueador automático o el operador lo bloqueó. Samsung Members hace las mismas pruebas sin código." },
   { question: "¿Cómo veo el IMEI del celular?", answer: "Marcá *#06#. Aparece el número de 15 dígitos que grabó el fabricante. Con ese número podés consultar en ENACOM si el equipo está denunciado antes de comprarlo usado." },
 ];
@@ -33,7 +34,7 @@ export default function DiagnosticCodesGuide() {
       guide={guide}
       eyebrow="Diagnóstico · Antes de pagar un arreglo"
       lead={<>
-        <p>En un Samsung marcá *#0*# y se abre el menú de prueba de pantalla, táctil, sensores y parlante. En un Xiaomi es *#*#6484#*#* y en un Pixel, *#*#7287#*#*.</p>
+        <p>En un Samsung, el código de test es *#0*#: abre el menú para probar la pantalla, el táctil, los sensores y el parlante. En un Xiaomi es *#*#6484#*#* y en un Pixel, *#*#7287#*#*.</p>
         <p>El iPhone no tiene código: desde el iPhone 14 trae un Modo de diagnóstico que se abre al prenderlo.</p>
       </>}
       keyPoints={[
@@ -65,6 +66,7 @@ export default function DiagnosticCodesGuide() {
         { href: "/reparaciones/cambio-pantalla-caba", label: "Cambio de pantalla" },
         { href: "/reparaciones/reparacion-audio-celular-caba", label: "Reparación de audio" },
         { href: "/reparaciones/cambio-pin-carga-caba", label: "Cambio de pin de carga" },
+        { href: "/guias/pantalla-con-lineas-causas-reparacion", label: "Pantalla con líneas: causas" },
         { href: INFO_GUIDES.comprarUsado.path, label: "Comprar un celular usado" },
         { href: "/guias/reparacion-samsung-buenos-aires", label: "Reparación de Samsung: precios por modelo" },
         { href: "/guias/reparacion-xiaomi-buenos-aires", label: "Reparación de Xiaomi: precios por modelo" },
@@ -115,7 +117,8 @@ export default function DiagnosticCodesGuide() {
           { icon: <BsBatteryHalf />, title: "Batería con estado malo", text: <p>El <Link href="/reparaciones/cambio-bateria-caba">cambio de batería</Link> arranca en {formatArsPrice(BATTERY_PRICE_FLOOR)}.</p> },
         ]} />
         <ShopNote title="Traé la captura de la prueba">
-          <p>Si sacás una foto del resultado, nos ahorra parte del diagnóstico. El menú no mide consumos ni cortos en la placa, que se ven con instrumentos. {REVIEW_COST_MESSAGE}</p>
+          <p>Si sacás una foto del resultado, nos ahorra parte del diagnóstico. {REVIEW_COST_MESSAGE}</p>
+          <p>El menú no mide consumos ni cortos en la placa, que se ven con instrumentos. La <Link href="/reparaciones/reparacion-placa-caba">revisión de placa</Link> cuesta {formatArsPrice(PLACA_REVISION_PRICE)}, se cobra aunque no se repare y se descuenta si se repara.</p>
         </ShopNote>
       </GuideSection>
 

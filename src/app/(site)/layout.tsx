@@ -20,7 +20,7 @@ export const metadata: Metadata = {
         template: "%s",
     },
     description:
-        "Servicio técnico especializado en celulares en Recoleta, CABA. Repuestos originales, microelectrónica avanzada y presupuesto previo. Revisión técnica entre ARS 15.000 y ARS 25.000.",
+        "Servicio técnico de celulares en Recoleta y Belgrano, CABA. Pantalla, batería, pin de carga y placa, con presupuesto antes de reparar.",
     keywords: [
         "reparación celulares Buenos Aires",
         "servicio técnico celulares CABA",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
         creator: "@teamcelular",
         title: "Team Celular | Servicio Técnico de Celulares en Buenos Aires",
         description:
-            "Reparación profesional de celulares con repuestos originales y presupuesto previo. Revisión técnica entre ARS 15.000 y ARS 25.000.",
+            "Reparación de celulares en Recoleta y Belgrano, CABA, con presupuesto antes de reparar.",
         images: {
             url: `${SITE_URL}/opengraph-image.png`,
             alt: "Team Celular - Servicio Técnico de Celulares en Buenos Aires",
@@ -84,7 +84,7 @@ export const metadata: Metadata = {
         siteName: "Team Celular",
         title: "Team Celular | Servicio Técnico Profesional de Celulares",
         description:
-            "Laboratorio especializado en reparación de smartphones, tablets y notebooks con microelectrónica avanzada, repuestos originales y presupuesto previo en Buenos Aires.",
+            "Reparación de celulares, tablets y notebooks en CABA, con presupuesto antes de reparar.",
         images: [
             {
                 url: `${SITE_URL}/opengraph-image.png`,

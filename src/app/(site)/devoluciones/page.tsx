@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import { BUSINESS_PROFILE } from "@/lib/businessProfile";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_BASE_URL?.trim() || "https://teamcelular.com";
 
+const DESCRIPTION =
+  "Podés devolver sin costo una compra online hasta 10 días corridos después de recibirla, con excepciones. Garantía legal: 6 meses en nuevos y 3 en usados.";
+
 export const metadata: Metadata = {
   title: "Política de Devoluciones y Reembolsos | Team Celular",
-  description:
-    "Política de devoluciones, reembolsos y derecho de arrepentimiento para compras en Team Celular (Argentina).",
+  description: DESCRIPTION,
   alternates: {
     canonical: `${SITE_URL}/devoluciones`,
   },
@@ -18,8 +21,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Política de Devoluciones y Reembolsos | Team Celular",
-    description:
-      "Política de devoluciones, reembolsos y derecho de arrepentimiento para compras en Team Celular (Argentina).",
+    description: DESCRIPTION,
     url: `${SITE_URL}/devoluciones`,
     type: "website",
     locale: "es_AR",
@@ -35,8 +37,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Política de Devoluciones y Reembolsos | Team Celular",
-    description:
-      "Política de devoluciones, reembolsos y derecho de arrepentimiento para compras en Team Celular (Argentina).",
+    description: DESCRIPTION,
     images: [`${SITE_URL}/opengraph-image.png`],
   },
 };
@@ -177,7 +178,11 @@ export default function DevolucionesPage() {
         <p>
           Podés iniciar una devolución o reclamo escribiendo a{" "}
           <a href="mailto:teamcelular.arg@gmail.com">teamcelular.arg@gmail.com</a>{" "}
-          o por WhatsApp. También podés acercarte a nuestro local: Paraguay 2451,
+          o por{" "}
+          <a href={BUSINESS_PROFILE.whatsapp} target="_blank" rel="noopener noreferrer">
+            WhatsApp
+          </a>
+          . También podés acercarte a nuestro local: Paraguay 2451,
           Recoleta, CABA (con comprobante de compra).
         </p>
       </article>

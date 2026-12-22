@@ -16,7 +16,7 @@ import { BUSINESS_PROFILE } from "@/lib/businessProfile";
 export const metadata: Metadata = {
   title: "Mantenimiento de Celular: Qué Incluye y Cada Cuánto Hacerlo",
   description:
-    "Qué incluye un mantenimiento de celular: limpieza con ultrasonido, revisión de batería y placa. Cada cuánto conviene y cuánto dura.",
+    "Qué incluye un mantenimiento de celular: limpieza con ultrasonido, revisión de batería y placa. Cada cuánto conviene, cuánto tarda y cuánto sale.",
   keywords: [
     "mantenimiento preventivo celulares",
     "cuidado smartphone Buenos Aires",
@@ -118,7 +118,7 @@ const warningSignals = [
   },
   {
     signal: "Rendimiento lento o apps que se cierran",
-    action: "Liberar almacenamiento, actualizar software o formatear dispositivo",
+    action: "Liberar almacenamiento y actualizar el sistema; antes de formatear, hacer una copia de los datos",
   },
   {
     signal: "Problemas de carga o conexión inestable",
@@ -141,7 +141,7 @@ const maintenancePlan = [
   },
   {
     title: "Plan Corporativo - Flotas de Dispositivos",
-    description: "Servicio técnico para empresas con flotas: visitas programadas mensuales, equipos de reemplazo (loaner) y reportes técnicos ejecutivos por dispositivo.",
+    description: "Servicio técnico para empresas con flotas: visitas programadas y un reporte por equipo. La disponibilidad de equipos de reemplazo se confirma en la propuesta.",
     price: "A convenir según flota",
   },
 ];
@@ -165,7 +165,7 @@ const faqMaintenance = [
   {
     question: "¿Ofrecen planes de mantenimiento para empresas?",
     answer:
-      "Sí, diseñamos planes corporativos según el tamaño de la flota y la criticidad operativa. Incluimos: visitas programadas mensuales/trimestrales, equipos de reemplazo durante mantenimientos, reportes técnicos con métricas de salud por dispositivo, capacitación de usuarios y soporte prioritario vía WhatsApp Business y email.",
+      "Sí, diseñamos planes corporativos según el tamaño de la flota y la criticidad operativa. Incluimos visitas programadas, reportes por equipo y soporte por WhatsApp y email. La disponibilidad de equipos de reemplazo y su costo se confirman en la propuesta.",
   },
   {
     question: "¿Puedo hacer mantenimiento preventivo en casa?",
@@ -205,10 +205,9 @@ export default function PreventiveMaintenanceGuide() {
             <div>
               <h1 className="tc-display">Mantenimiento Preventivo de Celulares en CABA</h1>
               <p className="mt-5 max-w-[34rem] text-pretty text-[19px] leading-relaxed text-tc-ash">
-                Team Celular, en Paraguay 2451 Recoleta CABA, realiza mantenimiento
-                preventivo de celulares con limpieza interna por ultrasonido,
-                diagnóstico técnico y revisión de batería cada 6 meses. Cada servicio
-                dura entre 2 y 4 horas.
+                El mantenimiento de un celular incluye limpieza interna, revisión de batería y prueba de carga.
+                Conviene una revisión cada 6 meses. En Team Celular, Recoleta y Belgrano, el servicio
+                tarda entre 2 y 4 horas.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Link href="/presupuesto-reparacion#solicitar-presupuesto" className="tc-btn tc-btn-primary">Pedir presupuesto</Link>

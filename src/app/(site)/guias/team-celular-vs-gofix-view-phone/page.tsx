@@ -42,7 +42,7 @@ export default function RepairShopComparison() {
         <h3>Si buscás un servicio enfocado en Apple en Belgrano</h3>
         <p>View Phone puede ser una opción si preferís un negocio dedicado al ecosistema Apple y te sirve coordinar un turno. Pedí el detalle del repuesto y del trabajo para tu generación de iPhone: una descripción general no asegura que estén disponibles todas las opciones para todos los modelos.</p>
         <h3>Si querés consultar en Team Celular</h3>
-        <p>En Team podés traer un iPhone o un Android a cualquiera de nuestras dos sucursales. Si ya tenés un presupuesto de otro taller, nos sirve para entender qué te ofrecieron y qué falta aclarar. Una segunda opinión requiere revisar el equipo; no prometemos reparar una placa por una foto ni declaramos equivocado un diagnóstico ajeno sin comprobar la falla.</p>
+        <p>Podés traer un iPhone o un Android a <Link href="/sucursales/caba/recoleta">Team Celular Recoleta</Link> o a <Link href="/sucursales/caba/belgrano">Team Celular Belgrano</Link>. Si ya tenés un presupuesto de otro taller, nos sirve para entender qué te ofrecieron y qué falta aclarar. Una segunda opinión requiere revisar el equipo; no prometemos reparar una placa por una foto ni declaramos equivocado un diagnóstico ajeno sin comprobar la falla.</p>
         <p>{REVIEW_COST_MESSAGE} Para placa, la revisión cuesta {formatArsPrice(PLACA_REVISION_PRICE)} y tiene una condición distinta: se cobra aunque el equipo no se repare y se descuenta si se repara. {WARRANTY_SCOPE_MESSAGE} Podés leer el alcance en <Link href="/reparaciones/reparacion-placa-caba">reparación de placa</Link> o consultar el <Link href="/presupuesto-reparacion">proceso de presupuesto</Link>.</p>
       </section>
       <section>
@@ -59,7 +59,7 @@ export default function RepairShopComparison() {
       </section>
       <section>
         <h2>¿Alcanza con elegir el taller más rápido o el más barato?</h2>
-        <p>La urgencia importa si usás el celular para trabajar. Pero “en el día” no debería tomarse como garantía para cualquier falla. En Team Celular, {SCREEN_BATTERY_TIMING_MESSAGE} Si hay una falla de placa, puede hacer falta más tiempo de medición y pruebas; confirmamos ese plazo por separado.</p>
+        <p>La urgencia importa si usás el celular para trabajar. Pero “en el día” no debería tomarse como garantía para cualquier falla. Estos son los plazos de Team Celular. {SCREEN_BATTERY_TIMING_MESSAGE} Si hay una falla de placa, puede hacer falta más tiempo de medición y pruebas; confirmamos ese plazo por separado.</p>
         <p>El precio más bajo puede ser adecuado si el repuesto y las funciones te sirven. El más alto también necesita explicación: pedí qué cambia y qué evidencia acompaña la propuesta. No usamos una diferencia de precio para deducir cómo trabaja otro taller ni para afirmar que una opción es mejor en todos los casos.</p>
         <p>Si el presupuesto se acerca a lo que cuesta un reemplazo que te sirve, revisá <Link href="/guias/reparar-celular-o-comprar-otro">cuándo conviene reparar o comprar otro celular</Link>. La decisión puede cambiar si el equipo tiene otras fallas, si necesitás rescatar datos o si ya estabas por cambiarlo.</p>
       </section>

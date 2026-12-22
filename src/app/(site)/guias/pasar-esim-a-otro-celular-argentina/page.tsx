@@ -6,6 +6,7 @@ import ChoiceAdvisor, { type AdvisorOption } from "@/components/guides/ChoiceAdv
 import { FlowDiagram } from "@/components/guides/GuideVisuals";
 import { REVIEW_COST_MESSAGE } from "@/lib/copyStandards";
 import { INFO_GUIDES, infoGuide, infoGuideMetadata } from "@/lib/infoGuides";
+import { PLACA_REVISION_PRICE, formatArsPrice } from "@/lib/repairPrices";
 
 const guide = infoGuide("esim");
 const CLARO_URL = "https://asistencia.claro.com.ar/asistencia/servicios-en-tu-celu/chip-y-esim/como-pido-una-esim";
@@ -25,6 +26,8 @@ const CASES: AdvisorOption[] = [
 
 const faq = [
   { question: "¿Puedo pasar mi eSIM de un celular a otro en Argentina?", answer: "En Claro y Movistar hay que pedir una eSIM nueva. Claro lo dice así: si cambiás de equipo es necesario pedir una nueva eSIM. Movistar indica que la eSIM se activa en un solo dispositivo. La transferencia directa entre teléfonos depende del operador y no la encontramos confirmada para Argentina." },
+  { question: "¿Cómo paso la eSIM de un iPhone a otro?", answer: "En el iPhone nuevo, entrá a Configuración > Datos celulares > Agregar eSIM y tocá «Transferir de iPhone cercano». Al activarse en el nuevo, la línea deja de funcionar en el anterior. Depende de tu operador: si no lo admite, pedile una eSIM nueva." },
+  { question: "¿Cómo paso de eSIM a chip físico?", answer: "Pedile un chip nuevo a tu operador y no borres la eSIM hasta que funcione. Movistar da el chip sin cambiar de número: lo retirás en un kiosco o una tienda, lo ponés en el celular y esperás el SMS para activarlo. Su página no aclara el caso de quien ya usa eSIM, y en Claro y Personal no encontramos los pasos: consultalo antes." },
   { question: "¿Pierdo la eSIM si restablezco el celular?", answer: "No necesariamente. Claro indica que si solo reseteaste el equipo, la eSIM se mantiene. En iPhone, al borrar el teléfono hay una opción que conserva los planes de datos y otra que los borra. Si la borrás, hay que pedirle otra al operador." },
   { question: "¿Cuánto tarda Movistar en mandar la eSIM?", answer: "El código QR llega por correo en menos de 24 horas hábiles. El pedido se hace desde la app Mi Movistar, lo tiene que hacer el titular con su DNI y hay que estar en Argentina." },
   { question: "¿Los iPhone que se venden en Argentina traen bandeja para chip?", answer: "La ficha de Apple para Latinoamérica del iPhone 17 indica doble SIM con nano-SIM y eSIM. Los iPhone Air y Duo son solo eSIM en todos los países. Los comprados en Estados Unidos son solo eSIM desde el iPhone 14." },
@@ -38,7 +41,7 @@ export default function EsimGuide() {
       eyebrow="Línea · Cambio de equipo y reparación"
       lead={<>
         <p>En Argentina, cambiar de celular con eSIM casi siempre significa pedirle una nueva al operador. Claro lo dice sin vueltas: si cambiás de equipo, necesitás otra eSIM. Movistar la activa en un solo dispositivo.</p>
-        <p>El trámite se hace desde la app, con tu DNI. Lo que conviene es hacerlo antes de quedarte sin el celular viejo.</p>
+        <p>Entre dos iPhone podés probar primero «Transferir de iPhone cercano», que depende del operador. Si no aparece, hacé el trámite desde la app, con tu DNI y antes de quedarte sin el celular viejo.</p>
       </>}
       keyPoints={[
         "Claro: app Mi Claro > Mi SIM > eSIM. El QR aparece en pantalla y llega por correo.",
@@ -104,7 +107,7 @@ export default function EsimGuide() {
           />
           <p className="text-sm">Ninguna de las páginas leídas informa un costo para la eSIM. Movistar aclara que el chip físico puede tenerlo. El sitio de Personal no se pudo leer: su fila es genérica.</p>
         </DataBand>
-        <p>En Claro el QR aparece en la pantalla y además llega por correo. En Movistar llega solo por correo, en menos de 24 horas hábiles. Si tu equipo ya tiene una eSIM asociada, Movistar pide borrarla antes de instalar la nueva.</p>
+        <p>En Claro el QR aparece en la pantalla y además llega por correo. En Movistar llega solo por correo, en menos de 24 horas hábiles, y pasás del chip físico a la eSIM con el mismo número. Si tu equipo ya tiene una eSIM asociada, Movistar pide borrarla antes de instalar la nueva.</p>
         <p>Por <Link href={INFO_GUIDES.celularPerdido.path}>robo o pérdida</Link> cambia el camino. Claro manda a una sucursal cuando la línea está suspendida. Movistar indica bloquear la línea llamando al *611 y pedir la eSIM por la app.</p>
       </GuideSection>
 
@@ -122,12 +125,12 @@ export default function EsimGuide() {
       </GuideSection>
 
       <GuideSection id="reparacion" title="¿Qué pasa con la eSIM si el celular va a reparación?" icon={<BsTools />}>
-        <p>La línea se queda adentro. Con un chip físico lo sacabas y lo ponías en otro teléfono; con eSIM no hay nada que sacar.</p>
+        <p>La línea se queda adentro. Con un chip físico lo sacabas y lo ponías en otro teléfono; con eSIM no hay nada que sacar. Si el equipo no prende, pedile otra eSIM al operador con tu DNI.</p>
         <p>Si vas a necesitar el número, pedí la eSIM para otro equipo antes de entregarlo. Tené en cuenta que la validación de Movistar llega por SMS a esa misma línea.</p>
         <p>La eSIM está en la placa: un cambio de pantalla, de batería o de pin de carga no la toca. Un restablecimiento puede borrarla si se elige esa opción, y Apple avisa que en ese caso hay que conseguir una nueva.</p>
         <ShopNote title="Si lo traés a Team Celular">
           <p>Avisanos al dejarlo si la línea es eSIM y si necesitás conservarla. {REVIEW_COST_MESSAGE}</p>
-          <p>Para un equipo que no enciende, mirá cómo trabajamos en <Link href="/reparaciones/reparacion-placa-caba">reparación de placa en CABA</Link>, o pedí el <Link href="/presupuesto-reparacion#solicitar-presupuesto">presupuesto</Link> con marca y modelo.</p>
+          <p>Si no enciende y hay que revisar la placa, esa revisión cuesta {formatArsPrice(PLACA_REVISION_PRICE)}. Se cobra aunque no se repare y se descuenta si se repara. Mirá cómo trabajamos en <Link href="/reparaciones/reparacion-placa-caba">reparación de placa en CABA</Link>, o pedí el <Link href="/presupuesto-reparacion#solicitar-presupuesto">presupuesto</Link> con marca y modelo.</p>
         </ShopNote>
       </GuideSection>
     </InfoGuidePage>

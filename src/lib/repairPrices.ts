@@ -142,7 +142,7 @@ export const POPULAR_REPAIR_PRICES: RepairPrice[] = [
     href: "/guias/reparacion-iphone-buenos-aires#costos-reparacion-iphone",
   },
   {
-    name: "Cambio de batería iPhone 11 a 17",
+    name: "Cambio de batería iPhone 11 a 16",
     ...rangeOf(IPHONE_MODELS.map((m) => m.battery)),
     href: "/guias/reparacion-iphone-buenos-aires#costos-reparacion-iphone",
   },

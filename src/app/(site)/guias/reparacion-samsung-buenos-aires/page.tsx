@@ -108,7 +108,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Reparación de Samsung Galaxy en Buenos Aires, CABA | Team Celular",
     description:
-      "Team Celular, Paraguay 2451 Recoleta CABA. Pantalla, batería y USB-C según modelo y stock. Informe de placa en hasta 72 h hábiles y arreglo por presupuesto. Galaxy S, A y Z.",
+      "Precio de pantalla, batería y pin de carga de Samsung Galaxy por modelo. Servicio técnico independiente en Recoleta y Belgrano, sin turno.",
     type: "article",
     url: PAGE_URL,
     locale: "es_AR",
@@ -128,7 +128,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Reparación de Samsung Galaxy en CABA | Team Celular",
     description:
-      "Team Celular, Paraguay 2451 Recoleta. Pantalla y batería según modelo y stock. Galaxy S, A, Note y Z Fold.",
+      "Precio de pantalla, batería y pin de carga por modelo de Galaxy. Recoleta y Belgrano, sin turno.",
     images: ["https://teamcelular.com/opengraph-image.png"],
   },
 };
@@ -237,8 +237,8 @@ const rangeRows = [
 
 const faq = [
   {
-    question: "¿Cuánto sale cambiar la pantalla de un celular Samsung?",
-    answer: `En Team Celular, el cambio de pantalla Galaxy A / M va de ${formatRange(SCREEN_A)} y Galaxy S / Ultra de ${formatRange(SCREEN_S)}. Son rangos en pesos argentinos por familia, no un precio único para todos los modelos. El valor exacto depende del modelo, la calidad del módulo y el stock; lo confirmamos antes de reparar.`,
+    question: "¿Cuánto sale arreglar un Samsung si solo se rompió el vidrio?",
+    answer: `Sale lo mismo que cambiar la pantalla: de ${formatRange(SCREEN_A)} en Galaxy A / M y de ${formatRange(SCREEN_S)} en Galaxy S / Ultra. Cambiamos el módulo completo, con vidrio, táctil y display. No separamos solo el vidrio porque se puede dañar el resto de la pantalla. El valor exacto depende del modelo, la calidad del módulo y el stock; lo confirmamos antes de reparar.`,
   },
   {
     question: "¿Cuánto cuesta la pantalla de un Samsung A15, A16, A54 o A56?",
@@ -269,14 +269,13 @@ const faq = [
       "Trabajamos las líneas Galaxy A, M, S, Note y los plegables Z Fold y Z Flip, del A02 al S25 Ultra. En los Ultra verificamos además respuesta táctil y tasa de refresco según el repuesto elegido. En Z Fold y Z Flip revisamos bisagra, flex y pantalla interna, y el trabajo lleva de 24 a 72 horas. Confirmamos el stock con el código exacto del equipo antes de desarmar.",
   },
   {
-    question: "¿Es un servicio oficial de Samsung?",
+    question: "¿Son service oficial de Samsung?",
     answer:
-      "No somos un centro oficial Samsung. Somos un laboratorio técnico independiente en CABA y explicamos por escrito el diagnóstico, el repuesto ofrecido, el tiempo estimado y la garantía antes de avanzar.",
+      "No. Somos un servicio técnico independiente de celulares en Capital Federal, con locales en Recoleta y Belgrano. Antes de avanzar te pasamos por escrito el diagnóstico, el repuesto ofrecido, el tiempo estimado y la garantía.",
   },
   {
     question: "¿Cuánto cuesta el diagnóstico si no hago la reparación?",
-    answer:
-      "La revisión técnica va de $15.000 a $25.000, según la falla; la revisión de placa cuesta $45.000 y su informe se entrega en hasta 72 horas hábiles. Informamos el costo antes de abrir el equipo y se descuenta si aceptás la reparación. Si requiere arreglo de placa, lleva semanas y confirmamos precio y plazo por escrito.",
+    answer: `La revisión técnica va de $15.000 a $25.000, según la falla; la revisión de placa cuesta ${formatArsPrice(PLACA_REVISION_PRICE)} y su informe se entrega en hasta 72 horas hábiles. Informamos el costo antes de abrir el equipo. Si no reparás, pagás solo la revisión; si reparás, se descuenta del trabajo. Si requiere arreglo de placa, lleva semanas y confirmamos precio y plazo por escrito.`,
   },
 ];
 
