@@ -404,8 +404,8 @@ export default function ScreenReplacementGuide() {
           >
             Consultar precio por WhatsApp
           </BranchWhatsAppButton>
-          <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="screen_guide_footer_budget" ctaLocation="screen_guide_footer" ctaVariant="secondary" className="tc-link inline-flex min-h-11 items-center text-[17px]">
-            Pedir presupuesto ›
+          <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="guide_next_budget_reparacion_pantalla_celular" ctaLocation="guide_article_interlink" ctaVariant="primary" className="tc-btn tc-btn-ghost">
+            Pedir presupuesto
           </TrackedCtaLink>
         </ClosingCta>
         <script

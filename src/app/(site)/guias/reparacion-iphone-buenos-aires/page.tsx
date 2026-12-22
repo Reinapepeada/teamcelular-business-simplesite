@@ -31,6 +31,7 @@ import ChoicePanels from "@/components/guides/ChoicePanels";
 import FaultPanel from "@/components/guides/FaultPanel";
 import { BRAND_WORKSHOPS } from "@/lib/workshopStats";
 import ClosingCta from "@/components/brand/ClosingCta";
+import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import IphonePriceQuote from "@/components/repairs/IphonePriceQuote";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
@@ -612,9 +613,12 @@ export default function IphoneRepairGuidePage() {
       </article>
     </div>
       <ClosingCta title="Pedí el precio para tu iPhone" text="Contanos modelo y falla. Te confirmamos precio, repuesto y plazo antes de abrirlo.">
-        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="iphone_guide_bottom_budget" ctaLocation="iphone_guide_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary">
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="guide_next_budget_reparacion_iphone_buenos_aires" ctaLocation="guide_article_interlink" ctaVariant="primary" className="tc-btn tc-btn-primary">
           Pedir presupuesto
         </TrackedCtaLink>
+        <BranchWhatsAppButton ctaName="guide_next_whatsapp_reparacion_iphone_buenos_aires" ctaLocation="guide_article_interlink" message="Hola Team Celular, leí la guía de iPhone y quiero una consulta. Modelo: __. Falla: __." className="tc-btn tc-btn-ghost">
+          Consultar por WhatsApp
+        </BranchWhatsAppButton>
       </ClosingCta>
     </>
   );

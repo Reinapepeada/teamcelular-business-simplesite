@@ -316,8 +316,8 @@ export default function ReparacionesPage() {
         <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="reparaciones_bottom_budget" ctaLocation="reparaciones_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary">
           Pedir presupuesto
         </TrackedCtaLink>
-        <TrackedCtaLink href={whatsappUrl} ctaName="reparaciones_bottom_whatsapp" ctaLocation="reparaciones_bottom" ctaVariant="whatsapp" external target="_blank" className="tc-link inline-flex min-h-11 items-center text-[17px]">
-          Consultar por WhatsApp ›
+        <TrackedCtaLink href={whatsappUrl} ctaName="reparaciones_bottom_whatsapp" ctaLocation="reparaciones_bottom" ctaVariant="whatsapp" external target="_blank" className="tc-btn tc-btn-ghost">
+          Consultar por WhatsApp
         </TrackedCtaLink>
       </ClosingCta>
     </>

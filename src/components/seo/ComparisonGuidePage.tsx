@@ -103,6 +103,9 @@ export default function ComparisonGuidePage({ path, title, description, faq, chi
           <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName={`comparison_budget_${guideKey}`} ctaLocation="comparison_footer" ctaVariant="primary" className="tc-btn tc-btn-primary">
             Pedir presupuesto para mi equipo
           </TrackedCtaLink>
+          <BranchWhatsAppButton ctaName={`comparison_whatsapp_${guideKey}`} ctaLocation="comparison_footer" message={`Hola Team Celular, leí la comparativa ${guideKey.replaceAll("_", " ")}. Quiero consultar opciones para mi equipo. Marca y modelo: __. Falla: __.`} className="tc-btn tc-btn-ghost">
+            Consultar por WhatsApp
+          </BranchWhatsAppButton>
         </ClosingCta>
       </div>
     </div>

@@ -146,6 +146,9 @@ export default function HighIntentGuidePage({
       <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName={`guide_high_intent_bottom_budget_${guideKey}`} ctaLocation="guide_high_intent_footer" ctaVariant="primary" className="tc-btn tc-btn-primary">
         Pedir presupuesto
       </TrackedCtaLink>
+      <TrackedCtaLink href={`https://wa.me/5491151034595?text=${encodeURIComponent(whatsappText)}`} ctaName={`guide_high_intent_bottom_whatsapp_${guideKey}`} ctaLocation="guide_high_intent_footer" ctaVariant="whatsapp" external target="_blank" className="tc-btn tc-btn-ghost">
+        Consultar por WhatsApp
+      </TrackedCtaLink>
     </ClosingCta>
     </>
   );

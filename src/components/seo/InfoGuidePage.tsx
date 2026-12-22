@@ -120,7 +120,7 @@ export default function InfoGuidePage({ guide, eyebrow, lead, keyPoints, toc, fa
     </article>
     <ClosingCta title="¿Tu celular ya tiene un problema?" text="Contanos marca, modelo y qué le pasa. Atendemos en Paraguay 2451, Recoleta, y Amenábar 2032, Belgrano, de lunes a viernes de 10:30 a 18:00.">
       <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName={`info_guide_budget_${guideKey}`} ctaLocation="info_guide_footer" ctaVariant="primary" className="tc-btn tc-btn-primary">Pedir presupuesto</TrackedCtaLink>
-      <BranchWhatsAppButton ctaName={`info_guide_whatsapp_${guideKey}`} ctaLocation="info_guide_footer" message={`Hola Team Celular, leí la guía «${guide.label}» y tengo una consulta. Marca y modelo: __.`} className="tc-link inline-flex min-h-11 items-center text-[17px]">Consultar por WhatsApp ›</BranchWhatsAppButton>
+      <BranchWhatsAppButton ctaName={`info_guide_whatsapp_${guideKey}`} ctaLocation="info_guide_footer" message={`Hola Team Celular, leí la guía «${guide.label}» y tengo una consulta. Marca y modelo: __.`} className="tc-btn tc-btn-ghost">Consultar por WhatsApp</BranchWhatsAppButton>
     </ClosingCta>
     </>
   );

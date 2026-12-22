@@ -174,7 +174,7 @@ export default function LabPage() {
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href={LAB_URL} target="_blank" rel="noopener noreferrer" className="tc-btn tc-btn-primary">Ir a TC Lab</a>
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="tc-link inline-flex min-h-11 items-center text-[17px]">Consultar por WhatsApp ›</a>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="tc-btn tc-btn-ghost">Consultar por WhatsApp</a>
           </div>
         </div>
         <Image
@@ -253,7 +253,7 @@ export default function LabPage() {
             Diagnosticamos PCBs que no pasan testing, tienen fallas intermitentes o llegaron mal del fabricante. Medimos
             tensiones, señales y corrientes con instrumental de laboratorio y emitimos un informe técnico con la causa.
           </p>
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="tc-link mt-4 inline-flex min-h-11 items-center text-[17px]">Consultar por WhatsApp ›</a>
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="tc-btn tc-btn-ghost mt-4">Consultar por WhatsApp</a>
         </div>
       </section>
 
@@ -280,6 +280,7 @@ export default function LabPage() {
 
       <ClosingCta title="Tenés un proyecto electrónico en Argentina. Hablemos." text="Contanos cantidad, tipo de placa y componentes. Te respondemos con plazo y presupuesto.">
         <a href={`${LAB_URL}/presupuesto`} target="_blank" rel="noopener noreferrer" className="tc-btn tc-btn-primary">Pedir presupuesto a TC Lab</a>
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="tc-btn tc-btn-ghost">Consultar por WhatsApp</a>
       </ClosingCta>
 
       <script

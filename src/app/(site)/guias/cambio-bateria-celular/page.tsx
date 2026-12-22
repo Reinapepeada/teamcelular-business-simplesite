@@ -12,6 +12,7 @@ import { REVIEW_COST_MESSAGE, BATTERY_WARRANTY_MESSAGE } from "@/lib/copyStandar
 import GuideByline from "@/components/seo/GuideByline";
 import RepairPriceTable from "@/components/seo/RepairPriceTable";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
+import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, PLACA_REVISION_PRICE, PRICES_UPDATED_LABEL, formatArsPrice, type RepairPrice } from "@/lib/repairPrices";
 import { IPHONE_MODELS, IPHONE_MODELS_WITH_PAGE, priceLabel } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 
@@ -245,9 +246,9 @@ export default function BatteryReplacementGuide() {
                   ctaName="guide_battery_hero_whatsapp"
                   ctaLocation="guide_battery_hero"
                   message="Necesito cambiar la batería de mi celular"
-                  className="tc-link inline-flex min-h-11 items-center text-[17px]"
+                  className="tc-btn tc-btn-ghost"
                 >
-                  Consultar por WhatsApp ›
+                  Consultar por WhatsApp
                 </BranchWhatsAppButton>
               </div>
               <div className="mt-6"><GuideByline modifiedTime="2026-11-25T00:00:00Z" tone="light" /></div>
@@ -348,7 +349,12 @@ export default function BatteryReplacementGuide() {
         <div className="tc-section !pt-0"><GuideInterlinkSection currentGuide="/guias/cambio-bateria-celular" /></div>
 
         <ClosingCta title="¿Tu celular necesita batería nueva?" text="Decinos marca y modelo. Confirmamos repuesto, stock y plazo antes de empezar.">
-          <Link href="/presupuesto-reparacion" className="tc-btn tc-btn-primary">Solicitar presupuesto</Link>
+          <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="guide_next_budget_cambio_bateria_celular" ctaLocation="guide_article_interlink" ctaVariant="primary" className="tc-btn tc-btn-primary">
+            Pedir presupuesto
+          </TrackedCtaLink>
+          <BranchWhatsAppButton ctaName="guide_next_whatsapp_cambio_bateria_celular" ctaLocation="guide_article_interlink" message="Hola Team Celular, leí la guía de cambio de batería. Quiero consultar el precio para mi celular. Modelo: __." className="tc-btn tc-btn-ghost">
+            Consultar por WhatsApp
+          </BranchWhatsAppButton>
         </ClosingCta>
         <script
           type="application/ld+json"

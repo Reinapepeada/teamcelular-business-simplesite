@@ -1,3 +1,4 @@
+import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import Link from "next/link";
 import type { Metadata } from "next";
 import ArticleSchema from "@/components/seo/ArticleSchema";
@@ -298,6 +299,9 @@ export default function BusinessSupportGuide() {
 
         <ClosingCta title="Contanos cuántos equipos usa tu empresa" text="Coordinamos una reunión sin cargo y te pasamos una propuesta con SLA, costos y tiempos.">
           <Link href="/contacto" className="tc-btn tc-btn-primary">Agendar reunión</Link>
+          <BranchWhatsAppButton ctaName="guide_next_whatsapp_soporte_empresas_servicio_tecnico" ctaLocation="guide_article_interlink" message="Hola Team Celular, necesito información sobre planes corporativos. Cantidad de equipos: __." className="tc-btn tc-btn-ghost">
+            Consultar por WhatsApp
+          </BranchWhatsAppButton>
         </ClosingCta>
 
         <script

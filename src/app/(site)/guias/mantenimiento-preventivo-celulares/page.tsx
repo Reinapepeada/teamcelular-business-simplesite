@@ -1,3 +1,5 @@
+import BranchWhatsAppButton from "@/components/cro/BranchSelector";
+import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -328,7 +330,12 @@ export default function PreventiveMaintenanceGuide() {
         <div className="tc-section !pt-0"><GuideInterlinkSection currentGuide="/guias/mantenimiento-preventivo-celulares" /></div>
 
         <ClosingCta title="Traelo antes de que falle" text="Contanos qué modelo tenés y hace cuánto lo usás. Te decimos qué conviene revisar y cuánto sale.">
-          <Link href="/presupuesto-reparacion#solicitar-presupuesto" className="tc-btn tc-btn-primary">Pedir presupuesto</Link>
+          <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="guide_next_budget_mantenimiento_preventivo_celulares" ctaLocation="guide_article_interlink" ctaVariant="primary" className="tc-btn tc-btn-primary">
+            Pedir presupuesto
+          </TrackedCtaLink>
+          <BranchWhatsAppButton ctaName="guide_next_whatsapp_mantenimiento_preventivo_celulares" ctaLocation="guide_article_interlink" message="Hola Team Celular, necesito información sobre mantenimiento preventivo. Modelo: __." className="tc-btn tc-btn-ghost">
+            Consultar por WhatsApp
+          </BranchWhatsAppButton>
         </ClosingCta>
         <script
           type="application/ld+json"

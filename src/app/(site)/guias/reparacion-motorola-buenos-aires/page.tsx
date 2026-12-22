@@ -5,6 +5,7 @@ import ArticleSchema from "@/components/seo/ArticleSchema";
 import AuthorByline from "@/components/seo/AuthorByline";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import ClosingCta from "@/components/brand/ClosingCta";
+import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import GuideInterlinkSection from "@/components/seo/GuideInterlinkSection";
@@ -595,9 +596,12 @@ export default function MotorolaRepairGuidePage() {
       </article>
     </div>
       <ClosingCta title="Pedí el precio para tu Motorola" text="Contanos modelo y falla. Te confirmamos precio, repuesto y plazo antes de abrirlo.">
-        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="motorola_guide_bottom_budget" ctaLocation="motorola_guide_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary">
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="guide_next_budget_reparacion_motorola_buenos_aires" ctaLocation="guide_article_interlink" ctaVariant="primary" className="tc-btn tc-btn-primary">
           Pedir presupuesto
         </TrackedCtaLink>
+        <BranchWhatsAppButton ctaName="guide_next_whatsapp_reparacion_motorola_buenos_aires" ctaLocation="guide_article_interlink" message="Hola Team Celular, leí la guía de Motorola y quiero una consulta. Modelo: __. Falla: __." className="tc-btn tc-btn-ghost">
+          Consultar por WhatsApp
+        </BranchWhatsAppButton>
       </ClosingCta>
     </>
   );

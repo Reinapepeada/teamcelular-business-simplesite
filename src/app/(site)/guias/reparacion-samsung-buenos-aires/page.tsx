@@ -5,6 +5,7 @@ import ArticleSchema from "@/components/seo/ArticleSchema";
 import AuthorByline from "@/components/seo/AuthorByline";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import ClosingCta from "@/components/brand/ClosingCta";
+import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import GuideInterlinkSection from "@/components/seo/GuideInterlinkSection";
@@ -580,9 +581,12 @@ export default function SamsungRepairGuidePage() {
       </article>
     </div>
       <ClosingCta title="Pedí el precio para tu Samsung" text="Contanos modelo y falla. Te confirmamos precio, repuesto y plazo antes de abrirlo.">
-        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="samsung_guide_bottom_budget" ctaLocation="samsung_guide_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary">
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="guide_next_budget_reparacion_samsung_buenos_aires" ctaLocation="guide_article_interlink" ctaVariant="primary" className="tc-btn tc-btn-primary">
           Pedir presupuesto
         </TrackedCtaLink>
+        <BranchWhatsAppButton ctaName="guide_next_whatsapp_reparacion_samsung_buenos_aires" ctaLocation="guide_article_interlink" message="Hola Team Celular, leí la guía de Samsung y quiero una consulta. Modelo: __. Falla: __." className="tc-btn tc-btn-ghost">
+          Consultar por WhatsApp
+        </BranchWhatsAppButton>
       </ClosingCta>
     </>
   );
