@@ -1,3 +1,4 @@
+import RepairFaqList from "@/components/repairs/RepairFaqList";
 import ClosingCta from "@/components/brand/ClosingCta";
 import { WARRANTY_SCOPE_MESSAGE } from "@/lib/copyStandards";
 import type { Metadata } from "next";
@@ -416,18 +417,7 @@ export default function ContactoPage() {
                     <h2 className="tc-heading">
                         Preguntas frecuentes
                     </h2>
-                    <div className="mt-6 grid gap-4 md:grid-cols-2">
-                        {contactFaqs.map((faq) => (
-                            <details key={faq.question} className="border-b border-tc-smoke py-3">
-                                <summary className="tc-link list-item min-h-11 cursor-pointer py-2 marker:text-tc-ash text-base font-semibold">
-                                    {faq.question}
-                                </summary>
-                                <p className="mt-3 text-sm leading-6 text-tc-graphite dark:text-tc-ash">
-                                    {faq.answer}
-                                </p>
-                            </details>
-                        ))}
-                    </div>
+                    <div className="mt-6"><RepairFaqList items={contactFaqs} /></div>
                 </section>
 
                 <script

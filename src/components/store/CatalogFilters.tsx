@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { getCategoryContent } from "@/lib/catalogCategories";
 import type {
     CatalogFilterOptions,
     CatalogFiltersState,
@@ -69,7 +70,7 @@ export default function CatalogFilters({
                             name="search"
                             type="search"
                             defaultValue={filters.search}
-                            placeholder="Ej: cargador iPhone, modulo Samsung"
+                            placeholder="Ej: cargador iPhone, módulo Samsung"
                             className="min-h-12 w-full min-w-0 rounded-2xl border border-tc-line dark:border-tc-graphite px-4 text-base text-tc-charcoal dark:text-tc-silk outline-none transition focus:border-tc-action focus:ring-2 focus:ring-tc-action/20"
                         />
                         <button type="submit" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-tc-action px-5 text-sm font-semibold text-tc-paper hover:bg-tc-action-hover">
@@ -96,13 +97,13 @@ export default function CatalogFilters({
             {hasActiveFilters ? (
                 <div className="mt-4 flex flex-wrap gap-2">
                     {forcedCategoryName ? (
-                        <ActiveFilter>{forcedCategoryName}</ActiveFilter>
+                        <ActiveFilter>{getCategoryContent(forcedCategoryName).title}</ActiveFilter>
                     ) : null}
                     {filters.search ? (
-                        <ActiveFilter>Busqueda: {filters.search}</ActiveFilter>
+                        <ActiveFilter>Búsqueda: {filters.search}</ActiveFilter>
                     ) : null}
                     {filters.categories.map((category) => (
-                        <ActiveFilter key={category}>{category}</ActiveFilter>
+                        <ActiveFilter key={category}>{getCategoryContent(category).title}</ActiveFilter>
                     ))}
                     {filters.brands.map((brand) => (
                         <ActiveFilter key={brand}>{brand}</ActiveFilter>
@@ -139,7 +140,7 @@ export default function CatalogFilters({
                 {!forcedCategoryName ? (
                     <fieldset className="space-y-3">
                         <legend className="text-sm font-medium text-tc-charcoal dark:text-tc-silk">
-                            Categorias
+                            Categorías
                         </legend>
                         <div className="max-h-64 space-y-2 overflow-y-auto pr-1">
                             {/* **De a una, y no de a muchas.** La vidriera
@@ -175,7 +176,7 @@ export default function CatalogFilters({
                                         )}
                                         className="h-5 w-5 shrink-0 border-tc-line dark:border-tc-graphite text-tc-link-ink dark:text-tc-link focus:ring-tc-action"
                                     />
-                                    <span>{category}</span>
+                                    <span>{getCategoryContent(category).title}</span>
                                 </label>
                             ))}
                         </div>
@@ -183,10 +184,10 @@ export default function CatalogFilters({
                 ) : (
                     <div className="rounded-2xl border border-tc-mist dark:border-tc-paper/10 bg-tc-silk dark:bg-tc-charcoal p-4">
                         <p className="text-sm font-medium text-tc-charcoal dark:text-tc-silk">
-                            Categoria actual
+                            Categoría actual
                         </p>
                         <p className="mt-1 text-sm text-tc-graphite dark:text-tc-ash">
-                            {forcedCategoryName}
+                            {getCategoryContent(forcedCategoryName).title}
                         </p>
                     </div>
                 )}
@@ -238,7 +239,7 @@ export default function CatalogFilters({
                                 htmlFor="catalog-min-price"
                                 className="text-xs font-medium uppercase tracking-[0.16em] text-tc-graphite dark:text-tc-ash"
                             >
-                                Minimo
+                                Mínimo
                             </label>
                             <input
                                 id="catalog-min-price"
@@ -256,7 +257,7 @@ export default function CatalogFilters({
                                 htmlFor="catalog-max-price"
                                 className="text-xs font-medium uppercase tracking-[0.16em] text-tc-graphite dark:text-tc-ash"
                             >
-                                Maximo
+                                Máximo
                             </label>
                             <input
                                 id="catalog-max-price"
@@ -275,13 +276,13 @@ export default function CatalogFilters({
                 <div className="flex flex-col gap-3 sm:flex-row">
                     <button
                         type="submit"
-                        className="inline-flex min-h-12 items-center justify-center rounded-full bg-tc-action px-5 text-sm font-semibold text-tc-paper transition hover:bg-tc-action-hover"
+                        className="tc-btn tc-btn-primary"
                     >
                         Aplicar filtros
                     </button>
                     <Link
                         href={basePath}
-                        className="inline-flex min-h-12 items-center justify-center rounded-full border border-tc-line dark:border-tc-graphite px-5 text-sm font-semibold text-tc-graphite dark:text-tc-ash transition hover:border-tc-steel hover:bg-tc-silk dark:hover:bg-tc-smoke"
+                        className="tc-btn tc-btn-ghost"
                     >
                         Limpiar
                     </Link>

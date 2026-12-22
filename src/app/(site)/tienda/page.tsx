@@ -1,3 +1,4 @@
+import RepairFaqList from "@/components/repairs/RepairFaqList";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -207,21 +208,7 @@ export default async function TiendaPage({
           <p className="mt-2 max-w-3xl text-sm leading-6 text-tc-graphite dark:text-tc-ash">
             Lo que más nos consultan antes de comprar.
           </p>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {storeFaqs.map((faq) => (
-              <details
-                key={faq.question}
-                className="border-b border-tc-smoke py-4"
-              >
-                <summary className="cursor-pointer text-base font-semibold text-tc-charcoal dark:text-tc-silk">
-                  {faq.question}
-                </summary>
-                <p className="mt-2 text-sm leading-6 text-tc-graphite dark:text-tc-ash">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
+          <div className="mt-6"><RepairFaqList items={storeFaqs} /></div>
         </div>
       </section>
 

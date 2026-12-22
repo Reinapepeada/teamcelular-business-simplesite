@@ -1,3 +1,4 @@
+import RepairFaqList from "@/components/repairs/RepairFaqList";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import ArticleSchema from "@/components/seo/ArticleSchema";
@@ -89,7 +90,7 @@ export default function ComparisonGuidePage({ path, title, description, faq, chi
         </div>
         <section id="faq" className="space-y-3">
           <h2 className="tc-heading">Preguntas frecuentes</h2>
-          {faq.map(({ question, answer }) => <details key={question} className="border-b border-tc-mist py-4 dark:border-tc-paper/20"><summary className="min-h-11 cursor-pointer font-semibold text-tc-canvas dark:text-tc-paper">{question}</summary><p className="mt-3 leading-7">{answer}</p></details>)}
+          <RepairFaqList items={faq} />
         </section>
         <aside className="border-y border-tc-mist py-8 dark:border-tc-paper/20">
           <h2 className="text-xl font-semibold text-tc-canvas dark:text-tc-paper">Comparativas técnicas para decidir</h2>

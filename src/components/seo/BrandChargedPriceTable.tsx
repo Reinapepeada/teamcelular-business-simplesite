@@ -17,8 +17,8 @@ export default function BrandChargedPriceTable({ brand, prices }: { brand: strin
 
   return (
     <section id="precios-cobrados" className="scroll-mt-24 rounded-[28px] bg-tc-charcoal">
-      <div className="border-b border-tc-smoke px-8 py-5">
-        <h2 className="text-2xl font-semibold text-tc-silk">¿Cuánto sale reparar un {brand}?</h2>
+      <div className="border-b border-tc-smoke px-6 py-5 sm:px-8">
+        <h2 className="tc-heading !text-2xl">¿Cuánto sale reparar un {brand}?</h2>
         <p className="mt-1 text-[0.95rem] text-tc-ash">
           Último precio cobrado en Team Celular por modelo y reparación, en trabajos terminados
           de {MODEL_SCREEN_PRICES_PERIOD}. Es un valor de referencia &quot;desde&quot;: la calidad
@@ -26,8 +26,8 @@ export default function BrandChargedPriceTable({ brand, prices }: { brand: strin
           taller el {MODEL_PRICES_CONFIRMED_ON}.
         </p>
       </div>
-      <div className="overflow-x-auto px-6 py-2">
-        <table className="w-full min-w-[30rem] border-collapse text-left text-sm">
+      <div className="overflow-x-auto px-6 py-2 sm:px-8">
+        <table className="w-full border-collapse text-left text-sm">
           <caption className="sr-only">
             Precios cobrados por reparaciones de {brand} en CABA, {MODEL_SCREEN_PRICES_PERIOD}
           </caption>
@@ -36,7 +36,6 @@ export default function BrandChargedPriceTable({ brand, prices }: { brand: strin
               <th scope="col" className="py-3 pr-4 font-semibold text-tc-silk">Modelo</th>
               <th scope="col" className="py-3 pr-4 font-semibold text-tc-silk">Reparación</th>
               <th scope="col" className="py-3 pr-4 font-semibold text-tc-silk">Desde (ARS)</th>
-              <th scope="col" className="py-3 font-semibold text-tc-silk">Dato de</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-tc-smoke">
@@ -44,14 +43,13 @@ export default function BrandChargedPriceTable({ brand, prices }: { brand: strin
               <tr key={`${row.model}-${row.service}`}>
                 <th scope="row" className="py-3 pr-4 font-semibold text-tc-silk">{row.model}</th>
                 <td className="py-3 pr-4 text-tc-ash">Cambio de {row.service}</td>
-                <td className="py-3 pr-4 font-semibold tabular-nums text-tc-link">{formatArsPrice(row.from)}</td>
-                <td className="py-3 text-tc-ash">{formatPriceMonth(row.month)}</td>
+                <td className="py-3 pr-4 font-semibold tabular-nums text-tc-link">{formatArsPrice(row.from)}<span className="block text-xs font-normal text-tc-ash">{formatPriceMonth(row.month)}</span></td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="px-8 pb-6 pt-2 text-sm leading-6 text-tc-ash">
+      <p className="px-6 pb-6 sm:px-8 pt-2 text-sm leading-6 text-tc-ash">
         Si tu modelo no figura, pedinos el presupuesto por WhatsApp. {CHARGING_PORT_WARRANTY_MESSAGE}
       </p>
     </section>
