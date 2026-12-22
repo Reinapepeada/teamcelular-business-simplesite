@@ -8,7 +8,7 @@ const routes = [
     '/guias/reparacion-samsung-buenos-aires', '/guias/reparacion-motorola-buenos-aires',
     '/guias/reparacion-xiaomi-buenos-aires', '/guias/reparacion-infinix-buenos-aires',
     '/guias/soporte-empresas-servicio-tecnico', '/reparaciones/cambio-pin-carga-caba',
-    '/reparaciones/cambio-bateria-caba', '/reparaciones/iphone/13', '/reparaciones/eliminar-virus-celular-caba',
+    '/reparaciones/cambio-bateria-caba', '/reparaciones/cambio-bateria-iphone-caba', '/reparaciones/iphone/13', '/reparaciones/eliminar-virus-celular-caba',
     '/lab', '/en/phone-repair-buenos-aires', '/presupuesto-reparacion', '/sobrenosotros', '/contacto',
     '/ai', '/tienda/funda-prueba',
 ];

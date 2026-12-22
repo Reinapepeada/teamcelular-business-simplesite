@@ -16,6 +16,7 @@ export const AI_PAGES = [
   ["/reparaciones", "Reparaciones"],
   ["/reparaciones/cambio-pantalla-caba", "Cambio de pantalla"],
   ["/reparaciones/cambio-bateria-caba", "Cambio de batería"],
+  ["/reparaciones/cambio-bateria-iphone-caba", "Cambio de batería de iPhone"],
   ["/reparaciones/cambio-pin-carga-caba", "Puerto de carga"],
   ["/reparaciones/reparacion-placa-caba", "Reparación de placa"],
   ["/reparaciones/recuperacion-celular-mojado-caba", "Celular mojado"],

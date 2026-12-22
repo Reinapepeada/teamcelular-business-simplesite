@@ -4,7 +4,8 @@ import { screenPriceLabel } from "./iphone/iphoneModels";
 import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_PRICE, PLACA_REVISION_PRICE, SAMSUNG_CHARGING_PORT_PRICES, formatArsPrice } from "@/lib/repairPrices";
 import { IPHONE_MODELS } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 import { BUSINESS_PROFILE } from "@/lib/businessProfile";
-import { INSTALLMENTS_MESSAGE } from "@/lib/copyStandards";
+import { INSTALLMENTS_MESSAGE, IPHONE_PARTS_WARRANTY_MESSAGE } from "@/lib/copyStandards";
+import { WORKSHOP_PERIOD } from "@/lib/workshopStats";
 
 // Precios del primer parrafo de cambio de pantalla: misma fuente que las tablas.
 // "desde" el piso del modelo: el iPhone 13 tiene una opción de pantalla más económica.
@@ -12,9 +13,9 @@ const IPHONE_13 = IPHONE_MODELS.find((m) => m.slug === "13");
 const IPHONE_13_SCREEN = IPHONE_13 ? screenPriceLabel(IPHONE_13) : "A consultar";
 const IPHONE_13_BATTERY = IPHONE_MODELS.find((m) => m.slug === "13")?.battery ?? 95000;
 const PLACA_REVISION = formatArsPrice(PLACA_REVISION_PRICE);
-const IPHONE_BATTERY_FROM = Math.min(
-  ...IPHONE_MODELS.map((m) => m.battery).filter((v): v is number => v !== null),
-);
+const IPHONE_BATTERIES = IPHONE_MODELS.map((m) => m.battery).filter((v): v is number => v !== null);
+const IPHONE_BATTERY_FROM = Math.min(...IPHONE_BATTERIES);
+const IPHONE_BATTERY_TO = Math.max(...IPHONE_BATTERIES);
 
 // Rangos cobrados en notebooks y PC de Team Celular (Fixbee, nov 2025 a nov 2026). Pocos casos por trabajo: revisar al actualizar.
 export const NOTEBOOK_PRICES = {
@@ -275,11 +276,11 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿Cuánto sale cambiar la batería del celular?",
-        a: `En Samsung Galaxy A va de ${formatArsPrice(BRAND_REPAIR_PRICES.samsung[2].from)} a ${formatArsPrice(BRAND_REPAIR_PRICES.samsung[2].to)}, en Motorola Moto G de ${formatArsPrice(BRAND_REPAIR_PRICES.motorola[3].from)} a ${formatArsPrice(BRAND_REPAIR_PRICES.motorola[3].to)} y en iPhone desde ${formatArsPrice(IPHONE_BATTERY_FROM)}. El precio exacto por modelo de iPhone está en la guía de reparación de iPhone.`,
+        a: `En Samsung Galaxy A va de ${formatArsPrice(BRAND_REPAIR_PRICES.samsung[2].from)} a ${formatArsPrice(BRAND_REPAIR_PRICES.samsung[2].to)}, en Motorola Moto G de ${formatArsPrice(BRAND_REPAIR_PRICES.motorola[3].from)} a ${formatArsPrice(BRAND_REPAIR_PRICES.motorola[3].to)} y en iPhone desde ${formatArsPrice(IPHONE_BATTERY_FROM)}. El precio de cada modelo está en la página de cambio de batería de iPhone.`,
       },
       {
         q: "¿Cuánto sale cambiar la batería de un iPhone?",
-        a: `Depende del modelo: ${["11", "13", "14-pro", "16"].map((slug) => IPHONE_MODELS.find((m) => m.slug === slug)).filter((m) => m?.battery).map((m) => `${m!.name} ${formatArsPrice(m!.battery!)}`).join(", ")}. La tabla de esta página tiene el precio de cada modelo desde el iPhone 11 hasta el 16 Pro Max.`,
+        a: `Depende del modelo: ${["11", "13", "14-pro", "16"].map((slug) => IPHONE_MODELS.find((m) => m.slug === slug)).filter((m) => m?.battery).map((m) => `${m!.name} ${formatArsPrice(m!.battery!)}`).join(", ")}. La página de cambio de batería de iPhone tiene el precio de cada modelo, del iPhone 11 al 16 Pro Max.`,
       },
       {
         q: "¿Trabajan con todas las marcas?",
@@ -292,6 +293,74 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       {
         q: "¿Si se descarga rápido pero carga bien, igual conviene cambiarla?",
         a: "En muchos casos sí, pero primero validamos si la causa es batería degradada, software o un consumo anormal desde placa.",
+      },
+    ],
+  },
+  "cambio-bateria-iphone-caba": {
+    slug: "cambio-bateria-iphone-caba",
+    h1: "Cambio de batería de iPhone en CABA",
+    metaTitle: "Cambio de Batería iPhone en CABA | Precio por Modelo",
+    metaDescription:
+      `Cambio de batería de iPhone desde ${formatArsPrice(IPHONE_BATTERY_FROM)}: precio de cada modelo, del 11 al 16 Pro Max. En 1 a 2 horas con stock y 90 días de garantía. Recoleta y Belgrano.`,
+    socialTitle: "Cambio de Batería de iPhone en CABA | Team Celular",
+    socialDescription:
+      "Precio de la batería de cada iPhone, del 11 al 16 Pro Max. Recoleta y Belgrano, sin turno.",
+    keywords: [
+      "cambio de bateria iphone",
+      "cambio de bateria iphone precio",
+      "cuanto sale cambiar la bateria de un iphone",
+      "bateria iphone CABA",
+    ],
+    intro:
+      `Cambiamos la batería de tu iPhone desde ${formatArsPrice(IPHONE_BATTERY_FROM)}, en 1 a 2 horas si el repuesto está en stock y con 90 días de garantía escrita. Somos un servicio técnico independiente de Apple.`,
+    priceFrom: IPHONE_BATTERY_FROM,
+    whatsappText: "Hola! Quiero cambiar la batería de mi iPhone. Modelo:",
+    breadcrumbLabel: "Cambio de batería de iPhone (CABA)",
+    serviceName: "Cambio de batería de iPhone en CABA",
+    serviceType: "Cambio de batería de iPhone",
+    serviceDescription:
+      "Cambio de batería de iPhone en Recoleta y Belgrano, con precio por modelo y 90 días de garantía escrita.",
+    highlights: [
+      {
+        title: "Primero medimos el consumo",
+        desc: "Si el que se come la carga es una app o la placa, cambiar la batería no lo arregla. Te lo decimos antes de cobrarte el repuesto.",
+      },
+      {
+        title: "Te avisamos qué mensaje va a mostrar",
+        desc: "Desde el iPhone XR y XS, el equipo informa si la batería es original. Antes de cambiarla te decimos qué repuesto hay para tu modelo y qué vas a ver en Configuración.",
+      },
+      {
+        title: "90 días de garantía escrita",
+        desc: IPHONE_PARTS_WARRANTY_MESSAGE,
+      },
+    ],
+    brandsText:
+      "Los precios de esta página son de iPhone. También cambiamos baterías de Samsung, Motorola, Xiaomi, Google Pixel y otras marcas.",
+    closingDescription: "Mandanos el modelo y la capacidad máxima que marca, y te confirmamos precio y stock.",
+    faqs: [
+      {
+        q: "¿Cuánto sale cambiar la batería de un iPhone?",
+        a: `Va de ${formatArsPrice(IPHONE_BATTERY_FROM)} a ${formatArsPrice(IPHONE_BATTERY_TO)}, según el modelo. Por ejemplo: ${["11", "12", "13", "14", "15", "16"].map((slug) => IPHONE_MODELS.find((m) => m.slug === slug)!).map((m) => `${m.name}, ${formatArsPrice(m.battery!)}`).join("; ")}.`,
+      },
+      {
+        q: "¿Cuánto tarda el cambio de batería de un iPhone?",
+        a: `De 1 a 2 horas si el repuesto está en stock. Entregamos 19 de los 35 cambios de batería de iPhone el mismo día ${WORKSHOP_PERIOD}. Consultanos antes de venir y te confirmamos el plazo.`,
+      },
+      {
+        q: "¿Qué pasa si el iPhone dice que la batería es una pieza desconocida?",
+        a: "Significa que no la reconoce como batería original de Apple. El equipo sigue funcionando, pero Apple aclara que la condición de la batería puede no ser precisa o no aparecer, y que puede bajar el valor de canje.",
+      },
+      {
+        q: "¿Se borran mis datos al cambiar la batería?",
+        a: "El cambio de batería no requiere borrar el equipo. Igual te recomendamos hacer una copia de seguridad antes de dejar cualquier celular en reparación.",
+      },
+      {
+        q: "¿Son servicio técnico oficial de Apple?",
+        a: "No. Somos un servicio técnico independiente. En cada presupuesto aclaramos si el repuesto es original o compatible.",
+      },
+      {
+        q: "¿Cómo puedo pagar?",
+        a: INSTALLMENTS_MESSAGE,
       },
     ],
   },

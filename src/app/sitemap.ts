@@ -96,6 +96,11 @@ const mainPages = [
     changeFreq: "weekly" as const,
   },
   {
+    path: "reparaciones/cambio-bateria-iphone-caba",
+    priority: 0.9,
+    changeFreq: "weekly" as const,
+  },
+  {
     path: "reparaciones/cambio-pantalla-caba",
     priority: 0.9,
     changeFreq: "weekly" as const,
