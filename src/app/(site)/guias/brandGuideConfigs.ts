@@ -838,7 +838,7 @@ function buildBrandGuide(seed: BrandGuideSeed): BrandGuideConfig {
     {
       question: `¿Dónde reparar un ${seed.brand} en CABA si no es service oficial?`,
       answer:
-        `Reparamos ${seed.brand} en nuestros talleres en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032), CABA. Confirmamos viabilidad según modelo y repuesto disponible antes de intervenir.`,
+        `Team Celular es un servicio técnico independiente que repara ${seed.brand} en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032), CABA. No somos service oficial de la marca. Antes de empezar te confirmamos si tu modelo tiene arreglo y si hay repuesto.`,
     },
     {
       question: "¿Cuánto tarda el diagnóstico?",

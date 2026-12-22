@@ -29,7 +29,7 @@ export default function BrandGuidePage({ slug }: { slug: BrandGuideSlug }) {
       pageLabel={config.pageLabel}
       title={config.title}
       heroDescription={config.heroDescription}
-      heroSummary={`Revisamos pantalla, batería, carga y fallas de placa de ${config.brand} en Recoleta y Belgrano. Contanos el modelo y qué le pasa para confirmar si podemos repararlo y qué repuesto necesita.`}
+      heroSummary={`Servicio técnico independiente de ${config.brand}: revisamos pantalla, batería, carga y placa en Recoleta y Belgrano. Contanos el modelo y qué le pasa para confirmar si podemos repararlo y qué repuesto necesita.`}
       commercialNote={`Revisión técnica sin placa: ${BUSINESS_PROFILE.reviewCostRange}. Revisión de placa: ${formatArsPrice(PLACA_REVISION_PRICE)}, con informe en hasta 72 horas hábiles. Se cobra aunque no se repare y se descuenta si aceptás el arreglo. La reparación de placa lleva semanas; precio y plazo se confirman por escrito.`}
       badge={config.badge}
       readingTime={config.readingTime}
@@ -57,7 +57,8 @@ export default function BrandGuidePage({ slug }: { slug: BrandGuideSlug }) {
             {config.workshop ? <BrandWorkshopNotes brand={config.brand} workshop={config.workshop} /> : null}
             {config.repairPrices?.length ? (
               <RepairPriceTable
-                brand={config.pageLabel}
+                brand={config.brand}
+                title={`¿Cuánto sale la pantalla y la batería de un ${config.brand}?`}
                 prices={config.repairPrices}
                 updatedLabel={PRICES_UPDATED_LABEL}
               />

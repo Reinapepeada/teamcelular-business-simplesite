@@ -19,6 +19,7 @@ import { getGoogleReviews } from "@/lib/googleReviews";
 import RepairPriceTable from "@/components/seo/RepairPriceTable";
 import PriceDateJsonLd from "@/components/seo/PriceDateJsonLd";
 import { POPULAR_REPAIR_PRICES, PRICES_UPDATED_LABEL } from "@/lib/repairPrices";
+import { SAME_DAY_FAQ } from "@/lib/workshopStats";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_BASE_URL?.trim() || "https://teamcelular.com";
@@ -33,6 +34,7 @@ const faqs = [
     q: "¿Qué horario tiene la sucursal?",
     a: "De lunes a viernes de 10:30 a 18:00, sin turno.",
   },
+  { q: SAME_DAY_FAQ.question, a: SAME_DAY_FAQ.answer },
   {
     q: "¿Puedo pedir presupuesto por WhatsApp antes de ir?",
     a: "Sí. Mandanos marca, modelo y qué le pasa, y te respondemos en hasta 2 horas hábiles con precio y si hay repuesto.",
@@ -216,7 +218,7 @@ export default async function SucursalRecoletaPage() {
                 </li>
               )}
             </ul>
-            <p className="max-w-[56ch] text-lg leading-relaxed text-tc-ash">Team Celular Recoleta está en Paraguay 2451, a unas cuadras de Santa Fe y Pueyrredón y de la estación Pueyrredón de la línea D. Atendemos sin turno de lunes a viernes de 10:30 a 18:00 y reparamos pantalla, batería, carga y placa de iPhone, Samsung, Motorola y Xiaomi. Te informamos el costo de revisión y detallamos el trabajo y su cobertura en el presupuesto.</p>
+            <p className="max-w-[56ch] text-lg leading-relaxed text-tc-ash">Team Celular Recoleta es un servicio técnico de celulares independiente. Está en Paraguay 2451, a unas cuadras de Santa Fe y Pueyrredón y de la estación Pueyrredón de la línea D. Atendemos sin turno de lunes a viernes de 10:30 a 18:00 y reparamos pantalla, batería, carga y placa de iPhone, Samsung, Motorola y Xiaomi. Te informamos el costo de revisión y detallamos el trabajo y su cobertura en el presupuesto.</p>
           </div>
 
           <aside className="md:col-span-2">

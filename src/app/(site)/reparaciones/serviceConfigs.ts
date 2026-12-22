@@ -627,8 +627,8 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
         a: "La revisión, hasta 72 horas hábiles. El arreglo lleva semanas según el equipo y la falla: el plazo exacto te lo pasamos por escrito antes de que aceptes.",
       },
       {
-        q: "¿Todas las placas tienen arreglo?",
-        a: "No. Muchas no se recuperan, o el arreglo cuesta más que el equipo. Si es así, te lo decimos en el informe.",
+        q: "¿La placa madre de un celular tiene arreglo?",
+        a: "Depende del daño. Muchas no se recuperan, o el arreglo cuesta más que el equipo. Si es así, te lo decimos en el informe.",
       },
       {
         q: "¿Y si al final no era la placa?",
