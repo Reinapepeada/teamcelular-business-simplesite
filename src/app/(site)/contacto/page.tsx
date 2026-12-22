@@ -361,7 +361,7 @@ export default function ContactoPage() {
                                 ctaVariant={ctaVariant}
                                 external={external}
                                 target={external && method.href.startsWith("http") ? "_blank" : undefined}
-                                className="group border-t border-tc-smoke py-5"
+                                className="group border-t border-tc-smoke py-5 text-left"
                             >
                                 <Icon className="text-xl text-tc-ash" aria-hidden />
                                 <h2 className="tc-link mt-3 text-lg font-semibold">

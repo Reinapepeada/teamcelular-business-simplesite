@@ -270,7 +270,7 @@ export default async function SucursalRecoletaPage() {
 
       <section className="mt-10">
 
-        <RepairPriceTable brand="celular" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} singlePriceColumn />
+        <RepairPriceTable brand="celular" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} />
 
       </section>
 

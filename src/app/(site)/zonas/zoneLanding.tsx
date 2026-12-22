@@ -310,7 +310,7 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
 
       {isPalermo && (
         <section id="precios" className="tc-section !pb-0 scroll-mt-24">
-          <RepairPriceTable brand="celular" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} singlePriceColumn />
+          <RepairPriceTable brand="celular" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} />
         </section>
       )}
 

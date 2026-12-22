@@ -304,7 +304,6 @@ export default function ScreenReplacementGuide() {
                 updatedLabel={group.updatedLabel}
                 title={group.title}
                 timingText={index === 0 ? "El cambio suele llevar de 2 a 4 horas con repuesto en stock. Confirmá disponibilidad y plazo para tu modelo." : ""}
-                singlePriceColumn
                 showIntroduction={index === 0}
               />
               <Link href={group.href} className="inline-flex min-h-11 items-center font-semibold text-tc-link-ink underline underline-offset-4 dark:text-tc-link">Ver reparaciones de {group.brand}</Link>

@@ -8,7 +8,6 @@ export default function RepairPriceTable({
   updatedLabel,
   title,
   timingText = SCREEN_BATTERY_TIMING_MESSAGE,
-  singlePriceColumn = false,
   showIntroduction = true,
 }: {
   brand: string;
@@ -16,7 +15,6 @@ export default function RepairPriceTable({
   updatedLabel: string;
   title?: string;
   timingText?: string;
-  singlePriceColumn?: boolean;
   showIntroduction?: boolean;
 }) {
   return (
@@ -31,30 +29,25 @@ export default function RepairPriceTable({
         cubre el presupuesto.
       </p>}
 
-      {!singlePriceColumn && <p className="mt-4 text-sm text-tc-ash sm:hidden">Deslizá la tabla para ver todos los precios.</p>}
-      <div className="mt-6 overflow-x-auto" role="region" aria-label={`Precios de reparación de ${brand}`} tabIndex={singlePriceColumn ? undefined : 0}>
-        <table className={`w-full border-collapse text-left text-[16px] ${singlePriceColumn ? "table-fixed" : "min-w-[34rem]"}`}>
+      <div className="mt-6 overflow-x-auto" role="region" aria-label={`Precios de reparación de ${brand}`}>
+        <table className="w-full table-fixed border-collapse text-left text-[16px]">
           <caption className="sr-only">
-            Precios de reparación de {brand} en CABA, actualizados{singlePriceColumn ? ": " : " el "}
-            {updatedLabel}
+            Precios de reparación de {brand} en CABA, actualizados: {updatedLabel}
           </caption>
           <thead>
             <tr className="border-b border-tc-line dark:border-tc-graphite">
-              <th scope="col" className={`py-3 pr-4 font-semibold text-tc-charcoal dark:text-tc-paper ${singlePriceColumn ? "w-[55%]" : ""}`}>
+              <th scope="col" className="w-[55%] py-3 pr-4 font-semibold text-tc-charcoal dark:text-tc-paper">
                 Reparación
               </th>
               <th scope="col" className="py-3 pr-4 font-semibold text-tc-charcoal dark:text-tc-paper">
-                {singlePriceColumn ? "Precio publicado" : "Desde"}
+                Precio publicado
               </th>
-              {!singlePriceColumn && <th scope="col" className="py-3 font-semibold text-tc-charcoal dark:text-tc-paper">
-                Hasta
-              </th>}
             </tr>
           </thead>
           <tbody className="divide-y divide-tc-mist dark:divide-tc-smoke">
             {prices.map((price) => (
               <tr key={price.name}>
-                <td className={`py-3 pr-4 text-tc-graphite dark:text-tc-ash ${singlePriceColumn ? "break-words" : ""}`}>
+                <td className="break-words py-3 pr-4 text-tc-graphite dark:text-tc-ash">
                   {price.href ? (
                     <Link href={price.href} className="underline decoration-tc-steel/60 underline-offset-4 transition hover:text-tc-link-ink dark:hover:text-tc-link">
                       {price.name}
@@ -64,13 +57,10 @@ export default function RepairPriceTable({
                   )}
                 </td>
                 <td className="py-3 pr-4 font-semibold tabular-nums text-tc-charcoal dark:text-tc-paper">
-                  {singlePriceColumn && price.from !== price.to ? (
+                  {price.from !== price.to ? (
                     <><span className="whitespace-nowrap">{formatArsPrice(price.from)}</span> a <span className="whitespace-nowrap">{formatArsPrice(price.to)}</span></>
                   ) : formatArsPrice(price.from)}
                 </td>
-                {!singlePriceColumn && <td className="py-3 font-semibold tabular-nums text-tc-charcoal dark:text-tc-paper">
-                  {formatArsPrice(price.to)}
-                </td>}
               </tr>
             ))}
           </tbody>
@@ -78,7 +68,7 @@ export default function RepairPriceTable({
       </div>
 
       <p className="mt-3 text-[13px] text-tc-graphite dark:text-tc-ash">
-        {singlePriceColumn ? "Precios actualizados: " : "Precios actualizados el "}{updatedLabel}. {timingText}
+        Precios actualizados: {updatedLabel}. {timingText}
       </p>
     </section>
   );

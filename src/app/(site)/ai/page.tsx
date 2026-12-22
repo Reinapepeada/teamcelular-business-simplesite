@@ -42,7 +42,7 @@ export default function AiBrandPage() {
       </section>
 
       <section className="tc-section border-b border-tc-paper/15">
-        <RepairPriceTable brand="celular" title="¿Cuánto sale reparar un celular en CABA?" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} singlePriceColumn />
+        <RepairPriceTable brand="celular" title="¿Cuánto sale reparar un celular en CABA?" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} />
       </section>
 
       <section id="faq" className="tc-section border-b border-tc-paper/15" aria-labelledby="faq-title">

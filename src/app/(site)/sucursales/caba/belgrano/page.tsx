@@ -269,7 +269,7 @@ export default async function SucursalBelgranoPage() {
       </section>
 
       <section className="mt-10">
-        <RepairPriceTable brand="celular" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} singlePriceColumn />
+        <RepairPriceTable brand="celular" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} />
       </section>
 
       <section className="bg-tc-charcoal mt-10 rounded-[28px] p-8">

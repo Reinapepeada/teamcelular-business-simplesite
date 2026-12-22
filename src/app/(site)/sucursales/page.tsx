@@ -241,7 +241,7 @@ export default function SucursalesPage() {
       </section>
 
       <div className="mt-14">
-        <RepairPriceTable brand="celular" title="¿Cuánto sale el arreglo de un celular?" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} singlePriceColumn />
+        <RepairPriceTable brand="celular" title="¿Cuánto sale el arreglo de un celular?" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} />
       </div>
 
       <section className="mt-10 grid gap-6 md:grid-cols-2">
