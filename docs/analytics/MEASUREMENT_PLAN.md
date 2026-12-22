@@ -118,6 +118,12 @@ fuera. En las páginas de retorno del checkout sólo pasan `purchase`,
 `payment_result` y errores controlados. Los formularios de compra que se abren
 en el catálogo envían pasos y categorías, nunca su contenido.
 
+Esas páginas no cargan GA4 ni Clarity al abrirse. Con el pago confirmado por la
+API, `openGa4ForPurchase` pide GA4, envía sólo `purchase` y lo apaga: Google no
+recibe la vista de página, el número de pedido ni los clics de esa pantalla.
+`payment_result` llega sólo a PostHog. Entre el 28 de noviembre de 2026 y la
+publicación de este cambio GA4 no recibió compras; no leer ese período como cero ventas.
+
 La prueba de navegador usa servicios ficticios y aborta destinos externos:
 no crea pedidos, cobra ni manda eventos ficticios a PostHog. Las pruebas
 unitarias cubren redacción, importes confirmados y deduplicación.
