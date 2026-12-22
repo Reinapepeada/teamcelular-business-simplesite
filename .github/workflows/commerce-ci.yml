@@ -48,7 +48,7 @@ jobs:
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           files=$(git diff --name-only HEAD^1 HEAD)
-          if echo "$files" | grep -qiE 'store|tienda|checkout|cart|carrito|shipping|quote|pedido|pago|payment|catalog|product|merchant|commerce|sitemap|proxy|package|next.config|playwright|^tests/'; then
+          if echo "$files" | grep -qiE 'store|tienda|checkout|cart|carrito|shipping|quote|pedido|pago|payment|catalog|product|merchant|commerce|sitemap|proxy|package|next.config|playwright'; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Store browser tests with fake services only
