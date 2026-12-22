@@ -1,3 +1,4 @@
+import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -403,6 +404,9 @@ export default function ScreenReplacementGuide() {
           >
             Consultar precio por WhatsApp
           </BranchWhatsAppButton>
+          <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="screen_guide_footer_budget" ctaLocation="screen_guide_footer" ctaVariant="secondary" className="tc-link inline-flex min-h-11 items-center text-[17px]">
+            Pedir presupuesto ›
+          </TrackedCtaLink>
         </ClosingCta>
         <script
           type="application/ld+json"

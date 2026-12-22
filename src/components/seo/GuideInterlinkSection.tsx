@@ -254,6 +254,15 @@ export default function GuideInterlinkSection({
           </TrackedCtaLink>
         ))}
       </div>
+      <TrackedCtaLink
+        href="/tienda"
+        ctaName={`guide_next_store_${guideKey}`}
+        ctaLocation="guide_article_interlink"
+        ctaVariant="secondary"
+        className="tc-link mt-4 inline-flex min-h-11 items-center text-[17px]"
+      >
+        Ver repuestos y accesorios en la tienda ›
+      </TrackedCtaLink>
     </section>
   );
 }
