@@ -69,7 +69,7 @@ Estándar visual para **todas las páginas**. Referencia: página de producto de
 1. Hero compacto: H1 → bajada breve → CTA primario + WhatsApp → imagen de apoyo. En escritorio puede dividirse en dos columnas. Evitar secuencias de scroll que demoren llegar a precios o servicios.
 2. Cada sección con una forma propia según lo que muestra: lista, tabla, cita, mapa o video. No repetir título, bajada gris y grilla de tarjetas. El título dice lo que muestra la sección.
 3. Una banda clara (#F5F5F7, texto #1D1D1F) por página para datos duros (precios, tablas).
-4. Cierre centrado con un único CTA primario.
+4. Cierre centrado con un único CTA primario. En la home es la pantalla rota de un celular que se arma sola y se enciende desde el botón (`GlassScreen`): el texto queda fijo encima y el vidrio se oscurece detrás de él para mantener 7:1.
 
 ## Do / Don't
 
@@ -87,14 +87,14 @@ El cliente necesita identificar el servicio, entender las condiciones y elegir c
 - Una idea por párrafo, con frases directas en español rioplatense. Usar palabras del cliente, como «no carga» o «pantalla con líneas», y explicar los términos técnicos cuando sean necesarios.
 - Los iconos acompañan etiquetas. Reutilizar Bootstrap Icons y, para las marcas, Simple Icons ya instalado. No usar logos como avales ni como sustituto del nombre accesible.
 - Responder cada pregunta frecuente a la vista, en el bloque donde surge la duda, sin acordeón. Usar `details` y `summary` para proceso y comparaciones extensas. Deben funcionar sin JavaScript, por teclado, con foco visible y objetivos de al menos 44 px.
-- En compu, cada sección con imagen o animación la pone del lado contrario a la anterior (hero a la derecha, reparaciones a la izquierda, cifras a la derecha, pasos a la izquierda, video a la derecha, guías a la izquierda, cierre a la derecha). En celular van arriba o abajo del texto.
+- En compu, cada sección con imagen o animación la pone del lado contrario a la anterior (hero a la derecha, reparaciones a la izquierda, cifras a la derecha, pasos a la izquierda, video a la derecha, guías a la izquierda); el cierre va centrado. En celular van arriba o abajo del texto.
 - Costos de revisión, garantía, disponibilidad, restricciones y fecha de precios quedan cerca de la oferta. No esconder una condición necesaria para decidir en un desplegable.
 - Mantener párrafos legibles, con contraste mínimo de 7:1 y ancho aproximado de 65 caracteres. Revisar 320, 390 y 1280 px; tablas y precios no deben ensanchar toda la página.
 - Las imágenes generadas son ilustraciones de componentes, con pie y texto alternativo claros. No presentarlas como fotos del local, personal, repuestos disponibles o reparaciones realizadas. Las fotos reales siguen siendo la evidencia de trabajo.
 - Optimizar assets para web, reservar su proporción y priorizar solo la imagen inicial. No añadir carruseles, video o animación para reemplazar información útil.
 - Conservar precios, plazos, direcciones y garantías desde sus fuentes del proyecto. Humanizar no autoriza inventar testimonios, resultados, certificaciones ni nuevas condiciones comerciales.
 
-Las ilustraciones de pantalla y USB-C del 23/10/2026 son originales generadas para estas páginas, exportadas a WebP y reutilizadas. Sus fuentes PNG se conservan fuera del repositorio; no se retiraron marcas de agua de terceros. Las ilustraciones de la home del 20/12/2026 (laboratorio con microscopio en el hero, del 21/12/2026; cambio de batería y puerto de carga en reparaciones, diagnóstico en guías y celular terminado en el cierre) se generaron con ChatGPT y se pasaron a luz fría: se quitó la dominante amarilla sin bajar la saturación, para que el aluminio se vea plateado y los colores sigan vivos. Por decisión del usuario van sin pie; el texto alternativo dice que son ilustraciones.
+Las ilustraciones de pantalla y USB-C del 23/10/2026 son originales generadas para estas páginas, exportadas a WebP y reutilizadas. Sus fuentes PNG se conservan fuera del repositorio; no se retiraron marcas de agua de terceros. Las ilustraciones de la home del 20/12/2026 (laboratorio con microscopio en el hero, del 21/12/2026; cambio de batería y puerto de carga en reparaciones y diagnóstico en guías) se generaron con ChatGPT y se pasaron a luz fría: se quitó la dominante amarilla sin bajar la saturación, para que el aluminio se vea plateado y los colores sigan vivos. Por decisión del usuario van sin pie; el texto alternativo dice que son ilustraciones.
 
 ## Tienda y carrito
 

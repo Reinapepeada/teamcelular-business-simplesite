@@ -521,3 +521,20 @@ main :is(p, li, dt, dd) { overflow-wrap: break-word; }
 	/* Antes de entrar en pantalla todo queda quieto en el primer cuadro. */
 	.tc-story[data-anim="ready"] * { animation-play-state: paused !important; }
 }
+
+/* ---- Cierre de la home (components/brand/GlassScreen.tsx) ----
+   Marco de aluminio de un celular: parado en el teléfono, acostado en compu.
+   Quieto se ve la pantalla encendida; con data-glass="on" la dibuja el canvas y el fondo queda apagado. */
+.tc-gs-frame {
+	border-radius: 56px;
+	padding: 11px;
+	background:
+		linear-gradient(#030304, #030304) padding-box,
+		linear-gradient(115deg, #5f656d, #eef1f4 12%, #8e959e 30%, #cfd4da 52%, #7d848d 72%, #f6f8fa 88%, #5f656d) border-box;
+	border: 3px solid transparent;
+}
+.tc-gs-screen {
+	border-radius: 42px;
+	background: radial-gradient(120% 130% at 50% 0%, #0f2a7a, #050b22 60%, #020309);
+}
+[data-glass="on"] .tc-gs-screen { background: #020203; }

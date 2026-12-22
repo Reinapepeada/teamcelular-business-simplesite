@@ -4,6 +4,7 @@ import { FPC_GUIDE } from "@/lib/fpcGuide";
 import { BatteryIcon, ChargePortIcon, InspectIcon, ScreenIcon, ScrewdriverIcon, ShopIcon, WarrantyIcon } from "@/components/icons/RepairIcons";
 import BannerHome from "@/components/banners/BannerHome";
 import AnimatedIsotipo from "@/components/brand/AnimatedIsotipo";
+import GlassScreen from "@/components/brand/GlassScreen";
 import PlayOnView from "@/components/brand/PlayOnView";
 import RepairStoryPhone from "@/components/brand/RepairStoryPhone";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
@@ -322,20 +323,15 @@ export default function Home() {
                 <KnowledgeGrid />
             </div>
 
-            <section aria-labelledby="final-cta-title" className="tc-section tc-reveal grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-                <Image
-                    src="/images/landings/celular-reparado-concepto-20261220.webp"
-                    alt="Ilustración de un celular cerrado y encendido sobre la mesa de trabajo, con las herramientas a un costado"
-                    width={1254} height={1254} sizes="(min-width: 1024px) 540px, 100vw"
-                    className="tc-fade-edges tc-zoom aspect-square w-full object-cover lg:order-2"
-                />
-                <div>
-                <h2 id="final-cta-title" className="tc-heading max-w-3xl">Pedí presupuesto con marca, modelo y falla</h2>
-                <p className="tc-body mt-5 max-w-xl">Contanos qué le pasa al equipo. Si tenés una foto, sumala. Respondemos {BUSINESS_PROFILE.responseWindow}.</p>
-                <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="home_bottom_budget" ctaLocation="home_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary mt-8">
-                    Pedir presupuesto
-                </TrackedCtaLink>
-                </div>
+            {/* Cierre: la pantalla rota se arma sola detrás del texto y se enciende desde el botón. */}
+            <section aria-labelledby="final-cta-title">
+                <GlassScreen>
+                    <h2 id="final-cta-title" className="tc-display mx-auto max-w-2xl">¿Se rompió? Contanos y lo vemos</h2>
+                    <p className="tc-body mx-auto mt-5 max-w-md text-balance !text-tc-silk">Mandanos marca, modelo y falla. Si tenés una foto, sumala. Respondemos en {BUSINESS_PROFILE.responseWindow}.</p>
+                    <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="home_bottom_budget" ctaLocation="home_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary mt-9">
+                        Pedir presupuesto
+                    </TrackedCtaLink>
+                </GlassScreen>
             </section>
         </div>
     );
