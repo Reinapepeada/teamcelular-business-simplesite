@@ -182,7 +182,7 @@ export default function Home() {
                 </div>
                 <p className="tc-reveal text-pretty text-[clamp(1.75rem,3.4vw,2.75rem)] font-semibold leading-[1.2] text-tc-silk">
                     Hace más de <Figure>15 años</Figure> que reparamos celulares. En el último año entregamos <Figure>7 de cada 10</Figure> pines de carga el mismo día.
-                    Y cada arreglo lleva garantía escrita de hasta <Figure>{BUSINESS_PROFILE.warrantyDays} días</Figure>.
+                    Las piezas de iPhone y los pines de carga llevan <Figure>{BUSINESS_PROFILE.warrantyDays} días</Figure> de garantía escrita.
                 </p>
             </section>
 

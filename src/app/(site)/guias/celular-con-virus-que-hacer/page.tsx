@@ -152,7 +152,7 @@ const faq: GuideFaqItem[] = [
   {
     question: "¿Cuándo conviene llevarlo a un servicio técnico?",
     answer:
-      "Cuando no querés arriesgar fotos y chats haciendo el restablecimiento por tu cuenta, cuando el virus vuelve o cuando el equipo calienta, se reinicia o descarga la batería sin una app que lo explique. Team Celular, en Paraguay 2451 Recoleta (CABA), atiende de lunes a viernes de 10:30 a 18:00.",
+      "Cuando no querés arriesgar fotos y chats haciendo el restablecimiento por tu cuenta, cuando el virus vuelve o cuando el equipo calienta, se reinicia o descarga la batería sin una app que lo explique. Team Celular, en Paraguay 2451 (Recoleta) y Amenábar 2032 (Belgrano), CABA, atiende de lunes a viernes de 10:30 a 18:00.",
   },
   {
     question: "¿Cuánto cuesta quitar un virus del celular?",

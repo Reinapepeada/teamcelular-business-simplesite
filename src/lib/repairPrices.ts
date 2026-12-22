@@ -50,7 +50,7 @@ export const CHARGING_PORT_CLEANING_PRICE = { from: 25000, to: 45000 };
  * descuenta si se repara. El copy no dice quien hace el arreglo (taller u otro
  * laboratorio, segun el caso): solo precio y plazo por escrito antes de empezar.
  */
-export const PLACA_REVISION_PRICE = 45000;
+export const PLACA_REVISION_PRICE = { from: 45000, to: 65000 };
 
 /** Cambio de batería más barato que se ofrece, cualquier marca (negocio, 18/11/2026). */
 export const BATTERY_PRICE_FLOOR = 69900;
@@ -88,6 +88,8 @@ const ARS = new Intl.NumberFormat("es-AR", {
 export function formatArsPrice(value: number): string {
   return ARS.format(value);
 }
+
+export const PLACA_REVISION_RANGE = `${formatArsPrice(PLACA_REVISION_PRICE.from)} a ${formatArsPrice(PLACA_REVISION_PRICE.to)}`;
 
 export function priceRangeOf(prices: RepairPrice[]): { low: number; high: number } {
   const all = prices.flatMap((p) => [p.from, p.to]);
@@ -142,7 +144,7 @@ export const POPULAR_REPAIR_PRICES: RepairPrice[] = [
     href: "/guias/reparacion-iphone-buenos-aires#costos-reparacion-iphone",
   },
   {
-    name: "Cambio de batería iPhone 11 a 17",
+    name: "Cambio de batería iPhone 11 a 16",
     ...rangeOf(IPHONE_MODELS.map((m) => m.battery)),
     href: "/guias/reparacion-iphone-buenos-aires#costos-reparacion-iphone",
   },

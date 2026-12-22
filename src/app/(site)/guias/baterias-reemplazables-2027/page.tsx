@@ -94,7 +94,7 @@ export default function ReplaceableBatteriesGuide() {
       <GuideSection id="argentina" title="¿Cambia algo en Argentina?">
         <p>Por ley, nada. El reglamento europeo no se aplica acá y no encontramos anuncios de cambios para los equipos que se venden en el país.</p>
         <p>En el Congreso hay un proyecto de derecho a reparar que la diputada Marcela Pagano presentó en julio de 2026. Prohíbe la obsolescencia programada y pide repuestos garantizados y un índice de reparabilidad. No está aprobado.</p>
-        <p>En un celular sellado la batería va pegada al chasis. Cambiarla pide abrir el equipo con calor, despegarla sin doblarla y volver a cerrar. Por eso sigue siendo trabajo de taller.</p>
+        <p>En un celular sellado la batería va pegada al chasis. Cambiarla pide abrir el equipo con calor, despegarla sin doblarla y volver a cerrar. Por eso sigue siendo trabajo de taller: lo contamos en <Link href={INFO_GUIDES.sacarBateria.path}>cómo se saca la batería del celular</Link>.</p>
         <ShopNote title={`Cambio de batería desde ${BATTERY_FROM}`}>
           <p>¿Sale en el día? {SAME_DAY_FAQ.answer}</p>
           <p>{BATTERY_WARRANTY_MESSAGE} Los precios por modelo están en <Link href="/reparaciones/cambio-bateria-caba">cambio de batería en CABA</Link>.</p>
@@ -104,7 +104,7 @@ export default function ReplaceableBatteriesGuide() {
       <GuideSection id="ciclos" title="¿Cuántos ciclos lleva tu batería?">
         <p>Un ciclo es gastar el 100 % de la capacidad, aunque sea en partes. Si hoy usás 60 % y mañana 40 %, sumaste un ciclo. Apple diseña los iPhone 14 y anteriores para conservar 80 % de capacidad a los 500 ciclos. En los iPhone 15 y posteriores, a los 1.000.</p>
         <BatteryCycleEstimator />
-        <p>El conteo real aparece en Ajustes &gt; Batería en los iPhone 15 y posteriores. Los Pixel 8a y posteriores también lo muestran, y marcan el estado como «Reducida» cuando la capacidad baja de 80 %. Si tu modelo no lo informa, en el taller revisamos consumo, carga y los datos de salud que el equipo tenga antes de cotizar.</p>
+        <p>El conteo real aparece en Configuración &gt; Batería en los iPhone 15 y posteriores. Los Pixel 8a y posteriores también lo muestran, y marcan el estado como «Reducida» cuando la capacidad baja de 80 %. Si tu modelo no lo informa, en el taller revisamos consumo, carga y los datos de salud que el equipo tenga antes de cotizar.</p>
       </GuideSection>
 
       <GuideSection id="cuidado" title="¿Qué gasta la batería antes de tiempo?">
@@ -114,7 +114,7 @@ export default function ReplaceableBatteriesGuide() {
       </GuideSection>
 
       <GuideSection id="cuando-cambiarla" title="¿Cuándo conviene cambiarla?">
-        <p>Cuando no llegás a la noche con tu uso de siempre y el resto del equipo anda bien. Si la tapa o la pantalla se levantan, la batería puede estar hinchada: no lo cargues y traelo.</p>
+        <p>Cuando no llegás a la noche con tu uso de siempre y el resto del equipo anda bien. Para confirmarlo, mirá <Link href={INFO_GUIDES.saludBateria.path}>cómo ver la salud de la batería</Link> en tu marca. Si la tapa o la pantalla se levantan, la batería puede estar hinchada: no lo cargues y traelo.</p>
         <p>Antes de pagar el cambio, fijate <Link href={INFO_GUIDES.actualizaciones.path}>hasta cuándo recibe actualizaciones tu modelo</Link>. Una batería nueva no le agrega años de software. Si además tiene la pantalla rota o falla la carga, compará el total con <Link href="/guias/reparar-celular-o-comprar-otro">la guía para decidir entre reparar y comprar otro</Link>.</p>
       </GuideSection>
     </InfoGuidePage>

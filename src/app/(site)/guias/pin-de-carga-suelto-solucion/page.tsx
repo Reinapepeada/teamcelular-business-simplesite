@@ -7,14 +7,15 @@ import HighIntentGuidePage, {
 } from "@/components/seo/HighIntentGuidePage";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import Link from "next/link";
+import { INFO_GUIDES } from "@/lib/infoGuides";
 import RepairPriceInquiry from "@/components/repairs/RepairPriceInquiry";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
-import { CHARGING_PORT_PRICE, PLACA_REVISION_PRICE, PRICES_UPDATED_LABEL, formatArsPrice } from "@/lib/repairPrices";
+import { CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_PRICE, PLACA_REVISION_RANGE, PRICES_UPDATED_LABEL, formatArsPrice } from "@/lib/repairPrices";
 
 // SXO 2026-09: "cuanto sale cambiar el pin de carga" llegaba aca sin precio visible.
 const PORT_FROM = formatArsPrice(CHARGING_PORT_PRICE.from);
 const PORT_TO = formatArsPrice(CHARGING_PORT_PRICE.to);
-const PLACA_REVISION = formatArsPrice(PLACA_REVISION_PRICE);
+const PLACA_REVISION = PLACA_REVISION_RANGE;
 
 const SITE_URL = getSiteUrl();
 const PAGE_PATH = "/guias/pin-de-carga-suelto-solucion";
@@ -116,13 +117,18 @@ const planSteps: GuideItem[] = [
 
 const faq: GuideFaqItem[] = [
   {
+    question: "¿Qué es el pin de carga de un celular?",
+    answer:
+      "Es el conector donde enchufás el cable, también llamado puerto o ficha de carga. Por ahí entra la energía a la batería y se conecta el celular a la computadora.",
+  },
+  {
     question: "¿Cómo saber si el pin de carga está dañado?",
     answer:
       "Si hay humedad, batería hinchada o calor anormal, no lo cargues: traelo a revisar. Con el equipo seco y sin esas señales, hacé estas 4 comprobaciones, sin forzar el conector: 1) probá otro cable y otro cargador compatibles, sin daños y que funcionen en otro equipo; 2) mirá el puerto con una linterna, sin meter nada adentro, para ver pelusa o un pin torcido; 3) fijate si el cable entra hasta el fondo y queda firme o se mueve para los costados; 4) si tu modelo tiene carga inalámbrica, probala. Si con otro cable carga bien, revisá el accesorio anterior. Si solo carga en cierto ángulo, el cable no entra hasta el fondo o el conector tiene juego, puede haber suciedad o daño en el cable o el puerto; estas pruebas no confirman por sí solas un pin dañado. La carga lenta o un aviso de humedad, solos, tampoco lo confirman; si aparece humedad, desconectá el cable.",
   },
   {
     question: "¿Cuánto sale cambiar el pin de carga?",
-    answer: `El cambio de pin de carga va de ${PORT_FROM} a ${PORT_TO}, según el modelo y la pieza que haya que cambiar. La limpieza técnica y las fallas de placa se cotizan aparte: ese rango corresponde al cambio de pin o flex. Pasanos marca, modelo y qué falla para confirmar el precio antes de reparar.`,
+    answer: `El cambio de pin de carga va de ${PORT_FROM} a ${PORT_TO}, según el modelo y la pieza que haya que cambiar. Si alcanza con una limpieza técnica, cuesta de ${formatArsPrice(CHARGING_PORT_CLEANING_PRICE.from)} a ${formatArsPrice(CHARGING_PORT_CLEANING_PRICE.to)}. Las fallas de placa se cotizan aparte. Pasanos marca, modelo y qué falla para confirmar el precio antes de reparar.`,
   },
   {
     question: "¿Cómo cargar un celular con el pin de carga dañado?",
@@ -135,9 +141,9 @@ const faq: GuideFaqItem[] = [
       "Si con otro cable y otro cargador carga normal, revisá los accesorios anteriores antes de cambiar el pin. Si carga pero el porcentaje baja muy rápido, suele ser la batería. Si el cable se desconecta o solo carga en cierto ángulo, puede ser el puerto: lo confirmamos antes de cambiar la pieza.",
   },
   {
-    question: "¿Conviene limpiar o cambiar el pin de carga?",
+    question: "¿El pin de carga se puede arreglar sin cambiarlo?",
     answer:
-      "Si hay suciedad compactada y el conector está sano, la limpieza técnica suele resolverlo. Si hay juego mecánico, cortes o un pin doblado, conviene cambiarlo.",
+      "A veces. Si hay suciedad compactada y el conector está sano, la limpieza técnica suele resolverlo. Si el pin está roto o doblado, o el conector tiene juego, conviene cambiarlo.",
   },
   {
     question: "¿Puedo limpiar el pin de carga en casa?",
@@ -152,7 +158,7 @@ const faq: GuideFaqItem[] = [
   {
     question: "¿Cuánto tarda el diagnóstico?",
     answer:
-      `El plazo depende de la falla: primero descartamos cable, cargador y suciedad. Si hace falta revisión de placa, cuesta ${PLACA_REVISION} y el informe se entrega en hasta 72 horas hábiles. El arreglo de placa lleva semanas, se presupuesta aparte y descontamos la revisión si aceptás repararlo.`,
+      `El plazo depende de la falla: primero descartamos cable, cargador y suciedad. Si hace falta revisión de placa, cuesta de ${PLACA_REVISION} y el informe se entrega en hasta 72 horas hábiles. El arreglo de placa lleva semanas, se presupuesta aparte y descontamos la revisión si aceptás repararlo.`,
   },
 ];
 
@@ -164,6 +170,8 @@ const relatedLinks: GuideRelatedLink[] = [
   { href: "/guias/celular-mojado-que-hacer", label: "Celular mojado: primeros pasos" },
   { href: "/guias/cambio-bateria-celular", label: "Guía de batería" },
   { href: "/presupuesto-reparacion#solicitar-presupuesto", label: "Pedir presupuesto" },
+  { href: INFO_GUIDES.calor.path, label: "Por qué se calienta el celular al cargar" },
+  { href: "/reparaciones/cambio-flex-caba", label: "Cambio de flex en CABA" },
 ];
 
 export default function ChargingPortGuidePage() {
@@ -177,7 +185,7 @@ export default function ChargingPortGuidePage() {
       badge="Falla frecuente"
       readingTime="5 min"
       publishedTime="2026-04-16T00:00:00Z"
-      modifiedTime="2026-11-25T00:00:00Z"
+      modifiedTime="2026-12-22T00:00:00Z"
       imagePath="/images/reparacion_placa.webp"
       heroPoints={[
         "Confirmamos precio antes de reparar.",
@@ -204,7 +212,7 @@ export default function ChargingPortGuidePage() {
         <section id="precios-pin-carga" className="scroll-mt-24 space-y-5 rounded-[28px] bg-tc-charcoal p-6 sm:p-8">
           <h2 className="text-2xl font-semibold text-tc-paper">Precio del cambio de pin de carga en CABA</h2>
           <p className="text-3xl font-semibold text-tc-paper tabular-nums">{PORT_FROM} a {PORT_TO}</p>
-          <p className="max-w-3xl leading-7 text-tc-ash">El rango corresponde al cambio de pin o flex, según dispositivo. Si alcanza con limpiar el conector o la falla está en la placa, cotizamos ese trabajo antes de avanzar. La revisión técnica va de $15.000 a $25.000. Si requiere revisión de placa, cuesta {PLACA_REVISION}, con informe en hasta 72 horas hábiles. Informamos el costo antes de abrir el equipo y se descuenta si aceptás la reparación. El arreglo de placa lleva semanas y se presupuesta por separado.</p>
+          <p className="max-w-3xl leading-7 text-tc-ash">El rango corresponde al cambio de pin o flex, según dispositivo. Si alcanza con limpiar el conector, cuesta de {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.from)} a {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.to)}. La revisión técnica cuesta $25.000. Si requiere revisión de placa, cuesta de {PLACA_REVISION}, con informe en hasta 72 horas hábiles. Informamos el costo antes de abrir el equipo y se descuenta si aceptás la reparación. El arreglo de placa lleva semanas y se presupuesta por separado.</p>
           <p className="text-sm text-tc-ash">Precios vigentes al {PRICES_UPDATED_LABEL}. Confirmamos pieza, stock y plazo para tu modelo.</p>
           <div className="flex flex-wrap gap-4">
             <BranchWhatsAppButton ctaName="pin_guide_prices_whatsapp" ctaLocation="pin_guide_prices" message="Hola Team Celular, vi el rango de cambio de pin de carga y quiero confirmar el precio para mi equipo." className="tc-btn tc-btn-primary">Confirmar precio de mi pin de carga</BranchWhatsAppButton>

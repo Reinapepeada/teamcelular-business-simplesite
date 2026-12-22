@@ -151,11 +151,15 @@ export default function ReparacionNotebookCabaPage() {
               <strong className="text-tc-silk">Conviene reparar</strong> si la falla es limpieza, disco, Windows, bisagra, teclado o batería. Una notebook de 4 o 5 años con SSD y la ventilación limpia rinde bien para trabajo y estudio.
             </p>
             <p>
-              <strong className="text-tc-silk">Hay que pensarlo</strong> si la placa tiene daño grande o si la reparación supera la mitad de lo que sale un equipo equivalente. En ese caso te lo decimos con números antes de que pagues algo más que la revisión ({formatArsPrice(NOTEBOOK_PRICES.revision.from)} a {formatArsPrice(NOTEBOOK_PRICES.revision.to)}).
+              <strong className="text-tc-silk">Hay que pensarlo</strong> si la placa tiene daño grande o si la reparación supera la mitad de lo que sale un equipo equivalente. En ese caso te lo decimos con números antes de que pagues algo más que la revisión ({formatArsPrice(NOTEBOOK_PRICES.revision)}).
             </p>
             <p>
               Si el problema es solo que está lenta, mirá primero la pregunta del SSD más abajo. Para fallas de encendido, leé cómo trabajamos la{" "}
               <Link href="/reparaciones/reparacion-placa-caba" className="tc-link">reparación de placa</Link>.
+            </p>
+            <p lang="en">
+              Need laptop repair in Buenos Aires?{" "}
+              <Link href="/en/phone-repair-buenos-aires" hrefLang="en" className="tc-link">See prices and how it works in English</Link>.
             </p>
           </div>
         </div>

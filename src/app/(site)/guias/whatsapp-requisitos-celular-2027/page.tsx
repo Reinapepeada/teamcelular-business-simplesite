@@ -68,6 +68,7 @@ export default function WhatsAppRequirementsGuide() {
         { href: INFO_GUIDES.actualizaciones.path, label: "Hasta cuándo se actualiza tu celular" },
         { href: INFO_GUIDES.comprarUsado.path, label: "Comprar un celular usado" },
         { href: "/guias/reparar-celular-o-comprar-otro", label: "¿Reparar o comprar otro?" },
+        { href: INFO_GUIDES.esim.path, label: "Pasar la eSIM a otro celular" },
         { href: "/reparaciones/cambio-bateria-caba", label: "Cambio de batería" },
         { href: "/guias/reparacion-iphone-buenos-aires#costos-reparacion-iphone", label: "Precios de iPhone por modelo" },
       ]}

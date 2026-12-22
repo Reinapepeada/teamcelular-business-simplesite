@@ -102,7 +102,7 @@ export default function BatteryHealthGuide() {
           { icon: <BsBatteryCharging />, title: "Estado Malo en Samsung Members", text: <p>Samsung recomienda revisarla en un servicio técnico.</p> },
         ]} />
         <ShopNote title="Cambio de batería en Team Celular">
-          <p>Arranca en {formatArsPrice(BATTERY_PRICE_FLOOR)}. Hicimos 113 cambios de batería {WORKSHOP_PERIOD} y entregamos 59 el mismo día. Mirá precios y plazos en <Link href="/reparaciones/cambio-bateria-caba">cambio de batería</Link>.</p>
+          <p>Arranca en {formatArsPrice(BATTERY_PRICE_FLOOR)}. Hicimos 113 cambios de batería {WORKSHOP_PERIOD} y entregamos 59 el mismo día. Mirá precios y plazos en <Link href="/reparaciones/cambio-bateria-caba">cambio de batería</Link>. Si tenés un iPhone, hay precios por modelo en <Link href="/reparaciones/cambio-bateria-iphone-caba">cambio de batería de iPhone</Link>.</p>
         </ShopNote>
       </GuideSection>
 

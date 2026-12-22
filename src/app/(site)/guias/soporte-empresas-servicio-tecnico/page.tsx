@@ -182,7 +182,7 @@ export default function BusinessSupportGuide() {
       />
       <ArticleSchema
         title="Servicio Técnico de Celulares para Empresas y Organizaciones | Team Celular"
-        description="Soporte técnico corporativo especializado en reparación de dispositivos móviles con SLA acordado por escrito, logística incluida y planes preventivos en CABA."
+        description="Soporte técnico corporativo especializado en reparación de dispositivos móviles con SLA acordado por escrito, logística puerta a puerta y planes preventivos en CABA."
         publishedTime="2024-03-10T00:00:00Z"
         modifiedTime="2026-11-25T00:00:00Z"
         image="https://teamcelular.com/opengraph-image.png"
@@ -208,7 +208,7 @@ export default function BusinessSupportGuide() {
             <div>
               <h1 className="tc-display">Servicio Técnico de Celulares para Empresas en CABA</h1>
               <p className="mt-5 max-w-[34rem] text-pretty text-[19px] leading-relaxed text-tc-ash">
-                Revisamos y reparamos celulares de empresas con flotas desde 5 dispositivos en Recoleta y Belgrano.
+                Revisamos y reparamos celulares de pymes y empresas de Capital Federal, desde 5 equipos, en Recoleta y Belgrano.
                 Definimos diagnóstico, repuestos, logística y plazos en la propuesta.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">

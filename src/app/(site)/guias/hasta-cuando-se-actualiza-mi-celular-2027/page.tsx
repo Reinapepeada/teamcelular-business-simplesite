@@ -11,6 +11,9 @@ const GALAXY_S_SCREEN = BRAND_REPAIR_PRICES.samsung[1];
 export const metadata = infoGuideMetadata(guide);
 
 const faq = [
+  { question: "¿Hasta cuándo se actualizan los Galaxy S23, S24 y S25 Ultra?", answer: "El S23 Ultra recibe parches hasta febrero de 2028, el S24 Ultra hasta enero de 2031 y el S25 Ultra hasta 2032. A diciembre de 2026, al S23 Ultra le queda poco más de un año, al S24 Ultra cuatro y al S25 Ultra unos cinco." },
+  { question: "¿Cuántas actualizaciones le quedan al Galaxy A15, A16, A54 o A56?", answer: "El A54 5G recibe parches hasta marzo de 2028 y el A15 hasta enero de 2029. El A16 5G llega a octubre de 2030 y el A16 4G, a agosto de 2031. El A56 y el A57 llegan a marzo de 2032. Son fechas de parches de seguridad: las versiones nuevas de Android pueden terminar antes." },
+  { question: "¿Qué iPhone ya no se actualizan en 2027?", answer: "Los iPhone XS, XR y anteriores: no reciben iOS 26 ni iOS 27. El iPhone 14 Pro, el 15 Pro y los demás desde el 11 reciben iOS 27. Apple no publica cuántos años les quedan." },
   { question: "¿Hasta cuándo se actualiza el iPhone 11?", answer: "El iPhone 11 recibe iOS 27, que salió el 14 de septiembre de 2026. Apple no publica fechas de fin de soporte, así que no hay un mes confirmado. Las funciones de Apple Intelligence piden un iPhone 15 Pro o posterior." },
   { question: "¿Cuántos años de actualizaciones da Samsung?", answer: "Siete años en los Galaxy S desde el S24. En los Galaxy A37 y A57, seis versiones de Android y seis años de parches de seguridad. Los modelos anteriores tienen menos: el Galaxy S22 deja de recibir parches en febrero de 2027." },
   { question: "¿Qué Samsung se quedan sin actualizaciones en 2027?", answer: "El Galaxy S21 FE en enero, la línea S22 en febrero, los Z Fold4 y Z Flip4 en agosto y el A05s en octubre. El A14 y el A53 5G también terminan en 2027. Samsung cuenta el plazo desde el lanzamiento de cada modelo, y la fecha puede variar según el país." },
@@ -36,6 +39,7 @@ export default function UpdateSupportGuide() {
         <p>El iPhone 11 sigue adentro: recibe iOS 27, igual que todos los modelos posteriores.</p>
       </>}
       keyPoints={[
+        "Los Galaxy S23 y A54 5G tienen parches hasta 2028.",
         "Samsung da siete años a los Galaxy S desde el S24, y seis a los A37 y A57.",
         "Apple no publica fecha de fin. iOS 27 mantiene la misma lista de equipos que iOS 26.",
         "Mirá cuánto soporte le queda al equipo antes de pagar un arreglo caro o de señar un usado.",
@@ -92,22 +96,22 @@ export default function UpdateSupportGuide() {
 
       <GuideSection id="que-pasa" title="¿Qué pasa cuando se terminan las actualizaciones?">
         <p>El celular no se apaga ni se bloquea. Deja de recibir parches, y una falla de seguridad que aparezca después queda abierta en ese equipo.</p>
-        <p>Las apps siguen andando hasta que cada una sube la versión de sistema que pide. Cuándo pasa depende de la app, no del fabricante del celular.</p>
+        <p>Las apps siguen andando hasta que cada una sube la versión de sistema que pide. Cuándo pasa depende de la app, no del fabricante del celular. Por ejemplo, estos son <Link href={INFO_GUIDES.whatsapp.path}>los requisitos de WhatsApp</Link>.</p>
         <p>El corte tampoco es de un día para el otro. Los Galaxy S21 salieron del calendario de parches de Samsung en febrero de 2026. Ese mismo mes, los S22 y el S21 FE pasaron a recibirlos cada tres meses.</p>
       </GuideSection>
 
       <GuideSection id="arreglar" title="¿Conviene arreglar un celular que se queda sin soporte?">
-        <p>Depende de cuánto cueste el arreglo. Un cambio de batería arranca en {formatArsPrice(BATTERY_PRICE_FLOOR)} y uno de pin de carga en {formatArsPrice(CHARGING_PORT_PRICE.from)}. Son gastos chicos frente a un equipo nuevo, y pueden cerrar aunque queden pocos meses de parches.</p>
-        <p>Una pantalla de gama alta es otra cuenta. En un Galaxy S o Ultra, el cambio va de {formatArsPrice(GALAXY_S_SCREEN.from)} a {formatArsPrice(GALAXY_S_SCREEN.to)}. Si es un S22, que pierde los parches en febrero de 2027, compará ese presupuesto con un reemplazo antes de aprobarlo.</p>
+        <p>Depende de cuánto cueste el arreglo. Un <Link href="/reparaciones/cambio-bateria-caba">cambio de batería</Link> arranca en {formatArsPrice(BATTERY_PRICE_FLOOR)} y uno de <Link href="/reparaciones/cambio-pin-carga-caba">pin de carga</Link> en {formatArsPrice(CHARGING_PORT_PRICE.from)}. Son gastos chicos frente a un equipo nuevo, y pueden cerrar aunque queden pocos meses de parches.</p>
+        <p>Una pantalla de gama alta es otra cuenta. En un <Link href="/guias/reparacion-samsung-buenos-aires">Samsung Galaxy S o Ultra</Link>, el cambio va de {formatArsPrice(GALAXY_S_SCREEN.from)} a {formatArsPrice(GALAXY_S_SCREEN.to)}. Si es un S22, que pierde los parches en febrero de 2027, compará ese presupuesto con un reemplazo antes de aprobarlo.</p>
         <ShopNote title="Primero te decimos qué tiene y cuánto sale">
           <p>{BUDGET_RESPONSE_MESSAGE} Con ese presupuesto y la fecha de la tabla podés hacer la cuenta completa. La guía para <Link href="/guias/reparar-celular-o-comprar-otro">decidir entre reparar y comprar otro</Link> repasa qué más comparar.</p>
         </ShopNote>
-        <p>Si vas a comprar un usado, buscalo en la tabla antes de señar. Y cargá el IMEI en <a href="https://www.enacom.gob.ar/imei" rel="noopener noreferrer">enacom.gob.ar/imei</a>: la base incluye equipos denunciados en otros países.</p>
+        <p>Si vas a comprar un usado, buscalo en la tabla antes de señar. Y cargá el IMEI en <a href="https://imei.enacom.gob.ar" rel="noopener noreferrer">imei.enacom.gob.ar</a>: la base incluye equipos denunciados en otros países.</p>
       </GuideSection>
 
       <GuideSection id="como-ver" title="¿Cómo ver qué versión y qué parche tenés?">
         <p>En Android, entrá a Ajustes &gt; Acerca del teléfono &gt; Información de software. Ahí figura la versión de Android y el «nivel de parche de seguridad», con su fecha. Si esa fecha tiene más de un año y Ajustes &gt; Actualización de software no ofrece nada, lo más probable es que el equipo ya no reciba parches.</p>
-        <p>En iPhone, entrá a Ajustes &gt; General &gt; Actualización de software. Si ofrece iOS 27, el equipo sigue con soporte.</p>
+        <p>En iPhone, entrá a Configuración &gt; General &gt; Actualización de software. Si ofrece iOS 27, el equipo sigue con soporte.</p>
         <p>Un celular que muestra publicidad sola o apps que no instalaste tiene otro problema. Para eso está <Link href="/guias/celular-con-virus-que-hacer">la guía de celular con virus</Link>.</p>
       </GuideSection>
     </InfoGuidePage>

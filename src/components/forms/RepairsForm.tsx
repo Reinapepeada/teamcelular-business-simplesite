@@ -6,7 +6,7 @@ import { useBranchPreference } from "@/hooks/use-branch-preference";
 import { track } from "@/lib/analytics/track";
 import { measure } from "@/lib/analytics/posthog";
 import { lookupQuote, quotableModels } from "@/lib/quoteLookup";
-import { PLACA_REVISION_PRICE, formatArsPrice } from "@/lib/repairPrices";
+import { PLACA_REVISION_RANGE, formatArsPrice } from "@/lib/repairPrices";
 import { SCREEN_BATTERY_TIMING_MESSAGE } from "@/lib/copyStandards";
 import {
     BUDGET_FUNNEL_EVENTS,
@@ -335,7 +335,7 @@ function PlacaConditions() {
         <div className="rounded-2xl border border-tc-action/30 bg-tc-action/5 p-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-tc-link-ink dark:text-tc-link">Revisión de placa</p>
             <p className="mt-1 text-2xl font-semibold tabular-nums text-tc-charcoal dark:text-tc-silk">
-                {formatArsPrice(PLACA_REVISION_PRICE)}
+                {PLACA_REVISION_RANGE}
             </p>
             <p className="mt-2 text-xs leading-5 text-tc-graphite dark:text-tc-ash">
                 La revisión se cobra aunque no se repare y se descuenta si aceptás el arreglo. Informe en hasta 72 horas hábiles. Si el arreglo es de un chip,

@@ -61,7 +61,7 @@ const WORKFLOW = [
   },
   {
     title: "El trabajo que aprobaste",
-    desc: "Pantalla y batería suelen salir en el día. Si aparece otro daño al abrirlo, te avisamos antes de seguir.",
+    desc: "Con repuesto en stock, la pantalla suele llevar de 2 a 4 horas y la batería de 1 a 2. Si aparece otro daño al abrirlo, te avisamos antes de seguir.",
   },
   {
     title: "Prueba y comprobante",
@@ -186,9 +186,9 @@ const SERVICE_RELATED_GUIDES: Record<string, RelatedGuide[]> = {
       description: "Qué revisar cuando hay golpes combinados en frente y parte trasera.",
     },
     {
-      href: "/guias/mantenimiento-preventivo-celulares",
-      title: "Guía de mantenimiento",
-      description: "Buenas prácticas para conservar terminación y estructura del equipo.",
+      href: "/reparaciones/cambio-bateria-caba",
+      title: "Cambio de batería",
+      description: "Si la tapa se levantó sola, puede ser la batería hinchada. Precios por marca.",
     },
     {
       href: "/guias/reparacion-iphone-buenos-aires",
@@ -472,7 +472,7 @@ export default function ServiceLandingPage({
               ))}
               </dl>
               {config.priceNote && <p className="pb-3 text-[15px] leading-6 text-tc-graphite">{config.priceNote}</p>}
-              {config.slug === "cambio-pantalla-caba" && <div className="pb-4"><p className="text-sm leading-6 text-tc-graphite">Precios orientativos. iPhone: {IPHONE_PRICES_UPDATED}; Samsung y Motorola: {PRICES_UPDATED_LABEL}.</p><p className="mt-3 text-sm leading-6 text-tc-graphite">Revisión técnica arancelada: {BUSINESS_PROFILE.reviewCostRange}. Confirmamos el valor antes de ingresar el equipo.</p><ScreenQuoteDetails light /></div>}
+              {config.slug === "cambio-pantalla-caba" && <div className="pb-4"><p className="text-sm leading-6 text-tc-graphite">Precios orientativos. iPhone: {IPHONE_PRICES_UPDATED}; Samsung y Motorola: {PRICES_UPDATED_LABEL}.</p><p className="mt-3 text-sm leading-6 text-tc-graphite">Revisión técnica arancelada: {BUSINESS_PROFILE.reviewCost}. Confirmamos el valor antes de ingresar el equipo.</p><ScreenQuoteDetails light /></div>}
             </div>
           ) : null}
           <aside className="tc-card flex-1">
@@ -589,7 +589,7 @@ export default function ServiceLandingPage({
         </div>
       </section>
 
-      <ClosingCta title="¿Querés que lo revisemos hoy?" text={config.closingDescription ?? "Mandanos marca, modelo y falla por WhatsApp y te pasamos precio y plazo."}>
+      <ClosingCta title="¿Querés que lo revisemos?" text={config.closingDescription ?? "Mandanos marca, modelo y falla por WhatsApp y te pasamos precio y plazo."}>
           <TrackedCtaLink
             href={whatsappUrl}
             ctaName="service_bottom_whatsapp"

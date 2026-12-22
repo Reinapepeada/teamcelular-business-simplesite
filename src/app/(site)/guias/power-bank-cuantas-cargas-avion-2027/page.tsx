@@ -11,6 +11,7 @@ export const metadata = infoGuideMetadata(guide);
 
 const faq = [
   { question: "¿Cuántas cargas da un power bank de 10.000 mAh?", answer: "Entre 1,2 y 1,3 cargas completas en un celular de 5.000 mAh. Anker, que los fabrica, informa de 6.000 a 6.500 mAh útiles por cada 10.000 de etiqueta. El resto se pierde al subir la tensión de 3,7 V a 5 V, en el circuito y en calor." },
+  { question: "¿Cuántas cargas da un power bank de 20.000 o de 30.000 mAh?", answer: "En un celular de 5.000 mAh, uno de 20.000 da entre 2,4 y 2,6 cargas completas y uno de 30.000, entre 3,6 y 3,9." },
   { question: "¿Puedo llevar un power bank de 20.000 mAh en el avión?", answer: "Sí, en el equipaje de mano. Son 74 Wh y el límite por unidad es de 100 Wh. Aerolíneas Argentinas acepta uno por pasajero; LATAM y JetSMART, dos." },
   { question: "¿Se puede despachar un power bank en la valija?", answer: "No. Las reglas de la OACI vigentes desde el 27 de marzo de 2026 lo permiten solo en la cabina, y las aerolíneas que vuelan desde Argentina dicen lo mismo." },
   { question: "¿Se puede usar el power bank durante el vuelo?", answer: "Aerolíneas Argentinas, LATAM y JetSMART lo prohíben. La OACI prohíbe recargar el power bank con la corriente del avión y desaconseja usarlo para cargar otro equipo a bordo." },
@@ -52,6 +53,7 @@ export default function PowerBankGuide() {
       related={[
         { href: "/tienda/categoria/power-bank", label: "Power banks en la tienda" },
         { href: INFO_GUIDES.cargador.path, label: "Qué cargador comprar" },
+        { href: INFO_GUIDES.cargaInalambrica.path, label: "Carga inalámbrica Qi2 y MagSafe" },
         { href: INFO_GUIDES.bateria.path, label: "Baterías reemplazables 2027" },
         { href: "/reparaciones/cambio-pin-carga-caba", label: "Cambio de pin de carga" },
       ]}

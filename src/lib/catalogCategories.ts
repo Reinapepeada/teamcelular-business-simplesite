@@ -5,7 +5,7 @@ const CATEGORY_CONTENT: Record<string, { title: string; description: string; buy
     buyingAdvice: "Para conectar una pantalla por HDMI, revisá si el USB-C de tu equipo admite salida de video. Si también necesitás cargarlo, comprobá la entrada de alimentación del hub y el cargador que requiere.",
     relatedSlugs: ["cable"],
     title: "Adaptadores y hubs",
-    description: "Revisá qué puertos tiene tu equipo y qué necesitás conectar: una pantalla, una red o un accesorio USB. Confirmá la compatibilidad de video y datos antes de elegir un adaptador.",
+    description: "Un adaptador permite conectar un celular o una notebook compatible a un monitor, una red o un accesorio USB. Revisá qué puertos tiene tu equipo y si admite video y datos antes de elegir.",
   },
   auricular: {
     buyingAdvice: "Comprobá que el conector coincida con el de tu celular. Si lo usás para llamadas, revisá el micrófono y los controles en la ficha; el mismo tipo de puerto no garantiza todas las funciones.",
@@ -41,7 +41,7 @@ const CATEGORY_CONTENT: Record<string, { title: string; description: string; buy
     buyingAdvice: "Revisá los conectores y la potencia de entrada y salida, no solo la capacidad. Compará el tamaño según dónde la vas a llevar y confirmá si incluye cable. Para cargarla en casa, necesitás un cargador compatible.",
     relatedSlugs: ["cargador-portatil", "cargador"],
     title: "Power banks",
-    description: "Consultá la capacidad y las entradas y salidas de cada batería externa. Los mAh publicados no equivalen directamente a una cantidad fija de cargas: también influyen tu equipo y las pérdidas de conversión.",
+    description: "Un power bank es una batería auxiliar recargable para cargar el celular sin enchufe. Compará la capacidad, las entradas y las salidas de cada modelo. Los mAh publicados no equivalen directamente a una cantidad fija de cargas: también influyen tu equipo y las pérdidas de conversión.",
   },
 };
 

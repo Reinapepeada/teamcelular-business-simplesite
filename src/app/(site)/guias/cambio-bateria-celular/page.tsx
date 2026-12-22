@@ -9,11 +9,12 @@ import ClosingCta from "@/components/brand/ClosingCta";
 import Rows from "@/components/brand/Rows";
 import { faqPageJsonLd, serializeJsonLd } from "@/lib/jsonLd";
 import { REVIEW_COST_MESSAGE, BATTERY_WARRANTY_MESSAGE } from "@/lib/copyStandards";
+import { INFO_GUIDES } from "@/lib/infoGuides";
 import GuideByline from "@/components/seo/GuideByline";
 import RepairPriceTable from "@/components/seo/RepairPriceTable";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
-import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, PLACA_REVISION_PRICE, PRICES_UPDATED_LABEL, formatArsPrice, type RepairPrice } from "@/lib/repairPrices";
+import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, PLACA_REVISION_RANGE, PRICES_UPDATED_LABEL, formatArsPrice, type RepairPrice } from "@/lib/repairPrices";
 import { IPHONE_MODELS, IPHONE_MODELS_WITH_PAGE, priceLabel } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 
 // Precios citables: minimos reales de las mismas fuentes que las tablas.
@@ -38,15 +39,14 @@ const batteryPriceRows: RepairPrice[] = [
     to: Math.max(...IPHONE_MODELS.map((model) => model.battery).filter((value): value is number => value !== null)),
     href: "/reparaciones/cambio-bateria-iphone-caba",
   },
-  ...Object.entries(BRAND_REPAIR_PRICES).map(([brand, prices]) => {
-    const batteries = prices.filter((price) => /bater/i.test(price.name));
-    return {
-      name: `Cambio de batería ${brand.charAt(0).toUpperCase()}${brand.slice(1)}`,
-      from: Math.min(...batteries.map((price) => price.from)),
-      to: Math.max(...batteries.map((price) => price.to)),
-      href: "/reparaciones/cambio-bateria-caba",
-    };
-  }),
+  // Una fila por línea: el rango único de la marca mezclaba gama de entrada y alta.
+  ...Object.entries(BRAND_REPAIR_PRICES).flatMap(([brand, prices]) =>
+    prices.filter((price) => /bater/i.test(price.name)).map((price) => ({
+      ...price,
+      name: price.name.replace("batería", `batería ${brand.charAt(0).toUpperCase()}${brand.slice(1)}`),
+      href: `/guias/reparacion-${brand}-buenos-aires`,
+    })),
+  ),
 ];
 
 const SITE_URL = process.env.NEXT_PUBLIC_BASE_URL?.trim() || "https://teamcelular.com";
@@ -54,7 +54,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_BASE_URL?.trim() || "https://teamcelula
 export const metadata: Metadata = {
   title: "Cambio de batería de celular en CABA: en 1 a 2 horas",
   description:
-    `Cambio de batería de celular en Recoleta y Belgrano, CABA, desde ${formatArsPrice(BATTERY_PRICE_FLOOR)}. En 1 a 2 horas con repuesto en stock. Precio y plazo confirmados antes de reparar.`,
+    `Cuándo conviene cambiar la batería del celular y cuánto sale: desde ${formatArsPrice(BATTERY_PRICE_FLOOR)}. En 1 a 2 horas con repuesto en stock, en Recoleta y Belgrano.`,
   keywords: [
     "cambio batería celular Buenos Aires",
     "batería iPhone original",
@@ -156,22 +156,18 @@ const replacementProcess = [
   {
     step: "1. Diagnóstico y verificación",
     detail: "Revisamos consumo, carga y la información de salud o ciclos que muestre el modelo. Si la falla requiere placa, se informa el costo y el plazo de esa revisión antes de continuar.",
-    duration: "según modelo y falla",
   },
   {
     step: "2. Desmontaje profesional",
     detail: "Abrimos el equipo, desconectamos la batería de forma segura y verificamos que no haya daños en conectores o placa.",
-    duration: "según modelo",
   },
   {
     step: "3. Instalación de batería nueva",
     detail: "Instalamos el repuesto presupuestado y aprobado, con la fijación correspondiente al modelo, y revisamos sus conexiones.",
-    duration: "según modelo y falla",
   },
   {
     step: "4. Calibración y pruebas",
     detail: "Probamos carga, temperatura y funcionamiento. Te informamos qué datos de salud y mensajes de pieza muestra ese equipo tras el cambio.",
-    duration: "según modelo",
   },
 ];
 
@@ -207,10 +203,10 @@ export default function BatteryReplacementGuide() {
   return (
     <div className="w-full overflow-x-clip bg-tc-canvas text-tc-silk">
       <ArticleSchema
-        title="Cambio de batería celular en Buenos Aires | Service Certificado Team Celular"
+        title="Cambio de batería de celular: cuándo conviene y cuánto sale en CABA"
         description="Cambio de batería en CABA con repuesto y precio confirmados antes de reparar. Plazo de 1 a 2 horas con stock."
         publishedTime="2024-11-30T00:00:00Z"
-        modifiedTime="2026-11-25T00:00:00Z"
+        modifiedTime="2026-12-22T00:00:00Z"
         image="https://teamcelular.com/opengraph-image.png"
         url="https://teamcelular.com/guias/cambio-bateria-celular"
       />
@@ -234,12 +230,14 @@ export default function BatteryReplacementGuide() {
           <div className="mt-8 grid gap-8 lg:grid-cols-2 lg:gap-14">
             <div>
               <p className="text-pretty text-[19px] leading-relaxed text-tc-ash">
-                Si el celular perdió autonomía, se apaga con carga o se calienta, revisamos la batería,
-                el consumo de aplicaciones y el puerto antes de decidir qué cambiar. Te atendemos en
-                Paraguay 2451 (Recoleta) y Amenábar 2032 (Belgrano), CABA. Con repuesto en stock,
-                el cambio de batería lleva <strong className="font-semibold text-tc-silk">1 a 2 horas</strong>; confirmamos el plazo para tu modelo
-                antes de empezar.
+                Cambiar la batería del celular sale desde {formatArsPrice(ANDROID_BATTERY_FROM)} en Samsung, Motorola
+                y Xiaomi, y desde {formatArsPrice(IPHONE_BATTERY_FROM)} en iPhone. Conviene si dura mucho menos que
+                antes, se apaga con carga o la batería se hinchó. Primero revisamos el consumo y el puerto, porque
+                la falla puede ser otra. Con repuesto en stock lleva{" "}
+                <strong className="font-semibold text-tc-silk">1 a 2 horas</strong>, en Paraguay 2451 (Recoleta) o
+                Amenábar 2032 (Belgrano).
               </p>
+              <Link href="/reparaciones/cambio-bateria-caba" className="tc-link mt-3 inline-flex min-h-11 items-center text-[17px] font-semibold underline underline-offset-4">Ver el servicio de cambio de batería en CABA</Link>
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Link href="/presupuesto-reparacion" className="tc-btn tc-btn-primary">Solicitar cambio de batería</Link>
                 <BranchWhatsAppButton
@@ -251,16 +249,14 @@ export default function BatteryReplacementGuide() {
                   Consultar por WhatsApp
                 </BranchWhatsAppButton>
               </div>
-              <div className="mt-6"><GuideByline modifiedTime="2026-11-25T00:00:00Z" tone="light" /></div>
+              <div className="mt-6"><GuideByline modifiedTime="2026-12-22T00:00:00Z" tone="light" /></div>
             </div>
             <div>
               <p className="text-pretty text-[clamp(1.5rem,2.6vw,2rem)] font-semibold leading-[1.25]">
-                Cambio de batería de Samsung, Motorola y Xiaomi desde{" "}
-                {formatArsPrice(ANDROID_BATTERY_FROM)} y de iPhone desde {formatArsPrice(IPHONE_BATTERY_FROM)}.
+                ¿Tenés un iPhone? Mirá cuánto sale la batería de tu modelo.
               </p>
               <p className="tc-body mt-3">El cambio no requiere borrar datos; recomendamos respaldo previo.</p>
               <p className="mt-5 text-[15px] leading-8 text-tc-ash">
-                Batería de iPhone por modelo:{" "}
                 {IPHONE_BATTERY_PAGES.map((model, i) => (
                   <Fragment key={model.slug}>
                     {i > 0 && " · "}
@@ -269,6 +265,8 @@ export default function BatteryReplacementGuide() {
                     </Link>
                   </Fragment>
                 ))}
+                {" · "}
+                <Link href="/reparaciones/cambio-bateria-iphone-caba" className="tc-link underline underline-offset-4">Todos los modelos de iPhone</Link>
               </p>
               <p className="mt-3 text-[15px] text-tc-ash">
                 En Xiaomi, mirá qué vemos en el taller con la batería del{" "}
@@ -287,7 +285,7 @@ export default function BatteryReplacementGuide() {
           timingText="Cambio de batería en 1 a 2 horas con repuesto en stock. Confirmamos el plazo según modelo y diagnóstico."
         />
         <p className="text-sm text-tc-graphite dark:text-tc-ash">
-          <Link href="/reparaciones/cambio-bateria-caba" className="underline underline-offset-4">Ver el servicio de cambio de batería y pedir presupuesto</Link>.
+          <Link href="/reparaciones/cambio-bateria-caba" className="underline underline-offset-4">Cómo trabajamos el cambio de batería</Link>.
         </p>
         </div>
 
@@ -301,6 +299,12 @@ export default function BatteryReplacementGuide() {
           <div>
             <h2 className="tc-heading">¿Cuándo cambiar la batería de tu celular?</h2>
             <Rows stacked className="mt-8" items={batterySignals.map(({ title, description }) => ({ title, text: description }))} />
+            <p className="tc-body mt-6">
+              ¿Calienta de más? Mirá{" "}
+              <Link href={INFO_GUIDES.calor.path} className="tc-link underline underline-offset-4">por qué se calienta el celular</Link>.
+              Si pensás cambiarla vos, leé antes{" "}
+              <Link href={INFO_GUIDES.sacarBateria.path} className="tc-link underline underline-offset-4">cómo se saca la batería</Link>.
+            </p>
           </div>
         </section>
 
@@ -331,7 +335,6 @@ export default function BatteryReplacementGuide() {
             {replacementProcess.map((process) => (
               <li key={process.step}>
                 <h3 className="tc-subheading">{process.step}</h3>
-                <p className="mt-1 text-[15px] text-tc-link">Tiempo {process.duration}</p>
                 <p className="tc-body mt-2">{process.detail}</p>
               </li>
             ))}
@@ -342,7 +345,7 @@ export default function BatteryReplacementGuide() {
           <h2 className="tc-heading">Preguntas frecuentes sobre cambio de batería</h2>
           <Rows className="mt-10" items={faqBattery.map(({ question, answer }) => ({ title: question, text: answer }))} />
           <p className="tc-body mt-8 max-w-3xl">
-            {REVIEW_COST_MESSAGE} Si requiere revisión de placa, cuesta {formatArsPrice(PLACA_REVISION_PRICE)}, con informe en hasta 72 horas hábiles; el arreglo lleva semanas y se confirma precio y plazo por escrito.
+            {REVIEW_COST_MESSAGE} Si requiere revisión de placa, cuesta de {PLACA_REVISION_RANGE}, con informe en hasta 72 horas hábiles. Se cobra aunque no se repare y se descuenta si aceptás el arreglo, que lleva semanas y se presupuesta por escrito.
           </p>
         </section>
 

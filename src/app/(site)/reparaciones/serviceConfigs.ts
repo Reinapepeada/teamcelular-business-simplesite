@@ -1,10 +1,10 @@
 import { BATTERY_WARRANTY_MESSAGE, SCREEN_WARRANTY_MESSAGE, CHARGING_PORT_WARRANTY_MESSAGE } from "@/lib/copyStandards";
 import type { ServiceLandingConfig } from "./serviceLanding";
 import { screenPriceLabel } from "./iphone/iphoneModels";
-import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_PRICE, PLACA_REVISION_PRICE, SAMSUNG_CHARGING_PORT_PRICES, formatArsPrice } from "@/lib/repairPrices";
+import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_PRICE, PLACA_REVISION_PRICE, PLACA_REVISION_RANGE, SAMSUNG_CHARGING_PORT_PRICES, formatArsPrice } from "@/lib/repairPrices";
 import { IPHONE_MODELS } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 import { BUSINESS_PROFILE } from "@/lib/businessProfile";
-import { INSTALLMENTS_MESSAGE, IPHONE_PARTS_WARRANTY_MESSAGE } from "@/lib/copyStandards";
+import { INSTALLMENTS_MESSAGE, IPHONE_PARTS_WARRANTY_MESSAGE, SCREEN_BATTERY_TIMING_MESSAGE } from "@/lib/copyStandards";
 import { WORKSHOP_PERIOD } from "@/lib/workshopStats";
 
 // Precios del primer parrafo de cambio de pantalla: misma fuente que las tablas.
@@ -12,14 +12,17 @@ import { WORKSHOP_PERIOD } from "@/lib/workshopStats";
 const IPHONE_13 = IPHONE_MODELS.find((m) => m.slug === "13");
 const IPHONE_13_SCREEN = IPHONE_13 ? screenPriceLabel(IPHONE_13) : "A consultar";
 const IPHONE_13_BATTERY = IPHONE_MODELS.find((m) => m.slug === "13")?.battery ?? 95000;
-const PLACA_REVISION = formatArsPrice(PLACA_REVISION_PRICE);
+const PLACA_REVISION = PLACA_REVISION_RANGE;
 const IPHONE_BATTERIES = IPHONE_MODELS.map((m) => m.battery).filter((v): v is number => v !== null);
 const IPHONE_BATTERY_FROM = Math.min(...IPHONE_BATTERIES);
 const IPHONE_BATTERY_TO = Math.max(...IPHONE_BATTERIES);
 
+// Flex, tapa, cámara y audio: el alcance de 90 días solo está confirmado para iPhone.
+const IPHONE_AND_OTHERS_WARRANTY = `${IPHONE_PARTS_WARRANTY_MESSAGE} Para otras marcas, el presupuesto detalla la cobertura legal aplicable.`;
+
 // Rangos cobrados en notebooks y PC de Team Celular (Fixbee, nov 2025 a nov 2026). Pocos casos por trabajo: revisar al actualizar.
 export const NOTEBOOK_PRICES = {
-  revision: { from: 20000, to: 45000 },
+  revision: 25000, // Fijado por el negocio el 22/12/2026. La revisión de placa va aparte.
   maintenance: { from: 60000, to: 150000 },
   software: { from: 49000, to: 160000 },
   boardFrom: 120000,
@@ -49,12 +52,12 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       "cambio de vidrio tablet",
       "tablet no carga",
     ],
-    intro: `Sí, reparamos tablets e iPad en CABA: las recibimos sin turno en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032). Revisamos vidrio o pantalla rota, batería que dura poco, pin de carga flojo y tablets que no encienden. La revisión cuesta ${BUSINESS_PROFILE.reviewCostRange} y te pasamos el presupuesto antes de reparar.`,
+    intro: `Sí, reparamos tablets e iPad en CABA: las recibimos sin turno en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032). Revisamos vidrio o pantalla rota, batería que dura poco, pin de carga flojo y tablets que no encienden. La revisión cuesta ${BUSINESS_PROFILE.reviewCost} y te pasamos el presupuesto antes de reparar.`,
     budgetCtaLabel: "Consultar por mi tablet",
     quoteHint: "Mandanos marca, modelo y qué le pasa: si se rompió el vidrio, si no carga o si no prende. El modelo figura en la tapa trasera o en Ajustes.",
     priceNote: "Los valores \"desde\" salen de trabajos cobrados en 2026 y son pocos casos. El precio de tu tablet depende del modelo y del repuesto, y lo confirmás por escrito antes de que reparemos.",
     prices: [
-      { label: "Revisión técnica", value: BUSINESS_PROFILE.reviewCostRange },
+      { label: "Revisión técnica", value: BUSINESS_PROFILE.reviewCost },
       { label: "Cambio de pin de carga", value: `desde ${formatArsPrice(TABLET_PRICES.chargingPortFrom)}` },
       { label: "Cambio de pantalla o módulo", value: `desde ${formatArsPrice(TABLET_PRICES.screenFrom)}` },
       { label: "Revisión de placa", value: PLACA_REVISION },
@@ -102,7 +105,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         title: "Si la falla es de placa",
-        desc: `La revisión de placa cuesta ${PLACA_REVISION}, se cobra aunque no se repare y se descuenta si se repara. El informe está en hasta 72 horas hábiles.`,
+        desc: `La revisión de placa cuesta de ${PLACA_REVISION}, se cobra aunque no se repare y se descuenta si se repara. El informe está en hasta 72 horas hábiles.`,
       },
     ],
     brandsText:
@@ -110,7 +113,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     faqs: [
       {
         q: "¿Cuánto sale arreglar una tablet?",
-        a: `Depende del modelo y de la pieza. En 2026 cobramos cambios de pin de carga desde ${formatArsPrice(TABLET_PRICES.chargingPortFrom)} y cambios de pantalla desde ${formatArsPrice(TABLET_PRICES.screenFrom)}. La revisión cuesta ${BUSINESS_PROFILE.reviewCostRange}; con el equipo abierto te pasamos el precio por escrito y decidís si seguimos. ${INSTALLMENTS_MESSAGE}`,
+        a: `Depende del modelo y de la pieza. En 2026 cobramos cambios de pin de carga desde ${formatArsPrice(TABLET_PRICES.chargingPortFrom)} y cambios de pantalla desde ${formatArsPrice(TABLET_PRICES.screenFrom)}. La revisión cuesta ${BUSINESS_PROFILE.reviewCost}; con el equipo abierto te pasamos el precio por escrito y decidís si seguimos. ${INSTALLMENTS_MESSAGE}`,
       },
       {
         q: "¿Reparan iPad?",
@@ -138,7 +141,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     slug: "reparacion-notebook-caba",
     h1: "Reparación de notebooks en CABA",
     metaTitle: "Reparación de Notebooks y MacBook en CABA | Team Celular",
-    metaDescription: `Reparación de notebooks y MacBook en Recoleta, CABA. Revisión desde ${formatArsPrice(NOTEBOOK_PRICES.revision.from)} y presupuesto antes de reparar. HP, Lenovo, Dell, Asus y Acer.`,
+    metaDescription: `Reparación de notebooks y MacBook en Recoleta, CABA. Revisión ${formatArsPrice(NOTEBOOK_PRICES.revision)} y presupuesto antes de reparar. HP, Lenovo, Dell, Asus y Acer.`,
     socialTitle: "Reparación de Notebooks en CABA | Team Celular",
     socialDescription:
       "Team Celular, Paraguay 2451 Recoleta. Reparamos notebooks, MacBook y PC: limpieza, Windows, SSD, bisagras y placa.",
@@ -151,12 +154,12 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       "notebook no prende",
       "notebook se calienta",
     ],
-    intro: `Sí, reparamos notebooks y MacBook en nuestro laboratorio de Recoleta, CABA: HP, Lenovo, Dell, Asus, Acer y Apple. La revisión cuesta entre ${formatArsPrice(NOTEBOOK_PRICES.revision.from)} y ${formatArsPrice(NOTEBOOK_PRICES.revision.to)} y te pasamos el presupuesto antes de tocar nada. Los arreglos más pedidos son limpieza con cambio de pasta térmica, reinstalación de Windows con respaldo de archivos, cambio a disco SSD, bisagras y reparación de placa.`,
+    intro: `Sí, reparamos notebooks y MacBook en nuestro laboratorio de Recoleta, CABA: HP, Lenovo, Dell, Asus, Acer y Apple. La revisión cuesta ${formatArsPrice(NOTEBOOK_PRICES.revision)}, se descuenta si reparás, y te pasamos el presupuesto antes de tocar nada. Los arreglos más pedidos son limpieza con cambio de pasta térmica, reinstalación de Windows con respaldo de archivos, cambio a disco SSD, bisagras y reparación de placa.`,
     budgetCtaLabel: "Consultar por mi notebook",
     quoteHint: "Mandanos marca, modelo y qué hace: si no prende, si se calienta, si está lenta o si se rompió la bisagra.",
     priceNote: "Rangos de trabajos cobrados en 2026. El precio final depende del modelo y de lo que encontremos en la revisión, y lo confirmás antes de que reparemos.",
     prices: [
-      { label: "Revisión y presupuesto", value: `${formatArsPrice(NOTEBOOK_PRICES.revision.from)} a ${formatArsPrice(NOTEBOOK_PRICES.revision.to)}` },
+      { label: "Revisión y presupuesto", value: formatArsPrice(NOTEBOOK_PRICES.revision) },
       { label: "Limpieza y pasta térmica", value: `${formatArsPrice(NOTEBOOK_PRICES.maintenance.from)} a ${formatArsPrice(NOTEBOOK_PRICES.maintenance.to)}` },
       { label: "Windows con respaldo", value: `${formatArsPrice(NOTEBOOK_PRICES.software.from)} a ${formatArsPrice(NOTEBOOK_PRICES.software.to)}` },
       { label: "Reparación de placa", value: `desde ${formatArsPrice(NOTEBOOK_PRICES.boardFrom)}` },
@@ -193,11 +196,11 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
     ],
     brandsText:
-      "Reparamos notebooks HP, Lenovo, Dell, Asus, Acer, Samsung y Sony, MacBook de Apple y PC de escritorio. No somos service oficial de ninguna marca.",
+      "Reparamos notebooks o laptops HP, Lenovo, Dell, Asus, Acer, Samsung y Sony, MacBook de Apple y PC de escritorio. No somos service oficial de ninguna marca.",
     faqs: [
       {
         q: "¿Cuánto sale reparar una notebook?",
-        a: `La revisión cuesta entre ${formatArsPrice(NOTEBOOK_PRICES.revision.from)} y ${formatArsPrice(NOTEBOOK_PRICES.revision.to)}. Una limpieza con pasta térmica va de ${formatArsPrice(NOTEBOOK_PRICES.maintenance.from)} a ${formatArsPrice(NOTEBOOK_PRICES.maintenance.to)} y una reparación de placa arranca en ${formatArsPrice(NOTEBOOK_PRICES.boardFrom)}. El precio exacto te lo pasamos después de revisarla.`,
+        a: `La revisión cuesta ${formatArsPrice(NOTEBOOK_PRICES.revision)} y se descuenta si reparás; si hace falta revisar la placa, cuesta de ${PLACA_REVISION}. Una limpieza con pasta térmica va de ${formatArsPrice(NOTEBOOK_PRICES.maintenance.from)} a ${formatArsPrice(NOTEBOOK_PRICES.maintenance.to)} y una reparación de placa arranca en ${formatArsPrice(NOTEBOOK_PRICES.boardFrom)}. El precio exacto te lo pasamos después de revisarla.`,
       },
       {
         q: "¿Reparan MacBook?",
@@ -227,7 +230,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     metaTitle:
       `Cambio de Batería de Celular en CABA desde ${formatArsPrice(BATTERY_PRICE_FLOOR)}`,
     metaDescription:
-      `Cambio de batería en CABA desde ${formatArsPrice(BATTERY_PRICE_FLOOR)} (Samsung A, Moto G y Redmi) y desde ${formatArsPrice(IPHONE_BATTERY_FROM)} en iPhone. En 1 a 2 horas en Recoleta.`,
+      `Cambio de batería en CABA desde ${formatArsPrice(BATTERY_PRICE_FLOOR)} (Samsung A, Moto G y Redmi) y desde ${formatArsPrice(IPHONE_BATTERY_FROM)} en iPhone. En 1 a 2 horas con stock. Recoleta y Belgrano.`,
     socialTitle: "Cambio de Batería en CABA | Team Celular",
     socialDescription:
       "Team Celular, Paraguay 2451 Recoleta. Cambio de batería en CABA con diagnóstico previo.",
@@ -239,15 +242,16 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       "bateria celular se descarga rapido",
     ],
     intro:
-      "Cambiamos la batería de tu celular en 1 a 2 horas si el repuesto está en stock. Antes medimos el consumo: a veces el que se come la carga es una app o la placa, no la batería.",
+      `Cambiar la batería del celular sale desde ${formatArsPrice(BATTERY_PRICE_FLOOR)} en Samsung, Motorola y Xiaomi, y desde ${formatArsPrice(IPHONE_BATTERY_FROM)} en iPhone. Tarda 1 a 2 horas si el repuesto está en stock. Antes medimos el consumo: a veces la carga se la come una app o la placa.`,
     prices: [
       { label: "iPhone 13", value: formatArsPrice(IPHONE_13_BATTERY) },
       { label: "Samsung Galaxy A", value: `desde ${formatArsPrice(BRAND_REPAIR_PRICES.samsung[2].from)}` },
       { label: "Motorola Moto G", value: `desde ${formatArsPrice(BRAND_REPAIR_PRICES.motorola[3].from)}` },
+      { label: "Xiaomi Redmi y Poco", value: `desde ${formatArsPrice(BRAND_REPAIR_PRICES.xiaomi[2].from)}` },
     ],
     priceFrom: BATTERY_PRICE_FLOOR,
     whatsappText:
-      "Hola! Quiero un presupuesto para cambio de bateria en CABA. Marca y modelo:",
+      "Hola! Quiero un presupuesto para cambio de batería en CABA. Marca y modelo:",
     breadcrumbLabel: "Cambio de batería (CABA)",
     serviceName: "Cambio de batería en CABA",
     serviceType: "Cambio de batería / reemplazo de batería",
@@ -276,7 +280,11 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿Cuánto sale cambiar la batería del celular?",
-        a: `En Samsung Galaxy A va de ${formatArsPrice(BRAND_REPAIR_PRICES.samsung[2].from)} a ${formatArsPrice(BRAND_REPAIR_PRICES.samsung[2].to)}, en Motorola Moto G de ${formatArsPrice(BRAND_REPAIR_PRICES.motorola[3].from)} a ${formatArsPrice(BRAND_REPAIR_PRICES.motorola[3].to)} y en iPhone desde ${formatArsPrice(IPHONE_BATTERY_FROM)}. El precio de cada modelo está en la página de cambio de batería de iPhone.`,
+        a: `Depende del modelo. En Motorola Moto E y G va de ${formatArsPrice(BRAND_REPAIR_PRICES.motorola[3].from)} a ${formatArsPrice(BRAND_REPAIR_PRICES.motorola[3].to)}, en Xiaomi Redmi, Note y Poco de ${formatArsPrice(BRAND_REPAIR_PRICES.xiaomi[2].from)} a ${formatArsPrice(BRAND_REPAIR_PRICES.xiaomi[2].to)} y en iPhone de ${formatArsPrice(IPHONE_BATTERY_FROM)} a ${formatArsPrice(IPHONE_BATTERY_TO)}.`,
+      },
+      {
+        q: "¿Cuánto cuesta cambiar la batería de un Samsung?",
+        a: `En Galaxy A y M va de ${formatArsPrice(BRAND_REPAIR_PRICES.samsung[2].from)} a ${formatArsPrice(BRAND_REPAIR_PRICES.samsung[2].to)}. En Galaxy S y Ultra, de ${formatArsPrice(BRAND_REPAIR_PRICES.samsung[3].from)} a ${formatArsPrice(BRAND_REPAIR_PRICES.samsung[3].to)}. Mandanos el modelo exacto y te confirmamos el precio.`,
       },
       {
         q: "¿Cuánto sale cambiar la batería de un iPhone?",
@@ -284,7 +292,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿Trabajan con todas las marcas?",
-        a: "Sí. Si el modelo es poco común, confirmamos disponibilidad de repuesto al cotizar.",
+        a: "Sí. Si tu celular es viejo o poco común, antes de que vengas te confirmamos si conseguimos la batería.",
       },
       {
         q: "¿Qué garantía tiene el cambio de batería?",
@@ -301,7 +309,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     h1: "Cambio de batería de iPhone en CABA",
     metaTitle: "Cambio de Batería iPhone en CABA | Precio por Modelo",
     metaDescription:
-      `Cambio de batería de iPhone desde ${formatArsPrice(IPHONE_BATTERY_FROM)}: precio de cada modelo, del 11 al 16 Pro Max. En 1 a 2 horas con stock y 90 días de garantía. Recoleta y Belgrano.`,
+      `Cambio de batería de iPhone desde ${formatArsPrice(IPHONE_BATTERY_FROM)}: precio por modelo, del 11 al 16 Pro Max. En 1 a 2 horas con stock y 90 días de garantía. Recoleta y Belgrano.`,
     socialTitle: "Cambio de Batería de iPhone en CABA | Team Celular",
     socialDescription:
       "Precio de la batería de cada iPhone, del 11 al 16 Pro Max. Recoleta y Belgrano, sin turno.",
@@ -425,7 +433,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿Cuánto demora el cambio de pantalla?",
-        a: "La mayoría de los casos se resuelven en el día, según modelo y disponibilidad de stock.",
+        a: SCREEN_BATTERY_TIMING_MESSAGE,
       },
       {
         q: "¿La pantalla nueva tiene garantía?",
@@ -467,7 +475,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     ],
     prices: [
       { label: "Cambio de pin de carga", value: `${formatArsPrice(CHARGING_PORT_PRICE.from)} a ${formatArsPrice(CHARGING_PORT_PRICE.to)}` },
-      { label: "Diagnóstico", value: "$ 15.000 a $ 25.000" },
+      { label: "Diagnóstico", value: "$ 25.000" },
     ],
     priceFrom: CHARGING_PORT_PRICE.from,
     whatsappText:
@@ -504,7 +512,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿Cuánto sale cambiar el pin de carga?",
-        a: `Entre ${formatArsPrice(CHARGING_PORT_PRICE.from)} y ${formatArsPrice(CHARGING_PORT_PRICE.to)}, según el dispositivo. El diagnóstico cuesta entre ARS 15.000 y 25.000 y te confirmamos el número exacto antes de abrir el equipo.`,
+        a: `Entre ${formatArsPrice(CHARGING_PORT_PRICE.from)} y ${formatArsPrice(CHARGING_PORT_PRICE.to)}, según el dispositivo. El diagnóstico cuesta ARS 25.000, te lo informamos antes de abrir el equipo y se descuenta si reparás.`,
       },
       {
         q: "¿Cuánto sale cambiar el pin de carga de un Samsung?",
@@ -527,10 +535,10 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
   "reparacion-placa-caba": {
     slug: "reparacion-placa-caba",
     h1: "Reparación de placa en CABA",
-    metaTitle: `Reparación de Placa de Celular en CABA | Revisión ${PLACA_REVISION}`,
-    metaDescription: `¿No prende o quedó en corto? Revisamos la placa en hasta 72 h hábiles por ${PLACA_REVISION}, que se descuentan si se repara. Recoleta y Belgrano.`,
+    metaTitle: `Reparación de Placa de Celular en CABA | Revisión desde ${formatArsPrice(PLACA_REVISION_PRICE.from)}`,
+    metaDescription: `¿No prende o quedó en corto? Revisamos la placa en hasta 72 h hábiles. Sale de ${PLACA_REVISION} y se descuenta si se repara. Recoleta y Belgrano.`,
     socialTitle: "Reparación de Placa en CABA | Team Celular",
-    socialDescription: `Team Celular, Paraguay 2451 Recoleta. Revisión de placa de celular o notebook por ${PLACA_REVISION} con informe escrito en 72 horas hábiles.`,
+    socialDescription: `Team Celular, Paraguay 2451 Recoleta. Revisión de placa de celular o notebook, de ${PLACA_REVISION}, con informe escrito en 72 horas hábiles.`,
     keywords: [
       "reparacion de placa celular CABA",
       "microsoldadura celulares",
@@ -538,7 +546,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       "celular no enciende reparacion",
       "reparacion placa notebook CABA",
     ],
-    intro: `Si tu celular no prende, se reinicia solo o quedó en corto, revisamos la placa en hasta 72 horas hábiles. La revisión sale ${PLACA_REVISION} y se descuenta si se repara. Si el arreglo es de placa, te pasamos precio y plazo por escrito antes de empezar: son trabajos que llevan semanas.`,
+    intro: `Si tu celular no prende, se reinicia solo o quedó en corto, revisamos la placa en hasta 72 horas hábiles. La revisión sale de ${PLACA_REVISION} y se descuenta si se repara. Si el arreglo es de placa, te pasamos precio y plazo por escrito antes de empezar: son trabajos que llevan semanas.`,
     budgetCtaLabel: "Consultar revisión de placa",
     quoteHint:
       "Contanos marca y modelo, qué falla y si el equipo ya tuvo una reparación. No envíes contraseñas.",
@@ -551,20 +559,21 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       `Revisión de placa ${PLACA_REVISION}: se descuenta si se repara.`,
       "Informe en hasta 72 horas hábiles. No tomamos placas con urgencia.",
     ],
+    closingDescription: "Mandanos marca, modelo y qué hace el equipo por WhatsApp. Te decimos si corresponde la revisión de placa y cómo dejarlo.",
     whatsappText:
       "Hola! Mi celular no prende / se reinicia / está en corto y quiero la revisión de placa. Marca y modelo:",
     breadcrumbLabel: "Reparación de placa (CABA)",
     serviceName: "Reparación de placa en CABA",
     serviceType: "Revisión y reparación de placa",
-    serviceDescription: `Revisión de placa de celulares y notebooks en CABA por ${PLACA_REVISION}, con informe escrito en hasta 72 horas hábiles. Precio y plazo del arreglo por escrito antes de empezar.`,
+    serviceDescription: `Revisión de placa de celulares y notebooks en CABA, de ${PLACA_REVISION}, con informe escrito en hasta 72 horas hábiles. Precio y plazo del arreglo por escrito antes de empezar.`,
     highlights: [
       {
         title: "Microsoldadura y reballing",
-        desc: "El reballing es una de las intervenciones posibles sobre la placa; no es la solución para cualquier celular que no prende. La revisión define si corresponde ese trabajo, otra reparación o si no conviene avanzar.",
+        desc: "La microsoldadura es cambiar o volver a soldar piezas chicas de la placa bajo microscopio, sin reemplazarla entera. El reballing es uno de esos trabajos y no arregla cualquier celular que no prende. La revisión define si corresponde ese trabajo, otra reparación o si no conviene avanzar.",
       },
       {
         title: "A veces no es la placa",
-        desc: `Un celular que no prende también puede tener la batería, el pin de carga o un flex dañado. Si la revisión encuentra eso, se arregla casi siempre en el día y los ${PLACA_REVISION} se descuentan.`,
+        desc: `Un celular que no prende también puede tener la batería, el pin de carga o un flex dañado. Si la revisión encuentra eso, puede salir en el día con repuesto en stock y la revisión se descuenta.`,
       },
       {
         title: "Te decimos si vale la pena",
@@ -573,12 +582,12 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     ],
     conditions: [
       {
-        title: `La revisión sale ${PLACA_REVISION}`,
+        title: `La revisión sale de ${PLACA_REVISION}`,
         desc: "Cubre desarmar el equipo, medir la placa y el informe escrito. Se cobra aunque decidas no repararlo.",
       },
       {
         title: "Si lo reparás, se descuenta",
-        desc: `Si aceptás el arreglo, los ${PLACA_REVISION} se restan del total.`,
+        desc: `Si aceptás el arreglo, lo que pagaste por la revisión se resta del total.`,
       },
       {
         title: "Informe en hasta 72 horas hábiles",
@@ -608,19 +617,19 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         title: "Decidís vos",
-        desc: `Si aceptás, los ${PLACA_REVISION} se descuentan del total. Si no, pagás la revisión y retirás el equipo con el informe.`,
+        desc: `Si aceptás, la revisión se descuenta del total. Si no, pagás la revisión y retirás el equipo con el informe.`,
       },
     ],
     brandsText:
-      "Revisamos placas de iPhone, Samsung, Motorola, Xiaomi y otros Android, y de notebooks Lenovo, Dell, HP, Asus y MacBook.",
+      "Revisamos placas de celulares iPhone, Samsung, Motorola, Xiaomi y otros Android, y de notebooks Lenovo, Dell, HP, Asus y MacBook.",
     faqs: [
       {
-        q: "¿Cuánto sale la revisión de placa?",
-        a: `${PLACA_REVISION}. Se cobra aunque decidas no repararlo y se descuenta del total si lo reparás.`,
+        q: "¿Cuánto cuesta arreglar la placa de un celular?",
+        a: `Depende de qué esté dañado: te pasamos el precio por escrito después de la revisión. La revisión sale de ${PLACA_REVISION}, se cobra aunque decidas no repararlo y se descuenta del total si lo reparás.`,
       },
       {
-        q: "¿Hacen reballing?",
-        a: "Sí, cuando el equipo tiene arreglo. Es un trabajo largo: después de la revisión te pasamos precio y plazo por escrito, y no lo tomamos con urgencia.",
+        q: "¿Qué es el reballing y cuánto sale en un celular?",
+        a: "Es sacar un chip de la placa, ponerle bolitas de estaño nuevas y volver a soldarlo. Lo hacemos cuando la revisión muestra que corresponde. El precio depende del equipo y te lo pasamos por escrito, junto con el plazo. No lo tomamos con urgencia.",
       },
       {
         q: "¿Cuánto tarda un arreglo de placa?",
@@ -628,11 +637,15 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿La placa madre de un celular tiene arreglo?",
-        a: "Depende del daño. Muchas no se recuperan, o el arreglo cuesta más que el equipo. Si es así, te lo decimos en el informe.",
+        a: "A veces sí. Si falla un componente o una soldadura, se puede reparar esa parte con microsoldadura. Muchas no se recuperan, o el arreglo cuesta más que el equipo. Si es así, te lo decimos en el informe.",
+      },
+      {
+        q: "¿Se puede cambiar la placa de un celular?",
+        a: "Depende del modelo, y tiene una contra: tus fotos, chats y apps están guardados en la memoria de la placa que se saca. Por eso primero revisamos si la tuya tiene arreglo.",
       },
       {
         q: "¿Y si al final no era la placa?",
-        a: "Pasa seguido: batería, pin de carga o un flex. En ese caso se arregla casi siempre en el día y la revisión se descuenta del arreglo.",
+        a: "Pasa seguido: batería, pin de carga o un flex. En ese caso puede salir en el día con repuesto en stock, y la revisión se descuenta del arreglo.",
       },
     ],
   },
@@ -642,7 +655,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     metaTitle:
       "Cambio de Flex en CABA | Carga y Botones | Team Celular",
     metaDescription:
-      "Cambio de flex en CABA — Team Celular, Paraguay 2451 Recoleta. Carga, botón power, volumen y cámara con diagnóstico preciso.",
+      "¿No anda el botón de encendido, el volumen o la carga? Confirmamos la falla y cambiamos el flex de tu celular. Recoleta y Belgrano, CABA.",
     socialTitle: "Cambio de Flex en CABA | Team Celular",
     socialDescription:
       "Team Celular, Paraguay 2451 Recoleta. Reemplazo de flex en CABA con diagnóstico preciso.",
@@ -693,7 +706,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿Tiene garantía?",
-        a: "Te informamos la cobertura en el presupuesto antes de reparar.",
+        a: IPHONE_AND_OTHERS_WARRANTY,
       },
     ],
   },
@@ -703,7 +716,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     metaTitle:
       "Cambio de Tapa Trasera en CABA | Terminación Prolija",
     metaDescription:
-      "Vidrio trasero roto o tapa dañada: cambio de tapa trasera en Paraguay 2451, Recoleta (CABA), con terminación prolija.",
+      "¿Vidrio trasero roto o tapa levantada? Cambiamos la tapa del celular con adhesivo nuevo. Si se levantó sola, revisamos la batería. Recoleta y Belgrano.",
     socialTitle: "Cambio de Tapa Trasera en CABA | Team Celular",
     socialDescription:
       "Team Celular, Paraguay 2451 Recoleta. Reemplazo de tapa trasera en CABA con terminación prolija.",
@@ -715,7 +728,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       "cambio glass trasero",
     ],
     intro:
-      "Cambiamos la tapa trasera rota o levantada con adhesivo nuevo. Si la tapa se levantó sola, primero revisamos la batería: suele ser una batería hinchada empujando desde adentro.",
+      "Cambiamos la tapa trasera rota o levantada de tu celular con adhesivo nuevo. Si la tapa se levantó sola, primero revisamos la batería: suele ser una batería hinchada empujando desde adentro.",
     whatsappText:
       "Hola! Quiero un presupuesto para cambio de tapa trasera en CABA. Marca y modelo:",
     breadcrumbLabel: "Cambio de tapa trasera (CABA)",
@@ -754,7 +767,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿Dan garantía por el cambio de tapa?",
-        a: "Te informamos la cobertura en el presupuesto antes de reparar.",
+        a: IPHONE_AND_OTHERS_WARRANTY,
       },
     ],
   },
@@ -764,7 +777,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     metaTitle:
       "Cambio de Cámara en CABA | Frontal y Trasera | Team Celular",
     metaDescription:
-      "Cambio de cámara en CABA — Team Celular, Paraguay 2451 Recoleta. Cámara borrosa, sin enfoque o sin imagen. Frontal y trasera.",
+      "¿Cámara borrosa, en negro o con el lente roto? Cambiamos la cámara del celular o solo el vidrio del lente, según la falla. Recoleta y Belgrano, CABA.",
     socialTitle: "Cambio de Cámara en CABA | Team Celular",
     socialDescription:
       "Team Celular, Paraguay 2451 Recoleta. Reparación y reemplazo de cámara frontal y trasera en CABA.",
@@ -778,7 +791,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     intro:
       "Si la cámara saca fotos borrosas, no enfoca, vibra o queda en negro, la cambiamos. Antes revisamos si es el módulo, el flex o solo el vidrio del lente, para no cambiar piezas de más.",
     whatsappText:
-      "Hola! Quiero un presupuesto para cambio de camara en CABA. Marca y modelo:",
+      "Hola! Quiero un presupuesto para cambio de cámara en CABA. Marca y modelo:",
     breadcrumbLabel: "Cambio de cámara (CABA)",
     serviceName: "Cambio de cámara en CABA",
     serviceType: "Reemplazo de cámara frontal y trasera",
@@ -802,6 +815,14 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       "Trabajamos cámaras de iPhone, Samsung, Motorola, Xiaomi y otras marcas según disponibilidad.",
     faqs: [
       {
+        q: "¿Se puede cambiar solo el lente de la cámara de un celular?",
+        a: "Sí, cuando se rompió el vidrio que cubre el lente y la cámara sigue sacando bien. Si el golpe dañó el módulo, hay que cambiar la cámara. Lo confirmamos al revisarlo.",
+      },
+      {
+        q: "¿Cuánto sale arreglar la cámara de un celular?",
+        a: `Depende del modelo y de si se cambia el vidrio del lente o el módulo entero. La revisión cuesta ${BUSINESS_PROFILE.reviewCost} y te pasamos el precio antes de reparar.`,
+      },
+      {
         q: "¿La cámara borrosa siempre se cambia?",
         a: "No siempre. A veces hay suciedad interna o un problema de software. Primero hacemos diagnóstico para no hacer un gasto innecesario.",
       },
@@ -811,11 +832,11 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿Cuánto tarda el cambio de cámara?",
-        a: "Con repuesto en stock, la mayoría de los casos se resuelve en el día.",
+        a: "Con repuesto en stock, suele resolverse en el día. Te confirmamos el plazo al cotizar.",
       },
       {
         q: "¿Tiene garantía por escrito?",
-        a: "Te informamos la cobertura en el presupuesto antes de reparar.",
+        a: IPHONE_AND_OTHERS_WARRANTY,
       },
     ],
   },
@@ -825,7 +846,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     metaTitle:
       "Audio de Celular en CABA: Micrófono, Parlante y Auricular",
     metaDescription:
-      "Micrófono, parlante o auricular sin sonido: reparación de audio de celulares en Paraguay 2451, Recoleta (CABA).",
+      "¿No te escuchan o el parlante suena bajo? Arreglamos el micrófono, el parlante y el auricular de tu celular en Recoleta y Belgrano, CABA.",
     socialTitle: "Reparación de Audio de Celular en CABA | Team Celular",
     socialDescription:
       "Team Celular, Paraguay 2451 Recoleta. Micrófono, parlante y auricular de celular revisados bajo microscopio.",
@@ -837,7 +858,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       "service audio celular recoleta",
     ],
     intro:
-      "Si no te escuchan en las llamadas, el parlante suena bajo o el audio sale con ruido, lo reparamos. Muchas veces es suciedad en la rejilla y se resuelve con una limpieza; otras, el flex o el módulo.",
+      "Si no te escuchan en las llamadas, el parlante del celular suena bajo o el audio sale con ruido, lo reparamos. Muchas veces es suciedad en la rejilla y se resuelve con una limpieza; otras, el flex o el módulo.",
     budgetCtaLabel: "Consultar por una falla de audio",
     quoteHint:
       "Decinos marca y modelo y si falla el micrófono, el auricular de llamadas o el altavoz. Contanos si pasa al llamar, escuchar audios o grabarlos.",
@@ -864,7 +885,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
     ],
     whatsappText:
-      "Hola! Quiero un presupuesto para reparacion de audio de celular en CABA. Marca y modelo:",
+      "Hola! Quiero un presupuesto para reparación de audio de celular en CABA. Marca y modelo:",
     breadcrumbLabel: "Reparación de audio (CABA)",
     serviceName: "Reparación de audio de celular en CABA",
     serviceType: "Reparación de micrófono, parlante y auricular",
@@ -888,6 +909,10 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       "Atendemos iPhone y Android, incluyendo Samsung, Motorola y Xiaomi, según falla y repuesto disponible.",
     faqs: [
       {
+        q: "¿Cuánto sale arreglar el micrófono de un celular?",
+        a: `Depende del modelo y de la causa: puede alcanzar con una limpieza o hacer falta cambiar el micrófono o el flex. La revisión cuesta ${BUSINESS_PROFILE.reviewCost} y te pasamos el precio antes de reparar.`,
+      },
+      {
         q: "¿Si no me escuchan en llamadas, siempre es el micrófono roto?",
         a: "No siempre. Puede ser una obstrucción por suciedad, humedad, un flex dañado o incluso un problema de software. Primero hacemos diagnóstico.",
       },
@@ -901,7 +926,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿Qué garantía tiene?",
-        a: "Te informamos la cobertura en el presupuesto antes de reparar.",
+        a: IPHONE_AND_OTHERS_WARRANTY,
       },
     ],
   },
@@ -911,7 +936,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     metaTitle:
       "Celular mojado en CABA: servicio técnico | Team Celular",
     metaDescription:
-      "¿Celular mojado en CABA? Consultá por diagnóstico en Recoleta o Belgrano. Conocé costos y opciones antes de reparar. Escribinos por WhatsApp.",
+      `¿Se mojó tu celular? Apagalo y no lo cargues. Revisión: ${BUSINESS_PROFILE.reviewCost}, o de ${PLACA_REVISION} si es de placa. Recoleta y Belgrano.`,
     socialTitle: "Celular mojado en CABA: servicio técnico | Team Celular",
     socialDescription:
       "Revisión de celulares con daño por líquidos en Recoleta y Belgrano. Costo de revisión y alcance del trabajo informados antes de avanzar.",
@@ -925,7 +950,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       "recuperación de datos celular mojado",
     ],
     intro:
-      "Team Celular revisa tu celular mojado en CABA, en Paraguay 2451 (Recoleta) y Amenábar 2032 (Belgrano). Evaluamos el daño por líquidos y te explicamos si alcanza con limpieza, hace falta reparar o conviene priorizar los datos. El costo de revisión se informa antes de ingresar el equipo; el resultado depende del daño que encontremos.",
+      `Un celular mojado puede tener arreglo: depende del daño que encontremos. Traelo apagado a Paraguay 2451 (Recoleta) o Amenábar 2032 (Belgrano). La revisión cuesta ${BUSINESS_PROFILE.reviewCost}; si hace falta revisar la placa, de ${PLACA_REVISION}. En los dos casos se descuenta si reparás. Después te decimos si alcanza con limpieza, si hay que reparar o si conviene priorizar los datos.`,
     asideNotes: [
       "Garantía escrita con alcance según el estado inicial y el trabajo realizado; se informa antes de avanzar.",
       "Diagnóstico inicial y reparación son etapas distintas. Confirmamos el plazo según el daño; placa tiene su propio proceso.",

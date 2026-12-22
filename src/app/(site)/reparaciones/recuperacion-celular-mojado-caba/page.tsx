@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BRANCHES, BUSINESS_PROFILE } from "@/lib/businessProfile";
-import { PLACA_REVISION_PRICE, formatArsPrice } from "@/lib/repairPrices";
+import { PLACA_REVISION_RANGE, formatArsPrice } from "@/lib/repairPrices";
 import ServiceLandingPage, {
   buildServiceMetadata,
 } from "../serviceLanding";
@@ -19,9 +19,10 @@ export default function RecuperacionCelularMojadoCabaPage() {
             <p className="tc-eyebrow">Revisión y presupuesto</p>
             <h2 className="tc-heading mt-3">¿Cuánto cuesta reparar un celular mojado?</h2>
             <p className="tc-body mt-5">
-              No hay un precio único: depende del modelo, del ingreso de líquido y
-              de qué componentes estén afectados. Te informamos el costo de
-              revisión antes de ingresar el equipo. Preguntar por WhatsApp no tiene costo.
+              La revisión cuesta {BUSINESS_PROFILE.reviewCost} y te
+              confirmamos el valor antes de ingresar el equipo. El arreglo no
+              tiene un precio único: depende del modelo y de los componentes
+              afectados. Preguntar por WhatsApp no tiene costo.
             </p>
           </div>
           <div className="overflow-x-auto rounded-[28px] bg-tc-charcoal px-5 sm:px-7">
@@ -42,8 +43,8 @@ export default function RecuperacionCelularMojadoCabaPage() {
           </div>
         </div>
         <p className="tc-body mt-8 max-w-4xl">
-          Si hace falta una revisión de placa, corresponde otro servicio: cuesta{" "}
-          {formatArsPrice(PLACA_REVISION_PRICE)}, se cobra aunque no se repare y se
+          Si hace falta una revisión de placa, corresponde otro servicio: cuesta de{" "}
+          {PLACA_REVISION_RANGE}, se cobra aunque no se repare y se
           descuenta si aceptás el arreglo. Ese importe no es una tarifa de limpieza
           ni el precio total de recuperar un celular mojado. Consultá las{" "}
           <Link href="/reparaciones/reparacion-placa-caba" className="tc-link">condiciones de revisión de placa</Link>.
@@ -121,7 +122,7 @@ export default function RecuperacionCelularMojadoCabaPage() {
           <a href="https://support.apple.com/es-la/102643" className="tc-link" target="_blank" rel="noopener noreferrer">indicaciones de Apple para esa alerta</a>:
           no es lo mismo que confirmar líquido dentro del equipo.
         </p>
-        <p className="mt-6 text-[14px] text-tc-ash">Contenido actualizado el <time dateTime="2026-10-15">15 de octubre de 2026</time>.</p>
+        <p className="mt-6 text-[14px] text-tc-ash">Contenido actualizado el <time dateTime="2026-12-22">22 de diciembre de 2026</time>.</p>
       </section>
     </ServiceLandingPage>
   );

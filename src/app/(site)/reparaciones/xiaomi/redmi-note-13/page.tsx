@@ -86,8 +86,8 @@ export default function RedmiNote13Page() {
     },
     {
       name: "Revisión de placa",
-      from: PLACA_REVISION_PRICE,
-      fixed: true,
+      from: PLACA_REVISION_PRICE.from,
+      to: PLACA_REVISION_PRICE.to,
       time: "Informe en hasta 72 h hábiles",
       detail: "Si no enciende o se mojó. Se cobra aunque no se repare y se descuenta si se repara.",
     },
@@ -150,6 +150,7 @@ export default function RedmiNote13Page() {
             "@type": "PriceSpecification",
             priceCurrency: "ARS",
             minPrice: repair.from,
+            ...("to" in repair && { maxPrice: repair.to }),
           },
           itemOffered: { "@type": "Service", name: `${repair.name} ${MODEL}` },
         })),
@@ -231,13 +232,13 @@ export default function RedmiNote13Page() {
               <p className="text-lg font-semibold">
                 {repair.from === null
                   ? "A consultar"
-                  : `${"fixed" in repair ? "" : "desde "}${formatArsPrice(repair.from)}`}
+                  : "to" in repair && repair.to ? `${formatArsPrice(repair.from)} a ${formatArsPrice(repair.to)}` : `desde ${formatArsPrice(repair.from)}`}
               </p>
             </div>
           ))}
         </div>
         <p className="mt-4 text-sm text-tc-graphite dark:text-tc-ash">
-          La revisión técnica cuesta {BUSINESS_PROFILE.reviewCostRange} y te la informamos antes de
+          La revisión técnica cuesta {BUSINESS_PROFILE.reviewCost} y te la informamos antes de
           hacerla. Si el equipo tiene más de una falla, te lo decimos antes de avanzar.{" "}
           {INSTALLMENTS_MESSAGE}
         </p>

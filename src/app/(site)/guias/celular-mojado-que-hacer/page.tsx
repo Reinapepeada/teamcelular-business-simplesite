@@ -23,12 +23,12 @@ export const metadata: Metadata = buildWebsiteMetadata({
   ],
   openGraphTitle: "Celular Mojado: Qué Hacer en las Primeras 2 Horas | Team Celular",
   openGraphDescription:
-    "Pasos urgentes para minimizar daño por líquidos y decidir cuándo necesitás laboratorio de microelectronica.",
+    "Pasos urgentes para minimizar daño por líquidos y decidir cuándo llevarlo al laboratorio.",
   openGraphImagePath: "/opengraph-image.png",
-  openGraphImageAlt: "Reparacion de celular mojado en laboratorio",
+  openGraphImageAlt: "Reparación de celular mojado en laboratorio",
   twitterTitle: "Celular Mojado: Qué Hacer en las Primeras 2 Horas",
   twitterDescription:
-    "Evita errores comunes y actua rapido para aumentar chances de recuperacion del equipo.",
+    "Apagalo, no lo cargues y no uses arroz ni secador. Qué revisar después.",
   languages: {
     "es-AR": PAGE_PATH,
   },
@@ -76,7 +76,7 @@ const diagnostics: GuideItem[] = [
   {
     title: "Prueba de encendido y consumo",
     description:
-      "Validamos estabilidad eléctrica para decidir si alcanza mantenimiento o requiere micro soldadura.",
+      "Validamos estabilidad eléctrica para decidir si alcanza mantenimiento o requiere microsoldadura.",
   },
 ];
 
@@ -105,6 +105,16 @@ const planSteps: GuideItem[] = [
 
 const faq: GuideFaqItem[] = [
   {
+    question: "Se mojó y no prende: ¿tiene arreglo?",
+    answer:
+      "Puede tenerlo, pero hay que abrirlo y ver el daño para confirmarlo. No lo cargues ni pruebes prenderlo una y otra vez. Si vibra o suena con la pantalla negra, puede fallar el módulo o su conector: avisanos cuando lo traigas.",
+  },
+  {
+    question: "¿Cómo se seca un celular que se mojó?",
+    answer:
+      "Apagalo y secalo por fuera con un paño que no suelte pelusa. No uses secador ni metas nada en el puerto. Eso no saca el agua que entró: para secar la placa hay que abrir el equipo.",
+  },
+  {
     question: "¿Sirve poner el celular mojado en arroz?",
     answer:
       "No es confiable. El arroz no elimina corrosión en placa y puede dejar residuos en puertos o rejillas.",
@@ -129,7 +139,6 @@ const faq: GuideFaqItem[] = [
 const relatedLinks: GuideRelatedLink[] = [
   { href: "/reparaciones/recuperacion-celular-mojado-caba", label: "Diagnóstico y reparación de celular mojado en CABA" },
   { href: "/reparaciones/reparacion-placa-caba", label: "Servicio de reparación de placa" },
-  { href: "/guias/pin-de-carga-suelto-solucion", label: "Pin de carga con sulfato" },
   { href: "/guias/pin-de-carga-suelto-solucion", label: "Pin de carga dañado: cómo saberlo" },
   { href: "/presupuesto-reparacion#solicitar-presupuesto", label: "Pedir diagnóstico urgente" },
 ];
@@ -145,21 +154,20 @@ export default function WetPhoneGuidePage() {
       badge="Emergencia técnica"
       readingTime="5 min"
       publishedTime="2026-04-16T00:00:00Z"
-      modifiedTime="2026-10-15T00:00:00-03:00"
+      modifiedTime="2026-12-22T00:00:00Z"
       imagePath="/opengraph-image.png"
       heroPoints={[
-        "Pasos concretos para minimizar corto y corrosión.",
-        "Errores frecuentes que debes evitar desde el minuto uno.",
-        "Criterios para decidir si requiere laboratorio avanzado.",
+        "Anotá qué líquido fue y cuándo pasó: cambia la revisión.",
+        "Si te importan más las fotos que el equipo, decilo antes de la reparación.",
       ]}
       symptomsTitle="¿Cuáles son las señales de daño por líquidos?"
       symptomsDescription="No todos los síntomas aparecen al instante. Estas pistas ayudan a anticipar complicaciones."
       symptoms={symptoms}
       diagnosisTitle="¿Qué evaluamos en laboratorio?"
-      diagnosisDescription="Un diagnóstico temprano permite frenar corrosión y recuperar funciones antes de que escale."
+      diagnosisDescription="Abrimos el equipo para ver hasta dónde llegó el líquido y qué se puede recuperar."
       diagnostics={diagnostics}
       planTitle="¿Qué hacer si el celular se mojó?"
-      planDescription="Este orden reduce riesgos y mejora probabilidades de recuperación del equipo."
+      planDescription="Seguí este orden. No garantiza que se recupere, pero reduce el riesgo de sumar daño."
       planSteps={planSteps}
       faq={faq}
       relatedLinks={relatedLinks}

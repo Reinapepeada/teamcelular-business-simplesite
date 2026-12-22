@@ -35,7 +35,7 @@ import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import IphonePriceQuote from "@/components/repairs/IphonePriceQuote";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
-import { CHARGING_PORT_PRICE, PLACA_REVISION_PRICE, formatArsPrice } from "@/lib/repairPrices";
+import { CHARGING_PORT_PRICE, PLACA_REVISION_RANGE, formatArsPrice } from "@/lib/repairPrices";
 import { BRANCHES, BUSINESS_PROFILE } from "@/lib/businessProfile";
 import {
   IPHONE_MODELS,
@@ -51,7 +51,11 @@ const IPHONE_SCREEN_FROM = formatArsPrice(
 const IPHONE_BATTERY_FROM = formatArsPrice(
   Math.min(...IPHONE_MODELS.map((m) => m.battery).filter((v): v is number => v !== null)),
 );
-const BOARD_REVIEW = formatArsPrice(PLACA_REVISION_PRICE);
+const BOARD_REVIEW = PLACA_REVISION_RANGE;
+const modelPrices = (slug: string) => {
+  const model = IPHONE_MODELS.find((m) => m.slug === slug)!;
+  return `En un ${model.name}, la pantalla sale ${screenPriceLabel(model)} y la batería, ${model.battery ? formatArsPrice(model.battery) : "a consultar"}.`;
+};
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_BASE_URL?.trim() || "https://teamcelular.com";
@@ -59,12 +63,12 @@ const PAGE_PATH = "/guias/reparacion-iphone-buenos-aires";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 // Una sola fecha para metadata, schema y las dos firmas visibles.
-const MODIFIED_TIME = "2026-12-03T00:00:00Z";
+const MODIFIED_TIME = "2026-12-22T00:00:00Z";
 
 export const metadata: Metadata = {
   title: "Reparación de iPhone en CABA | Precios por Modelo",
   description:
-    `Elegí tu iPhone y consultá precios de pantalla y batería. Reparación en Recoleta y Belgrano, sin turno. Confirmamos repuesto y stock antes de reparar.`,
+    `Arreglo de iPhone en Recoleta y Belgrano, sin turno. Pantalla desde ${IPHONE_SCREEN_FROM} y batería desde ${IPHONE_BATTERY_FROM}: mirá el precio de tu modelo.`,
   keywords: [
     "reparacion iphone buenos aires",
     "service iphone caba",
@@ -250,8 +254,8 @@ const serviceFacts = [
 
 const faq = [
   {
-    question: "¿Cuánto cuesta cambiar la pantalla o batería de mi iPhone?",
-    answer: `La pantalla cuesta desde ${IPHONE_SCREEN_FROM} y la batería desde ${IPHONE_BATTERY_FROM}, según modelo. Elegí tu equipo en el selector para ver su precio publicado. Confirmamos el repuesto, el stock y el valor exacto antes de reparar; si el precio figura como Consultar, necesitamos revisar la disponibilidad.`,
+    question: "¿Cuánto sale arreglar un iPhone 11, 13 o 14?",
+    answer: `${["11", "13", "14"].map(modelPrices).join(" ")} Confirmamos el repuesto, el stock y el valor exacto antes de reparar.`,
   },
   {
     question: "¿El precio corresponde a una pantalla original o compatible?",
@@ -264,7 +268,7 @@ const faq = [
   },
   {
     question: "¿Cuánto cuesta el diagnóstico si no hago la reparación?",
-    answer: `La revisión técnica cuesta de $15.000 a $25.000 según la falla, y la de placa, ${BOARD_REVIEW}. Informamos el monto antes de abrir el equipo. Si no reparás, pagás solo la revisión y te llevás el presupuesto por escrito. Si reparás, ese costo se descuenta del trabajo.`,
+    answer: `La revisión técnica cuesta $25.000, y la de placa, de ${BOARD_REVIEW}. Informamos el monto antes de abrir el equipo. Si no reparás, pagás solo la revisión y te llevás el presupuesto por escrito. Si reparás, ese costo se descuenta del trabajo.`,
   },
   {
     question: "¿La garantía cubre mano de obra y repuesto?",
@@ -281,9 +285,9 @@ const faq = [
       "Que no encienda o se reinicie no alcanza para saberlo: también puede fallar la batería, el puerto de carga o un flex. Medimos consumo y alimentación antes de cotizar. Si requiere revisión de placa, el informe se entrega en hasta 72 horas hábiles.",
   },
   {
-    question: "¿Team Celular es servicio oficial de Apple?",
+    question: "¿Team Celular es service oficial de Apple?",
     answer:
-      "No. Somos un servicio técnico independiente de Apple. En cada presupuesto aclaramos si el repuesto es original o compatible, y qué funciones pueden verse afectadas, como True Tone o el aviso de pieza desconocida.",
+      "No. Somos un servicio técnico independiente de Apple, con dos locales en Capital Federal. En cada presupuesto aclaramos si el repuesto es original o compatible, y qué funciones pueden verse afectadas, como True Tone o el aviso de pieza desconocida.",
   },
   {
     question: "¿Trabajan iPhone X, XR, XS y generaciones anteriores?",
@@ -342,8 +346,8 @@ export default function IphoneRepairGuidePage() {
               Reparación de iPhone en CABA: precios por modelo
             </h1>
             <p className="max-w-[65ch] text-base leading-relaxed text-tc-ash sm:text-lg">
-              Pantalla desde {IPHONE_SCREEN_FROM} y batería desde {IPHONE_BATTERY_FROM}, sin turno
-              en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).
+              Pantalla desde {IPHONE_SCREEN_FROM} y batería desde {IPHONE_BATTERY_FROM}, sin turno.
+              Somos un servicio técnico independiente en Recoleta y Belgrano.
             </p>
             <TrackedCtaLink
               href="https://wa.me/5491151034595?text=Hola%20Team%20Celular%2C%20quiero%20consultar%20por%20la%20reparaci%C3%B3n%20de%20mi%20iPhone.%20Modelo%3A"
@@ -483,7 +487,7 @@ export default function IphoneRepairGuidePage() {
           />
           <p className="max-w-[65ch] text-sm leading-6 text-tc-ash">
             Si tu falla es de carga, cámara o placa, necesitamos diagnosticarla.
-            La revisión técnica va de $15.000 a $25.000; la revisión de placa cuesta {BOARD_REVIEW}.
+            La revisión técnica cuesta $25.000; la revisión de placa cuesta de {BOARD_REVIEW}.
             Informamos el costo antes de abrir el equipo y se descuenta si avanzás con la reparación.
           </p>
           <TrackedCtaLink
@@ -504,12 +508,12 @@ export default function IphoneRepairGuidePage() {
         <section aria-labelledby="donde-reparar" className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
           <div className="space-y-5">
             <h2 id="donde-reparar" className="text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-tight text-tc-silk">
-              ¿Dónde reparar un iPhone en Buenos Aires?
+              ¿Dónde arreglar un iPhone en CABA?
             </h2>
             <p className="max-w-[65ch] text-[17px] leading-relaxed text-tc-ash">
-              Team Celular repara iPhone en dos sedes de CABA, sin turno previo:
-              Paraguay 2451, Recoleta, y Amenábar 2032, Belgrano. Atendemos de lunes a viernes de 10:30 a 18:00.
-              Somos un servicio técnico independiente de Apple, con más de 15 años de trayectoria.
+              Team Celular arregla iPhone en dos locales de CABA, sin turno previo:
+              Paraguay 2451, Recoleta, y Amenábar 2032, Belgrano. Elegí el que te quede más cerca. Atendemos de lunes a viernes de 10:30 a 18:00.
+              Reparamos celulares hace más de 15 años.
             </p>
             <ul aria-label="Sucursales para reparar tu iPhone" className="divide-y divide-tc-smoke border-y border-tc-smoke">
               {BRANCHES.map((branch) => (
@@ -543,6 +547,9 @@ export default function IphoneRepairGuidePage() {
           </summary>
           <div className="mt-6 text-tc-ash">
             <RepairWorkNotes notes={workNotes} />
+            <Link href="/guias/caso-iphone-16-pro-max-golpe-pantalla-camara" className="tc-link mt-4 inline-flex min-h-11 items-center">
+              Ver el caso de un iPhone 16 Pro Max golpeado
+            </Link>
           </div>
         </details>
 
@@ -559,6 +566,10 @@ export default function IphoneRepairGuidePage() {
             pantallas de iPhone, True Tone e historial de piezas
           </a>.
           Las opciones disponibles para tu equipo se aclaran en el presupuesto.
+          Si después de un cambio aparece «Finalizar reparación» o «Desconocida», mirá{" "}
+          <Link href="/guias/asistente-de-reparacion-iphone" className="tc-link">
+            cómo usar el Asistente de reparación del iPhone
+          </Link>.
         </p>
 
         <GuideInterlinkSection currentGuide="/guias/reparacion-iphone-buenos-aires" />

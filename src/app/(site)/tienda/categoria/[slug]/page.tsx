@@ -43,7 +43,7 @@ export async function generateMetadata({
     return buildWebsiteMetadata({
       path: "/tienda",
       title: "Categoria no encontrada | Team Celular",
-      description: "Esta categoria no esta disponible en Team Celular.",
+      description: "Esta categoría no está disponible en Team Celular.",
       robots: { index: false, follow: false },
     });
   }
@@ -77,8 +77,8 @@ export async function generateMetadata({
   const snippetTitle = `${categoryName} en CABA${pagina && ` - ${pagina}`} | Team Celular`;
   // The count keeps each category's snippet distinct instead of shipping one
   // identical description across every category page.
-  const stockText = productCount > 0 ? `${productCount} productos publicados. ` : '';
-  const rawCatDesc = `${pagina && `${pagina}. `}${categoryName} en Team Celular. ${stockText}Retiro en Recoleta o envío según producto. Consultá compatibilidad antes de comprar.`;
+  const stockText = productCount > 0 ? `: ${productCount} ${productCount === 1 ? 'producto publicado' : 'productos publicados'}` : '';
+  const rawCatDesc = `${pagina && `${pagina}. `}${categoryName}${stockText}. Envío a todo el país o retiro en Recoleta, según producto. Consultá compatibilidad antes de comprar.`;
   const snippetDescription = rawCatDesc.length > 155 ? rawCatDesc.slice(0, 152) + '...' : rawCatDesc;
 
   return buildWebsiteMetadata({
@@ -93,10 +93,10 @@ export async function generateMetadata({
       "es-AR": canonicalPath,
     },
     openGraphTitle: snippetTitle,
-    openGraphDescription: `Team Celular, Paraguay 2451 Recoleta. ${category.name} para celular con asesoramiento real y retiro en CABA.`,
-    openGraphImageAlt: `${category.name} para celulares - Team Celular Recoleta`,
+    openGraphDescription: snippetDescription,
+    openGraphImageAlt: `${categoryName} - Team Celular Recoleta`,
     twitterTitle: snippetTitle,
-    twitterDescription: `Team Celular, Paraguay 2451 Recoleta. ${category.name} con retiro en Recoleta o envío según producto.`,
+    twitterDescription: snippetDescription,
   });
 }
 
@@ -158,7 +158,7 @@ export default async function CategoryPage({
         items={[
           { name: "Inicio", url: `${SITE_URL}/` },
           { name: "Tienda", url: `${SITE_URL}/tienda` },
-          { name: category.name, url: categoryUrl },
+          { name: content.title, url: categoryUrl },
         ]}
       />
 

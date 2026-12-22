@@ -1,4 +1,4 @@
-import { WARRANTY_SCOPE_MESSAGE } from "@/lib/copyStandards";
+import { SCREEN_BATTERY_TIMING_MESSAGE, WARRANTY_SCOPE_MESSAGE } from "@/lib/copyStandards";
 import type { ZoneLandingConfig } from "./zoneLanding";
 
 export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
@@ -34,7 +34,7 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
       },
       {
         title: "Carga que hace falso contacto",
-        desc: "Si carga sólo al mover el cable o no reconoce el cargador, primero verificamos la causa.",
+        desc: "Si carga solo al mover el cable o no reconoce el cargador, primero verificamos la causa.",
         icon: "repair",
         href: "/reparaciones/cambio-pin-carga-caba",
       },
@@ -60,8 +60,12 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
         a: "Depende de la zona de Palermo. Plaza Italia y Palermo Chico quedan más cerca de Recoleta (Paraguay 2451); Hollywood y Las Cañitas, de Belgrano (Amenábar 2032). Si no sabés cuál te conviene, escribinos por WhatsApp con tu esquina.",
       },
       {
+        q: "¿Reparan iPhone cerca de Palermo?",
+        a: "Sí, en las dos sucursales. En la tabla de esta página tenés el rango de pantalla y batería de iPhone. No somos el service oficial de Apple.",
+      },
+      {
         q: "¿Qué demora tiene una reparación común?",
-        a: "Pantalla, batería o carga suelen resolverse en el día si tenemos stock y el equipo no trae una falla extra escondida.",
+        a: SCREEN_BATTERY_TIMING_MESSAGE,
       },
       {
         q: "¿Puedo pedir cotización sin ir?",
@@ -80,12 +84,12 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
     zoneName: "Caballito",
     metaTitle: "Arreglo de Celulares en Caballito (CABA) | Team Celular",
     metaDescription:
-      "Arreglo de celulares en Caballito, CABA. Team Celular, Paraguay 2451 Recoleta. Pantalla, batería y carga el mismo día.",
+      "Arreglo de celulares en Caballito, CABA. Team Celular, Paraguay 2451 Recoleta. Pantalla, batería y carga, sin turno.",
     socialDescription:
       "Team Celular, Recoleta CABA, atiende Caballito. Pantalla, batería y carga.",
     heroBadge: "Cobertura Caballito",
     heroIntro:
-      "Team Celular tiene dos sucursales en CABA — Paraguay 2451 Recoleta y Amenábar 2032 Belgrano — y atiende Caballito con diagnóstico el mismo día. Presupuestamos los cambios de pantalla, batería y pin de carga antes de intervenir.",
+      "Team Celular tiene dos sucursales en CABA — Paraguay 2451 Recoleta y Amenábar 2032 Belgrano — y atiende Caballito sin turno. Presupuestamos los cambios de pantalla, batería y pin de carga antes de intervenir.",
     heroImage:
       "/images/handsome-young-man-smiling-while-repairing-old-smartphone-male-technician-using-screwdriver-fix-brok.webp",
     heroGlowClass:
@@ -110,12 +114,12 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
       },
     ],
     localScenarios: [
-      "En Caballito vemos equipos con bateria degradada por uso diario intenso.",
-      "Tras golpes, aparecen lineas o touch parcial que requieren modulo completo.",
-      "Tambien ingresan casos de humedad con necesidad de limpieza y revision interna.",
+      "En Caballito vemos equipos con batería degradada por uso diario intenso.",
+      "Tras golpes, aparecen líneas o touch parcial que requieren módulo completo.",
+      "También ingresan casos de humedad con necesidad de limpieza y revisión interna.",
     ],
     transportTip:
-      "Desde Caballito podes combinar subte/colectivo hacia Recoleta. Te pasamos referencia exacta por WhatsApp para que llegues directo.",
+      "Desde Caballito podés combinar subte/colectivo hacia Recoleta. Te pasamos referencia exacta por WhatsApp para que llegues directo.",
     nearbyZones: [
       { name: "Almagro", slug: "almagro" },
       { name: "Balvanera", slug: "balvanera" },
@@ -148,12 +152,12 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
     zoneName: "Almagro",
     metaTitle: "Arreglo de Celulares en Almagro (CABA) | Team Celular",
     metaDescription:
-      "Arreglo de celulares en Almagro — Team Celular, Paraguay 2451 Recoleta. Pantalla, batería y carga el mismo día.",
+      "Arreglo de celulares en Almagro — Team Celular, Paraguay 2451 Recoleta. Pantalla, batería y carga, sin turno.",
     socialDescription:
       "Team Celular, Recoleta CABA, atiende Almagro. Pantalla, batería y carga.",
     heroBadge: "Cobertura Almagro",
     heroIntro:
-      "Team Celular tiene dos sucursales en CABA — Paraguay 2451 Recoleta y Amenábar 2032 Belgrano — y atiende Almagro con diagnóstico el mismo día. Pantalla, batería y carga.",
+      "Team Celular tiene dos sucursales en CABA — Paraguay 2451 Recoleta y Amenábar 2032 Belgrano — y atiende Almagro sin turno. Pantalla, batería y carga.",
     heroImage: "/images/celuPorDentro.webp",
     heroGlowClass:
       "bg-[radial-gradient(circle_at_84%_18%,rgba(16,185,129,0.3),transparent_44%)]",
@@ -162,12 +166,12 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
     highlights: [
       {
         title: "Pantalla y vidrio",
-        desc: "Reemplazo de modulo con prueba final para entregar el equipo listo para uso.",
+        desc: "Reemplazo de módulo con prueba final para entregar el equipo listo para uso.",
         icon: "screen",
       },
       {
-        title: "Bateria estable",
-        desc: "Validamos si la causa real es bateria, software o consumo anormal.",
+        title: "Batería estable",
+        desc: "Validamos si la causa real es batería, software o consumo anormal.",
         icon: "battery",
       },
       {
@@ -191,20 +195,20 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
     focusServices: ["pantalla", "batería", "pin de carga", "diagnóstico"],
     faqs: [
       {
-        q: "Atienden celulares de Almagro?",
-        a: "Si. Atendemos clientes de Almagro en nuestros talleres de Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).",
+        q: "¿Atienden celulares de Almagro?",
+        a: "Sí. Atendemos clientes de Almagro en nuestros talleres de Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).",
       },
       {
-        q: "Como cotizo rapido?",
-        a: "Envia marca, modelo y falla por WhatsApp y te respondemos con estimacion inicial.",
+        q: "¿Cómo cotizo rápido?",
+        a: "Enviá marca, modelo y falla por WhatsApp y te respondemos con una estimación inicial.",
       },
       {
-        q: "Trabajan iPhone y Android?",
-        a: "Si, trabajamos iPhone, Samsung, Motorola, Xiaomi y otras marcas segun disponibilidad.",
+        q: "¿Trabajan iPhone y Android?",
+        a: "Sí, trabajamos iPhone, Samsung, Motorola, Xiaomi y otras marcas según disponibilidad.",
       },
       {
-        q: "El presupuesto tiene costo?",
-        a: "No. Si requiere diagnostico fisico previo, te avisamos antes de intervenir.",
+        q: "¿El presupuesto tiene costo?",
+        a: "La consulta por WhatsApp no. Si hace falta revisión técnica, es arancelada y te informamos el costo antes de ingresar el equipo.",
       },
     ],
   },
@@ -218,12 +222,12 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
     branchSlug: "recoleta",
     metaTitle: "Arreglo de Celulares en Once y Balvanera | Sin Turno",
     metaDescription:
-      "Desde Once, la línea H te deja a una cuadra de Team Celular (Paraguay 2451, Recoleta). Pantalla en 2 a 4 horas y batería en 1 a 2, sin turno.",
+      "Desde Once, la línea H te deja a una cuadra de Team Celular (Paraguay 2451, Recoleta). Pantalla en 2 a 4 horas y batería en 1 a 2 con stock, sin turno.",
     socialDescription:
-      "Team Celular queda a dos estaciones de Once por la línea H. Pantalla, batería y carga en el día.",
+      "Team Celular queda a dos estaciones de Once por la línea H. Pantalla, batería y carga, sin turno.",
     heroBadge: "Once, Abasto y Balvanera",
     heroIntro:
-      "Si estás en Once, el taller más cerca es el de Recoleta: tomás la línea H en Plaza Miserere, bajás dos estaciones después en Córdoba y caminás una cuadra hasta Paraguay 2451. La pantalla sale en 2 a 4 horas y la batería en 1 a 2, sin turno.",
+      "Si buscás reparación de celulares en Once, nuestro taller más cercano es el de Recoleta. Tomás la línea H en Plaza Miserere, bajás dos estaciones después en Córdoba y caminás una cuadra hasta Paraguay 2451. Con repuesto en stock, la pantalla suele salir en 2 a 4 horas y la batería en 1 a 2, sin turno.",
     heroImage: "/images/reparacion_placa.webp",
     heroGlowClass:
       "bg-[radial-gradient(circle_at_84%_18%,rgba(245,158,11,0.32),transparent_44%)]",
@@ -232,7 +236,7 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
     highlights: [
       {
         title: "Lo dejás a la mañana, lo retirás a la tarde",
-        desc: "La pantalla sale en 2 a 4 horas y la batería en 1 a 2. Si trabajás en Once, lo traés en el viaje y lo retirás a la vuelta.",
+        desc: "Si trabajás en Once y hay repuesto en stock, podés traerlo en el viaje y retirarlo a la vuelta.",
         icon: "speed",
       },
       {
@@ -242,7 +246,7 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
       },
       {
         title: "Mojado o no enciende",
-        desc: "Diagnóstico de placa con microscopio y presupuesto antes de intervenir. Mientras antes llegue, más chances de recuperarlo.",
+        desc: "Diagnóstico de placa con microscopio y presupuesto antes de intervenir. Cuanto antes llegue, más chances hay de recuperarlo.",
         icon: "chip",
       },
     ],
@@ -255,6 +259,7 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
     transportTip:
       "Línea H desde Once (Plaza Miserere): dos estaciones hasta Córdoba, sobre Av. Pueyrredón. Paraguay 2451 queda a una cuadra, entre las estaciones Córdoba y Santa Fe. A pie desde Once son unas 10 cuadras por Pueyrredón.",
     nearbyZones: [
+      { name: "Recoleta", slug: "recoleta" },
       { name: "Palermo", slug: "palermo" },
       { name: "Almagro", slug: "almagro" },
       { name: "Caballito", slug: "caballito" },
@@ -275,7 +280,7 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
       },
       {
         q: "¿Qué hago si se me mojó el celular?",
-        a: "Apagalo, no lo cargues y traelo cuanto antes. Mientras más tarda en llegar, más avanza la corrosión dentro de la placa.",
+        a: "Apagalo, no lo cargues y traelo cuanto antes. Cuanto más tarda en llegar, más avanza la corrosión dentro de la placa.",
       },
       {
         q: "¿Siempre hay que cambiar el pin de carga?",
@@ -290,12 +295,12 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
     zoneName: "Microcentro",
     metaTitle: "Arreglo de Celulares en Microcentro (CABA) | Team Celular",
     metaDescription:
-      "Arreglo de celulares en Microcentro — Team Celular, Paraguay 2451 Recoleta. Pantalla, batería y carga el mismo día.",
+      "Arreglo de celulares en Microcentro — Team Celular, Paraguay 2451 Recoleta. Pantalla, batería y carga, sin turno.",
     socialDescription:
-      "Team Celular, Recoleta CABA, atiende Microcentro. Diagnóstico el mismo día.",
+      "Team Celular, Recoleta CABA, atiende Microcentro. Pantalla, batería y carga.",
     heroBadge: "Cobertura Microcentro",
     heroIntro:
-      "Team Celular tiene dos sucursales en CABA — Paraguay 2451 Recoleta y Amenábar 2032 Belgrano — y atiende Microcentro con diagnóstico el mismo día. Pantalla, batería y carga para equipos de trabajo.",
+      "Team Celular tiene dos sucursales en CABA — Paraguay 2451 Recoleta y Amenábar 2032 Belgrano — y atiende Microcentro sin turno. Pantalla, batería y carga para equipos de trabajo.",
     heroImage: "/images/empresaFamiliar.webp",
     heroGlowClass:
       "bg-[radial-gradient(circle_at_84%_18%,rgba(20,184,166,0.32),transparent_44%)]",
@@ -303,18 +308,18 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
       "Hola! Quiero un presupuesto para arreglo de celular desde Microcentro. Marca y modelo:",
     highlights: [
       {
-        title: "Reparacion agil",
-        desc: "Pantalla, bateria y carga con foco en devolverte el equipo lo antes posible.",
+        title: "Reparación ágil",
+        desc: "Pantalla, batería y carga con foco en devolverte el equipo lo antes posible.",
         icon: "speed",
       },
       {
-        title: "Diagnostico tecnico",
+        title: "Diagnóstico técnico",
         desc: "Si hay reinicios, sin señal o sin imagen, revisamos para evitar cambios al azar.",
         icon: "repair",
       },
       {
         title: "Soporte empresas",
-        desc: "Si manejas varios equipos, coordinamos flujo de ingreso y facturacion.",
+        desc: "Si manejás varios equipos, coordinamos flujo de ingreso y facturación.",
         icon: "business",
       },
     ],
@@ -333,19 +338,19 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
     focusServices: ["pantalla", "batería", "carga", "soporte empresas"],
     faqs: [
       {
-        q: "Atienden Microcentro?",
-        a: "Si. Tenemos dos talleres en CABA — Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032). Coordinamos ingreso por WhatsApp para que vengas directo sin esperar.",
+        q: "¿Atienden Microcentro?",
+        a: "Sí. Tenemos dos talleres en CABA: Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032). Coordinamos ingreso por WhatsApp para que vengas directo sin esperar.",
       },
       {
-        q: "Pueden emitir factura para empresa?",
-        a: "Si. Emitimos factura y podemos organizar flujo de reparaciones para varios equipos.",
+        q: "¿Pueden emitir factura para empresa?",
+        a: "Sí. Emitimos factura y podemos organizar flujo de reparaciones para varios equipos.",
       },
       {
-        q: "Cuanto tarda un presupuesto?",
-        a: "El presupuesto inicial se responde rapido por WhatsApp o formulario. Si hace falta revision fisica, lo aclaramos antes.",
+        q: "¿Cuánto tarda un presupuesto?",
+        a: "El presupuesto inicial se responde rápido por WhatsApp o formulario. Si hace falta revisión física, lo aclaramos antes.",
       },
       {
-        q: "Tienen garantia escrita?",
+        q: "¿Tienen garantía escrita?",
         a: WARRANTY_SCOPE_MESSAGE,
       },
     ],

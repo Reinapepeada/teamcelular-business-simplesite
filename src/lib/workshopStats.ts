@@ -85,7 +85,7 @@ export const BRAND_WORKSHOPS = {
       },
       {
         title: "La batería rara vez sale en el día",
-        description: "3 de los 11 cambios de batería de Motorola se entregaron el mismo día; el resto llevó más tiempo.",
+        description: `3 de los 11 cambios de batería de Motorola se entregaron el mismo día; el resto llevó más tiempo. ${QUOTE_TIMING}`,
       },
     ],
   },

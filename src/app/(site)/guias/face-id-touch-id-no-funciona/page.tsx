@@ -4,6 +4,7 @@ import HighIntentGuidePage, {
   type GuideItem,
   type GuideRelatedLink,
 } from "@/components/seo/HighIntentGuidePage";
+import { PLACA_REVISION_RANGE, formatArsPrice } from "@/lib/repairPrices";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 
 const SITE_URL = getSiteUrl();
@@ -13,7 +14,7 @@ export const metadata: Metadata = buildWebsiteMetadata({
   path: PAGE_PATH,
   title: "Face ID o Touch ID no Funciona: Causas y Solución",
   description:
-    "Face ID o Touch ID que dejó de andar: cuándo es flex, cuándo módulo y cuándo placa. Team Celular, Recoleta y Belgrano CABA, confirma el plazo según la revisión.",
+    "¿Face ID no está disponible o Touch ID no lee la huella? Cómo saber si es software, flex, sensor o placa. Revisión de iPhone en Recoleta y Belgrano.",
   keywords: [
     "face id no funciona",
     "touch id no funciona",
@@ -23,12 +24,12 @@ export const metadata: Metadata = buildWebsiteMetadata({
   ],
   openGraphTitle: "Face ID o Touch ID no Funciona: Causas y Solución | Team Celular",
   openGraphDescription:
-    "Guia para diagnosticar fallas biometricas en iPhone y decidir reparacion segura con criterio tecnico.",
+    "¿Face ID no está disponible o Touch ID no lee la huella? Cómo saber si es software, flex, sensor o placa. Revisión de iPhone en Recoleta y Belgrano.",
   openGraphImagePath: "/opengraph-image.png",
-  openGraphImageAlt: "Diagnostico de Face ID y Touch ID",
+  openGraphImageAlt: "Diagnóstico de Face ID y Touch ID",
   twitterTitle: "Face ID o Touch ID no Funciona | Team Celular",
   twitterDescription:
-    "Checklist de diagnostico para fallas biometricas antes de invertir en reparacion.",
+    "Cómo saber si la falla de Face ID o Touch ID es de software, flex, sensor o placa.",
   languages: {
     "es-AR": PAGE_PATH,
   },
@@ -89,17 +90,17 @@ const planSteps: GuideItem[] = [
   {
     title: "Reparar o reemplazar flex/módulo",
     description:
-      "Si hay daño físico en componentes asociados, se corrige con piezas compatibles de calidad.",
+      "Si el flex o el módulo están dañados, te decimos qué repuesto hay y qué funciones conserva antes de cambiarlo.",
   },
   {
     title: "Intervención de microelectrónica",
     description:
-      "En fallas de placa se realiza reparación de precisión con equipamiento especializado.",
+      `Si la falla está en la placa, la revisión cuesta de ${PLACA_REVISION_RANGE}. Se cobra aunque no repares y se descuenta si reparás. El precio y el plazo del arreglo van por escrito.`,
   },
   {
     title: "Pruebas funcionales finales",
     description:
-      "Se valida el desbloqueo biométrico, cámara frontal y estabilidad general antes de entrega.",
+      "Probamos Face ID o Touch ID, la cámara frontal y el resto del equipo antes de entregarlo.",
   },
 ];
 
@@ -107,12 +108,12 @@ const faq: GuideFaqItem[] = [
   {
     question: "¿Cambiar la pantalla puede afectar Face ID o Touch ID?",
     answer:
-      "Si se instala un módulo de baja calidad o se manipulan mal conectores, puede impactar sensores biométricos.",
+      "Sí, si se daña un flex o un conector al abrir el equipo. Si además se cambió la cámara frontal de un iPhone 12 o posterior, Face ID no funciona hasta completar el Asistente de reparación.",
   },
   {
     question: "¿Siempre se puede recuperar Face ID?",
     answer:
-      "Depende del tipo de daño. Hay casos recuperables y otros donde el daño es irreversible en componentes clave.",
+      "No siempre. Si la falla es de software o falta calibrar, puede resolverse sin cambiar piezas. Si se dañaron los sensores, puede no recuperarse. Te lo decimos después de revisarlo.",
   },
   {
     question: "¿Touch ID falla también por humedad?",
@@ -129,7 +130,7 @@ const faq: GuideFaqItem[] = [
 const relatedLinks: GuideRelatedLink[] = [
   { href: "/guias/reparacion-iphone-buenos-aires", label: "Reparación de iPhone" },
   { href: "/reparaciones/reparacion-placa-caba", label: "Revisión de placa" },
-  { href: "/reparaciones/reparacion-placa-caba", label: "Servicio de placa" },
+  { href: "/guias/asistente-de-reparacion-iphone", label: "Asistente de reparación del iPhone" },
   { href: "/presupuesto-reparacion#solicitar-presupuesto", label: "Solicitar diagnóstico" },
 ];
 
@@ -140,16 +141,16 @@ export default function FaceIdTouchIdGuidePage() {
       pagePath={PAGE_PATH}
       pageLabel="Face ID / Touch ID"
       title="Face ID o Touch ID no funciona: causas y solucion"
-      heroDescription="Team Celular, en Paraguay 2451 Recoleta y Amenábar 2032 Belgrano (CABA), evalúa fallas de Face ID y Touch ID. Pueden venir de software, flex, sensores o placa. Confirmamos el alcance y el plazo después de revisar el equipo."
+      heroDescription="Cuando Face ID o Touch ID dejan de andar, la falla puede ser de software, flex, sensores o placa. En Team Celular revisamos el equipo en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032). Después te confirmamos el plazo."
       badge="Diagnóstico avanzado"
       readingTime="6 min"
       publishedTime="2026-04-16T00:00:00Z"
       modifiedTime="2026-08-20T00:00:00Z"
       imagePath="/opengraph-image.png"
       heroPoints={[
-        "Detecta la causa más probable según síntomas.",
-        "Evita cambios de módulo sin diagnóstico previo.",
-        "Define cuándo conviene pasar a microelectrónica.",
+        "Si empezó después de mojarse, traelo apagado y no lo cargues.",
+        "Si empezó después de un arreglo, contanos qué pieza se cambió.",
+        "Si el iPhone muestra «Finalizar reparación», falta calibrar la pieza que se cambió.",
       ]}
       symptomsTitle="¿Cuáles son los síntomas habituales en sensores biométricos?"
       symptomsDescription="Estos escenarios son los que más vemos en equipos que llegan a laboratorio."

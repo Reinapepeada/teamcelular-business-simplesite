@@ -36,7 +36,7 @@ const GUIDE_INTERLINKS: Record<GuidePath, GuideInterlinkConfig> = {
         href: "/guias/reparacion-pantalla-celular",
         title: "Guía de cambio de pantalla",
         description:
-          "Aprendé cuándo conviene reemplazar el módulo y qué revisar para evitar fallas repetidas.",
+          "Precios por marca y qué cambia entre original, OLED e InCell.",
       },
       {
         href: "/guias/mantenimiento-preventivo-celulares",
@@ -48,7 +48,7 @@ const GUIDE_INTERLINKS: Record<GuidePath, GuideInterlinkConfig> = {
         href: "/guias/reparacion-iphone-buenos-aires",
         title: "Reparación de iPhone",
         description:
-          "Proceso técnico premium para batería, carga y placa en equipos Apple.",
+          "Precio de batería y pantalla de cada modelo, y qué mensaje muestra el equipo después.",
       },
     ],
   },
@@ -144,7 +144,7 @@ const GUIDE_INTERLINKS: Record<GuidePath, GuideInterlinkConfig> = {
         href: "/guias/cambio-bateria-celular",
         title: "Cambio de batería",
         description:
-          "Ideal si notás pérdida de autonomía o inestabilidad térmica en Moto G.",
+          "Si tu Moto G dura poco o calienta: señales de desgaste y precio.",
       },
     ],
   },
@@ -156,7 +156,7 @@ const GUIDE_INTERLINKS: Record<GuidePath, GuideInterlinkConfig> = {
         href: "/guias/reparacion-iphone-buenos-aires",
         title: "Reparación de iPhone",
         description:
-          "Enfoque premium en Apple para diagnóstico, repuestos y calibración.",
+          "Precios por modelo y qué opciones de pantalla hay para cada iPhone.",
       },
       {
         href: "/guias/reparacion-motorola-buenos-aires",
@@ -180,19 +180,19 @@ const GUIDE_INTERLINKS: Record<GuidePath, GuideInterlinkConfig> = {
         href: "/guias/reparacion-iphone-buenos-aires",
         title: "Reparación de iPhone",
         description:
-          "Guía enfocada en trazabilidad y diagnóstico de hardware crítico.",
+          "Precio de pantalla y batería según el modelo de iPhone.",
       },
       {
         href: "/guias/reparacion-samsung-buenos-aires",
         title: "Reparación de Samsung",
         description:
-          "Flujo técnico para Galaxy con foco en carga, pantalla y placa.",
+          "Precio de pantalla, batería y pin de carga por modelo de Galaxy.",
       },
       {
         href: "/guias/cambio-bateria-celular",
         title: "Cambio de batería",
         description:
-          "Ideal si notás pérdida de autonomía o inestabilidad térmica.",
+          "Si dura poco o calienta: señales de desgaste y precio del cambio.",
       },
     ],
   },

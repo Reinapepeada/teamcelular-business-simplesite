@@ -1,5 +1,5 @@
 import { BUDGET_RESPONSE_MESSAGE, REVIEW_COST_MESSAGE, SCREEN_BATTERY_TIMING_MESSAGE, WARRANTY_SCOPE_MESSAGE } from "@/lib/copyStandards";
-import { PLACA_REVISION_PRICE, formatArsPrice } from "@/lib/repairPrices";
+import { PLACA_REVISION_RANGE, formatArsPrice } from "@/lib/repairPrices";
 
 // Una sola fuente para el contenido visible de la home y la ficha para IA.
 // `section`: bloque de la home donde se responde, junto a la duda.
@@ -35,7 +35,7 @@ export const HOME_FAQS: HomeFaq[] = [
     {
         section: "revision",
         question: "¿La revisión técnica tiene costo?",
-        answer: `${REVIEW_COST_MESSAGE} La revisión de placa cuesta ${formatArsPrice(PLACA_REVISION_PRICE)} y se descuenta si se repara. Te informamos el costo antes de ingresar el equipo.`,
+        answer: `${REVIEW_COST_MESSAGE} La revisión de placa cuesta de ${PLACA_REVISION_RANGE} y se descuenta si se repara. Te informamos el costo antes de ingresar el equipo.`,
     },
     { section: "precios", question: "¿Cuánto tarda un cambio de pantalla o batería?", answer: SCREEN_BATTERY_TIMING_MESSAGE },
     {

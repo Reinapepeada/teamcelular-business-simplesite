@@ -9,6 +9,7 @@ import RepairFaqList from "@/components/repairs/RepairFaqList";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { BUSINESS_PROFILE, businessId } from "@/lib/businessProfile";
 import { INSTALLMENTS_MESSAGE } from "@/lib/copyStandards";
+import { PLACA_REVISION_RANGE } from "@/lib/repairPrices";
 import {
   IPHONE_MODELS_WITH_PAGE,
   IPHONE_PRICES_UPDATED,
@@ -70,7 +71,7 @@ export async function generateMetadata({
           ? `Cambio de Pantalla ${model.name} desde ${formatArs(lowestScreenPrice(model) ?? model.screen)} en CABA`
           : `Cambio de Pantalla ${model.name}: ${formatArs(model.screen)} en CABA`
         : `Reparación de ${model.name} en CABA | Team Celular`,
-    description: `${priceHint} Team Celular repara ${model.name} en Recoleta y Belgrano, con garantía escrita de 90 días en cambios de piezas.`,
+    description: `${priceHint} Reparamos ${model.name} en Recoleta y Belgrano, con garantía escrita de 90 días en cambios de piezas.`,
     keywords: [
       `reparacion ${model.name} caba`,
       `cambio de pantalla ${model.name}`,
@@ -134,7 +135,7 @@ export default async function IphoneModelPage({
       lowPrice: null,
       priceText: priceLabel(null),
       time: "Revisión en hasta 72 h hábiles",
-      detail: "Revisión de placa ARS 45.000, que se descuenta si se repara. Precio y plazo del arreglo por escrito.",
+      detail: `Revisión de placa ${PLACA_REVISION_RANGE}, que se descuenta si se repara. Precio y plazo del arreglo por escrito.`,
     },
   ];
 
@@ -329,13 +330,16 @@ export default async function IphoneModelPage({
           ¿Qué pasa si el {model.name} no enciende o se mojó?
         </h2>
         <p className="mt-4 leading-relaxed text-tc-ash">
-          Si se mojó, traelo apagado cuanto antes: la limpieza de placa la hacemos en el
-          taller. Si no prende, la revisión de placa sale ARS 45.000 y se descuenta si se
-          repara. Cuando el arreglo es de un chip, te pasamos precio y plazo por escrito
-          antes de empezar, y lleva semanas. El canal oficial, en cambio, ante una falla de
+          Si se mojó, traelo apagado cuanto antes y no lo cargues. Si no prende, la
+          revisión de placa sale de {PLACA_REVISION_RANGE}: se cobra aunque no se
+          repare y se descuenta si se repara. El arreglo de placa lleva semanas; te pasamos
+          precio y plazo por escrito antes de empezar. El canal oficial, en cambio, ante una falla de
           placa cotiza el reemplazo completo.
         </p>
         <div className="mt-4 flex flex-wrap gap-4">
+          <Link href="/reparaciones/recuperacion-celular-mojado-caba" className="font-semibold text-tc-link-ink dark:text-tc-link hover:underline">
+            Celular mojado: qué revisamos y cuánto sale →
+          </Link>
           <Link
             href="/guias/presupuesto-service-oficial-segunda-opinion"
             className="font-semibold text-tc-link-ink dark:text-tc-link hover:underline"
@@ -359,6 +363,12 @@ export default async function IphoneModelPage({
         </Link>
         <Link href="/reparaciones/cambio-bateria-iphone-caba" className="inline-flex min-h-11 items-center font-semibold text-tc-link-ink dark:text-tc-link hover:underline">
           Cambio de batería de iPhone: precio por modelo
+        </Link>
+        <Link href="/reparaciones/cambio-camara-caba" className="inline-flex min-h-11 items-center font-semibold text-tc-link-ink dark:text-tc-link hover:underline">
+          Cambio de cámara o vidrio del lente
+        </Link>
+        <Link href="/reparaciones/cambio-tapa-caba" className="inline-flex min-h-11 items-center font-semibold text-tc-link-ink dark:text-tc-link hover:underline">
+          Cambio de tapa trasera
         </Link>
       </nav>
 

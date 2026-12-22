@@ -5,12 +5,11 @@ import Rows from "@/components/brand/Rows";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { faqPageJsonLd, serializeJsonLd } from "@/lib/jsonLd";
-import { BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE } from "@/lib/repairPrices";
+import { BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, POPULAR_REPAIR_PRICES } from "@/lib/repairPrices";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { BRANCHES, businessId } from "@/lib/businessProfile";
 import {
   IPHONE_PRICES_UPDATED_EN,
-  formatArs,
   getIphoneModel,
   lowestScreenPrice,
 } from "@/app/(site)/reparaciones/iphone/iphoneModels";
@@ -19,6 +18,9 @@ import { NOTEBOOK_PRICES } from "@/app/(site)/reparaciones/serviceConfigs";
 const SITE_URL = getSiteUrl();
 const PAGE_PATH = "/en/phone-repair-buenos-aires";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
+// "$45.000" se lee como 45 dólares en inglés: acá los precios van como "ARS 45,000".
+const ars = (value: number) => `ARS ${value.toLocaleString("en-US")}`;
+const DESCRIPTION = `Walk-in phone repair in Recoleta and Belgrano, Buenos Aires. Screens from ${ars(BRAND_REPAIR_PRICES.samsung[0].from)} for Android and ${ars(POPULAR_REPAIR_PRICES[0].from)} for iPhone. English spoken.`;
 
 /**
  * Página en inglés. Search Console registra 136 impresiones en 28 días para
@@ -29,8 +31,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 export const metadata: Metadata = buildWebsiteMetadata({
   path: PAGE_PATH,
   title: "Phone Repair Buenos Aires | Same-Day, English Spoken",
-  description:
-    "iPhone and Android repair in Buenos Aires: screens in 2–4 hours, batteries in 1–2, no appointment. Recoleta and Belgrano, English spoken.",
+  description: DESCRIPTION,
   keywords: [
     "phone repair buenos aires",
     "iphone repair buenos aires",
@@ -45,8 +46,7 @@ export const metadata: Metadata = buildWebsiteMetadata({
   },
   locale: "en_US",
   openGraphTitle: "Phone Repair in Buenos Aires | Team Celular",
-  openGraphDescription:
-    "Same-day screen and battery repair in Recoleta and Belgrano. English spoken.",
+  openGraphDescription: DESCRIPTION,
 });
 
 const priced = ["11", "12", "13", "14", "14-pro-max", "15", "16"] as const;
@@ -62,7 +62,7 @@ const iphone13 = getIphoneModel("13");
 const FAQS = [
   ...(iphone13?.battery ? [{
     question: "How much does it cost to replace an iPhone screen or battery in Buenos Aires?",
-    answer: `It depends on the model. For an iPhone 13, Team Celular charges from ARS ${lowestScreenPrice(iphone13)!.toLocaleString("en-US")} for the screen and ARS ${iphone13.battery.toLocaleString("en-US")} for the battery, with a 90-day written warranty.`,
+    answer: `It depends on the model. For an iPhone 13, Team Celular charges from ${ars(lowestScreenPrice(iphone13)!)} for the screen and ${ars(iphone13.battery)} for the battery, with a 90-day written warranty.`,
   }] : []),
   {
     question: "Do I need an appointment?",
@@ -78,7 +78,7 @@ const FAQS = [
   },
   {
     question: "Do you repair laptops and MacBooks?",
-    answer: `Yes, at our Recoleta lab (Paraguay 2451). We repair HP, Lenovo, Dell, Asus, Acer and MacBook laptops: cleaning, Windows, SSD upgrades, hinges and board repair. The inspection costs ARS ${NOTEBOOK_PRICES.revision.from.toLocaleString("en-US")} to ${NOTEBOOK_PRICES.revision.to.toLocaleString("en-US")}, and we send you a quote before we repair anything.`,
+    answer: `Yes, at our Recoleta lab (Paraguay 2451). We repair HP, Lenovo, Dell, Asus, Acer and MacBook laptops: cleaning, Windows, SSD upgrades, hinges and board repair. The inspection costs ARS ${NOTEBOOK_PRICES.revision.toLocaleString("en-US")}, deducted if you go ahead with the repair, and we send you a quote before we repair anything.`,
   },
   {
     question: "Do you fix tablets and iPads?",
@@ -128,7 +128,7 @@ export default function PhoneRepairEnglishPage() {
         </h1>
 
         <p className="mt-5 max-w-[42rem] text-[19px] leading-relaxed text-tc-ash">
-          Walk-in phone repairs in Recoleta (Paraguay 2451) and Belgrano (Amenábar 2032).
+          We are a walk-in cell phone repair shop with two locations: Recoleta (Paraguay 2451) and Belgrano (Amenábar 2032).
           English spoken. Monday to Friday, 10:30–18:00. We confirm the part, price and timing before you approve the repair.
         </p>
 
@@ -156,7 +156,7 @@ export default function PhoneRepairEnglishPage() {
           </TrackedCtaLink>
         </div>
         <p className="mt-5 max-w-[65ch] text-sm leading-6 text-tc-ash">
-          Technical inspection: ARS 15,000–25,000. Board inspection: ARS 45,000, with a report in up to 72 business hours.
+          Technical inspection: ARS 25,000. Board inspection: ARS 45,000–65,000, with a report in up to 72 business hours. Either one is deducted if you go ahead with the repair.
           The inspection is charged even if you decline the repair, and deducted if you proceed.
           Board repairs take weeks; the repair price and timing are confirmed in writing.
         </p>
@@ -166,14 +166,14 @@ export default function PhoneRepairEnglishPage() {
             Screen replacements usually take 2–4 hours and batteries 1–2 hours when the part is in stock, subject to diagnosis.
             We offer a 90-day written commercial warranty on iPhone part replacements and charging port replacements for all brands. Screen and battery replacements for other brands fall outside that commercial warranty. Your statutory rights still apply. We confirm coverage in writing before you approve the repair.
             Alejandro Biarrieta, the founding technician, speaks English. We work on iPhone, Samsung, Motorola,
-            Xiaomi and other brands, including phones bought abroad. We also clean water-damaged boards in-house.
+            Xiaomi and other brands, including phones bought abroad. We also clean boards after water damage.
           </p>
         </details>
       </header>
 
       <section className="tc-section !pb-0">
         <h2 className="tc-heading">
-          Where are you located?
+          Where are your repair shops?
         </h2>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           {[recoleta, belgrano].map((branch) =>
@@ -221,10 +221,10 @@ export default function PhoneRepairEnglishPage() {
                   {model.name}
                 </span>{" "}
                 <span className="text-tc-ash">
-                  Screen {model.screen ? `${model.screenAlternative ? "from " : ""}${formatArs(lowestScreenPrice(model) ?? model.screen)}` : "on request"}
+                  Screen {model.screen ? `${model.screenAlternative ? "from " : ""}${ars(lowestScreenPrice(model) ?? model.screen)}` : "on request"}
                 </span>{" "}
                 <span className="text-tc-ash">
-                  Battery {model.battery ? formatArs(model.battery) : "on request"}
+                  Battery {model.battery ? ars(model.battery) : "on request"}
                 </span>
               </div>
             );
@@ -232,13 +232,13 @@ export default function PhoneRepairEnglishPage() {
           {androidPriced.map((row) => (
             <div key={row.name} className="grid gap-x-4 gap-y-1 py-4 text-[17px] sm:grid-cols-3">
               <span className="font-semibold text-tc-silk">{row.name}</span>{" "}
-              <span className="text-tc-ash">Screen from {formatArs(row.screen)}</span>{" "}
-              <span className="text-tc-ash">Battery from {formatArs(row.battery)}</span>
+              <span className="text-tc-ash">Screen from {ars(row.screen)}</span>{" "}
+              <span className="text-tc-ash">Battery from {ars(row.battery)}</span>
             </div>
           ))}
         </div>
         <p className="mt-4 text-sm text-tc-ash">
-          Charging port replacement, any brand: {formatArs(CHARGING_PORT_PRICE.from)} to {formatArs(CHARGING_PORT_PRICE.to)}. For other brands and models, we confirm the inspection fee before accepting the phone. Send us the model and
+          Charging port replacement, any brand: {ars(CHARGING_PORT_PRICE.from)} to {ars(CHARGING_PORT_PRICE.to)}. For other brands and models, we confirm the inspection fee before accepting the phone. Send us the model and
           the fault on WhatsApp and we will give you a figure before you come.
         </p>
       </section>

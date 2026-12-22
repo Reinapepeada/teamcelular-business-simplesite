@@ -32,8 +32,8 @@ const faqs = [
     a: "En Paraguay 2451, Recoleta, CABA, a unas cuadras de Santa Fe y Pueyrredón y de la estación Pueyrredón de la línea D. Atendemos sin turno de lunes a viernes de 10:30 a 18:00.",
   },
   {
-    q: "¿Qué horario tiene la sucursal?",
-    a: "De lunes a viernes de 10:30 a 18:00, sin turno.",
+    q: "¿Reparan iPhone en Recoleta?",
+    a: "Sí. Cambiamos pantalla, batería y pin de carga, y acá también revisamos la placa si el iPhone no prende o se mojó. Somos un taller independiente, no el service oficial de Apple.",
   },
   { q: SAME_DAY_FAQ.question, a: SAME_DAY_FAQ.answer },
   {
@@ -270,7 +270,7 @@ export default async function SucursalRecoletaPage() {
 
       <section className="mt-16">
 
-        <RepairPriceTable brand="celular" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} />
+        <RepairPriceTable brand="celular" title="¿Cuánto sale el arreglo de un celular en Recoleta?" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} />
 
       </section>
 

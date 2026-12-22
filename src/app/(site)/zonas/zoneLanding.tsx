@@ -103,17 +103,9 @@ const GUIDE_SIGNAL_MAP: Array<{ token: string; guide: ZoneRelatedGuide }> = [
   {
     token: "carga",
     guide: {
-      href: "/guias/reparacion-samsung-buenos-aires",
-      title: "Guía Samsung",
-      description: "Casos frecuentes de USB-C, carga intermitente y diagnóstico técnico.",
-    },
-  },
-  {
-    token: "pin",
-    guide: {
-      href: "/guias/reparacion-xiaomi-buenos-aires",
-      title: "Guía Xiaomi",
-      description: "Referencia útil para fallas de carga en equipos de uso intensivo.",
+      href: "/guias/pin-de-carga-suelto-solucion",
+      title: "Guía de pin de carga suelto",
+      description: "Qué revisar si el celular solo carga cuando movés el cable.",
     },
   },
   {
@@ -214,7 +206,7 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
   // anchoring every zone to Recoleta regardless of distance.
   const localBranch = config.branchSlug ? getBranch(config.branchSlug) : null;
   const localBranchLine = localBranch
-    ? `Taller físico en ${localBranch.neighborhood}, ${localBranch.street}, a minutos de tu casa.`
+    ? `Taller físico en ${localBranch.neighborhood}: ${localBranch.street}.`
     : "Dos talleres en CABA, Recoleta y Belgrano, para atención de toda la ciudad.";
 
   const serviceJsonLd = {
@@ -222,13 +214,10 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
     "@type": "Service",
     "@id": `${url}#service`,
     name: config.heroTitle ?? `Arreglo de celulares en ${displayZone} (CABA)`,
-    serviceType: "Reparacion de celulares",
+    serviceType: "Reparación de celulares",
     url,
-    areaServed: [
-      { "@type": "City", name: config.zoneName },
-      { "@type": "City", name: "CABA" },
-      { "@type": "City", name: "Buenos Aires" },
-    ],
+    // Solo el barrio: CABA es de la portada y no debe competir con ella.
+    areaServed: { "@type": "Place", name: `${config.zoneName}, CABA` },
     provider: { "@id": `${SITE_URL}#organization` },
     offers: {
       "@type": "Offer",
@@ -310,7 +299,7 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
 
       {isPalermo && (
         <section id="precios" className="tc-section !pb-0 scroll-mt-24">
-          <RepairPriceTable brand="celular" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} />
+          <RepairPriceTable brand="celular" title={`¿Cuánto sale arreglar un celular cerca de ${displayZone}?`} prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} />
         </section>
       )}
 
@@ -327,7 +316,7 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
               </li>
               <li className="flex items-start gap-2.5">
                 <FaSubway className="mt-0.5 shrink-0 text-tc-link" aria-hidden />
-                Coordinación por WhatsApp para acortar tiempos de espera.
+                Escribinos antes por WhatsApp y te decimos si hay repuesto.
               </li>
             </ul>
           </section>
@@ -348,7 +337,7 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
       </section>
 
       {!isPalermo && <section className="tc-section !pt-0">
-        <RepairPriceTable brand="celular" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} />
+        <RepairPriceTable brand="celular" title={`¿Cuánto sale arreglar un celular cerca de ${displayZone}?`} prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} />
       </section>}
 
       {config.localScenarios.length > 0 && <section className="w-full bg-tc-silk text-tc-charcoal">
