@@ -237,11 +237,11 @@ export default async function IphoneModelPage({
           <strong>{screenPriceLabel(model)}</strong> y el de batería{" "}
           <strong>{priceLabel(model.battery)}</strong> en Team Celular, con sucursales en
           Paraguay 2451 (Recoleta) y Amenábar 2032 (Belgrano), CABA. La pantalla se
-          resuelve en 2 a 4 horas y la batería en 1 a 2, según stock. El diagnóstico se
-          hace el mismo día, el presupuesto se confirma antes de intervenir el equipo y
+          resuelve en 2 a 4 horas y la batería en 1 a 2, según stock. Si hace falta
+          revisión, confirmamos el diagnóstico inicial dentro de 24 horas hábiles. El presupuesto se confirma antes de intervenir el equipo y
           los cambios de piezas tienen garantía escrita de 90 días sobre el trabajo y el repuesto.
           Atendemos de lunes a viernes de 10:30 a 18:00, sin turno previo. Precios
-          vigentes a {IPHONE_PRICES_UPDATED}.{screenNote ? ` ${screenNote}` : ""}
+          vigentes a {IPHONE_PRICES_UPDATED}{model.batteryConfirmedOn ? `; el de batería, confirmado el ${model.batteryConfirmedOn}` : ""}.{screenNote ? ` ${screenNote}` : ""}
         </p>
 
         <AuthorByline updatedLabel={IPHONE_CONTENT_REVIEWED} className="mt-6" />

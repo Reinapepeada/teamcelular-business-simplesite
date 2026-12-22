@@ -387,6 +387,9 @@ const KNOWN_MODIFIED: Record<string, string> = {
   "sucursales/caba/recoleta": PRICES_UPDATED,
   "sucursales/caba/belgrano": PRICES_UPDATED,
   "presupuesto-reparacion": PRICES_UPDATED,
+  // Batería de iPhone 13 a $95.000, confirmada por el negocio ese día.
+  "reparaciones/cambio-bateria-caba": "2026-12-20T00:00:00-03:00",
+  "reparaciones/iphone/13": "2026-12-20T00:00:00-03:00",
   [FPC_GUIDE.path.slice(1)]: FPC_GUIDE.publishedTime,
   [REPAIR_CASE.path.slice(1)]: REPAIR_CASE.publishedTime,
   ...Object.fromEntries(INFO_GUIDE_LIST.map((guide) => [guide.path.slice(1), guide.publishedTime])),

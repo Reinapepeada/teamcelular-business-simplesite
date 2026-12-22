@@ -141,6 +141,13 @@ export function htmlToMarkdown(html: string, pageUrl: string): string {
 
     body = body
         .replace(/<!--[\s\S]*?-->/g, "")
+        // Extracto de una reseña larga: el texto completo viene a continuación.
+        .replace(/<span\b[^>]*group-open:hidden[^>]*>[\s\S]*?<\/span>/gi, "")
+        // Lo que el CSS separa en pantalla ("4,9" y "423 reseñas") no puede quedar pegado en texto.
+        .replace(/(<\/(?:span|small|time|label|dt|dd)>)(?=<\w)/gi, "$1 ")
+        .replace(/(?=<span\b[^>]*class="(?:[^"]*\s)?block[\s"])/gi, " ")
+        // Rótulo en bloque o número de paso con margen, seguido de texto: "01" + "Ubicalo".
+        .replace(/(<span\b[^>]*class="(?:[^"]*\s)?(?:block|mr-\d)[\s"][^>]*>[^<]*<\/span>)(?=[^\s<])/gi, "$1 ")
         .replace(/<(script|style|noscript|svg|template|iframe|button|form|select)\b[\s\S]*?<\/\1>/gi, "")
         .replace(/<img\b[^>]*>/gi, "")
         .replace(/<a\b[^>]*?href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, (_, href: string, inner: string) => {

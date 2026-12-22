@@ -25,6 +25,8 @@ export interface IphoneModelPrice {
   screen: number | null;
   /** Precio de cambio de batería en ARS. null = a consultar. */
   battery: number | null;
+  /** Fecha en que el negocio confirmó la batería, si es posterior a IPHONE_PRICES_UPDATED. */
+  batteryConfirmedOn?: string;
   /**
    * Calidad del repuesto a la que corresponde `screen`, cuando el negocio la
    * confirmó. Sin dato confirmado no se publica.
@@ -80,8 +82,8 @@ export const IPHONE_MODELS: IphoneModelPrice[] = [
     slug: "13",
     name: "iPhone 13",
     screen: 249900,
-    // Batería: $95.000, confirmada por el negocio el 20/12/2026.
     battery: 95000,
+    batteryConfirmedOn: "20 de diciembre de 2026",
     // Pantalla: confirmada por el negocio el 15/11/2026.
     screenQuality: "Soft OLED",
     screenAlternative: {

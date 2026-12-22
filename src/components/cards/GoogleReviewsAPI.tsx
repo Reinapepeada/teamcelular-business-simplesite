@@ -32,6 +32,8 @@ export default async function GoogleReviewsAPI({ branch: slug = "recoleta" }: { 
                 {placeData && (
                     <p className="flex shrink-0 items-center gap-4 text-tc-silk">
                         <span className="font-display text-[4rem] font-semibold leading-none tabular-nums">{placeData.rating.toFixed(1).replace(".", ",")}</span>
+                        {/* Sin este espacio, un lector de texto une "4,9" con "423 reseñas". */}
+                        {" "}
                         <span className="flex flex-col gap-1">
                             <StarRating rating={placeData.rating} />
                             <span>{placeData.user_ratings_total} reseñas</span>

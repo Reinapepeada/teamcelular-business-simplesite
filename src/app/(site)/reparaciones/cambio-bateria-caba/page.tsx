@@ -53,7 +53,8 @@ export default function CambioBateriaCabaPage() {
                   <h3 className="text-[17px] font-semibold text-tc-silk">iPhone {gen}</h3>
                   <dl className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
                     {models.map((m) => {
-                      const label = m.name.replace(/^iPhone \d+\s?/, "") || "Estándar";
+                      // El nombre completo va en el texto: "iPhone 13 $95.000" se entiende fuera de la grilla.
+                      const label = <><span className="sr-only">iPhone </span>{m.name.replace("iPhone ", "")}</>;
                       return (
                         <div key={m.slug}>
                           <dt className="text-[13px] text-tc-ash">
@@ -64,7 +65,7 @@ export default function CambioBateriaCabaPage() {
                             ) : (
                               label
                             )}
-                          </dt>
+                          </dt>{" "}
                           <dd className="text-[16px] font-semibold tabular-nums text-tc-silk">{formatArsPrice(m.battery)}</dd>
                         </div>
                       );
