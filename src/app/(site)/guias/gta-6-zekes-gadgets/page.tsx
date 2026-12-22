@@ -5,6 +5,7 @@ import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { serializeJsonLd } from "@/lib/jsonLd";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { ZEKES_GUIDE } from "@/lib/zekesGuide";
+import ClosingCta from "@/components/brand/ClosingCta";
 
 const { path, publishedTime } = ZEKES_GUIDE;
 const imageDirectory = "/images/guias/zekes-gadgets";
@@ -46,6 +47,7 @@ const articleSchema = {
 
 export default function ZekesGadgetsGuide() {
   return (
+    <>
     <article className="mx-auto w-full max-w-[1000px] space-y-10 bg-tc-canvas px-4 py-8 text-tc-silk sm:px-6 sm:py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }} />
       <BreadcrumbJsonLd items={[
@@ -131,11 +133,12 @@ export default function ZekesGadgetsGuide() {
           pudimos detectar otra falla en la cámara frontal.
           {" "}<Link href="/guias/caso-iphone-16-pro-max-golpe-pantalla-camara" className="tc-link">Leé el caso del laboratorio</Link>.
         </p>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="zekes_guide_repair_budget" ctaLocation="zekes_guide_end" ctaVariant="primary" className="tc-btn tc-btn-primary">Consultar por mi celular</TrackedCtaLink>
-          <Link href="/reparaciones/cambio-pantalla-caba" className="tc-link inline-flex min-h-11 items-center">Cambio de pantalla en CABA</Link>
-        </div>
+        <Link href="/reparaciones/cambio-pantalla-caba" className="tc-link inline-flex min-h-11 items-center">Cambio de pantalla en CABA</Link>
       </aside>
     </article>
+      <ClosingCta title="¿El tuyo también necesita arreglo?" text="Contanos marca, modelo y qué le pasa. Te confirmamos precio y plazo antes de abrirlo.">
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="zekes_guide_repair_budget" ctaLocation="zekes_guide_end" ctaVariant="primary" className="tc-btn tc-btn-primary">Consultar por mi celular</TrackedCtaLink>
+      </ClosingCta>
+    </>
   );
 }

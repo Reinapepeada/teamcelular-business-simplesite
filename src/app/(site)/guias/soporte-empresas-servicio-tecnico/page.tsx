@@ -1,29 +1,14 @@
-import React from "react";
+import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import Link from "next/link";
-import Image from "next/image";
 import type { Metadata } from "next";
 import ArticleSchema from "@/components/seo/ArticleSchema";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import GuideInterlinkSection from "@/components/seo/GuideInterlinkSection";
+import ClosingCta from "@/components/brand/ClosingCta";
+import Rows from "@/components/brand/Rows";
 import { WARRANTY_SCOPE_MESSAGE } from "@/lib/copyStandards";
 import GuideByline from "@/components/seo/GuideByline";
 import VideoSchema from "@/components/seo/VideoSchema";
-import {
-  FaShieldAlt,
-  FaTruck,
-  FaHeadset,
-  FaTools,
-  FaChartLine,
-  FaClock,
-  FaCheckCircle,
-  FaFileContract,
-  FaBuilding,
-  FaIndustry,
-  FaStore,
-  FaLaptopCode,
-  FaTruckMoving,
-  FaUserShield
-} from "react-icons/fa";
 
 export const metadata: Metadata = {
   title: "Servicio Técnico de Celulares para Empresas en CABA",
@@ -92,25 +77,21 @@ const benefits = [
     title: "Diagnóstico y presupuesto por escrito",
     detail:
       "Revisamos la falla y entregamos un presupuesto antes de reparar. Si requiere revisión de placa, el informe tarda hasta 72 horas hábiles; la reparación lleva semanas y se confirma precio y plazo por escrito.",
-    Icon: FaClock,
   },
   {
     title: "Logística corporativa puerta a puerta",
     detail:
       "Coordinamos retiros y entregas programadas dentro de CABA. Consultá cobertura, costo y disponibilidad de equipos de reemplazo antes de contratar el plan.",
-    Icon: FaTruck,
   },
   {
     title: "Mesa de ayuda técnica multicanal",
     detail:
       "Contacto por WhatsApp, email y teléfono. Acordamos con tu organización quién recibe el presupuesto y cómo se informa el avance de cada equipo.",
-    Icon: FaHeadset,
   },
   {
     title: "Planes de mantenimiento preventivo",
     detail:
       "Inspecciones programadas y revisión de conectores, batería y software según el estado de cada equipo. Definimos las tareas y su costo en la propuesta; el ahorro depende de las fallas y del uso de la flota.",
-    Icon: FaTools,
   },
 ];
 
@@ -119,31 +100,26 @@ const industries = [
     sector: "Logística y delivery",
     description:
       "Empresas de reparto, couriers y flotas comerciales que dependen de dispositivos móviles para coordinación en tiempo real.",
-    Icon: FaTruckMoving,
   },
   {
     sector: "Fuerzas de seguridad y gremios",
     description:
       "Organizaciones sindicales, cuerpos de seguridad privada y delegaciones que requieren disponibilidad continua de comunicaciones.",
-    Icon: FaUserShield,
   },
   {
     sector: "Call centers y contact centers",
     description:
       "Operaciones de atención al cliente con equipos móviles para agentes remotos o sistemas de telefonía empresarial.",
-    Icon: FaHeadset,
   },
   {
     sector: "Startups y equipos remotos",
     description:
       "Empresas tecnológicas con work-from-home que proveen dispositivos corporativos a colaboradores distribuidos geográficamente.",
-    Icon: FaLaptopCode,
   },
   {
     sector: "Retail y comercio",
     description:
       "Cadenas de locales comerciales, vendedores de campo y personal de piso que utiliza dispositivos móviles para cobros y gestión de inventario.",
-    Icon: FaStore,
   },
 ];
 
@@ -152,19 +128,16 @@ const slaFeatures = [
     title: "Plazos acordados por escrito",
     description:
       "El SLA define prioridades y tiempos según el servicio contratado. La revisión de placa puede llevar hasta 72 horas hábiles; no equivale al plazo de reparación. Confirmamos los compromisos antes de aceptar el trabajo.",
-    Icon: FaClock,
   },
   {
     title: "Cobertura de las reparaciones",
     description:
       `${WARRANTY_SCOPE_MESSAGE} En planes anuales, definimos cobertura y alcance en el SLA firmado.`,
-    Icon: FaShieldAlt,
   },
   {
     title: "Repuestos y stock confirmados",
     description:
       "Confirmamos disponibilidad, tipo de repuesto y precio para cada modelo antes de reparar. La propuesta identifica la pieza ofrecida y la garantía aplicable.",
-    Icon: FaCheckCircle,
   },
 ];
 
@@ -198,7 +171,7 @@ const faqBusiness = [
 
 export default function BusinessSupportGuide() {
   return (
-    <div className="flex w-full justify-center px-4 py-8 sm:py-12">
+    <div className="w-full overflow-x-clip bg-tc-canvas text-tc-silk">
       <VideoSchema
         name="Diagnóstico de placa bajo microscopio en Team Celular"
         description="Inspección de una placa de celular bajo microscopio en el laboratorio de Team Celular, Paraguay 2451 Recoleta CABA, para ubicar el componente dañado antes de intervenir."
@@ -215,7 +188,7 @@ export default function BusinessSupportGuide() {
         image="https://teamcelular.com/opengraph-image.png"
         url={PAGE_URL}
       />
-      <article className="w-full max-w-6xl space-y-16">
+      <article>
         <BreadcrumbJsonLd
           items={[
             { name: "Inicio", url: `${SITE_URL}/` },
@@ -223,280 +196,114 @@ export default function BusinessSupportGuide() {
             { name: "Soporte empresas", url: PAGE_URL },
           ]}
         />
-        {/* Hero Section */}
-        <header className="space-y-6 rounded-2xl border border-tc-paper/15 bg-tc-paper/5 p-6 sm:p-8 dark:border-tc-paper/10 dark:bg-tc-charcoal/30 md:p-10">
-          <h1 className="text-[clamp(1.75rem,4.5vw,3rem)] font-semibold tracking-tight text-tc-charcoal dark:text-tc-paper">
-            Servicio Técnico de Celulares para Empresas en CABA
-          </h1>
-          <p className="max-w-[65ch] text-lg leading-relaxed text-tc-ash">
-            Revisamos y reparamos celulares de empresas con flotas desde 5 dispositivos en Recoleta y Belgrano.
-            Definimos diagnóstico, repuestos, logística y plazos en la propuesta.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <Link
-              href="/contacto"
-              className="rounded-full bg-tc-action px-8 py-4 text-lg font-semibold text-tc-paper shadow-lg transition hover:bg-tc-action-hover hover:shadow-xl"
-            >
-              Solicitar reunión ejecutiva
-            </Link>
-            <Link
-              href="/presupuesto-reparacion"
-              className="rounded-full border-2 border-tc-action px-8 py-4 text-lg font-semibold text-tc-link-ink dark:text-tc-link transition hover:bg-tc-action/10"
-            >
-              Pedir propuesta de SLA
-            </Link>
-          </div>
-
-          <div className="mt-4 flex justify-center">
-            <GuideByline modifiedTime="2026-11-25T00:00:00Z" tone="light" />
-          </div>
-        </header>
-
-        {/* Introducción */}
-        <section className="grid gap-8 overflow-hidden rounded-2xl border border-tc-paper/15 bg-tc-paper/5 dark:border-tc-paper/10 dark:bg-tc-charcoal/30 md:grid-cols-2">
-          <div className="order-2 md:order-1">
-            <video
-              controls
-              preload="none"
-              poster="/images/poster-microscopio.jpg"
-              playsInline
-              className="h-full w-full rounded-xl object-cover shadow-lg"
-            >
+        <header className="tc-section !pb-0 !pt-6">
+          <nav aria-label="Ruta de navegación" className="flex flex-wrap items-center gap-2 text-sm text-tc-ash">
+            <Link href="/" className="inline-flex min-h-11 items-center hover:text-tc-paper">Inicio</Link>
+            <span aria-hidden>/</span>
+            <Link href="/guias" className="inline-flex min-h-11 items-center hover:text-tc-paper">Guías</Link>
+            <span aria-hidden>/</span>
+            <span>Empresas</span>
+          </nav>
+          <div className="mt-6 grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+            <div>
+              <h1 className="tc-display">Servicio Técnico de Celulares para Empresas en CABA</h1>
+              <p className="mt-5 max-w-[34rem] text-pretty text-[19px] leading-relaxed text-tc-ash">
+                Revisamos y reparamos celulares de empresas con flotas desde 5 dispositivos en Recoleta y Belgrano.
+                Definimos diagnóstico, repuestos, logística y plazos en la propuesta.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Link href="/contacto" className="tc-btn tc-btn-primary">Solicitar reunión</Link>
+                <Link href="/presupuesto-reparacion" className="tc-link inline-flex min-h-11 items-center text-[17px]">Pedir propuesta de SLA ›</Link>
+              </div>
+              <div className="mt-6"><GuideByline modifiedTime="2026-11-25T00:00:00Z" tone="light" /></div>
+            </div>
+            <video controls preload="none" poster="/images/poster-microscopio.jpg" playsInline className="aspect-video w-full rounded-[28px] object-cover">
               <source src="/videos/microscopio.mp4" type="video/mp4" />
               Tu navegador no soporta el elemento de video.
             </video>
           </div>
-          <div className="order-1 space-y-6 p-10 md:order-2">
-            <h2 className="text-3xl font-bold text-tc-charcoal dark:text-tc-paper">
-              ¿Por qué las empresas eligen Team Celular?
-            </h2>
-            <div className="space-y-4 text-lg leading-relaxed text-tc-graphite dark:text-tc-ash">
-            <p>
-              Un celular fuera de servicio significa un colaborador sin herramientas, producción
-              detenida y costos que no aparecen en ningún presupuesto hasta que el problema ya ocurrió.
-              En flotas de 5 o más equipos, cada hora sin respuesta técnica multiplica ese impacto.
+        </header>
+
+        <section className="tc-section grid gap-8 lg:grid-cols-2 lg:gap-14">
+          <h2 className="tc-heading">¿Por qué las empresas eligen Team Celular?</h2>
+          <div className="tc-body space-y-4">
+            <p className="text-[19px] leading-relaxed text-tc-silk">
+              Un celular fuera de servicio deja a una persona sin su herramienta de trabajo. Con 5 equipos o más,
+              conviene tener acordado de antemano quién lo revisa, en qué plazo y con qué costo.
             </p>
             <p>
-              <strong className="text-tc-link-ink dark:text-tc-link">Team Celular</strong>, con talleres en Recoleta (Paraguay 2451)
-              y Belgrano (Amenábar 2032), entrega diagnóstico y presupuesto por escrito, y trabaja con
-              SLA firmado para que los tiempos de reparación sean predecibles, no una promesa verbal.
-              Llevamos más de 15 años reparando dispositivos móviles con microscopio, instrumental de
-              laboratorio y cobertura en la propuesta.
+              Team Celular, con talleres en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032), entrega diagnóstico y
+              presupuesto por escrito, y trabaja con SLA firmado. Llevamos más de 15 años reparando dispositivos móviles
+              con microscopio e instrumental de laboratorio.
             </p>
             <p>
-              Coordinamos retiro y entrega en CABA, emitimos factura A o B, firmamos NDA sin cargo
-              adicional y generamos reportes mensuales para IT, compras o compliance. Si tu empresa
-              depende de celulares para operar, trabajamos bajo acuerdo con{" "}
-              <strong className="text-tc-link">SLA configurable por criticidad de incidencia</strong>.
+              Coordinamos retiro y entrega en CABA, emitimos factura A o B, firmamos NDA sin cargo adicional y
+              generamos reportes mensuales para IT, compras o compliance.
             </p>
+          </div>
+        </section>
+
+        <section className="tc-section !pt-0">
+          <h2 className="tc-heading">¿Qué incluye el servicio técnico corporativo?</h2>
+          <Rows className="mt-10" items={benefits.map(({ title, detail }) => ({ title, text: detail }))} />
+        </section>
+
+        <section className="w-full bg-tc-silk text-tc-charcoal">
+          <div className="tc-section">
+            <h2 className="tc-heading !text-tc-charcoal">¿Qué garantiza el SLA de Team Celular?</h2>
+            <div className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
+              {slaFeatures.map((feature) => (
+                <div key={feature.title} className="border-t border-tc-steel pt-5">
+                  <h3 className="tc-subheading !text-tc-charcoal">{feature.title}</h3>
+                  <p className="mt-2 text-[17px] leading-relaxed text-tc-graphite">{feature.description}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* Beneficios */}
-        <section className="space-y-8">
-          <div className="text-center">
-            <h2 className="text-3xl font-bold text-tc-charcoal dark:text-tc-paper">
-              ¿Qué incluye el servicio técnico corporativo?
-            </h2>
-            <p className="mt-3 text-lg text-tc-graphite dark:text-tc-ash">
-              Diseñamos cada plan según las necesidades operativas de tu organización
-            </p>
-          </div>
-          <div className="grid gap-6 md:grid-cols-2">
-            {benefits.map((benefit) => {
-              const Icon = benefit.Icon;
-              return (
-                <div
-                  key={benefit.title}
-                  className="group rounded-2xl border border-tc-paper/15 bg-tc-paper/5 p-8 transition hover:-translate-y-1 hover:shadow-xl dark:border-tc-paper/10 dark:bg-tc-charcoal/30"
-                >
-                  <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-xl bg-gradient-to-br from-tc-action to-tc-action-hover text-3xl text-tc-paper shadow-lg">
-                    <Icon />
-                  </div>
-                  <h3 className="mb-3 text-xl font-bold text-tc-link dark:text-tc-link">
-                    {benefit.title}
-                  </h3>
-                  <p className="leading-relaxed text-tc-graphite dark:text-tc-ash">
-                    {benefit.detail}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+        <section className="tc-section grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+          <h2 className="tc-heading">¿A qué sectores atendemos?</h2>
+          <Rows stacked items={industries.map(({ sector, description }) => ({ title: sector, text: description }))} />
         </section>
 
-        {/* SLA Features */}
-        <section className="space-y-8 rounded-2xl border border-tc-paper/15 bg-tc-paper/5 p-10 dark:border-tc-paper/10 dark:bg-tc-charcoal/30">
+        <section className="tc-section grid gap-8 !pt-0 lg:grid-cols-2 lg:gap-14">
           <div>
-            <h2 className="text-3xl font-bold text-tc-charcoal dark:text-tc-paper">
-              ¿Qué garantiza el SLA de Team Celular?
-            </h2>
-            <p className="mt-3 text-lg text-tc-graphite dark:text-tc-ash">
-              Acuerdos de servicio transparentes y medibles
+            <h2 className="tc-heading">¿Qué documentación entregamos por cada reparación?</h2>
+            <p className="tc-body mt-5">
+              Fotos en alta resolución, número de serie (IMEI), descripción de la falla y componentes reemplazados.
+              Cada reparación incluye la documentación del trabajo y su cobertura.
             </p>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            {slaFeatures.map((feature) => {
-              const Icon = feature.Icon;
-              return (
-                <div
-                  key={feature.title}
-                  className="rounded-xl border border-tc-paper/20 bg-tc-paper/10 p-6 dark:border-tc-paper/15 dark:bg-tc-charcoal/40"
-                >
-                  <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-lg bg-tc-action/20 text-2xl text-tc-link-ink dark:text-tc-link">
-                    <Icon />
-                  </div>
-                  <h3 className="mb-3 text-lg font-bold text-tc-link-ink dark:text-tc-link">{feature.title}</h3>
-                  <p className="text-tc-graphite dark:text-tc-ash">{feature.description}</p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Industrias */}
-        <section className="space-y-8">
-          <div className="text-center">
-            <h2 className="text-3xl font-bold text-tc-charcoal dark:text-tc-paper">
-              ¿A qué sectores atendemos?
-            </h2>
-            <p className="mt-3 text-lg text-tc-graphite dark:text-tc-ash">
-              Adaptamos planes según el tipo de operación y volumen de dispositivos
-            </p>
-          </div>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {industries.map((industry) => {
-              const Icon = industry.Icon;
-              return (
-                <div
-                  key={industry.sector}
-                  className="rounded-2xl border border-tc-paper/15 bg-tc-paper/5 p-6 transition hover:-translate-y-1 hover:shadow-lg dark:border-tc-paper/10 dark:bg-tc-charcoal/30"
-                >
-                  <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-tc-link/10 text-2xl text-tc-link">
-                    <Icon />
-                  </div>
-                  <h3 className="mb-2 text-xl font-bold text-tc-link-ink dark:text-tc-link">{industry.sector}</h3>
-                  <p className="text-tc-graphite dark:text-tc-ash">{industry.description}</p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Reportes y Compliance */}
-        <section className="overflow-hidden rounded-2xl border border-tc-paper/15 bg-tc-paper/5 dark:border-tc-paper/10 dark:bg-tc-charcoal/30">
-          <div className="grid gap-0">
-            <div className="space-y-6 p-6 sm:p-10">
-              <div className="flex items-center gap-4">
-                <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-gradient-to-br from-tc-action to-tc-action-hover text-3xl text-tc-paper shadow-lg">
-                  <FaChartLine />
-                </div>
-                <h2 className="text-3xl font-bold text-tc-charcoal dark:text-tc-paper">
-                  ¿Qué documentación entregamos por cada reparación?
-                </h2>
-              </div>
-              <div className="space-y-4 text-lg leading-relaxed text-tc-graphite dark:text-tc-ash">
+          <div className="tc-body space-y-3">
+            <p className="text-[19px] text-tc-silk">Los reportes mensuales sirven para:</p>
+            <p><strong className="font-semibold text-tc-silk">Auditorías internas:</strong> control de costos, tiempos de respuesta y disponibilidad de equipos.</p>
+            <p><strong className="font-semibold text-tc-silk">Compañías de seguros:</strong> documentación para reclamos por daños accidentales o robo.</p>
+            <p><strong className="font-semibold text-tc-silk">Proveedores de telefonía:</strong> trazabilidad de reparaciones para equipos en garantía o planes corporativos.</p>
+            <p><strong className="font-semibold text-tc-silk">Áreas de IT y compras:</strong> histórico de intervenciones, costo total de propiedad y renovación de la flota.</p>
             <p>
-              Documentamos cada intervención técnica con{" "}
-              <strong>fotografías de alta resolución</strong>, registro de número de serie (IMEI),
-              descripción detallada de la falla y componentes reemplazados. Toda reparación incluye
-              la documentación del trabajo y su cobertura.
+              Si un equipo no prende, mirá las condiciones de la{" "}
+              <Link href="/reparaciones/reparacion-placa-caba" className="tc-link underline underline-offset-4">revisión de placa</Link>.
+              También podés sumar soporte on-site, capacitaciones técnicas para tu equipo de IT y consultoría para
+              ordenar el mantenimiento de la flota.
             </p>
-            <p>
-              Generamos <strong className="text-tc-link-ink dark:text-tc-link">reportes mensuales consolidados</strong>{" "}
-              para:
-            </p>
-            <ul className="ml-6 list-disc space-y-2">
-              <li>
-                <strong>Auditorías internas:</strong> Control de costos, tiempos de respuesta y
-                KPIs de disponibilidad de equipos
-              </li>
-              <li>
-                <strong>Compañías de seguros:</strong> Documentación probatoria para reclamos por
-                daños accidentales o robo
-              </li>
-              <li>
-                <strong>Proveedores de telefonía:</strong> Trazabilidad de reparaciones para
-                equipos en garantía o planes corporativos
-              </li>
-              <li>
-                <strong>?reas de IT y compras:</strong> Histórico de intervenciones, costo total de
-                propiedad (TCO) y planificación de renovación de flota
-              </li>
-            </ul>
-            <p>
-              Podés combinar nuestros servicios de{" "}
-              <Link
-              href="/reparaciones/reparacion-placa-caba"
-              className="font-semibold text-tc-link-ink dark:text-tc-link underline decoration-tc-action/30 hover:decoration-tc-action"
-            >
-              revisión de placa
-            </Link>{" "}
-            con soporte on-site, capacitaciones técnicas para tu equipo de IT y consultorías para
-            optimización de procesos de mantenimiento.
-          </p>
-              </div>
-            </div>
           </div>
         </section>
 
-        {/* FAQ Empresas */}
-        <section className="space-y-8">
-          <div className="text-center">
-            <h2 className="text-3xl font-bold text-tc-charcoal dark:text-tc-paper">
-              Preguntas frecuentes de empresas
-            </h2>
-            <p className="mt-3 text-lg text-tc-graphite dark:text-tc-ash">
-              Respondemos las consultas más comunes de organizaciones
-            </p>
-          </div>
-          <div className="space-y-4">
-            {faqBusiness.map((faq, index) => (
-              <details
-                key={index}
-                className="group rounded-2xl border border-tc-paper/15 bg-tc-paper/5 p-6 transition hover:shadow-lg dark:border-tc-paper/10 dark:bg-tc-charcoal/30"
-              >
-                <summary className="flex min-h-11 items-center cursor-pointer text-lg font-bold text-tc-link group-hover:text-tc-link-ink dark:group-hover:text-tc-link dark:text-tc-link">
-                  {faq.question}
-                </summary>
-                <p className="mt-4 leading-relaxed text-tc-graphite dark:text-tc-ash">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
+        <section className="tc-section !pt-0">
+          <h2 className="tc-heading">Preguntas frecuentes de empresas</h2>
+          <Rows className="mt-10" items={faqBusiness.map(({ question, answer }) => ({ title: question, text: answer }))} />
         </section>
 
-        {/* CTA Final */}
-        <section className="rounded-2xl border border-tc-paper/15 bg-gradient-to-br from-tc-action/10 via-tc-paper/5 to-tc-link/10 p-10 text-center dark:border-tc-paper/10 dark:from-tc-charcoal/40 dark:via-tc-charcoal/30 dark:to-tc-charcoal/40 md:p-16">
-          <h2 className="mb-6 text-3xl font-bold text-tc-charcoal dark:text-tc-paper">
-            ¿Listo para profesionalizar el soporte técnico de tu empresa?
-          </h2>
-          <p className="mx-auto mb-8 max-w-2xl text-lg text-tc-graphite dark:text-tc-ash">
-            Coordinamos una reunión ejecutiva sin cargo para analizar tus necesidades, diseñar un
-            plan a medida y entregarte una propuesta comercial detallada con SLA, costos y tiempos
-            de implementación.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              href="/contacto"
-              className="rounded-full bg-tc-action px-8 py-4 text-lg font-semibold text-tc-paper shadow-lg transition hover:bg-tc-action-hover"
-            >
-              Agendar reunión ejecutiva
-            </Link>
-            <Link
-              href="https://wa.me/5491151034595?text=Hola%20Team%20Celular,%20necesito%20información%20sobre%20planes%20corporativos"
-              className="rounded-full border-2 border-tc-link px-8 py-4 text-lg font-semibold text-tc-link transition hover:bg-tc-link/10"
-            >
-              Consultar por WhatsApp
-            </Link>
-          </div>
-        </section>
+        <div className="tc-section !pt-0"><GuideInterlinkSection currentGuide="/guias/soporte-empresas-servicio-tecnico" /></div>
 
-        <GuideInterlinkSection currentGuide="/guias/soporte-empresas-servicio-tecnico" />
+        <ClosingCta title="Contanos cuántos equipos usa tu empresa" text="Coordinamos una reunión sin cargo y te pasamos una propuesta con SLA, costos y tiempos.">
+          <Link href="/contacto" className="tc-btn tc-btn-primary">Agendar reunión</Link>
+          <BranchWhatsAppButton ctaName="guide_next_whatsapp_soporte_empresas_servicio_tecnico" ctaLocation="guide_article_interlink" message="Hola Team Celular, necesito información sobre planes corporativos. Cantidad de equipos: __." className="tc-btn tc-btn-ghost">
+            Consultar por WhatsApp
+          </BranchWhatsAppButton>
+        </ClosingCta>
 
-        {/* Schema.org structured data for SEO */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

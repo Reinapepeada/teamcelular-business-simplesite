@@ -65,7 +65,7 @@ export default function TerminosPage() {
       </nav>
 
       <header className="mb-10 space-y-3">
-        <h1 className="text-3xl font-bold text-tc-charcoal dark:text-tc-paper">
+        <h1 className="tc-display">
           Términos y condiciones
         </h1>
         <p className="text-tc-graphite dark:text-tc-ash">

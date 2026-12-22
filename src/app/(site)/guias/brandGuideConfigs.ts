@@ -160,7 +160,7 @@ const BRAND_GUIDE_SEEDS: BrandGuideSeed[] = [
     repairPrices: [
       { name: "Cambio de pantalla", from: 360000, to: 590000 },
       // Piso: batería de Pixel 7a cobrada en noviembre de 2026 (modelScreenPrices.ts).
-      { name: "Cambio de bateria", from: 125000, to: 200000 },
+      { name: "Cambio de batería", from: 125000, to: 200000 },
     ],
     heroDescriptionOverride:
       `Team Celular repara Google Pixel en CABA, en Paraguay 2451 (Recoleta) y Amenábar 2032 (Belgrano), sin turno previo, de lunes a viernes de 10:30 a 18:00. El cambio de pantalla va de ARS 360.000 a 590.000 y el de batería de ARS 125.000 a 200.000, según el modelo: cubrimos desde Pixel 6 y 6a hasta Pixel 10 Pro, incluidas las variantes Pro y Pro XL. ${SCREEN_BATTERY_TIMING_MESSAGE} Si la falla requiere revisión de placa, cuesta ${formatArsPrice(PLACA_REVISION_PRICE)} y el informe se entrega en hasta 72 horas hábiles. El arreglo de placa lleva semanas; confirmamos precio y plazo por escrito antes de empezar. Podés pagar en 3 cuotas sin interés.`,
@@ -501,7 +501,7 @@ const BRAND_GUIDE_SEEDS: BrandGuideSeed[] = [
     specialtyFocus:
       "equipos con uso cotidiano donde importa costo-beneficio de la reparación",
     knownWeakPoints: [
-      "pantalla y touch sensibles a caidas",
+      "pantalla y touch sensibles a caídas",
       "batería degradada por antigüedad",
       "carga lenta por desgaste del conector",
     ],

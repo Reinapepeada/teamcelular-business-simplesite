@@ -54,7 +54,7 @@ const GUIDE_INTERLINKS: Record<GuidePath, GuideInterlinkConfig> = {
   },
   "/guias/mantenimiento-preventivo-celulares": {
     guidance:
-      "Cuando detectas sintomas tempranos, una guia por falla te ayuda a decidir si necesitas mantenimiento o reparacion puntual.",
+      "Cuando detectás síntomas tempranos, una guía por falla te ayuda a decidir si necesitás mantenimiento o una reparación puntual.",
     links: [
       {
         href: "/guias/cambio-bateria-celular",
@@ -72,7 +72,7 @@ const GUIDE_INTERLINKS: Record<GuidePath, GuideInterlinkConfig> = {
         href: "/guias/soporte-empresas-servicio-tecnico",
         title: "Soporte para empresas",
         description:
-          "Planifica mantenimiento por flota con SLA y trazabilidad completa.",
+          "Planificá mantenimiento por flota con SLA y trazabilidad completa.",
       },
     ],
   },
@@ -237,14 +237,9 @@ export default function GuideInterlinkSection({
   const guideKey = toGuideKey(currentGuide);
 
   return (
-    <section className="space-y-5 rounded-3xl border border-tc-mist/80 bg-tc-silk/90 p-8 dark:border-tc-paper/10 dark:bg-tc-canvas/45">
-      <div className="space-y-2">
-        <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
-          Otras guías que te pueden servir
-        </h2>
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-3">
+    <section className="w-full">
+      <h2 className="tc-heading">Otras guías que te pueden servir</h2>
+      <div className="mt-8 grid divide-tc-smoke border-t border-tc-smoke max-md:divide-y md:grid-cols-3 md:gap-10">
         {config.links.map((item) => (
           <TrackedCtaLink
             key={item.href}
@@ -252,47 +247,22 @@ export default function GuideInterlinkSection({
             ctaName={`guide_related_${guideKey}_${toGuideKey(item.href)}`}
             ctaLocation="guide_article_interlink"
             ctaVariant="secondary"
-            className="rounded-2xl border border-tc-line/80 bg-tc-paper/80 p-5 transition hover:-translate-y-0.5 hover:border-tc-action/40 dark:border-tc-graphite/70 dark:bg-tc-charcoal/70"
+            className="group block py-6"
           >
-            <span className="block font-bold text-tc-link-ink dark:text-tc-link">{item.title}</span>
-            <span className="mt-2 block text-sm text-tc-graphite dark:text-tc-ash">
-              {item.description}
-            </span>
+            <span className="tc-subheading block group-hover:text-tc-link">{item.title}</span>{" "}
+            <span className="tc-body mt-2 block">{item.description}</span>
           </TrackedCtaLink>
         ))}
       </div>
-
-      <div className="flex flex-wrap gap-3">
-        <TrackedCtaLink
-          href="/presupuesto-reparacion#solicitar-presupuesto"
-          ctaName={`guide_next_budget_${guideKey}`}
-          ctaLocation="guide_article_interlink"
-          ctaVariant="primary"
-          className="inline-flex min-h-11 items-center justify-center rounded-full bg-tc-action px-5 text-sm font-semibold text-tc-paper transition hover:bg-tc-action-hover"
-        >
-          Pedir diagnóstico y presupuesto
-        </TrackedCtaLink>
-        <TrackedCtaLink
-          href="/tienda"
-          ctaName={`guide_next_store_${guideKey}`}
-          ctaLocation="guide_article_interlink"
-          ctaVariant="secondary"
-          className="inline-flex min-h-11 items-center justify-center rounded-full border border-tc-line bg-tc-paper px-5 text-sm font-semibold text-tc-smoke transition hover:border-tc-action/40 hover:text-tc-link-ink dark:hover:text-tc-link dark:border-tc-graphite dark:bg-tc-charcoal dark:text-tc-silk"
-        >
-          Ver repuestos en tienda
-        </TrackedCtaLink>
-        <TrackedCtaLink
-          href="https://wa.me/5491151034595?text=Hola%20Team%20Celular,%20vengo%20de%20una%20guia%20y%20quiero%20asesoramiento"
-          ctaName={`guide_next_whatsapp_${guideKey}`}
-          ctaLocation="guide_article_interlink"
-          ctaVariant="whatsapp"
-          external
-          target="_blank"
-          className="inline-flex min-h-11 items-center justify-center rounded-full bg-tc-success-ink px-5 text-sm font-semibold text-tc-paper transition hover:bg-tc-success-hover"
-        >
-          Hablar por WhatsApp
-        </TrackedCtaLink>
-      </div>
+      <TrackedCtaLink
+        href="/tienda"
+        ctaName={`guide_next_store_${guideKey}`}
+        ctaLocation="guide_article_interlink"
+        ctaVariant="secondary"
+        className="tc-link mt-4 inline-flex min-h-11 items-center text-[17px]"
+      >
+        Ver repuestos y accesorios en la tienda ›
+      </TrackedCtaLink>
     </section>
   );
 }

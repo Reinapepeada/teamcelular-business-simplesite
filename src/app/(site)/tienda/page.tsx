@@ -1,3 +1,4 @@
+import RepairFaqList from "@/components/repairs/RepairFaqList";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,23 +25,23 @@ export const dynamic = "force-dynamic";
 
 const storeFaqs = [
   {
-    question: "Como valido compatibilidad antes de comprar?",
+    question: "¿Cómo valido la compatibilidad antes de comprar?",
     answer:
-      "Nos escribis por WhatsApp con marca, modelo y producto que te interesa. Confirmamos compatibilidad antes de pagar para evitar compras equivocadas.",
+      "Nos escribís por WhatsApp con marca, modelo y producto que te interesa. Confirmamos compatibilidad antes de pagar para evitar compras equivocadas.",
   },
   {
     question: "¿Hacen envíos o solo retiro en sucursal?",
     answer: `Retiro en el local o envío a domicilio. ${STORE_SHIPPING_MESSAGE}`,
   },
   {
-    question: "Que pasa si no encuentro el repuesto exacto?",
+    question: "¿Qué pasa si no encuentro el repuesto exacto?",
     answer:
-      "Te ayudamos a buscar alternativa compatible o te derivamos al servicio tecnico si conviene reparar en lugar de comprar una pieza.",
+      "Te ayudamos a buscar alternativa compatible o te derivamos al servicio técnico si conviene reparar en lugar de comprar una pieza.",
   },
   {
-    question: "Puedo comprar y pedir instalacion tecnica?",
+    question: "¿Puedo comprar y pedir la instalación?",
     answer:
-      "Si. Podemos evaluar instalacion segun el producto y el equipo. Te confirmamos alcance, costo y tiempos antes de avanzar.",
+      "Sí. Podemos evaluar la instalación según el producto y el equipo. Te confirmamos alcance, costo y tiempos antes de avanzar.",
   },
 ];
 
@@ -147,29 +148,29 @@ export default async function TiendaPage({
           filters={filters}
           siteUrl={SITE_URL}
           title="Productos para compra inmediata"
-          emptyMessage="No encontramos productos con esos filtros. Prueba otra marca, categoria o rango de precio."
+          emptyMessage="No encontramos productos con esos filtros. Probá otra marca, categoría o rango de precio."
         />
       </section>
 
       <section className="mx-auto max-w-screen-2xl px-4 pt-8 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-tc-mist/80 bg-tc-paper/90 p-6 shadow-sm dark:border-tc-graphite/70 dark:bg-tc-charcoal/85 md:p-8">
+        <div className="border-t border-tc-smoke pt-8">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
             <div className="space-y-3">
-              <h2 className="text-2xl font-bold tracking-tight text-tc-charcoal dark:text-tc-silk">
-                No sabes que repuesto elegir?
+              <h2 className="tc-heading">
+                ¿No sabés qué repuesto elegir?
               </h2>
               <p className="max-w-3xl text-sm leading-6 text-tc-graphite dark:text-tc-ash">
-                Te ayudamos a validar compatibilidad por marca y modelo antes de pagar. Si el cambio no conviene, te derivamos al servicio de reparacion para evitar compras innecesarias.
+                Te ayudamos a validar compatibilidad por marca y modelo antes de pagar. Si el cambio no conviene, te derivamos al servicio de reparación.
               </p>
               <div className="flex flex-wrap gap-2">
-                <Link href="/guias/reparacion-iphone-buenos-aires" className="inline-flex min-h-11 items-center rounded-full border border-tc-line/80 bg-tc-paper px-4 py-2 text-[13px] font-semibold text-tc-graphite transition hover:border-tc-action/35 hover:text-tc-link-ink dark:hover:text-tc-link dark:border-tc-graphite/70 dark:bg-tc-charcoal/70 dark:text-tc-ash">
-                  Guia iPhone
+                <Link href="/guias/reparacion-iphone-buenos-aires" className="tc-link inline-flex min-h-11 items-center pr-4 text-[15px]">
+                  Guía iPhone
                 </Link>
-                <Link href="/guias/reparacion-samsung-buenos-aires" className="inline-flex min-h-11 items-center rounded-full border border-tc-line/80 bg-tc-paper px-4 py-2 text-[13px] font-semibold text-tc-graphite transition hover:border-tc-action/35 hover:text-tc-link-ink dark:hover:text-tc-link dark:border-tc-graphite/70 dark:bg-tc-charcoal/70 dark:text-tc-ash">
-                  Guia Samsung
+                <Link href="/guias/reparacion-samsung-buenos-aires" className="tc-link inline-flex min-h-11 items-center pr-4 text-[15px]">
+                  Guía Samsung
                 </Link>
-                <Link href="/guias/reparacion-xiaomi-buenos-aires" className="inline-flex min-h-11 items-center rounded-full border border-tc-line/80 bg-tc-paper px-4 py-2 text-[13px] font-semibold text-tc-graphite transition hover:border-tc-action/35 hover:text-tc-link-ink dark:hover:text-tc-link dark:border-tc-graphite/70 dark:bg-tc-charcoal/70 dark:text-tc-ash">
-                  Guia Xiaomi
+                <Link href="/guias/reparacion-xiaomi-buenos-aires" className="tc-link inline-flex min-h-11 items-center pr-4 text-[15px]">
+                  Guía Xiaomi
                 </Link>
               </div>
             </div>
@@ -181,7 +182,7 @@ export default async function TiendaPage({
                 ctaVariant="whatsapp"
                 external
                 target="_blank"
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-tc-success-ink px-5 text-sm font-semibold text-tc-paper transition hover:bg-tc-success-hover"
+                className="tc-btn tc-btn-ghost"
               >
                 Validar en WhatsApp
               </TrackedCtaLink>
@@ -190,9 +191,9 @@ export default async function TiendaPage({
                 ctaName="store_strip_budget"
                 ctaLocation="store_conversion_strip"
                 ctaVariant="primary"
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-tc-action px-5 text-sm font-semibold text-tc-paper transition hover:bg-tc-action-hover"
+                className="tc-btn tc-btn-primary"
               >
-                Pedir diagnostico
+                Pedir diagnóstico
               </TrackedCtaLink>
             </div>
           </div>
@@ -200,28 +201,14 @@ export default async function TiendaPage({
       </section>
 
       <section className="mx-auto max-w-screen-2xl px-4 pt-8 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-tc-mist/80 bg-tc-paper/90 p-6 shadow-sm dark:border-tc-graphite/70 dark:bg-tc-charcoal/85 md:p-8">
-          <h2 className="text-2xl font-bold tracking-tight text-tc-charcoal dark:text-tc-silk">
+        <div className="border-t border-tc-smoke pt-8">
+          <h2 className="tc-heading">
             Preguntas frecuentes de compra
           </h2>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-tc-graphite dark:text-tc-ash">
-            Resolvemos lo mas comun antes de comprar para que elijas bien y cierres rapido.
+            Lo que más nos consultan antes de comprar.
           </p>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {storeFaqs.map((faq) => (
-              <details
-                key={faq.question}
-                className="rounded-2xl border border-tc-mist/80 bg-tc-silk/90 p-5 dark:border-tc-graphite/70 dark:bg-tc-smoke/70"
-              >
-                <summary className="cursor-pointer text-base font-semibold text-tc-charcoal dark:text-tc-silk">
-                  {faq.question}
-                </summary>
-                <p className="mt-2 text-sm leading-6 text-tc-graphite dark:text-tc-ash">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
+          <div className="mt-6"><RepairFaqList items={storeFaqs} /></div>
         </div>
       </section>
 
