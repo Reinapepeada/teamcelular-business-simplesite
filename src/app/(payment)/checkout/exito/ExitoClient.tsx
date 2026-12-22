@@ -22,6 +22,7 @@ import { vencimientoReserva, importeConfirmado } from "@/lib/resumenDelPedido";
 import { consultarPedido } from "@/lib/consultaDelPedido";
 import useCartStore from "@/store/cartStore";
 import { datosParaResenas, entregaEstimada } from "@/lib/resenasGoogle";
+import { openGa4ForPurchase } from "@/lib/analytics/ga4";
 import { measure } from "@/lib/analytics/posthog";
 import { measureConfirmedPayment } from "@/lib/analytics/storeMeasurement";
 
@@ -101,7 +102,10 @@ function OrderReturn({ intencion }: { intencion: Intencion }) {
             measure("payment_result", { payment_result: result, measurement_source: "server_status" });
         }
         const storage = almacen();
-        if (storage) void measureConfirmedPayment(estado, storage);
+        if (storage) void measureConfirmedPayment(estado, storage, (name, props) => {
+            openGa4ForPurchase();
+            measure(name, props);
+        });
     }, [estado]);
     const [sinPedido, setSinPedido] = useState(() => !pedido);
     const [seGastaronLosIntentos, setSeGastaronLosIntentos] = useState(false);

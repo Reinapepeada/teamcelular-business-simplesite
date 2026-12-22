@@ -146,8 +146,9 @@ test('compra exige API confirmada y no se duplica al recargar', async ({ page })
     expect(mutations).toBe(0);
 });
 
-test('el panel retirado devuelve 404 y el retorno de pago queda fuera de GA4 y Clarity', async ({ page }) => {
+test('el panel retirado devuelve 404 y el retorno de pago sólo abre GA4 para la compra confirmada', async ({ page }) => {
     const trackers: string[] = [];
+    let paid = false;
     await page.addInitScript((fixtureOrigin) => {
         if (location.origin !== fixtureOrigin || localStorage.getItem('tc.fixture-retired-admin')) return;
         localStorage.setItem('tc.fixture-retired-admin', 'preservado');
@@ -161,7 +162,8 @@ test('el panel retirado devuelve 404 y el retorno de pago queda fuera de GA4 y C
             return route.fulfill({ contentType: 'application/javascript', body: '' });
         }
         if (url.pathname.startsWith('/store/orders/by-key/')) return route.fulfill({ headers: cors, json: {
-            commerce_key: 'TC-PRUEBA', status: 'paid', paid: true, payment_result: 'approved',
+            commerce_key: 'TC-PRUEBA', status: paid ? 'paid' : 'pending_payment', paid,
+            payment_result: paid ? 'approved' : 'pending',
             total_amount: 120, currency: 'ARS', fulfillment_status: 'pending', tracking_ref: null, can_retry: false,
         } });
         if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
@@ -183,10 +185,22 @@ test('el panel retirado devuelve 404 y el retorno de pago queda fuera de GA4 y C
     expect(await page.evaluate(() => [typeof window.gtag, typeof window.clarity])).toEqual(['undefined', 'undefined']);
 
     const response = await page.goto(`${origin}/checkout/exito?external_reference=TC-PRUEBA`);
-    await expect(page.getByRole('heading', { name: '¡Listo! Tu pago entró' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Tu pago sigue pendiente' })).toBeVisible();
     expect(await response?.headerValue('referrer-policy')).toBe('no-referrer');
     expect(await page.evaluate(() => [typeof window.gtag, typeof window.clarity])).toEqual(['undefined', 'undefined']);
     expect(trackers).toEqual([]);
+
+    paid = true;
+    await page.getByRole('button', { name: 'Actualizar estado' }).click();
+    await expect(page.getByRole('heading', { name: '¡Listo! Tu pago entró' })).toBeVisible();
+    await expect.poll(() => trackers).toEqual(['www.googletagmanager.com']);
+    expect(await page.evaluate(() => typeof window.clarity)).toBe('undefined');
+    const queue = await page.evaluate(() => (window as unknown as { dataLayer: IArguments[] }).dataLayer.map(entry => Array.from(entry)));
+    expect(queue.map(entry => entry.slice(0, 2))).toEqual([['js', expect.anything()], ['config', 'G-1S64KMRF99'], ['event', 'purchase']]);
+    expect(queue[1][2]).toMatchObject({ send_page_view: false, page_location: `${origin}/checkout/exito` });
+    expect(queue[2][2]).toMatchObject({ order_total: 120, currency: 'ARS', page_location: `${origin}/checkout/exito` });
+    expect(JSON.stringify(queue)).not.toContain('TC-PRUEBA');
+    trackers.length = 0;
 
     await page.evaluate(() => {
         document.documentElement.dataset.testCheckoutDocument = 'true';
