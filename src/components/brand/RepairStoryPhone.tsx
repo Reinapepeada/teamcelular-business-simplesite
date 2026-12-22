@@ -4,22 +4,33 @@ import { useEffect, useRef } from "react";
 import { BsWhatsapp } from "react-icons/bs";
 import { OUTER, T } from "@/components/brand/isotipoPaths";
 import { SHARD_STRIDE, buildShards } from "@/lib/glassShards";
-import { STUDIO, createProgram, motionContext, rotation, runWhileVisible } from "@/lib/glStage";
+import { createProgram, motionContext, rotation, runWhileVisible } from "@/lib/glStage";
 
-// «Del mostrador a tu WhatsApp» en 3D, disparado por PlayOnView: el celular llega roto, una luz lo recorre y
-// muestra lo de adentro, el vidrio viejo sale en pedazos, entra el nuevo, arranca con la T y avisa por WhatsApp.
+// «Del mostrador a tu WhatsApp» en 3D, disparado por PlayOnView: el celular llega con el vidrio rajado y
+// líneas en la pantalla, una luz lo recorre, un círculo marca el daño, sale el módulo viejo, entra el nuevo,
+// arranca con la T y avisa por WhatsApp.
 // Los tiempos coinciden con los pasos de al lado (tc-story en globals.css).
 // Sin JS, sin WebGL 2 o con movimiento reducido se ve el SVG: pantalla nueva encendida y el aviso.
 // Es decorativo: la historia la cuentan los pasos.
 
-const SCAN = 1.45;
-const LIFT = 3;
-const LOCK = 4.45;
-const POWER = 4.7;
+const SCAN = 1.4;
+const FOUND = 2.25;
+const LIFT = 3.3;
+const LOCK = 4.6;
+const POWER = 4.8;
 
 // Medidas del celular en unidades del SVG, con el centro en (160, 300).
 const SCREEN = { x: 31, y: 21, width: 258, height: 558, rx: 40 };
 const IMPACT = [92, -206] as const;
+
+// Estudio de luces frías: qué refleja el metal o el vidrio según hacia dónde apunta.
+const STUDIO = `
+vec3 studio(vec3 r) {
+  float key = smoothstep(.34, 0., abs(r.x * .8 + r.y * .5 - .36));
+  float side = smoothstep(.2, 0., abs(r.x * .9 - r.y * .3 + .72));
+  float blue = smoothstep(.5, 0., abs(r.x * .7 - r.y * .6 + .42));
+  return key * vec3(.72, .8, .92) + side * vec3(.5, .6, .8) + blue * vec3(.08, .22, .7) + max(-r.y, 0.) * vec3(.1, .12, .16);
+}`;
 
 const PROJECT = `
 uniform mat3 uTurn; uniform vec3 uMove; uniform vec2 uView;
@@ -94,36 +105,18 @@ void main() {
 }`;
 
 const SCREEN_VERTEX = `#version 300 es
-in vec2 aPos, aCenter; in vec3 aSeed; in vec4 aEdge;
+in vec2 aPos; in vec3 aSeed; in vec4 aEdge;
 uniform highp int uLayer;
-uniform float uLift, uPane, uTime;
-uniform vec2 uImpact;
+uniform float uOut, uPane;
 ${PROJECT}
-out vec2 vPos; out vec3 vNormal, vWorld, vSeed; out vec4 vEdge; out float vGone;
+out vec2 vPos; out vec3 vNormal, vWorld, vSeed; out vec4 vEdge;
 void main() {
-  vec3 local = vec3(aPos, uLayer == 2 ? 11. : 15.2), normal = vec3(0., 0., 1.);
-  vGone = 0.;
-  if (uLayer == 0) {
-    // Cada pedazo se suelta desde el golpe hacia afuera, girando.
-    vec2 away = aCenter - uImpact;
-    float dist = length(away);
-    float p = clamp((uLift - dist / 1500. - aSeed.x * .22) / 1.05, 0., 1.);
-    float s = p * p * (1.6 - .6 * p);
-    vec3 axis = normalize(aSeed.zxy * 2. - 1. + vec3(.01, .02, .03));
-    float angle = s * (2. + aSeed.y * 5.), c = cos(angle), n = sin(angle);
-    vec3 q = vec3(aPos - aCenter, 0.) * (1. - smoothstep(.55, 1., p));
-    q = q * c + cross(axis, q) * n + axis * dot(axis, q) * (1. - c);
-    normal = vec3(0., 0., c) + cross(axis, normal) * n + axis * axis.z * (1. - c);
-    vec2 push = normalize(aCenter + (aSeed.xy - .5) * 160. + vec2(.1));
-    local = vec3(aCenter + push * s * (190. + aSeed.y * 330.), 15.2 + s * (120. + aSeed.z * 620.)) + q;
-    local.y += s * s * 120.;
-    vGone = p;
-  } else if (uLayer == 1) {
-    // El vidrio nuevo baja inclinado y se apoya.
-    float a = uPane * .95, c = cos(a), n = sin(a);
-    local = vec3(aPos.x * c + uPane * 90., aPos.y - uPane * 70., 15.2 + uPane * 330. + aPos.x * n);
-    normal = vec3(-n, 0., c);
-  }
+  // El módulo viejo sale hacia la izquierda y el nuevo entra desde la derecha, inclinados como al despegarlos.
+  float away = uLayer == 0 ? -uOut : uLayer == 1 ? uPane : 0.;
+  float angle = away * .8, c = cos(angle), n = sin(angle);
+  vec3 local = vec3(aPos.x * c + away * abs(away) * 250., aPos.y - abs(away) * 40., 15.2 + abs(away) * 190. + aPos.x * n);
+  if (uLayer == 2) local.z = 11.;
+  vec3 normal = vec3(-n, 0., c);
   vPos = aPos; vEdge = aEdge; vSeed = aSeed;
   vNormal = uTurn * normal;
   vWorld = uTurn * local + uMove;
@@ -132,9 +125,9 @@ void main() {
 
 const SCREEN_FRAGMENT = `#version 300 es
 precision highp float;
-in vec2 vPos; in vec3 vNormal, vWorld, vSeed; in vec4 vEdge; in float vGone;
+in vec2 vPos; in vec3 vNormal, vWorld, vSeed; in vec4 vEdge;
 uniform highp int uLayer;
-uniform float uScan, uBeam, uOn, uLock, uTime, uShow, uPane;
+uniform float uScan, uBeam, uOn, uLock, uTime, uShow, uPane, uOut, uFound;
 uniform vec2 uImpact;
 uniform sampler2D uArt;
 out vec4 outColor;
@@ -142,12 +135,12 @@ ${STUDIO}
 ${FADE}
 
 vec3 wallpaper(vec2 p) {
-  float t = uTime * .3;
-  float a = sin(p.x * 1.5 + t + 1.6 * sin(p.y * 1.3 - t * .8));
-  float b = sin(p.y * 1.9 - p.x * 1.1 + t * 1.1 + 1.4 * sin(p.x * 1.4 + t * .6));
-  float glow = pow(max(a * .55 + b * .45, 0.), 2.);
-  return mix(vec3(.01, .02, .06), vec3(.06, .18, .55), smoothstep(-.8, 1., a)) + vec3(.16, .4, 1.) * glow * .75;
+  float d = length((p - vec2(0., -.64)) / vec2(1.9, 1.9));
+  vec3 col = mix(vec3(.18, .42, 1.), vec3(.06, .165, .48), smoothstep(0., .38, d));
+  col = mix(col, vec3(.02, .043, .133), smoothstep(.38, .75, d));
+  return mix(col, vec3(.008, .012, .035), smoothstep(.75, 1., d));
 }
+float segment(float value, float at, float width) { return smoothstep(width, width * .3, abs(value - at)); }
 
 void main() {
   vec2 corner = abs(vPos) - vec2(129., 279.) + 40.;
@@ -166,20 +159,30 @@ void main() {
   if (uLayer == 2) {
     col = inside * .85;
   } else if (uLayer == 0) {
-    n = normalize(n + vec3((vSeed.xy - .5) * .2, 0.));
+    // Pantalla muerta: vidrio negro y limpio, con la telaraña solo alrededor del golpe.
+    vec2 hit = vPos - uImpact;
+    float near = exp(-length(hit) / 120.);
+    n = normalize(n + vec3((vSeed.xy - .5) * .3 * near, 0.));
     float edge = min(min(vEdge.x, vEdge.y), min(vEdge.z, vEdge.w));
-    vec3 shine = studio(reflect(-v, n));
-    // Vidrio muerto: casi negro, con el azul del estudio apagado.
-    shine = mix(shine, vec3(dot(shine, vec3(.4, .4, .2))), .6) * smoothstep(.02, .5, shine.r + .12);
-    col = vec3(.018, .02, .026) + shine * .34;
-    col += (1. - smoothstep(.2, 1.3, edge)) * (vec3(.3, .35, .42) + shine * .6);
+    float shine = dot(studio(reflect(-v, n)), vec3(.4, .4, .2));
+    col = vec3(.02, .023, .03) + shine * (.05 + .3 * near);
+    // Líneas del módulo fallado, que parpadean.
+    float flicker = .55 + .45 * step(.35, fract(sin(floor(uTime * 11.) * 91.7) * 4375.5));
+    float alive = flicker * (1. - smoothstep(0., .25, uOut));
+    col += alive * (segment(vPos.x, 30., 2.) * vec3(.29, 1., .54) + segment(vPos.x, 38., 1.4) * vec3(1., .31, .85) * .9 + segment(vPos.x, -52., 1.2) * vec3(.29, 1., .54) * .5);
     // La luz atraviesa el vidrio y deja ver lo de adentro alrededor de la línea.
-    float reveal = uBeam * exp(-line / 105.);
-    col = mix(col, inside * 1.25 + (1. - smoothstep(.2, 1.3, edge)) * vec3(.1, .2, .4), min(reveal * 1.3, 1.));
-    // El golpe late mientras lo encontramos.
-    float ring = abs(length(vPos - uImpact) - 20. - 26. * fract(uTime * 1.1));
-    col += uBeam * exp(-ring / 1.6) * (1. - fract(uTime * 1.1)) * vec3(.4, .65, 1.);
-    alpha *= 1. - smoothstep(.75, 1., vGone);
+    col = mix(col, inside * 1.25, min(uBeam * exp(-line / 105.) * 1.2, .9));
+    col += (1. - smoothstep(.2, 1.3, edge)) * smoothstep(.13, .5, near) * vec3(.82, .87, .93);
+    // Daño encontrado: el círculo se cierra sobre el golpe y late hasta que sale el módulo.
+    if (uFound > 0.) {
+      float pop = min(uFound / .3, 1.), r = length(hit);
+      float radius = 31. * (1. + 1.6 * pow(1. - pop, 3.)), show = pop * (1. - smoothstep(.1, .5, uOut));
+      float beat = fract(max(uFound - .3, 0.) / .75);
+      col = mix(col, vec3(.18, .42, 1.), smoothstep(radius, radius - 1.5, r) * .22 * show);
+      col += show * (segment(r, radius, 2.6) + .4 * exp(-abs(r - radius) / 7.)) * vec3(.25, .5, 1.);
+      col += show * step(.3, uFound) * segment(r, radius * (1. + 1.1 * beat), 1.8) * (1. - beat) * vec3(.43, .6, 1.);
+    }
+    alpha *= 1. - smoothstep(.6, 1., uOut);
   } else {
     vec3 shine = studio(reflect(-v, n));
     vec2 p = vPos / 129.;
@@ -277,10 +280,8 @@ function drawArt(canvas: HTMLCanvasElement, font: string) {
   c.translate(160, 284);
   c.scale(0.085, 0.085);
   c.translate(-1000, -1000);
-  c.fillStyle = "#0a0";
-  c.fill(new Path2D(OUTER));
   c.fillStyle = "#0f0";
-  c.fill(new Path2D(T));
+  c.fill(new Path2D(OUTER + T));
   c.restore();
 
   const line = (color: string, width: number) => { c.strokeStyle = color; c.lineWidth = width; c.stroke(); };
@@ -340,8 +341,11 @@ export default function RepairStoryPhone() {
       gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
       layout.reduce((offset, [name, size]) => {
         const location = gl.getAttribLocation(program, name);
-        gl.enableVertexAttribArray(location);
-        gl.vertexAttribPointer(location, size, gl.FLOAT, false, stride * 4, offset * 4);
+        // El centro del pedazo viene en los datos, pero este shader no lo usa.
+        if (location >= 0) {
+          gl.enableVertexAttribArray(location);
+          gl.vertexAttribPointer(location, size, gl.FLOAT, false, stride * 4, offset * 4);
+        }
         return offset + size;
       }, 0);
       return { array, buffer, count: data.length / stride };
@@ -408,23 +412,24 @@ export default function RepairStoryPhone() {
       tilt.x += (tilt.toX - tilt.x) * 0.06;
       tilt.y += (tilt.toY - tilt.y) * 0.06;
       const calm = follow([[5.4, 0], [7, 1]], t);
-      const yaw = follow([[0, -1.3], [1.35, -0.42], [2.9, 0.44], [3.7, 0.3], [LOCK, -0.12], [6, -0.3]], t)
+      const yaw = follow([[0, -1.1], [1.3, -0.3], [2.3, 0.2], [LIFT, 0.12], [LOCK, -0.08], [6, -0.22]], t)
         + (Math.sin(clock * 0.6) * 0.14 + tilt.x) * calm;
-      const pitch = follow([[0, 0.3], [1.35, 0.06], [2.9, -0.08], [LOCK, 0.1], [6, 0.03]], t) + (Math.sin(clock * 0.45) * 0.04 + tilt.y) * calm;
+      const pitch = follow([[0, 0.25], [1.3, 0.04], [2.3, -0.05], [LOCK, 0.08], [6, 0.03]], t) + (Math.sin(clock * 0.45) * 0.04 + tilt.y) * calm;
       const settle = follow([[LOCK - 0.05, 0], [LOCK + 0.08, 1], [LOCK + 0.5, 0]], t);
       const move = [
         follow([[0, -190], [1.3, 0]], t),
         follow([[0, 90], [1.3, 0]], t) + Math.sin(clock * 0.9) * 4,
-        follow([[0, -520], [1.3, 0], [LIFT, 0], [3.8, -60], [LOCK, 0]], t) - settle * 26,
+        follow([[0, -520], [1.3, 0], [LIFT, 0], [3.9, -50], [LOCK, 0]], t) - settle * 26,
       ];
       const values: Record<string, number> = {
         uTime: clock,
         uShow: follow([[0, 0], [0.55, 1]], t),
-        uScan: follow([[SCAN, -330], [SCAN + 0.75, 330], [SCAN + 1.5, -330]], t),
-        uBeam: follow([[SCAN, 0], [SCAN + 0.1, 1], [SCAN + 1.4, 1], [SCAN + 1.5, 0]], t),
+        uScan: follow([[SCAN, 330], [SCAN + 1, -330]], t),
+        uBeam: follow([[SCAN, 0], [SCAN + 0.1, 1], [SCAN + 0.9, 1], [SCAN + 1, 0]], t),
         uGlow: follow([[0, 0], [1, 0.12], [POWER, 0.12], [POWER + 0.8, 0.62]], t),
-        uLift: Math.max(0, t - LIFT),
-        uPane: follow([[3.6, 1], [LOCK, 0]], t),
+        uFound: Math.max(0, t - FOUND),
+        uOut: follow([[LIFT, 0], [LIFT + 0.85, 1]], t),
+        uPane: follow([[3.75, 1], [LOCK, 0]], t),
         uLock: Math.max(0, t - LOCK),
         uOn: Math.max(0, t - POWER),
       };
@@ -450,8 +455,8 @@ export default function RepairStoryPhone() {
         gl.drawArrays(gl.TRIANGLES, first, count);
       };
       if (t > LIFT && t < LOCK) layer(2, shardCount, 6);
-      if (t < LIFT + 1.8) layer(0, 0, shardCount);
-      if (t > 3.6) layer(1, shardCount, 6);
+      if (t < LIFT + 0.85) layer(0, 0, shardCount);
+      if (t > 3.75) layer(1, shardCount, 6);
     };
 
     const stop = runWhileVisible(root, draw);

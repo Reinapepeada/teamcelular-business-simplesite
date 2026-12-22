@@ -44,12 +44,3 @@ export function rotation(yaw: number, pitch: number): Float32Array {
   const [cy, sy, cp, sp] = [Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch)];
   return new Float32Array([cy, sy * sp, -sy * cp, 0, cp, sp, sy, -cy * sp, cy * cp]);
 }
-
-// Estudio de luces frías: qué refleja el metal o el vidrio según hacia dónde apunta.
-export const STUDIO = `
-vec3 studio(vec3 r) {
-  float key = smoothstep(.34, 0., abs(r.x * .8 + r.y * .5 - .36));
-  float side = smoothstep(.2, 0., abs(r.x * .9 - r.y * .3 + .72));
-  float blue = smoothstep(.5, 0., abs(r.x * .7 - r.y * .6 + .42));
-  return key * vec3(.72, .8, .92) + side * vec3(.5, .6, .8) + blue * vec3(.08, .22, .7) + max(-r.y, 0.) * vec3(.1, .12, .16);
-}`;
