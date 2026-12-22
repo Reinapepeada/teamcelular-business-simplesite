@@ -283,6 +283,8 @@ export default function BusinessSupportGuide() {
             <p>
               Si un equipo no prende, mirá las condiciones de la{" "}
               <Link href="/reparaciones/reparacion-placa-caba" className="tc-link underline underline-offset-4">revisión de placa</Link>.
+              También podés sumar soporte on-site, capacitaciones técnicas para tu equipo de IT y consultoría para
+              ordenar el mantenimiento de la flota.
             </p>
           </div>
         </section>

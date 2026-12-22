@@ -233,7 +233,12 @@ export default function PreventiveMaintenanceGuide() {
             </p>
             <p>
               También te ayuda a decidir con datos. Si medimos la batería y la carga, sabés si conviene cambiar una pieza
-              ahora o seguir usándolo. Lo hacemos hace más de 15 años, para particulares y para empresas con flotas.
+              ahora o seguir usándolo. Lo hacemos hace más de 15 años, para particulares y para{" "}
+              <Link href="/guias/soporte-empresas-servicio-tecnico" className="tc-link underline underline-offset-4">empresas con flotas</Link>.
+            </p>
+            <p>
+              Un equipo con espacio libre, el sistema al día y la batería sana responde mejor. Y si después lo querés
+              vender, un celular cuidado y con todo funcionando es más fácil de revender.
             </p>
           </div>
         </section>
@@ -292,6 +297,12 @@ export default function PreventiveMaintenanceGuide() {
             <h2 className="tc-heading">¿Cuándo llevar el celular a revisión técnica?</h2>
             <p className="tc-body mt-4">Con cualquiera de estas señales, revisalo antes de que la falla salga más cara:</p>
             <Rows stacked className="mt-6" items={warningSignals.map(({ signal, action }) => ({ title: signal, text: action }))} />
+            <p className="tc-body mt-6">
+              Si no prende o se reinicia solo, mirá las condiciones y los plazos de la{" "}
+              <Link href="/reparaciones/reparacion-placa-caba" className="tc-link underline underline-offset-4">revisión de placa</Link>.
+              Si es un iPhone, tenés los precios en la{" "}
+              <Link href="/guias/reparacion-iphone-buenos-aires" className="tc-link underline underline-offset-4">guía de reparación de iPhone</Link>.
+            </p>
           </div>
         </section>
 
