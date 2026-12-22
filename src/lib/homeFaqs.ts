@@ -24,7 +24,7 @@ export const HOME_FAQS: HomeFaq[] = [
     {
         section: "reparaciones",
         question: "¿Qué marcas reparan?",
-        answer: "Trabajamos con todas las marcas: iPhone, Samsung, Motorola, Xiaomi, Google Pixel y las demás. Si tu modelo es poco común, consultanos si hay repuesto antes de acercarte.",
+        answer: "Trabajamos con cualquier marca de celular: iPhone, Samsung, Motorola, Xiaomi, POCO, Google Pixel, Honor, Huawei, OPPO, OnePlus, Infinix, Tecno, ZTE, TCL, Alcatel y Asus. Si la tuya no está en la lista, también la revisamos. Para un modelo poco común, consultanos si hay repuesto antes de acercarte.",
     },
     {
         section: "sucursales",

@@ -44,7 +44,7 @@ export default function BannerHome() {
                     </figure>
                 </div>
                 <div className="mt-12 border-t border-tc-smoke pt-6">
-                    <p className="text-[15px] text-tc-ash">Trabajamos con todas las marcas. Elegí la tuya:</p>
+                    <p className="text-center text-[17px] text-tc-ash">Trabajamos con todas las marcas</p>
                     <RepairBrandLinks dividers={false} brands={HOME_REPAIR_BRANDS} />
                 </div>
             </div>
