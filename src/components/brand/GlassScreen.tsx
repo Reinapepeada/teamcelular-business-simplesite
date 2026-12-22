@@ -91,7 +91,7 @@ void main() {
   vec3 r = reflect(-v, n);
   float key = smoothstep(.2, 0., abs(r.x * .8 + r.y * .55 - .34));
   float blue = smoothstep(.42, 0., abs(r.x * .7 - r.y * .6 + .55));
-  float fresnel = pow(1. - max(dot(n, v), 0.), 3.);
+  float fresnel = pow(1. - clamp(dot(n, v), 0., 1.), 3.);
   vec3 glass = vec3(.022, .026, .036) + key * vec3(.42, .52, .7) + blue * vec3(.1, .27, .82) + fresnel * vec3(.2, .34, .7);
   float line = 1. - smoothstep(.4, 2., edge);
   glass += line * (vec3(.2, .24, .3) + key * .5 + blue * vec3(.1, .25, .6));

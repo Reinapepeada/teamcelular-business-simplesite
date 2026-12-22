@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-const SELECTOR = ".tc-reveal, .tc-stagger, .tc-zoom, .tc-icon";
+const SELECTOR = ".tc-reveal, .tc-stagger, .tc-zoom, .tc-icon, .tc-mark";
 
 // Las entradas corren solas cuando el bloque aparece, sin depender de cuánto baja la persona.
 // Solo se marca lo que está más abajo de la pantalla al cargar: data-reveal="wait" lo deja en el
