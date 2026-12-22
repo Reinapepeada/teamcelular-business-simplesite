@@ -13,6 +13,7 @@ import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { getBranch, whatsappUrl as buildWhatsappUrl } from "@/lib/businessProfile";
 import BranchMap from "@/components/cards/BranchMap";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
+import ClosingCta from "@/components/brand/ClosingCta";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import { getGoogleReviews } from "@/lib/googleReviews";
@@ -167,6 +168,7 @@ export default async function SucursalRecoletaPage() {
   };
 
   return (
+    <>
     <section className="w-full max-w-6xl px-6 py-14 pb-28 md:px-8 md:pb-20">
       <BreadcrumbJsonLd
         items={[
@@ -365,5 +367,11 @@ export default async function SucursalRecoletaPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
     </section>
+      <ClosingCta title="Traelo a Recoleta con el precio sabido" text="Mandanos marca, modelo y falla antes de venir. Te confirmamos precio y plazo.">
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="branch_recoleta_bottom_budget" ctaLocation="branch_recoleta_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary">
+          Pedir presupuesto
+        </TrackedCtaLink>
+      </ClosingCta>
+    </>
   );
 }

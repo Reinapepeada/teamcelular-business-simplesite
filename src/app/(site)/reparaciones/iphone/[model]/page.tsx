@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import AuthorByline from "@/components/seo/AuthorByline";
+import ClosingCta from "@/components/brand/ClosingCta";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
@@ -207,6 +208,7 @@ export default async function IphoneModelPage({
   };
 
   return (
+    <>
     <section className="w-full max-w-5xl px-6 py-14 pb-24 md:px-8">
       <BreadcrumbJsonLd
         items={[
@@ -394,5 +396,11 @@ export default async function IphoneModelPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
     </section>
+      <ClosingCta title={`Pedí el precio para tu ${model.name}`} text="Contanos qué le pasa y te confirmamos precio, repuesto y plazo antes de abrirlo.">
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="iphone_model_bottom_budget" ctaLocation="iphone_model_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary">
+          Pedir presupuesto
+        </TrackedCtaLink>
+      </ClosingCta>
+    </>
   );
 }

@@ -11,6 +11,7 @@ import {
 } from "react-icons/fa";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import PriceDateJsonLd from "@/components/seo/PriceDateJsonLd";
+import ClosingCta from "@/components/brand/ClosingCta";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { PRICES_UPDATED_LABEL } from "@/lib/repairPrices";
@@ -588,12 +589,7 @@ export default function ServiceLandingPage({
         </div>
       </section>
 
-      <section className="tc-section tc-reveal text-center">
-        <h2 className="tc-heading mx-auto max-w-3xl">¿Querés que lo revisemos hoy?</h2>
-        <p className="tc-body mx-auto mt-5 max-w-xl">
-          {config.closingDescription ?? "Mandanos marca, modelo y falla por WhatsApp y te pasamos precio y plazo."}
-        </p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
+      <ClosingCta title="¿Querés que lo revisemos hoy?" text={config.closingDescription ?? "Mandanos marca, modelo y falla por WhatsApp y te pasamos precio y plazo."}>
           <TrackedCtaLink
             href={whatsappUrl}
             ctaName="service_bottom_whatsapp"
@@ -614,8 +610,7 @@ export default function ServiceLandingPage({
           >
             Completar formulario ›
           </TrackedCtaLink>
-        </div>
-      </section>
+      </ClosingCta>
 
       <script
         type="application/ld+json"

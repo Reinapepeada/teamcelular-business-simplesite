@@ -12,6 +12,7 @@ import {
 } from "react-icons/fa";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { BsWhatsapp } from "react-icons/bs";
+import ClosingCta from "@/components/brand/ClosingCta";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { BRANCHES, getBranch } from "@/lib/businessProfile";
@@ -433,17 +434,6 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
             </TrackedCtaLink>
           ))}
         </div>
-        <div className="mt-10 text-center">
-          <TrackedCtaLink
-            href="/presupuesto-reparacion#solicitar-presupuesto"
-            ctaName="zone_related_guides_budget"
-            ctaLocation={`zone_related_guides_${config.slug}`}
-            ctaVariant="primary"
-            className="tc-btn tc-btn-primary"
-          >
-            Pedir diagnóstico
-          </TrackedCtaLink>
-        </div>
       </section>
 
       <section className="tc-section !pt-0">
@@ -480,6 +470,12 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
           ))}
         </div>
       </section>
+
+      <ClosingCta title="Contanos qué le pasa a tu celular" text={`Mandanos marca, modelo y falla antes de salir de ${displayZone}. Te confirmamos precio y plazo.`}>
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="zone_bottom_budget" ctaLocation={`zone_bottom_${config.slug}`} ctaVariant="primary" className="tc-btn tc-btn-primary">
+          Pedir presupuesto
+        </TrackedCtaLink>
+      </ClosingCta>
 
       <script
         type="application/ld+json"

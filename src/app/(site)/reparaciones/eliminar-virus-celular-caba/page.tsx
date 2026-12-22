@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BsWhatsapp } from "react-icons/bs";
 import { ArrowUpRight, Check, MapPin, ShieldCheck } from "lucide-react";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import ClosingCta from "@/components/brand/ClosingCta";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import VirusCleaningPlans from "@/components/repairs/VirusCleaningPlans";
 import { BRANCHES, BUSINESS_PROFILE } from "@/lib/businessProfile";
@@ -151,17 +152,14 @@ export default function EliminarVirusCelularPage() {
           <div className="mt-6 divide-y divide-tc-paper/15">{faqs.map((faq) => <details key={faq.q} className="group py-1"><summary className="min-h-14 cursor-pointer py-4 text-base font-medium marker:text-tc-link sm:text-lg">{faq.q}</summary><p className="max-w-4xl pb-5 text-sm leading-7 text-tc-ash">{faq.a}</p></details>)}</div>
         </section>
 
-        <section className="rounded-[28px] bg-tc-silk p-6 text-tc-charcoal sm:p-10">
-          <h2 className="max-w-2xl text-3xl font-semibold tracking-tight">Contanos qué aparece en tu pantalla.</h2>
-          <p className="mt-3 max-w-2xl text-base leading-7 text-tc-graphite">No hace falta que sepas si es un virus. Mandanos la marca, el modelo y qué te está pasando para orientar la revisión.</p>
-          <TrackedCtaLink href={WHATSAPP_URL} ctaName="virus_final_whatsapp" ctaLocation="virus_service_final" ctaVariant="whatsapp" external className="tc-btn tc-btn-primary mt-6 gap-2"><BsWhatsapp aria-hidden /> Hablar con Team Celular</TrackedCtaLink>
-        </section>
-
         <aside className="pt-8 text-sm leading-7 text-tc-ash">
           <p>Si preferís empezar por tu cuenta, leé nuestra <Link href="/guias/celular-con-virus-que-hacer" className="text-tc-link underline underline-offset-4">guía para reconocer y quitar publicidad del celular</Link>.</p>
           <p className="mt-2">Referencia técnica: <a href="https://support.google.com/chrome/answer/2765944?hl=es-419&co=GENIE.Platform%3DAndroid" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">ayuda de Google sobre apps y notificaciones no deseadas</a> y <a href="https://support.apple.com/es-lamr/102444" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">ayuda de Apple para eliminar calendarios no deseados</a>.</p>
         </aside>
       </div>
+      <ClosingCta title="Contanos qué aparece en tu pantalla" text="No hace falta que sepas si es un virus. Mandanos la marca, el modelo y qué te está pasando.">
+        <TrackedCtaLink href={WHATSAPP_URL} ctaName="virus_final_whatsapp" ctaLocation="virus_service_final" ctaVariant="whatsapp" external className="tc-btn tc-btn-primary gap-2"><BsWhatsapp aria-hidden /> Hablar con Team Celular</TrackedCtaLink>
+      </ClosingCta>
     </div>
   );
 }

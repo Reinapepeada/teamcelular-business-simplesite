@@ -5,6 +5,7 @@ import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { getBranch, whatsappUrl as buildWhatsappUrl } from "@/lib/businessProfile";
 import BranchMap from "@/components/cards/BranchMap";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
+import ClosingCta from "@/components/brand/ClosingCta";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import RepairPriceTable from "@/components/seo/RepairPriceTable";
 import { faqPageJsonLd, serializeJsonLd } from "@/lib/jsonLd";
@@ -97,6 +98,7 @@ export default function SucursalesPage() {
   };
 
   return (
+    <>
     <section className="w-full max-w-6xl px-6 py-14 pb-28 md:px-8 md:pb-20">
       <BreadcrumbJsonLd
         items={[
@@ -262,5 +264,11 @@ export default function SucursalesPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd([collectionJsonLd, faqPageJsonLd(FAQS)]) }}
       />
     </section>
+      <ClosingCta title="Contanos qué le pasa a tu celular" text="Mandanos marca, modelo y falla. Te decimos precio, plazo y qué sucursal te conviene.">
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="branches_bottom_budget" ctaLocation="branches_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary">
+          Pedir presupuesto
+        </TrackedCtaLink>
+      </ClosingCta>
+    </>
   );
 }

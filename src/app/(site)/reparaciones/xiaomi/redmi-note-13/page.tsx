@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import AuthorByline from "@/components/seo/AuthorByline";
+import ClosingCta from "@/components/brand/ClosingCta";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
@@ -156,6 +157,7 @@ export default function RedmiNote13Page() {
   };
 
   return (
+    <>
     <section className="w-full max-w-5xl px-6 py-14 pb-24 md:px-8">
       <BreadcrumbJsonLd
         items={[
@@ -297,5 +299,11 @@ export default function RedmiNote13Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
     </section>
+      <ClosingCta title="Pedí el precio para tu Redmi Note 13" text="Decinos si es 4G o 5G y qué le pasa. Te confirmamos precio y plazo antes de abrirlo.">
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="redmi_note_13_bottom_budget" ctaLocation="model_page_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary">
+          Pedir presupuesto
+        </TrackedCtaLink>
+      </ClosingCta>
+    </>
   );
 }

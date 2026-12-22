@@ -15,6 +15,7 @@ import { getGoogleReviews } from "@/lib/googleReviews";
 import { getBranch, whatsappUrl as buildWhatsappUrl } from "@/lib/businessProfile";
 import BranchMap from "@/components/cards/BranchMap";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
+import ClosingCta from "@/components/brand/ClosingCta";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import RepairPriceTable from "@/components/seo/RepairPriceTable";
 import PriceDateJsonLd from "@/components/seo/PriceDateJsonLd";
@@ -167,6 +168,7 @@ export default async function SucursalBelgranoPage() {
   };
 
   return (
+    <>
     <section className="w-full max-w-6xl px-6 py-14 pb-28 md:px-8 md:pb-20">
       <BreadcrumbJsonLd
         items={[
@@ -358,5 +360,11 @@ export default async function SucursalBelgranoPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
     </section>
+      <ClosingCta title="Traelo a Belgrano con el precio sabido" text="Mandanos marca, modelo y falla antes de venir. Te confirmamos precio y plazo.">
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="branch_belgrano_bottom_budget" ctaLocation="branch_belgrano_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary">
+          Pedir presupuesto
+        </TrackedCtaLink>
+      </ClosingCta>
+    </>
   );
 }

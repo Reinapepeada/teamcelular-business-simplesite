@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FaShieldAlt, FaStopwatch, FaTools } from "react-icons/fa";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import ClosingCta from "@/components/brand/ClosingCta";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { REVIEW_COST_MESSAGE, WARRANTY_SCOPE_MESSAGE, WARRANTY_SUMMARY_MESSAGE } from "@/lib/copyStandards";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
@@ -140,6 +141,7 @@ export default function ReparacionesPage() {
     "https://wa.me/5491151034595?text=Hola%21%20Quiero%20pedir%20un%20presupuesto%20de%20reparaci%C3%B3n.";
 
   return (
+    <>
     <section className="w-full max-w-6xl px-6 py-14 pb-28 md:px-8 md:pb-20">
       <BreadcrumbJsonLd
         items={[
@@ -291,35 +293,6 @@ export default function ReparacionesPage() {
         ))}
       </section>
 
-      <section className="bg-tc-charcoal mt-10 rounded-[28px] p-8 text-center">
-        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
-          ¿Lo querés tener arreglado hoy?
-        </h2>
-        <p className="mt-3 text-tc-graphite dark:text-tc-ash">
-          Mandanos marca, modelo y qué le pasa. Pantalla y batería suelen salir
-          en 2 a 4 horas si el repuesto está en stock.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-4">
-          <Link
-            href="/presupuesto-reparacion#solicitar-presupuesto"
-            className="tc-btn tc-btn-primary"
-          >
-            Ir al formulario
-          </Link>
-          <TrackedCtaLink
-            href={whatsappUrl}
-            ctaName="reparaciones_bottom_whatsapp"
-            ctaLocation="reparaciones_bottom"
-            ctaVariant="whatsapp"
-            external
-            target="_blank"
-            className="rounded-full border border-tc-link px-8 py-4 font-semibold text-tc-link transition hover:bg-tc-link/10"
-          >
-            WhatsApp directo
-          </TrackedCtaLink>
-        </div>
-      </section>
-
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -339,5 +312,14 @@ export default function ReparacionesPage() {
         }}
       />
     </section>
+      <ClosingCta title="¿Lo querés tener arreglado hoy?" text="Mandanos marca, modelo y qué le pasa. Pantalla y batería suelen salir en 2 a 4 horas si el repuesto está en stock.">
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="reparaciones_bottom_budget" ctaLocation="reparaciones_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary">
+          Pedir presupuesto
+        </TrackedCtaLink>
+        <TrackedCtaLink href={whatsappUrl} ctaName="reparaciones_bottom_whatsapp" ctaLocation="reparaciones_bottom" ctaVariant="whatsapp" external target="_blank" className="tc-link inline-flex min-h-11 items-center text-[17px]">
+          Consultar por WhatsApp ›
+        </TrackedCtaLink>
+      </ClosingCta>
+    </>
   );
 }
