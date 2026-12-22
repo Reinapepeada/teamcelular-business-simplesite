@@ -273,19 +273,19 @@ export default async function IphoneModelPage({
         </div>
       </header>
 
-      <section className="mt-12">
-        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
+      <section className="mt-16">
+        <h2 className="tc-heading">
           ¿Cuánto sale reparar un {model.name}?
         </h2>
-        <div className="bg-tc-charcoal mt-6 divide-y divide-tc-mist rounded-[28px] dark:divide-tc-graphite">
+        <div className="mt-8 divide-y divide-tc-line rounded-[28px] bg-tc-silk text-tc-charcoal">
           {repairs.map((repair) => (
             <div key={repair.name} className="grid gap-2 px-6 py-5 md:grid-cols-[1.1fr_0.6fr_0.6fr]">
               <div>
-                <p className="font-semibold text-tc-silk">{repair.name}</p>
-                <p className="mt-1 text-sm text-tc-ash">{repair.detail}</p>
+                <p className="font-semibold">{repair.name}</p>
+                <p className="mt-1 text-sm text-tc-graphite">{repair.detail}</p>
               </div>
-              <p className="text-sm text-tc-ash">{repair.time}</p>
-              <p className="font-semibold text-tc-link-ink dark:text-tc-link">{repair.priceText}</p>
+              <p className="text-sm text-tc-graphite">{repair.time}</p>
+              <p className="text-lg font-semibold">{repair.priceText}</p>
             </div>
           ))}
         </div>
@@ -296,15 +296,15 @@ export default async function IphoneModelPage({
       </section>
 
       {modelNotes ? (
-        <section className="mt-12">
-          <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
+        <section className="mt-16">
+          <h2 className="tc-heading">
             Qué revisar antes de reparar un {model.name}
           </h2>
-          <ul className="mt-6 space-y-4">
+          <ul className="mt-6 divide-y divide-tc-smoke border-y border-tc-smoke">
             {modelNotes.notes.map((note) => (
               <li
                 key={note}
-                className="bg-tc-charcoal rounded-[28px] p-6 leading-relaxed text-tc-ash"
+                className="tc-body max-w-[75ch] py-5"
               >
                 {note}
               </li>
@@ -324,8 +324,8 @@ export default async function IphoneModelPage({
         </section>
       ) : null}
 
-      <section className="bg-tc-charcoal mt-12 rounded-[28px] p-8">
-        <h2 className="text-2xl font-semibold text-tc-silk">
+      <section className="mt-16">
+        <h2 className="tc-heading">
           ¿Qué pasa si el {model.name} no enciende o se mojó?
         </h2>
         <p className="mt-4 leading-relaxed text-tc-ash">
@@ -348,8 +348,8 @@ export default async function IphoneModelPage({
         </div>
       </section>
 
-      <section className="bg-tc-charcoal mt-12 rounded-[28px] p-8">
-        <h2 className="text-2xl font-semibold text-tc-silk">Preguntas frecuentes sobre el {model.name}</h2>
+      <section className="mt-16">
+        <h2 className="tc-heading">Preguntas frecuentes sobre el {model.name}</h2>
         <div className="mt-6"><RepairFaqList items={faqs} /></div>
       </section>
 
@@ -362,8 +362,8 @@ export default async function IphoneModelPage({
         </Link>
       </nav>
 
-      <section className="mt-12">
-        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">Otros modelos</h2>
+      <section className="mt-16">
+        <h2 className="tc-heading">Otros modelos</h2>
         <div className="mt-4 flex flex-wrap gap-3">
           {IPHONE_MODELS_WITH_PAGE.filter((other) => other !== model.slug).map((other) => {
             const target = getIphoneModel(other);
@@ -372,7 +372,7 @@ export default async function IphoneModelPage({
               <Link
                 key={other}
                 href={`/reparaciones/iphone/${other}`}
-                className="rounded-full border border-tc-line px-5 py-2 text-sm font-medium text-tc-graphite transition hover:border-tc-action hover:text-tc-link-ink dark:hover:text-tc-link dark:border-tc-graphite dark:text-tc-ash"
+                className="tc-btn tc-btn-ghost"
               >
                 {target.name}
               </Link>
@@ -380,7 +380,7 @@ export default async function IphoneModelPage({
           })}
           <Link
             href="/guias/reparacion-iphone-buenos-aires"
-            className="rounded-full border border-tc-line px-5 py-2 text-sm font-medium text-tc-graphite transition hover:border-tc-action hover:text-tc-link-ink dark:hover:text-tc-link dark:border-tc-graphite dark:text-tc-ash"
+            className="tc-btn tc-btn-ghost"
           >
             Ver todos los iPhone
           </Link>

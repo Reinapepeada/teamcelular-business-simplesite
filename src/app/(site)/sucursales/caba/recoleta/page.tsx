@@ -189,7 +189,7 @@ export default async function SucursalRecoletaPage() {
         />
         <div className="relative z-10 grid gap-8 md:grid-cols-5">
           <div className="space-y-5 md:col-span-3">
-            <p className="inline-flex rounded-full border border-tc-paper/30 bg-tc-paper/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-tc-silk">
+            <p className="tc-eyebrow">
               Sucursal oficial Team Celular
             </p>
             <h1 className="tc-display">
@@ -225,7 +225,7 @@ export default async function SucursalRecoletaPage() {
 
           <aside className="md:col-span-2">
             <div className="rounded-[28px] bg-tc-charcoal p-6">
-              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-tc-silk">
+              <h2 className="tc-subheading">
                 Datos clave
               </h2>
               <ul className="mt-4 space-y-3 text-sm text-tc-silk">
@@ -254,9 +254,9 @@ export default async function SucursalRecoletaPage() {
           return (
             <article
               key={signal.title}
-              className="bg-tc-charcoal rounded-[28px] p-6"
+              className="border-t border-tc-smoke pt-6"
             >
-              <h2 className="flex items-center gap-2 text-xl font-semibold text-tc-charcoal dark:text-tc-silk">
+              <h2 className="tc-subheading flex items-center gap-2">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-tc-action/15 text-tc-link-ink dark:text-tc-link">
                   <Icon className="text-sm" />
                 </span>
@@ -268,15 +268,15 @@ export default async function SucursalRecoletaPage() {
         })}
       </section>
 
-      <section className="mt-10">
+      <section className="mt-16">
 
         <RepairPriceTable brand="celular" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} />
 
       </section>
 
 
-      <section className="bg-tc-charcoal mt-10 rounded-[28px] p-8">
-        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
+      <section className="mt-16">
+        <h2 className="tc-heading">
           Servicios destacados en esta sucursal
         </h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -296,37 +296,37 @@ export default async function SucursalRecoletaPage() {
             </div>
           ))}
         </div>
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Link
             href="/reparaciones"
-            className="tc-btn tc-btn-primary"
+            className="tc-btn tc-btn-ghost"
           >
             Ver servicios
           </Link>
           <Link
             href="/sucursales/caba/belgrano"
-            className="rounded-full border border-tc-link/50 px-6 py-3 text-sm font-semibold text-tc-link transition hover:bg-tc-link/10"
+            className="tc-link inline-flex min-h-11 items-center"
           >
             Ver sucursal Belgrano
           </Link>
           <Link
             href="/contacto"
-            className="rounded-full border border-tc-action/40 px-6 py-3 text-sm font-semibold text-tc-link-ink dark:text-tc-link transition hover:bg-tc-action/10"
+            className="tc-link inline-flex min-h-11 items-center"
           >
             Ver mapa y contacto
           </Link>
         </div>
       </section>
 
-      <section className="bg-tc-charcoal mt-10 rounded-[28px] p-8">
-        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
+      <section className="mt-16">
+        <h2 className="tc-heading">
           Preguntas frecuentes
         </h2>
         <div className="mt-6"><RepairFaqList items={faqs.map(({ q, a }) => ({ question: q, answer: a }))} /></div>
       </section>
 
-      <section className="bg-tc-charcoal mt-10 rounded-[28px] p-8">
-        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
+      <section className="mt-16">
+        <h2 className="tc-heading">
           ¿Cómo llegar a la sucursal Recoleta?
         </h2>
         <p className="mt-3 text-tc-graphite dark:text-tc-ash">
@@ -353,7 +353,7 @@ export default async function SucursalRecoletaPage() {
         />
       </section>
 
-      <section className="mt-10">
+      <section className="mt-16">
         <GoogleReviewsAPI />
       </section>
 

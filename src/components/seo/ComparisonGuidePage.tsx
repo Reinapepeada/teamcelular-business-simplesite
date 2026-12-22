@@ -14,6 +14,7 @@ export const COMPARISON_LINKS = [
   { href: "/guias/reparacion-pantalla-celular#comparar-pantallas", label: "Pantalla original, OLED o InCell" },
   { href: "/guias/reparar-celular-o-comprar-otro", label: "Reparar o comprar otro celular" },
   { href: "/guias/presupuesto-service-oficial-segunda-opinion", label: "Service oficial o independiente" },
+  { href: "/guias/team-celular-vs-gofix-view-phone", label: "Team Celular, GoFix o View Phone" },
 ];
 
 export function ComparisonTable({ caption, columns, rows }: {

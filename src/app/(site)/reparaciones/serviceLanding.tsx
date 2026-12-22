@@ -564,9 +564,9 @@ export default function ServiceLandingPage({
               ctaName={`service_related_guide_${config.slug}`}
               ctaLocation={`service_related_guides_${config.slug}`}
               ctaVariant="secondary"
-              className="tc-card group block transition-colors hover:bg-tc-hover"
+              className="group block border-t border-tc-smoke pt-6"
             >
-              <span className="tc-subheading block">{guide.title}</span>
+              <span className="tc-subheading block transition-colors group-hover:text-tc-link">{guide.title}</span>
               <span className="tc-body mt-3 block">{guide.description}</span>
               <span className="tc-link mt-5 block text-[17px]">Leer guía ›</span>
             </TrackedCtaLink>

@@ -269,6 +269,10 @@ export default function BatteryReplacementGuide() {
                   </Fragment>
                 ))}
               </p>
+              <p className="mt-3 text-[15px] text-tc-ash">
+                En Xiaomi, mirá qué vemos en el taller con la batería del{" "}
+                <Link href="/reparaciones/xiaomi/redmi-note-13" className="tc-link underline underline-offset-4">Redmi Note 13</Link>.
+              </p>
             </div>
           </div>
         </header>

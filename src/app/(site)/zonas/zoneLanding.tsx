@@ -332,13 +332,13 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
             </ul>
           </section>
       <section className="tc-section">
-        <div className={`tc-stagger grid gap-5 ${isPalermo ? "md:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3"}`}>
+        <div className={`tc-stagger grid gap-x-8 gap-y-10 ${isPalermo ? "md:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3"}`}>
           {config.highlights.map((item) => {
             const Icon = iconMap[item.icon];
             return (
-              <article key={item.title} className="tc-card flex min-h-[15rem] flex-col">
+              <article key={item.title} className="flex flex-col border-t border-tc-smoke pt-6">
                 <Icon className="text-3xl text-tc-silk" aria-hidden />
-                <h2 className="tc-subheading mt-auto pt-8">{item.title}</h2>
+                <h2 className="tc-subheading mt-5">{item.title}</h2>
                 <p className="tc-body mt-3">{item.desc}</p>
                 {item.href && <Link href={item.href} className="tc-link mt-5 inline-flex min-h-11 items-center" aria-label={`${item.title}: ver servicio`}>Ver servicio ›</Link>}
               </article>
@@ -374,7 +374,7 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
       </section>}
 
       <section className="tc-section">
-        <div className="tc-card tc-reveal grid gap-8 !p-8 sm:!p-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div className="tc-reveal grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div>
             <h2 className="tc-heading">¿Cómo llego desde {displayZone}?</h2>
             <p className="tc-body mt-4 max-w-2xl">{config.transportTip}</p>
@@ -418,7 +418,7 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
             Ver todas las guías ›
           </TrackedCtaLink>
         </div>
-        <div className="tc-stagger mt-10 grid gap-5 md:grid-cols-3">
+        <div className="tc-stagger mt-10 grid gap-8 md:grid-cols-3">
           {relatedGuides.map((guide) => (
             <TrackedCtaLink
               key={guide.href}
@@ -426,9 +426,9 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
               ctaName={`zone_related_guide_${config.slug}_${guide.href.replace("/guias/", "").replaceAll("-", "_")}`}
               ctaLocation={`zone_related_guides_${config.slug}`}
               ctaVariant="secondary"
-              className="tc-card group block transition-colors hover:bg-tc-hover"
+              className="group block border-t border-tc-smoke pt-6"
             >
-              <span className="tc-subheading block">{guide.title}</span>
+              <span className="tc-subheading block transition-colors group-hover:text-tc-link">{guide.title}</span>
               <span className="tc-body mt-3 block">{guide.description}</span>
               <span className="tc-link mt-5 block text-[17px]">Leer guía ›</span>
             </TrackedCtaLink>

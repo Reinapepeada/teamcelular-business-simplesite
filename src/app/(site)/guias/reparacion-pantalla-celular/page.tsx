@@ -343,6 +343,10 @@ export default function ScreenReplacementGuide() {
           <div>
             <h2 className="tc-heading">Tipos de daños en pantallas de celular</h2>
             <Rows stacked className="mt-8" items={damageTypes.map(({ title, description, urgency }) => ({ title, text: description, note: urgency }))} />
+            <p className="tc-body mt-6">
+              ¿Se rompió el vidrio de atrás? Es otro trabajo: mirá el{" "}
+              <Link href="/reparaciones/cambio-tapa-caba" className="tc-link underline underline-offset-4">cambio de tapa trasera</Link>.
+            </p>
           </div>
         </section>
 

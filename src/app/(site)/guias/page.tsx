@@ -6,6 +6,7 @@ import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { ARTICLES, INFO_CATEGORY } from "./articles";
 import { FaArrowRight } from "react-icons/fa";
 import { ZEKES_GUIDE } from "@/lib/zekesGuide";
+import ClosingCta from "@/components/brand/ClosingCta";
 
 const SITE_URL = getSiteUrl();
 const PAGE_URL = `${SITE_URL}/guias`;
@@ -61,6 +62,7 @@ export default function GuidesPage() {
     { id: "accesorios-y-cuidado", title: "Para comprar y cuidar en 2027", articles: ARTICLES.filter(item => item.category === INFO_CATEGORY) },
   ];
   return (
+    <>
     <div className="mx-auto w-full max-w-[1100px] space-y-10 bg-tc-canvas px-4 py-8 text-tc-silk sm:px-6 sm:py-12">
       <BreadcrumbJsonLd items={[{ name: "Inicio", url: `${SITE_URL}/` }, { name: "Guías", url: PAGE_URL }]} />
       <nav aria-label="Ruta de navegación" className="flex items-center gap-2 text-sm text-tc-ash">
@@ -100,11 +102,6 @@ export default function GuidesPage() {
         <Link href="/reparaciones/cambio-bateria-caba" className="tc-link inline-flex min-h-11 items-center">Cambio de batería</Link>
         <Link href="/reparaciones/cambio-pin-carga-caba" className="tc-link inline-flex min-h-11 items-center">Pin de carga</Link>
       </nav>
-      <section className="border-t border-tc-smoke py-6">
-        <h2 className="text-2xl font-semibold">¿Necesitás que lo revisemos?</h2>
-        <p className="mt-3 max-w-[65ch] text-[17px] leading-relaxed text-tc-ash">Contanos marca, modelo y qué le pasa. Te orientamos para consultar en Recoleta o Belgrano.</p>
-        <div className="mt-5 flex flex-wrap items-center gap-5"><Link href="/contacto" className="tc-btn tc-btn-primary">Consultar al taller</Link><Link href="https://wa.me/5491151034595?text=Hola%20Team%20Celular,%20quiero%20asesoria%20tecnica%20para%20reparar%20mi%20celular" className="tc-link inline-flex min-h-11 items-center">WhatsApp directo</Link></div>
-      </section>
       <aside aria-labelledby="otras-lecturas" className="border-t border-tc-smoke pt-5 text-sm">
         <h2 id="otras-lecturas" className="font-semibold">Otras lecturas</h2>
         <ul className="mt-2">
@@ -119,5 +116,10 @@ export default function GuidesPage() {
         hasPart: ARTICLES.map(article => ({ "@type": "Article", headline: article.title, description: article.description, url: `${SITE_URL}${article.href}`, datePublished: article.datePublished, author: { "@type": "Organization", name: "Team Celular" }, keywords: article.keywords.join(", ") })),
       }) }} />
     </div>
+      <ClosingCta title="¿Necesitás que lo revisemos?" text="Contanos marca, modelo y qué le pasa. Te orientamos para consultar en Recoleta o Belgrano.">
+        <Link href="/contacto" className="tc-btn tc-btn-primary">Consultar al taller</Link>
+        <Link href="https://wa.me/5491151034595?text=Hola%20Team%20Celular,%20quiero%20asesoria%20tecnica%20para%20reparar%20mi%20celular" className="tc-link inline-flex min-h-11 items-center">WhatsApp directo</Link>
+      </ClosingCta>
+    </>
   );
 }

@@ -105,7 +105,7 @@ export default function EsimGuide() {
           <p className="text-sm">Ninguna de las páginas leídas informa un costo para la eSIM. Movistar aclara que el chip físico puede tenerlo. El sitio de Personal no se pudo leer: su fila es genérica.</p>
         </DataBand>
         <p>En Claro el QR aparece en la pantalla y además llega por correo. En Movistar llega solo por correo, en menos de 24 horas hábiles. Si tu equipo ya tiene una eSIM asociada, Movistar pide borrarla antes de instalar la nueva.</p>
-        <p>Por robo o pérdida cambia el camino. Claro manda a una sucursal cuando la línea está suspendida. Movistar indica bloquear la línea llamando al *611 y pedir la eSIM por la app.</p>
+        <p>Por <Link href={INFO_GUIDES.celularPerdido.path}>robo o pérdida</Link> cambia el camino. Claro manda a una sucursal cuando la línea está suspendida. Movistar indica bloquear la línea llamando al *611 y pedir la eSIM por la app.</p>
       </GuideSection>
 
       <GuideSection id="entre-telefonos" title="¿Se puede pasar directo de un teléfono a otro?" icon={<BsArrowLeftRight />}>

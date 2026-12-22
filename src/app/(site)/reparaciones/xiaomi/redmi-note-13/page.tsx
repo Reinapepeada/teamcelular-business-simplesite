@@ -216,19 +216,19 @@ export default function RedmiNote13Page() {
         </div>
       </header>
 
-      <section className="mt-12">
-        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
+      <section className="mt-16">
+        <h2 className="tc-heading">
           ¿Cuánto sale reparar un Redmi Note 13?
         </h2>
-        <div className="mt-6 divide-y divide-tc-graphite rounded-[28px] bg-tc-charcoal">
+        <div className="mt-8 divide-y divide-tc-line rounded-[28px] bg-tc-silk text-tc-charcoal">
           {repairs.map((repair) => (
             <div key={repair.name} className="grid gap-2 px-6 py-5 md:grid-cols-[1.1fr_0.6fr_0.6fr]">
               <div>
-                <p className="font-semibold text-tc-silk">{repair.name}</p>
-                <p className="mt-1 text-sm text-tc-ash">{repair.detail}</p>
+                <p className="font-semibold">{repair.name}</p>
+                <p className="mt-1 text-sm text-tc-graphite">{repair.detail}</p>
               </div>
-              <p className="text-sm text-tc-ash">{repair.time}</p>
-              <p className="font-semibold text-tc-link-ink dark:text-tc-link">
+              <p className="text-sm text-tc-graphite">{repair.time}</p>
+              <p className="text-lg font-semibold">
                 {repair.from === null
                   ? "A consultar"
                   : `${"fixed" in repair ? "" : "desde "}${formatArsPrice(repair.from)}`}
@@ -243,23 +243,23 @@ export default function RedmiNote13Page() {
         </p>
       </section>
 
-      <section className="mt-12">
-        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
+      <section className="mt-16">
+        <h2 className="tc-heading">
           Lo que más vemos en el Redmi Note 13
         </h2>
-        <ul className="mt-6 space-y-4">
-          <li className="rounded-[28px] bg-tc-charcoal p-6 leading-relaxed text-tc-ash">
+        <ul className="mt-6 divide-y divide-tc-smoke border-y border-tc-smoke">
+          <li className="tc-body max-w-[75ch] py-5">
             <strong className="text-tc-silk">Batería hinchada.</strong> Es la falla más
             frecuente: cinco de los siete cambios de batería del último año llegaron con la
             batería inflada y la tapa trasera levantada. Si ves la tapa despegada, no lo
             cargues más.
           </li>
-          <li className="rounded-[28px] bg-tc-charcoal p-6 leading-relaxed text-tc-ash">
+          <li className="tc-body max-w-[75ch] py-5">
             <strong className="text-tc-silk">No carga o perdió la carga rápida.</strong> El
             puerto USB-C junta pelusa y deja de hacer contacto. En dos de tres casos alcanzó con
             limpiarlo; el cambio de pin quedó para cuando el conector estaba dañado.
           </li>
-          <li className="rounded-[28px] bg-tc-charcoal p-6 leading-relaxed text-tc-ash">
+          <li className="tc-body max-w-[75ch] py-5">
             <strong className="text-tc-silk">Pantalla sin imagen.</strong> Pasa después de
             un golpe o de humedad. Antes de cambiar el módulo confirmamos si es 4G o 5G y
             revisamos que la placa no tenga corrosión.
@@ -279,8 +279,8 @@ export default function RedmiNote13Page() {
         </p>
       </section>
 
-      <section className="mt-12 rounded-[28px] bg-tc-charcoal p-8">
-        <h2 className="text-2xl font-semibold text-tc-silk">Preguntas frecuentes sobre el Redmi Note 13</h2>
+      <section className="mt-16">
+        <h2 className="tc-heading">Preguntas frecuentes sobre el Redmi Note 13</h2>
         <div className="mt-6"><RepairFaqList items={faqs} /></div>
       </section>
 
