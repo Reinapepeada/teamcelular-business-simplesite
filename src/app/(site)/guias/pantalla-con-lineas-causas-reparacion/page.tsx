@@ -156,7 +156,7 @@ export default function ScreenLinesGuidePage() {
       siteUrl={SITE_URL}
       pagePath={PAGE_PATH}
       pageLabel="Pantalla con líneas"
-      title="Pantalla con lineas en celular: causas y reparacion"
+      title="Pantalla con líneas en celular: causas y reparación"
       heroDescription="Si a tu celular le salieron rayas o líneas en la pantalla, suele fallar el módulo o el flex que lo conecta. Con menos frecuencia, el problema está en la placa. Lo revisamos en Paraguay 2451 (Recoleta) y Amenábar 2032 (Belgrano), CABA, antes de cambiar una pieza."
       badge="Decisión de reparación"
       readingTime="5 min"

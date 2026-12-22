@@ -30,7 +30,7 @@ const DESCRIPTION = `Walk-in phone repair in Recoleta and Belgrano, Buenos Aires
  */
 export const metadata: Metadata = buildWebsiteMetadata({
   path: PAGE_PATH,
-  title: "Phone Repair Buenos Aires | Same-Day, English Spoken",
+  title: "Phone Repair Buenos Aires | Walk-In, English Spoken",
   description: DESCRIPTION,
   keywords: [
     "phone repair buenos aires",

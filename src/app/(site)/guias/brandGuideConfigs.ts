@@ -382,7 +382,7 @@ const BRAND_GUIDE_SEEDS: BrandGuideSeed[] = [
     metaDescriptionOverride:
       `Servicio técnico independiente de Infinix en Recoleta y Belgrano, CABA. Pantalla de ${INFINIX_SCREEN.model} desde ${formatArsPrice(INFINIX_SCREEN.from)}. También reparamos Note y Zero.`,
     titleOverride:
-      "Reparación de Infinix en Buenos Aires: dónde arreglarlo sin red oficial",
+      "Reparación de Infinix en Buenos Aires: servicio técnico independiente",
     heroDescriptionOverride:
       `Team Celular es un taller independiente de microelectrónica en Paraguay 2451 (Recoleta) y Amenábar 2032 (Belgrano), CABA. Revisamos pantalla, batería y pin de carga de las líneas Infinix Note, Hot y Zero, además de equipos mojados o que no encienden. La revisión técnica sin placa cuesta ARS 25.000. Si requiere revisión de placa, cuesta de ${PLACA_REVISION_RANGE}, con informe en hasta 72 horas hábiles: se cobra aunque no se repare y se descuenta del total si aceptás el arreglo. La reparación de placa lleva semanas, con precio y plazo por escrito antes de empezar. Para pantalla, batería y carga confirmamos modelo, repuesto y plazo antes de que dejes el equipo. Atendemos de lunes a viernes de 10:30 a 18:00, sin turno. Podés pagar en 3 cuotas sin interés.`,
     extraFaq: [
