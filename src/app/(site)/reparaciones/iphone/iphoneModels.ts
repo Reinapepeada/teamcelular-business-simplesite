@@ -5,7 +5,7 @@
  * Solo precio de venta. Los costos de repuesto son datos internos y no se
  * publican ni se guardan acá.
  *
- * Lista de agosto de 2026, verificada como vigente en noviembre de 2026.
+ * Lista de agosto de 2026, verificada como vigente por el negocio el 22/12/2026.
  * Batería de 12 Mini, 12, 12 Pro, 13 Mini, 13, 13 Pro, 14 Pro y 15: menor
  * precio cobrado en órdenes cerradas de Fixbee desde el 1/8/2026 (ajuste del
  * 18/11/2026; "14P" en la orden es 14 Pro). Se excluyeron solo mano de obra,
@@ -13,7 +13,8 @@
  * El 13 Pro lo subió el negocio a $129.900 para quedar sobre el 13.
  */
 
-export const IPHONE_PRICES_UPDATED = "noviembre de 2026";
+export const IPHONE_PRICES_UPDATED = "diciembre de 2026";
+export const IPHONE_PRICES_UPDATED_EN = "December 2026";
 export const IPHONE_CONTENT_REVIEWED = "15 de octubre de 2026";
 
 export interface IphoneModelPrice {
@@ -25,8 +26,6 @@ export interface IphoneModelPrice {
   screen: number | null;
   /** Precio de cambio de batería en ARS. null = a consultar. */
   battery: number | null;
-  /** Fecha en que el negocio confirmó la batería, si es posterior a IPHONE_PRICES_UPDATED. */
-  batteryConfirmedOn?: string;
   /**
    * Calidad del repuesto a la que corresponde `screen`, cuando el negocio la
    * confirmó. Sin dato confirmado no se publica.
@@ -82,8 +81,8 @@ export const IPHONE_MODELS: IphoneModelPrice[] = [
     slug: "13",
     name: "iPhone 13",
     screen: 249900,
+    // Batería: $95.000, confirmada por el negocio el 20/12/2026.
     battery: 95000,
-    batteryConfirmedOn: "20 de diciembre de 2026",
     // Pantalla: confirmada por el negocio el 15/11/2026.
     screenQuality: "Soft OLED",
     screenAlternative: {

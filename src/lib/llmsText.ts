@@ -23,9 +23,7 @@ function iphoneRow(model: IphoneModelPrice) {
     alt && `${formatArs(alt.price)} (${alt.quality}${alt.referential ? ", precio referencial" : ""})`,
     model.screen !== null && `${formatArs(model.screen)}${model.screenQuality ? ` (${model.screenQuality})` : alt ? " (otra opción)" : ""}`,
   ].filter(Boolean).join(" o ") || "a consultar";
-  const battery = model.battery === null
-    ? "a consultar"
-    : `${formatArs(model.battery)}${model.batteryConfirmedOn ? ` (confirmado el ${model.batteryConfirmedOn})` : ""}`;
+  const battery = model.battery === null ? "a consultar" : formatArs(model.battery);
   return `- ${model.name}: cambio de pantalla ${screen}; cambio de batería ${battery}.`;
 }
 

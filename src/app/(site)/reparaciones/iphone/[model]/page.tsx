@@ -241,7 +241,7 @@ export default async function IphoneModelPage({
           revisión, confirmamos el diagnóstico inicial dentro de 24 horas hábiles. El presupuesto se confirma antes de intervenir el equipo y
           los cambios de piezas tienen garantía escrita de 90 días sobre el trabajo y el repuesto.
           Atendemos de lunes a viernes de 10:30 a 18:00, sin turno previo. Precios
-          vigentes a {IPHONE_PRICES_UPDATED}{model.batteryConfirmedOn ? `; el de batería, confirmado el ${model.batteryConfirmedOn}` : ""}.{screenNote ? ` ${screenNote}` : ""}
+          vigentes a {IPHONE_PRICES_UPDATED}.{screenNote ? ` ${screenNote}` : ""}
         </p>
 
         <AuthorByline updatedLabel={IPHONE_CONTENT_REVIEWED} className="mt-6" />

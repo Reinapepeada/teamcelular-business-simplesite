@@ -7,7 +7,7 @@ import { BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE } from "@/lib/repairPrices";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { BRANCHES, businessId } from "@/lib/businessProfile";
 import {
-  IPHONE_PRICES_UPDATED,
+  IPHONE_PRICES_UPDATED_EN,
   formatArs,
   getIphoneModel,
   lowestScreenPrice,
@@ -199,7 +199,7 @@ export default function PhoneRepairEnglishPage() {
           How much does a repair cost?
         </h2>
         <p className="mt-3 text-tc-graphite dark:text-tc-ash">
-          Prices in Argentine pesos, current as of {IPHONE_PRICES_UPDATED === "noviembre de 2026" ? "November 2026" : IPHONE_PRICES_UPDATED}. Payment in
+          Prices in Argentine pesos, current as of {IPHONE_PRICES_UPDATED_EN}. Payment in
           cash, card, or three interest-free instalments.
         </p>
         <div className="mt-6 divide-y divide-tc-mist rounded-2xl border border-tc-mist bg-tc-paper dark:divide-tc-graphite dark:border-tc-graphite dark:bg-tc-charcoal">
