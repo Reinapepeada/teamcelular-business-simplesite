@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { createProgram, motionContext, runWhileVisible } from "@/lib/glStage";
+import { runWhileVisible, stageWhenNear } from "@/lib/glStage";
 import { SHARD_STRIDE, buildShards } from "@/lib/glassShards";
 
 // Cierre de la home: la pantalla rota de un celular se vuelve a armar sola. Los pedazos flotan, vuelan a su
@@ -124,112 +124,110 @@ export default function GlassScreen({ children }: { readonly children: React.Rea
   useEffect(() => {
     const root = rootRef.current, screen = screenRef.current, text = textRef.current, canvas = canvasRef.current;
     if (!root || !screen || !text || !canvas) return;
-    const gl = motionContext(canvas);
-    const program = gl && createProgram(gl, VERTEX, FRAGMENT);
-    if (!gl || !program) return;
+    return stageWhenNear(root, canvas, [[VERTEX, FRAGMENT]], (gl, [program]) => {
+      const uniform = (name: string) => gl.getUniformLocation(program, name);
+      const u = {
+        canvas: uniform("uCanvas"), offset: uniform("uOffset"), half: uniform("uHalf"), impact: uniform("uImpact"),
+        pointer: uniform("uPointer"), text: uniform("uText"), textHalf: uniform("uTextHalf"), radius: uniform("uRadius"), time: uniform("uTime"), t: uniform("uT"),
+        tap: uniform("uTap"), heal: uniform("uHeal"),
+      };
+      const buffer = gl.createBuffer();
+      gl.useProgram(program);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      [["aPos", 2, 0], ["aCenter", 2, 2], ["aSeed", 3, 4], ["aEdge", 4, 7]].forEach(([name, size, offset]) => {
+        const location = gl.getAttribLocation(program, name as string);
+        gl.enableVertexAttribArray(location);
+        gl.vertexAttribPointer(location, size as number, gl.FLOAT, false, SHARD_STRIDE * 4, (offset as number) * 4);
+      });
+      gl.enable(gl.DEPTH_TEST);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-    const uniform = (name: string) => gl.getUniformLocation(program, name);
-    const u = {
-      canvas: uniform("uCanvas"), offset: uniform("uOffset"), half: uniform("uHalf"), impact: uniform("uImpact"),
-      pointer: uniform("uPointer"), text: uniform("uText"), textHalf: uniform("uTextHalf"), radius: uniform("uRadius"), time: uniform("uTime"), t: uniform("uT"),
-      tap: uniform("uTap"), heal: uniform("uHeal"),
-    };
-    const buffer = gl.createBuffer();
-    gl.useProgram(program);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    [["aPos", 2, 0], ["aCenter", 2, 2], ["aSeed", 3, 4], ["aEdge", 4, 7]].forEach(([name, size, offset]) => {
-      const location = gl.getAttribLocation(program, name as string);
-      gl.enableVertexAttribArray(location);
-      gl.vertexAttribPointer(location, size as number, gl.FLOAT, false, SHARD_STRIDE * 4, (offset as number) * 4);
+      let count = 0, clock = 0, t = 0;
+      let playing = false, tapped = false;
+      let width = 0, height = 0;
+      let impact: [number, number] = [0, 0];
+      const pointer = { x: 0, y: -9999, toX: 0, toY: -9999 };
+
+      const crack = () => {
+        const data = buildShards(width, height, impact);
+        count = data.length / SHARD_STRIDE;
+        gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+        gl.uniform2f(u.impact, ...impact);
+        gl.uniform1f(u.tap, tapped ? 1 : 0);
+        gl.uniform1f(u.heal, tapped ? HEAL_TAP : HEAL_ENTRY);
+      };
+
+      const resize = () => {
+        const area = root.getBoundingClientRect(), box = screen.getBoundingClientRect();
+        if (!box.width) return;
+        const ratio = Math.min(devicePixelRatio, box.width < 700 ? 2 : 1.5);
+        canvas.width = Math.round(area.width * ratio);
+        canvas.height = Math.round(area.height * ratio);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        width = box.width;
+        height = box.height;
+        gl.uniform2f(u.canvas, area.width, area.height);
+        gl.uniform2f(u.offset, box.left + width / 2 - area.left - area.width / 2, box.top + height / 2 - area.top - area.height / 2);
+        gl.uniform2f(u.half, width / 2, height / 2);
+        gl.uniform1f(u.radius, parseFloat(getComputedStyle(screen).borderTopLeftRadius));
+        const words = text.getBoundingClientRect();
+        gl.uniform2f(u.text, words.left + words.width / 2 - box.left - width / 2, words.top + words.height / 2 - box.top - height / 2);
+        gl.uniform2f(u.textHalf, words.width / 2, words.height / 2);
+        if (!tapped) {
+          const button = root.querySelector("a")?.getBoundingClientRect();
+          if (button) impact = [button.left + button.width / 2 - box.left - width / 2, button.top + button.height / 2 - box.top - height / 2];
+        }
+        crack();
+      };
+
+      const draw = (delta: number) => {
+        clock += delta;
+        if (playing) t += delta;
+        pointer.x += (pointer.toX - pointer.x) * 0.08;
+        pointer.y += (pointer.toY - pointer.y) * 0.08;
+        gl.uniform1f(u.time, clock);
+        gl.uniform1f(u.t, t);
+        gl.uniform2f(u.pointer, pointer.x, pointer.y);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.drawArrays(gl.TRIANGLES, 0, count);
+      };
+
+      const resizer = new ResizeObserver(resize);
+
+      const locate = (event: MouseEvent): [number, number] => {
+        const box = screen.getBoundingClientRect();
+        return [event.clientX - box.left - width / 2, event.clientY - box.top - height / 2];
+      };
+      const onMove = (event: PointerEvent) => { [pointer.toX, pointer.toY] = locate(event); };
+      const onClick = (event: MouseEvent) => {
+        const ready = t > (tapped ? HEAL_TAP : HEAL_ENTRY) + 1;
+        if (!ready || (event.target as Element).closest("a, button") || getSelection()?.toString()) return;
+        const [x, y] = locate(event);
+        if (Math.abs(x) > width / 2 || Math.abs(y) > height / 2) return;
+        impact = [x, y];
+        tapped = true;
+        t = 0;
+        crack();
+      };
+      const stop = runWhileVisible(screen, draw, (ratio) => { if (ratio >= 0.35) playing = true; });
+      const onLost = () => { stop(); resizer.disconnect(); delete root.dataset.glass; };
+
+      root.dataset.glass = "on";
+      resizer.observe(root);
+      resizer.observe(screen);
+      root.addEventListener("pointermove", onMove);
+      root.addEventListener("click", onClick);
+      canvas.addEventListener("webglcontextlost", onLost);
+      return () => {
+        onLost();
+        root.removeEventListener("pointermove", onMove);
+        root.removeEventListener("click", onClick);
+        canvas.removeEventListener("webglcontextlost", onLost);
+        gl.deleteBuffer(buffer);
+        gl.deleteProgram(program);
+      };
     });
-    gl.enable(gl.DEPTH_TEST);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-
-    let count = 0, clock = 0, t = 0;
-    let playing = false, tapped = false;
-    let width = 0, height = 0;
-    let impact: [number, number] = [0, 0];
-    const pointer = { x: 0, y: -9999, toX: 0, toY: -9999 };
-
-    const crack = () => {
-      const data = buildShards(width, height, impact);
-      count = data.length / SHARD_STRIDE;
-      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-      gl.uniform2f(u.impact, ...impact);
-      gl.uniform1f(u.tap, tapped ? 1 : 0);
-      gl.uniform1f(u.heal, tapped ? HEAL_TAP : HEAL_ENTRY);
-    };
-
-    const resize = () => {
-      const area = root.getBoundingClientRect(), box = screen.getBoundingClientRect();
-      if (!box.width) return;
-      const ratio = Math.min(devicePixelRatio, box.width < 700 ? 2 : 1.5);
-      canvas.width = Math.round(area.width * ratio);
-      canvas.height = Math.round(area.height * ratio);
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      width = box.width;
-      height = box.height;
-      gl.uniform2f(u.canvas, area.width, area.height);
-      gl.uniform2f(u.offset, box.left + width / 2 - area.left - area.width / 2, box.top + height / 2 - area.top - area.height / 2);
-      gl.uniform2f(u.half, width / 2, height / 2);
-      gl.uniform1f(u.radius, parseFloat(getComputedStyle(screen).borderTopLeftRadius));
-      const words = text.getBoundingClientRect();
-      gl.uniform2f(u.text, words.left + words.width / 2 - box.left - width / 2, words.top + words.height / 2 - box.top - height / 2);
-      gl.uniform2f(u.textHalf, words.width / 2, words.height / 2);
-      if (!tapped) {
-        const button = root.querySelector("a")?.getBoundingClientRect();
-        if (button) impact = [button.left + button.width / 2 - box.left - width / 2, button.top + button.height / 2 - box.top - height / 2];
-      }
-      crack();
-    };
-
-    const draw = (delta: number) => {
-      clock += delta;
-      if (playing) t += delta;
-      pointer.x += (pointer.toX - pointer.x) * 0.08;
-      pointer.y += (pointer.toY - pointer.y) * 0.08;
-      gl.uniform1f(u.time, clock);
-      gl.uniform1f(u.t, t);
-      gl.uniform2f(u.pointer, pointer.x, pointer.y);
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.drawArrays(gl.TRIANGLES, 0, count);
-    };
-
-    const resizer = new ResizeObserver(resize);
-
-    const locate = (event: MouseEvent): [number, number] => {
-      const box = screen.getBoundingClientRect();
-      return [event.clientX - box.left - width / 2, event.clientY - box.top - height / 2];
-    };
-    const onMove = (event: PointerEvent) => { [pointer.toX, pointer.toY] = locate(event); };
-    const onClick = (event: MouseEvent) => {
-      const ready = t > (tapped ? HEAL_TAP : HEAL_ENTRY) + 1;
-      if (!ready || (event.target as Element).closest("a, button") || getSelection()?.toString()) return;
-      const [x, y] = locate(event);
-      if (Math.abs(x) > width / 2 || Math.abs(y) > height / 2) return;
-      impact = [x, y];
-      tapped = true;
-      t = 0;
-      crack();
-    };
-    const stop = runWhileVisible(screen, draw, (ratio) => { if (ratio >= 0.35) playing = true; });
-    const onLost = () => { stop(); resizer.disconnect(); delete root.dataset.glass; };
-
-    root.dataset.glass = "on";
-    resizer.observe(root);
-    resizer.observe(screen);
-    root.addEventListener("pointermove", onMove);
-    root.addEventListener("click", onClick);
-    canvas.addEventListener("webglcontextlost", onLost);
-    return () => {
-      onLost();
-      root.removeEventListener("pointermove", onMove);
-      root.removeEventListener("click", onClick);
-      canvas.removeEventListener("webglcontextlost", onLost);
-      gl.deleteBuffer(buffer);
-      gl.deleteProgram(program);
-    };
   }, []);
 
   return (

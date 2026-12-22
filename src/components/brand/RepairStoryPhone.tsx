@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { BsWhatsapp } from "react-icons/bs";
 import { OUTER, T } from "@/components/brand/isotipoPaths";
 import { SHARD_STRIDE, buildShards } from "@/lib/glassShards";
-import { createProgram, motionContext, rotation, runWhileVisible } from "@/lib/glStage";
+import { rotation, runWhileVisible, stageWhenNear } from "@/lib/glStage";
 
 // «Del mostrador a tu WhatsApp» en 3D, disparado por PlayOnView: el celular llega con el vidrio rajado y
 // líneas en la pantalla, una luz lo recorre, un círculo marca el daño, sale el módulo viejo, entra el nuevo,
@@ -319,168 +319,166 @@ export default function RepairStoryPhone() {
   useEffect(() => {
     const root = rootRef.current, svg = svgRef.current, canvas = canvasRef.current;
     const story = root?.closest<HTMLElement>(".tc-story");
-    const gl = canvas && motionContext(canvas);
-    if (!root || !story || !svg || !canvas || !gl) return;
-    const back = createProgram(gl, BACK_VERTEX, BACK_FRAGMENT);
-    const body = createProgram(gl, BODY_VERTEX, BODY_FRAGMENT);
-    const glass = createProgram(gl, SCREEN_VERTEX, SCREEN_FRAGMENT);
-    if (!back || !body || !glass) return;
-    const programs = [back, body, glass];
+    if (!root || !story || !svg || !canvas) return;
+    const shaders = [[BACK_VERTEX, BACK_FRAGMENT], [BODY_VERTEX, BODY_FRAGMENT], [SCREEN_VERTEX, SCREEN_FRAGMENT]] as const;
+    return stageWhenNear(root, canvas, shaders, (gl, programs) => {
+      const [back, body, glass] = programs;
 
-    const { width, height } = SCREEN;
-    const shards = buildShards(width, height, IMPACT);
-    const pane: number[] = [];
-    for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) {
-      pane.push((x * width) / 2, (y * height) / 2, 0, 0, 0.5, 0.5, 0.5, 99, 99, 99, 99);
-    }
-    const mesh = (program: WebGLProgram, data: Float32Array<ArrayBuffer>, layout: readonly (readonly [string, number])[]) => {
-      const array = gl.createVertexArray(), buffer = gl.createBuffer();
-      const stride = layout.reduce((sum, [, size]) => sum + size, 0);
-      gl.bindVertexArray(array);
-      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-      layout.reduce((offset, [name, size]) => {
-        const location = gl.getAttribLocation(program, name);
-        // El centro del pedazo viene en los datos, pero este shader no lo usa.
-        if (location >= 0) {
-          gl.enableVertexAttribArray(location);
-          gl.vertexAttribPointer(location, size, gl.FLOAT, false, stride * 4, offset * 4);
-        }
-        return offset + size;
-      }, 0);
-      return { array, buffer, count: data.length / stride };
-    };
-    const shardLayout = [["aPos", 2], ["aCenter", 2], ["aSeed", 3], ["aEdge", 4]] as const;
-    const meshes = {
-      back: mesh(back, new Float32Array([-1, -1, 3, -1, -1, 3]), [["aPos", 2]]),
-      body: mesh(body, buildBody(), [["aPos", 3], ["aNormal", 3]]),
-      glass: mesh(glass, new Float32Array([...shards, ...pane]), shardLayout),
-    };
-    const shardCount = shards.length / SHARD_STRIDE;
-
-    const art = document.createElement("canvas");
-    art.width = width * 2;
-    art.height = height * 2;
-    const texture = gl.createTexture();
-    const paint = () => {
-      drawArt(art, getComputedStyle(svg.querySelector("text") ?? svg).fontFamily);
-      gl.bindTexture(gl.TEXTURE_2D, texture);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, art);
-      gl.generateMipmap(gl.TEXTURE_2D);
-    };
-    paint();
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-    let alive = true;
-    // La hora usa la fuente del sitio: se vuelve a dibujar cuando termina de cargar.
-    void document.fonts.ready.then(() => { if (alive) paint(); });
-
-    const locations = new Map(programs.map((program) => [program, new Map<string, WebGLUniformLocation | null>()]));
-    const at = (program: WebGLProgram, name: string) => {
-      const known = locations.get(program)!;
-      if (!known.has(name)) known.set(name, gl.getUniformLocation(program, name));
-      return known.get(name)!;
-    };
-
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.useProgram(glass);
-    gl.uniform2f(at(glass, "uImpact"), ...IMPACT);
-
-    const resize = () => {
-      const box = canvas.getBoundingClientRect(), phone = svg.getBoundingClientRect();
-      if (!phone.width) return;
-      const ratio = Math.min(devicePixelRatio, 2);
-      canvas.width = Math.round(box.width * ratio);
-      canvas.height = Math.round(box.height * ratio);
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      const unit = 320 / phone.width;
-      for (const program of programs) {
-        gl.useProgram(program);
-        gl.uniform2f(at(program, "uSize"), canvas.width, canvas.height);
-        gl.uniform2f(at(program, "uView"), box.width * unit, box.height * unit);
+      const { width, height } = SCREEN;
+      const shards = buildShards(width, height, IMPACT);
+      const pane: number[] = [];
+      for (const [x, y] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) {
+        pane.push((x * width) / 2, (y * height) / 2, 0, 0, 0.5, 0.5, 0.5, 99, 99, 99, 99);
       }
-    };
-
-    let start = 0, clock = 0;
-    const tilt = { x: 0, y: 0, toX: 0, toY: 0 };
-    const draw = (delta: number) => {
-      const now = performance.now();
-      // Reloj real y no suma de cuadros: así va a la par de los pasos, que corren en CSS.
-      if (!start && story.dataset.anim === "play") start = now;
-      const t = start ? (now - start) / 1000 : 0;
-      clock += delta;
-      tilt.x += (tilt.toX - tilt.x) * 0.06;
-      tilt.y += (tilt.toY - tilt.y) * 0.06;
-      const calm = follow([[5.4, 0], [7, 1]], t);
-      const yaw = follow([[0, -1.1], [1.3, -0.3], [2.3, 0.2], [LIFT, 0.12], [LOCK, -0.08], [6, -0.22]], t)
-        + (Math.sin(clock * 0.6) * 0.14 + tilt.x) * calm;
-      const pitch = follow([[0, 0.25], [1.3, 0.04], [2.3, -0.05], [LOCK, 0.08], [6, 0.03]], t) + (Math.sin(clock * 0.45) * 0.04 + tilt.y) * calm;
-      const settle = follow([[LOCK - 0.05, 0], [LOCK + 0.08, 1], [LOCK + 0.5, 0]], t);
-      const move = [
-        follow([[0, -190], [1.3, 0]], t),
-        follow([[0, 90], [1.3, 0]], t) + Math.sin(clock * 0.9) * 4,
-        follow([[0, -520], [1.3, 0], [LIFT, 0], [3.9, -50], [LOCK, 0]], t) - settle * 26,
-      ];
-      const values: Record<string, number> = {
-        uTime: clock,
-        uShow: follow([[0, 0], [0.55, 1]], t),
-        uScan: follow([[SCAN, 330], [SCAN + 1, -330]], t),
-        uBeam: follow([[SCAN, 0], [SCAN + 0.1, 1], [SCAN + 0.9, 1], [SCAN + 1, 0]], t),
-        uGlow: follow([[0, 0], [1, 0.12], [POWER, 0.12], [POWER + 0.8, 0.62]], t),
-        uFound: Math.max(0, t - FOUND),
-        uOut: follow([[LIFT, 0], [LIFT + 0.85, 1]], t),
-        uPane: follow([[3.75, 1], [LOCK, 0]], t),
-        uLock: Math.max(0, t - LOCK),
-        uOn: Math.max(0, t - POWER),
-      };
-      const turn = rotation(yaw, pitch);
-      const bind = (program: WebGLProgram, { array }: { array: WebGLVertexArrayObject }) => {
-        gl.useProgram(program);
+      const mesh = (program: WebGLProgram, data: Float32Array<ArrayBuffer>, layout: readonly (readonly [string, number])[]) => {
+        const array = gl.createVertexArray(), buffer = gl.createBuffer();
+        const stride = layout.reduce((sum, [, size]) => sum + size, 0);
         gl.bindVertexArray(array);
-        for (const name in values) gl.uniform1f(at(program, name), values[name]);
-        gl.uniformMatrix3fv(at(program, "uTurn"), false, turn);
-        gl.uniform3f(at(program, "uMove"), move[0], move[1], move[2]);
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+        layout.reduce((offset, [name, size]) => {
+          const location = gl.getAttribLocation(program, name);
+          // El centro del pedazo viene en los datos, pero este shader no lo usa.
+          if (location >= 0) {
+            gl.enableVertexAttribArray(location);
+            gl.vertexAttribPointer(location, size, gl.FLOAT, false, stride * 4, offset * 4);
+          }
+          return offset + size;
+        }, 0);
+        return { array, buffer, count: data.length / stride };
+      };
+      const shardLayout = [["aPos", 2], ["aCenter", 2], ["aSeed", 3], ["aEdge", 4]] as const;
+      const meshes = {
+        back: mesh(back, new Float32Array([-1, -1, 3, -1, -1, 3]), [["aPos", 2]]),
+        body: mesh(body, buildBody(), [["aPos", 3], ["aNormal", 3]]),
+        glass: mesh(glass, new Float32Array([...shards, ...pane]), shardLayout),
+      };
+      const shardCount = shards.length / SHARD_STRIDE;
+
+      const art = document.createElement("canvas");
+      art.width = width * 2;
+      art.height = height * 2;
+      const texture = gl.createTexture();
+      const paint = () => {
+        drawArt(art, getComputedStyle(svg.querySelector("text") ?? svg).fontFamily);
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, art);
+        gl.generateMipmap(gl.TEXTURE_2D);
+      };
+      paint();
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      let alive = true;
+      // La hora usa la fuente del sitio: se vuelve a dibujar cuando termina de cargar.
+      void document.fonts.ready.then(() => { if (alive) paint(); });
+
+      const locations = new Map(programs.map((program) => [program, new Map<string, WebGLUniformLocation | null>()]));
+      const at = (program: WebGLProgram, name: string) => {
+        const known = locations.get(program)!;
+        if (!known.has(name)) known.set(name, gl.getUniformLocation(program, name));
+        return known.get(name)!;
       };
 
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.disable(gl.DEPTH_TEST);
-      bind(back, meshes.back);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      gl.enable(gl.DEPTH_TEST);
-      bind(body, meshes.body);
-      gl.drawArrays(gl.TRIANGLES, 0, meshes.body.count);
-      bind(glass, meshes.glass);
-      const layer = (id: number, first: number, count: number) => {
-        gl.uniform1i(at(glass, "uLayer"), id);
-        gl.drawArrays(gl.TRIANGLES, first, count);
-      };
-      if (t > LIFT && t < LOCK) layer(2, shardCount, 6);
-      if (t < LIFT + 0.85) layer(0, 0, shardCount);
-      if (t > 3.75) layer(1, shardCount, 6);
-    };
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.useProgram(glass);
+      gl.uniform2f(at(glass, "uImpact"), ...IMPACT);
 
-    const stop = runWhileVisible(root, draw);
-    const resizer = new ResizeObserver(resize);
-    resizer.observe(canvas);
-    const onMove = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
-      const box = svg.getBoundingClientRect();
-      const reach = (value: number) => Math.max(-1, Math.min(1, value));
-      tilt.toX = reach((event.clientX - box.left - box.width / 2) / 600) * 0.4;
-      tilt.toY = reach((event.clientY - box.top - box.height / 2) / 500) * -0.18;
-    };
-    const onLost = () => { alive = false; stop(); resizer.disconnect(); delete root.dataset.gl; };
-    root.dataset.gl = "on";
-    addEventListener("pointermove", onMove, { passive: true });
-    canvas.addEventListener("webglcontextlost", onLost);
-    return () => {
-      onLost();
-      removeEventListener("pointermove", onMove);
-      canvas.removeEventListener("webglcontextlost", onLost);
-      gl.deleteTexture(texture);
-      for (const { array, buffer } of Object.values(meshes)) { gl.deleteVertexArray(array); gl.deleteBuffer(buffer); }
-      programs.forEach((program) => gl.deleteProgram(program));
-    };
+      const resize = () => {
+        const box = canvas.getBoundingClientRect(), phone = svg.getBoundingClientRect();
+        if (!phone.width) return;
+        const ratio = Math.min(devicePixelRatio, 2);
+        canvas.width = Math.round(box.width * ratio);
+        canvas.height = Math.round(box.height * ratio);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        const unit = 320 / phone.width;
+        for (const program of programs) {
+          gl.useProgram(program);
+          gl.uniform2f(at(program, "uSize"), canvas.width, canvas.height);
+          gl.uniform2f(at(program, "uView"), box.width * unit, box.height * unit);
+        }
+      };
+
+      let start = 0, clock = 0;
+      const tilt = { x: 0, y: 0, toX: 0, toY: 0 };
+      const draw = (delta: number) => {
+        const now = performance.now();
+        // Reloj real y no suma de cuadros: así va a la par de los pasos, que corren en CSS.
+        if (!start) start = Number(story.dataset.animAt ?? 0);
+        const t = start ? (now - start) / 1000 : 0;
+        clock += delta;
+        tilt.x += (tilt.toX - tilt.x) * 0.06;
+        tilt.y += (tilt.toY - tilt.y) * 0.06;
+        const calm = follow([[5.4, 0], [7, 1]], t);
+        const yaw = follow([[0, -1.1], [1.3, -0.3], [2.3, 0.2], [LIFT, 0.12], [LOCK, -0.08], [6, -0.22]], t)
+          + (Math.sin(clock * 0.6) * 0.14 + tilt.x) * calm;
+        const pitch = follow([[0, 0.25], [1.3, 0.04], [2.3, -0.05], [LOCK, 0.08], [6, 0.03]], t) + (Math.sin(clock * 0.45) * 0.04 + tilt.y) * calm;
+        const settle = follow([[LOCK - 0.05, 0], [LOCK + 0.08, 1], [LOCK + 0.5, 0]], t);
+        const move = [
+          follow([[0, -190], [1.3, 0]], t),
+          follow([[0, 90], [1.3, 0]], t) + Math.sin(clock * 0.9) * 4,
+          follow([[0, -520], [1.3, 0], [LIFT, 0], [3.9, -50], [LOCK, 0]], t) - settle * 26,
+        ];
+        const values: Record<string, number> = {
+          uTime: clock,
+          uShow: follow([[0, 0], [0.55, 1]], t),
+          uScan: follow([[SCAN, 330], [SCAN + 1, -330]], t),
+          uBeam: follow([[SCAN, 0], [SCAN + 0.1, 1], [SCAN + 0.9, 1], [SCAN + 1, 0]], t),
+          uGlow: follow([[0, 0], [1, 0.12], [POWER, 0.12], [POWER + 0.8, 0.62]], t),
+          uFound: Math.max(0, t - FOUND),
+          uOut: follow([[LIFT, 0], [LIFT + 0.85, 1]], t),
+          uPane: follow([[3.75, 1], [LOCK, 0]], t),
+          uLock: Math.max(0, t - LOCK),
+          uOn: Math.max(0, t - POWER),
+        };
+        const turn = rotation(yaw, pitch);
+        const bind = (program: WebGLProgram, { array }: { array: WebGLVertexArrayObject }) => {
+          gl.useProgram(program);
+          gl.bindVertexArray(array);
+          for (const name in values) gl.uniform1f(at(program, name), values[name]);
+          gl.uniformMatrix3fv(at(program, "uTurn"), false, turn);
+          gl.uniform3f(at(program, "uMove"), move[0], move[1], move[2]);
+        };
+
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.disable(gl.DEPTH_TEST);
+        bind(back, meshes.back);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        gl.enable(gl.DEPTH_TEST);
+        bind(body, meshes.body);
+        gl.drawArrays(gl.TRIANGLES, 0, meshes.body.count);
+        bind(glass, meshes.glass);
+        const layer = (id: number, first: number, count: number) => {
+          gl.uniform1i(at(glass, "uLayer"), id);
+          gl.drawArrays(gl.TRIANGLES, first, count);
+        };
+        if (t > LIFT && t < LOCK) layer(2, shardCount, 6);
+        if (t < LIFT + 0.85) layer(0, 0, shardCount);
+        if (t > 3.75) layer(1, shardCount, 6);
+      };
+
+      const stop = runWhileVisible(root, draw);
+      const resizer = new ResizeObserver(resize);
+      resizer.observe(canvas);
+      const onMove = (event: PointerEvent) => {
+        if (event.pointerType !== "mouse") return;
+        const box = svg.getBoundingClientRect();
+        const reach = (value: number) => Math.max(-1, Math.min(1, value));
+        tilt.toX = reach((event.clientX - box.left - box.width / 2) / 600) * 0.4;
+        tilt.toY = reach((event.clientY - box.top - box.height / 2) / 500) * -0.18;
+      };
+      const onLost = () => { alive = false; stop(); resizer.disconnect(); delete root.dataset.gl; };
+      root.dataset.gl = "on";
+      addEventListener("pointermove", onMove, { passive: true });
+      canvas.addEventListener("webglcontextlost", onLost);
+      return () => {
+        onLost();
+        removeEventListener("pointermove", onMove);
+        canvas.removeEventListener("webglcontextlost", onLost);
+        gl.deleteTexture(texture);
+        for (const { array, buffer } of Object.values(meshes)) { gl.deleteVertexArray(array); gl.deleteBuffer(buffer); }
+        programs.forEach((program) => gl.deleteProgram(program));
+      };
+    });
   }, []);
 
   return (

@@ -1,24 +1,47 @@
 // Lo común de las animaciones WebGL de la home: GlassScreen, AnimatedIsotipo y RepairStoryPhone.
 
-type GL = WebGLRenderingContext | WebGL2RenderingContext;
+type Shaders = readonly (readonly [vertex: string, fragment: string])[];
+type Setup = (gl: WebGL2RenderingContext, programs: WebGLProgram[]) => (() => void) | void;
 
-export function createProgram(gl: GL, vertex: string, fragment: string): WebGLProgram | null {
+function createProgram(gl: WebGL2RenderingContext, [vertex, fragment]: Shaders[number]): WebGLProgram {
   const program = gl.createProgram();
   for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]] as const) {
     const shader = gl.createShader(type);
-    if (!shader) return null;
+    if (!shader) continue;
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
     gl.attachShader(program, shader);
+    gl.deleteShader(shader);
   }
   gl.linkProgram(program);
-  return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null;
+  return program;
 }
 
-// Contexto WebGL 2, o null si el usuario pidió menos movimiento o no hay placa de video: ahí queda la versión quieta.
-export function motionContext(canvas: HTMLCanvasElement): WebGL2RenderingContext | null {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
-  return canvas.getContext("webgl2", { antialias: true, failIfMajorPerformanceCaveat: true });
+// Prepara la animación recién cuando falta menos de una pantalla para verla, así no frena la carga de la página.
+// Los shaders se compilan en segundo plano: se pregunta cada tanto si terminaron, porque pedir el resultado
+// antes bloquea la página. Con menos movimiento o sin placa de video no hace nada y queda la versión quieta.
+export function stageWhenNear(el: Element, canvas: HTMLCanvasElement, shaders: Shaders, setup: Setup): () => void {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
+  let timer = 0, cleanup: ReturnType<Setup>;
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    const gl = canvas.getContext("webgl2", { antialias: true, failIfMajorPerformanceCaveat: true });
+    if (!gl) return;
+    const programs = shaders.map((pair) => createProgram(gl, pair));
+    const parallel = gl.getExtension("KHR_parallel_shader_compile");
+    const check = () => {
+      if (parallel && !programs.every((program) => gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR))) {
+        timer = window.setTimeout(check, 40);
+        return;
+      }
+      if (programs.every((program) => gl.getProgramParameter(program, gl.LINK_STATUS))) cleanup = setup(gl, programs);
+    };
+    // Un respiro entre crear los shaders y usarlos.
+    timer = window.setTimeout(check, 40);
+  }, { rootMargin: "100% 0px" });
+  observer.observe(el);
+  return () => { observer.disconnect(); clearTimeout(timer); cleanup?.(); };
 }
 
 // Dibuja solo mientras el elemento está en pantalla. onRatio avisa cuánto se ve (0 o desde 0,35).

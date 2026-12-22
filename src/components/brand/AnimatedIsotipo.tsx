@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { OUTER, T } from "@/components/brand/isotipoPaths";
-import { createProgram, motionContext, rotation, runWhileVisible } from "@/lib/glStage";
+import { rotation, runWhileVisible, stageWhenNear } from "@/lib/glStage";
+import { pathPoints } from "@/lib/pathPoints";
 import { signedDistance } from "@/lib/signedDistance";
 
 // Isotipo de Team Celular con volumen y los colores planos de la marca: el marco y la T son un mismo azul.
@@ -153,23 +154,21 @@ function buildField(): Float32Array | null {
   }
 
   // El primer tramo del marco es el contorno; los demás son los agujeros de los pines.
-  const contour = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  contour.setAttribute("d", `${OUTER.split("Z")[0]}Z`);
-  const length = contour.getTotalLength(), steps = Math.ceil(length * scale), reach = 22;
+  const contour = pathPoints(OUTER.split("Z")[0], 1 / scale), reach = 22;
   const nearest = new Float32Array(width * height).fill(reach * reach);
-  for (let i = 0; i < steps; i++) {
-    const point = contour.getPointAtLength((i / steps) * length);
-    const px = (point.x - 200) * scale - 0.5, py = (point.y - 40) * scale - 0.5, turn = (i / steps) * Math.PI * 2;
+  contour.forEach(([x0, y0], i) => {
+    const px = (x0 - 200) * scale - 0.5, py = (y0 - 40) * scale - 0.5, turn = (i / contour.length) * Math.PI * 2;
+    const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
     for (let y = Math.max(0, Math.ceil(py - reach)); y <= Math.min(height - 1, py + reach); y++) {
       for (let x = Math.max(0, Math.ceil(px - reach)); x <= Math.min(width - 1, px + reach); x++) {
         const at = y * width + x, distance = (x - px) ** 2 + (y - py) ** 2;
         if (distance >= nearest[at]) continue;
         nearest[at] = distance;
-        field[at * 4 + 2] = Math.cos(turn);
-        field[at * 4 + 3] = Math.sin(turn);
+        field[at * 4 + 2] = cos;
+        field[at * 4 + 3] = sin;
       }
     }
-  }
+  });
   return field;
 }
 
@@ -179,87 +178,88 @@ export default function AnimatedIsotipo() {
 
   useEffect(() => {
     const root = rootRef.current, canvas = canvasRef.current;
-    const gl = canvas && motionContext(canvas);
-    const program = gl && createProgram(gl, VERTEX, FRAGMENT);
-    const field = program && buildField();
-    if (!root || !canvas || !gl || !program || !field) return;
+    if (!root || !canvas) return;
+    return stageWhenNear(root, canvas, [[VERTEX, FRAGMENT]], (gl, [program]) => {
+      const field = buildField();
+      if (!field) return;
 
-    gl.useProgram(program);
-    const u = (name: string) => gl.getUniformLocation(program, name);
-    const [size, scale, turn, time, age, flood, ignite] = ["uSize", "uScale", "uTurn", "uTime", "uAge", "uFlood", "uIgnite"].map(u);
-    gl.uniform2fv(u("uTrace"), PADS.flatMap(({ trace }) => trace.map(toUnit)));
-    gl.uniform3fv(u("uPad"), PADS.flatMap(({ at: [x, y, r] }) => [toUnit(x), toUnit(y), r / UNIT]));
-    const texture = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, FIELD.width, FIELD.height, 0, gl.RGBA, gl.FLOAT, field);
-    for (const name of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, name, gl.LINEAR);
-    for (const name of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, name, gl.CLAMP_TO_EDGE);
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const position = gl.getAttribLocation(program, "aPos");
-    gl.enableVertexAttribArray(position);
-    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+      gl.useProgram(program);
+      const u = (name: string) => gl.getUniformLocation(program, name);
+      const [size, scale, turn, time, age, flood, ignite] = ["uSize", "uScale", "uTurn", "uTime", "uAge", "uFlood", "uIgnite"].map(u);
+      gl.uniform2fv(u("uTrace"), PADS.flatMap(({ trace }) => trace.map(toUnit)));
+      gl.uniform3fv(u("uPad"), PADS.flatMap(({ at: [x, y, r] }) => [toUnit(x), toUnit(y), r / UNIT]));
+      const texture = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, FIELD.width, FIELD.height, 0, gl.RGBA, gl.FLOAT, field);
+      for (const name of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, name, gl.LINEAR);
+      for (const name of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, name, gl.CLAMP_TO_EDGE);
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const position = gl.getAttribLocation(program, "aPos");
+      gl.enableVertexAttribArray(position);
+      gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
 
-    let quality = 1, slow = 0;
-    const resize = () => {
-      const box = canvas.getBoundingClientRect();
-      const ratio = Math.min(Math.max(devicePixelRatio, 1.5), 2) * quality;
-      canvas.width = Math.round(box.width * ratio);
-      canvas.height = Math.round(box.height * ratio);
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.uniform2f(size, canvas.width, canvas.height);
-      gl.uniform1f(scale, (root.getBoundingClientRect().height / 2) * ratio);
-    };
+      let quality = 1, slow = 0;
+      const resize = () => {
+        const box = canvas.getBoundingClientRect();
+        const ratio = Math.min(Math.max(devicePixelRatio, 1.5), 2) * quality;
+        canvas.width = Math.round(box.width * ratio);
+        canvas.height = Math.round(box.height * ratio);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform2f(size, canvas.width, canvas.height);
+        gl.uniform1f(scale, (root.getBoundingClientRect().height / 2) * ratio);
+      };
 
-    let playing = false, clock = 0, t = 0, spin = 0, lit = IGNITION;
-    const tilt = { x: 0, y: 0, toX: 0, toY: 0 };
-    const draw = (delta: number) => {
-      // Si el equipo no llega a 30 cuadros por segundo, baja la resolución.
-      slow = delta > 0.034 ? slow + 1 : 0;
-      if (slow > 20 && quality > 0.5) { quality *= 0.75; slow = 0; resize(); }
-      clock += delta;
-      if (playing) t += delta;
-      tilt.x += (tilt.toX - tilt.x) * 0.06;
-      tilt.y += (tilt.toY - tilt.y) * 0.06;
-      const left = 1 - Math.min(Math.max((t - spin) / 2.6, 0), 1);
-      const yaw = Math.sin(clock * 0.55) * 0.24 + tilt.x - Math.PI * 2 * left ** 3;
-      gl.uniformMatrix3fv(turn, true, rotation(yaw, Math.sin(clock * 0.4) * 0.07 + tilt.y));
-      gl.uniform1fv(age, PADS.map((_, i) => {
-        const since = t - 0.05 - i * 0.12;
-        return since < 0 ? -9 : (since % (2.9 + i * 0.37)) - ARRIVAL;
-      }));
-      gl.uniform1f(time, clock);
-      gl.uniform1f(flood, (t - ARRIVAL) * 1.8);
-      gl.uniform1f(ignite, t - lit);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
+      let playing = false, clock = 0, t = 0, spin = 0, lit = IGNITION;
+      const tilt = { x: 0, y: 0, toX: 0, toY: 0 };
+      const draw = (delta: number) => {
+        // Si el equipo no llega a 30 cuadros por segundo, baja la resolución.
+        slow = delta > 0.034 ? slow + 1 : 0;
+        if (slow > 20 && quality > 0.5) { quality *= 0.75; slow = 0; resize(); }
+        clock += delta;
+        if (playing) t += delta;
+        tilt.x += (tilt.toX - tilt.x) * 0.06;
+        tilt.y += (tilt.toY - tilt.y) * 0.06;
+        const left = 1 - Math.min(Math.max((t - spin) / 2.6, 0), 1);
+        const yaw = Math.sin(clock * 0.55) * 0.24 + tilt.x - Math.PI * 2 * left ** 3;
+        gl.uniformMatrix3fv(turn, true, rotation(yaw, Math.sin(clock * 0.4) * 0.07 + tilt.y));
+        gl.uniform1fv(age, PADS.map((_, i) => {
+          const since = t - 0.05 - i * 0.12;
+          return since < 0 ? -9 : (since % (2.9 + i * 0.37)) - ARRIVAL;
+        }));
+        gl.uniform1f(time, clock);
+        gl.uniform1f(flood, (t - ARRIVAL) * 1.8);
+        gl.uniform1f(ignite, t - lit);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
 
-    const stop = runWhileVisible(root, draw, (ratio) => { if (ratio >= 0.35) playing = true; });
-    const resizer = new ResizeObserver(resize);
-    resizer.observe(canvas);
-    const onMove = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
-      const box = root.getBoundingClientRect();
-      const reach = (value: number) => Math.max(-1, Math.min(1, value));
-      tilt.toX = reach((event.clientX - box.left - box.width / 2) / 500) * 0.5;
-      tilt.toY = reach((event.clientY - box.top - box.height / 2) / 400) * -0.3;
-    };
-    const onClick = () => { if (t > IGNITION + 0.8 && t - spin > 2.6) spin = lit = t; };
-    const onLost = () => { stop(); resizer.disconnect(); delete root.dataset.gl; };
-    root.dataset.gl = "on";
-    addEventListener("pointermove", onMove, { passive: true });
-    root.addEventListener("click", onClick);
-    canvas.addEventListener("webglcontextlost", onLost);
-    return () => {
-      onLost();
-      removeEventListener("pointermove", onMove);
-      root.removeEventListener("click", onClick);
-      canvas.removeEventListener("webglcontextlost", onLost);
-      gl.deleteBuffer(buffer);
-      gl.deleteTexture(texture);
-      gl.deleteProgram(program);
-    };
+      const stop = runWhileVisible(root, draw, (ratio) => { if (ratio >= 0.35) playing = true; });
+      const resizer = new ResizeObserver(resize);
+      resizer.observe(canvas);
+      const onMove = (event: PointerEvent) => {
+        if (event.pointerType !== "mouse") return;
+        const box = root.getBoundingClientRect();
+        const reach = (value: number) => Math.max(-1, Math.min(1, value));
+        tilt.toX = reach((event.clientX - box.left - box.width / 2) / 500) * 0.5;
+        tilt.toY = reach((event.clientY - box.top - box.height / 2) / 400) * -0.3;
+      };
+      const onClick = () => { if (t > IGNITION + 0.8 && t - spin > 2.6) spin = lit = t; };
+      const onLost = () => { stop(); resizer.disconnect(); delete root.dataset.gl; };
+      root.dataset.gl = "on";
+      addEventListener("pointermove", onMove, { passive: true });
+      root.addEventListener("click", onClick);
+      canvas.addEventListener("webglcontextlost", onLost);
+      return () => {
+        onLost();
+        removeEventListener("pointermove", onMove);
+        root.removeEventListener("click", onClick);
+        canvas.removeEventListener("webglcontextlost", onLost);
+        gl.deleteBuffer(buffer);
+        gl.deleteTexture(texture);
+        gl.deleteProgram(program);
+      };
+    });
   }, []);
 
   return (
