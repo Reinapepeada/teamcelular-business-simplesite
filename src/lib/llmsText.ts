@@ -12,7 +12,7 @@ import {
 } from "@/lib/modelScreenPrices";
 import { BATTERY_PRICE_FLOOR, CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_PRICE, PLACA_REVISION_RANGE } from "@/lib/repairPrices";
 import { VIRUS_CLEANING_PLANS } from "@/lib/virusCleaning";
-import { SAME_DAY_FAQ } from "@/lib/workshopStats";
+import { SAME_DAY_FAQ, deliveryTimesText } from "@/lib/workshopStats";
 
 const link = (path: string, title: string, note?: string) => `- [${title}](${absoluteUrl(path)})${note ? `: ${note}` : ""}`;
 const list = (prices: ModelScreenPrice[]) => `${prices.map(({ model, from }) => `${model} ${formatArs(from)}`).join(", ")}.`;
@@ -74,6 +74,7 @@ export function llmsText() {
     "- Cómo llegar: Recoleta queda a pocas cuadras de la estación Pueyrredón de la línea D; Belgrano, cerca de la estación Juramento de la línea D.",
     `- Plazos: ${SCREEN_BATTERY_TIMING_MESSAGE}`,
     `- Entregas en el día: ${SAME_DAY_FAQ.answer}`,
+    `- Entregas según la hora de ingreso: ${deliveryTimesText("screen")} ${deliveryTimesText("battery")}`,
     `- Presupuesto: ${BUDGET_RESPONSE_MESSAGE}`,
     `- Revisión: ${REVIEW_COST_MESSAGE} La revisión de placa cuesta de ${PLACA_REVISION_RANGE}, con informe en hasta 72 horas hábiles, y se descuenta si se repara. Los arreglos de placa llevan semanas; precio y plazo por escrito antes de empezar.`,
     `- Garantía: ${WARRANTY_SCOPE_MESSAGE}`,

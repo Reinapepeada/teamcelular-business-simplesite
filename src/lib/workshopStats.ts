@@ -18,6 +18,34 @@ export const SAME_DAY_FAQ = {
   answer: `Depende de la reparación y del repuesto. Team Celular entregó el mismo día 59 de 83 arreglos de pin de carga, 59 de 113 cambios de batería y 100 de 235 cambios de pantalla ${WORKSHOP_PERIOD}. ${QUOTE_TIMING}`,
 };
 
+/**
+ * Entrega según la hora de ingreso. Misma fuente y período; consulta del 22/12/2026 sobre
+ * 215 cambios de pantalla y 113 de batería finalizados. Porcentajes acumulados, en días corridos.
+ */
+export const DELIVERY_TIMES = {
+  screen: {
+    label: "cambios de pantalla",
+    rows: [
+      { arrival: "Antes de las 14", sameDay: 61, nextDay: 81, threeDays: 91 },
+      { arrival: "De 14 a 16", sameDay: 31, nextDay: 67, threeDays: 83 },
+      { arrival: "Desde las 16", sameDay: 9, nextDay: 42, threeDays: 80 },
+    ],
+  },
+  battery: {
+    label: "cambios de batería",
+    rows: [
+      { arrival: "Antes de las 14", sameDay: 63, nextDay: 83, threeDays: 90 },
+      { arrival: "De 14 a 16", sameDay: 48, nextDay: 74, threeDays: 87 },
+      { arrival: "Desde las 16", sameDay: 27, nextDay: 64, threeDays: 77 },
+    ],
+  },
+} as const;
+
+export function deliveryTimesText(repair: keyof typeof DELIVERY_TIMES) {
+  const { label, rows } = DELIVERY_TIMES[repair];
+  return `De los ${label} que entraron antes de las 14, entregamos el ${rows[0].sameDay} % el mismo día; de los que entraron desde las 16, el ${rows[2].sameDay} % (órdenes finalizadas ${WORKSHOP_PERIOD}).`;
+}
+
 export const BRAND_WORKSHOPS = {
   samsung: {
     period: WORKSHOP_PERIOD,
