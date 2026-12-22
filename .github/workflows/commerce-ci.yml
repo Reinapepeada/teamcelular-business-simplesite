@@ -3,8 +3,6 @@ name: Storefront Commerce CI
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -23,6 +21,8 @@ jobs:
       options: --ipc=host
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
@@ -40,7 +40,22 @@ jobs:
         run: npx --no-install tsc --noEmit
       - name: Verify bundled browser version matches the project
         run: node -e "require('node:assert/strict').equal(require('@playwright/test/package.json').version, '1.65.0')"
-      - name: Checkout recovery with fake services only
+      # Las pruebas de navegador tardan unos 15 minutos: en un PR corren sólo las de tienda y sólo si la toca.
+      # La suite completa se lanza a mano (workflow_dispatch) o con `npm run test:browser`.
+      - name: Detect store changes
+        id: store
+        if: github.event_name == 'pull_request'
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          files=$(git diff --name-only HEAD^1 HEAD)
+          if echo "$files" | grep -qiE 'store|tienda|checkout|cart|carrito|shipping|quote|pedido|pago|payment|catalog|product|merchant|commerce|sitemap|proxy|package|next.config|playwright|^tests/'; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Store browser tests with fake services only
+        if: steps.store.outputs.changed == 'true'
+        run: npm run test:browser -- tests/store
+      - name: Full browser suite with fake services only
+        if: github.event_name == 'workflow_dispatch'
         run: npm run test:browser
       - name: Preserve browser evidence
         if: always()

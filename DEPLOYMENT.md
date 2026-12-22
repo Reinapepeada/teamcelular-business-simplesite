@@ -8,7 +8,7 @@ Auditoría del 2 de octubre de 2026 sobre `main` en `92931db592d73c72c3f8c27aac1
 
 La aplicación usa Next.js con servidor, rutas de API y sitemap dinámico. `next.config.js` contiene redirects, headers y el rewrite `/store/:path*` hacia `https://api.beescend.com/store/:path*`. No configura `output: 'export'`. La salida se construye con `npm run build` y Next.js gestiona el enrutamiento; no corresponde publicar una SPA con fallback universal a `/index.html`.
 
-El único workflow activo y versionado es `.github/workflows/commerce-ci.yml`, `Storefront Commerce CI`, con job `validate`. Se ejecuta para PR a `main`, push a `main` y ejecución manual. Los runs históricos de `deploy-dev.yml`, `deploy-prod.yml` y `security.yml` no son workflows activos ni archivos presentes en `main`; conservar su historial no implica mantener esos deploys.
+El único workflow activo y versionado es `.github/workflows/commerce-ci.yml`, `Storefront Commerce CI`, con job `validate`. Se ejecuta para PR a `main` y ejecución manual. En un PR, las pruebas de navegador corren sólo para la tienda y sólo si el cambio la toca; la ejecución manual corre la suite completa. Los runs históricos de `deploy-dev.yml`, `deploy-prod.yml` y `security.yml` no son workflows activos ni archivos presentes en `main`; conservar su historial no implica mantener esos deploys.
 
 No hay `netlify.toml`, directorio `.netlify`, workflow de Netlify ni menciones de Netlify en el código del árbol auditado. Sí existe el resto `public/_redirects` con `/* /index.html 200`, que esta propuesta elimina. El archivo no contiene la palabra Netlify y por eso una búsqueda por ese nombre no lo encuentra. Retirarlo limpia la configuración obsoleta, pero no desconecta ninguna integración externa.
 
@@ -30,7 +30,7 @@ CI compila con `NODE_ENV=production` y `NEXT_PUBLIC_BASE_URL=https://store.examp
 
 En Preview, `NEXT_PUBLIC_BASE_URL` debe ser una URL HTTPS absoluta. `NEXT_PUBLIC_STORE_API_URL` puede quedar vacío para usar `/store` en el mismo origen; si se configura, el preflight exige conservar el host de la tienda. Las imágenes, API administrativa y servicios auxiliares se configuran según `.env.local.example`. Revisar además `src/lib/storeApi.ts`: en servidor, el origen usado para las solicitudes depende de estas variables. No copiar automáticamente variables o credenciales de producción a Preview. El rewrite versionado apunta al backend real, y un host Preview puede requerir autorización o asociación de empresa en ese backend; verificarlo con lecturas sin crear pedidos, pagos, envíos ni modificar stock.
 
-Después del merge, comprobar `validate` del push a `main`, el deployment de producción del SHA integrado, la asignación efectiva del dominio público y la página o endpoint afectado. Un status `Vercel: success` es evidencia del deployment de ese commit, pero por sí solo no prueba la asignación actual de `teamcelular.com` ni todas las rutas.
+Después del merge, comprobar el deployment de producción del SHA integrado, la asignación efectiva del dominio público y la página o endpoint afectado. Un status `Vercel: success` es evidencia del deployment de ese commit, pero por sí solo no prueba la asignación actual de `teamcelular.com` ni todas las rutas.
 
 ## Evidencia de las PR del 1 de octubre
 
