@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FaShieldAlt, FaStopwatch, FaTools } from "react-icons/fa";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import ClosingCta from "@/components/brand/ClosingCta";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { REVIEW_COST_MESSAGE, WARRANTY_SCOPE_MESSAGE, WARRANTY_SUMMARY_MESSAGE } from "@/lib/copyStandards";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
@@ -140,6 +141,7 @@ export default function ReparacionesPage() {
     "https://wa.me/5491151034595?text=Hola%21%20Quiero%20pedir%20un%20presupuesto%20de%20reparaci%C3%B3n.";
 
   return (
+    <>
     <section className="w-full max-w-6xl px-6 py-14 pb-28 md:px-8 md:pb-20">
       <BreadcrumbJsonLd
         items={[
@@ -200,8 +202,8 @@ export default function ReparacionesPage() {
         </div>
       </header>
 
-      <section className="bg-tc-charcoal mt-10 divide-y divide-tc-mist rounded-[28px] dark:divide-tc-graphite/60">
-        <div className="flex items-start gap-3 p-5">
+      <section className="mt-10 divide-y divide-tc-smoke border-y border-tc-smoke">
+        <div className="flex items-start gap-3 py-5">
           <FaTools className="mt-1 shrink-0 text-tc-link-ink dark:text-tc-link" />
           <p className="text-tc-graphite dark:text-tc-ash">
             <strong className="text-tc-charcoal dark:text-tc-silk">Primero confirmamos la falla.</strong>{" "}
@@ -209,14 +211,14 @@ export default function ReparacionesPage() {
             cobramos un repuesto que no hacía falta.
           </p>
         </div>
-        <div className="flex items-start gap-3 p-5">
+        <div className="flex items-start gap-3 py-5">
           <FaStopwatch className="mt-1 shrink-0 text-tc-link-ink dark:text-tc-link" />
           <p className="text-tc-graphite dark:text-tc-ash">
             <strong className="text-tc-charcoal dark:text-tc-silk">¿Cuánto sale revisarlo?</strong>{" "}
             {REVIEW_COST_MESSAGE}
           </p>
         </div>
-        <div className="flex items-start gap-3 p-5">
+        <div className="flex items-start gap-3 py-5">
           <FaShieldAlt className="mt-1 shrink-0 text-tc-link-ink dark:text-tc-link" />
           <p className="text-tc-graphite dark:text-tc-ash">
             <strong className="text-tc-charcoal dark:text-tc-silk">Cobertura de la reparación.</strong>{" "}
@@ -225,24 +227,24 @@ export default function ReparacionesPage() {
         </div>
       </section>
 
-      <section className="bg-tc-charcoal mt-8 rounded-[28px] p-8">
-        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
+      <section className="mt-16">
+        <h2 className="tc-heading">
           ¿No encontrás tu falla en la lista?
         </h2>
         <p className="mt-2 text-tc-graphite dark:text-tc-ash">
           Pasa seguido: el celular hace algo raro y no sabés a qué servicio
           corresponde. Empezá por acá.
         </p>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <div className="mt-8 grid gap-8 md:grid-cols-3">
           {ROUTE_SELECTOR.map((item) => (
             <article
               key={item.title}
-              className="bg-tc-charcoal rounded-xl p-5"
+              className="border-t border-tc-smoke pt-5"
             >
-              <h3 className="text-base font-semibold text-tc-charcoal dark:text-tc-silk">
+              <h3 className="tc-subheading">
                 {item.title}
               </h3>
-              <p className="mt-2 text-sm text-tc-graphite dark:text-tc-ash">
+              <p className="tc-body mt-2">
                 {item.description}
               </p>
               <Link
@@ -256,8 +258,8 @@ export default function ReparacionesPage() {
         </div>
       </section>
 
-      <section className="mt-10" aria-labelledby="reparaciones-iphone-modelos">
-        <h2 id="reparaciones-iphone-modelos" className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
+      <section className="mt-16" aria-labelledby="reparaciones-iphone-modelos">
+        <h2 id="reparaciones-iphone-modelos" className="tc-heading">
           Reparación de iPhone por modelo
         </h2>
         <p className="mt-3 text-tc-graphite dark:text-tc-ash">
@@ -275,49 +277,20 @@ export default function ReparacionesPage() {
         </ul>
       </section>
 
-      <section className="mt-10 grid gap-6 md:grid-cols-2">
+      <section className="mt-16 grid border-t border-tc-smoke md:grid-cols-2 md:gap-x-12">
         {REPAIR_SERVICES.map((service) => (
           <Link
             key={service.href}
             href={service.href}
-            className="bg-tc-charcoal group rounded-[28px] p-8 transition"
+            className="group block border-b border-tc-smoke py-7"
           >
-            <h2 className="text-2xl font-semibold text-tc-charcoal transition group-hover:text-tc-link-ink dark:group-hover:text-tc-link dark:text-tc-silk">
+            <h2 className="tc-subheading transition-colors group-hover:text-tc-link">
               {service.title}
             </h2>
-            <p className="mt-3 text-tc-graphite dark:text-tc-ash">{service.description}</p>
-            <p className="mt-6 text-sm font-semibold text-tc-link-ink dark:text-tc-link">Ver servicio →</p>
+            <p className="tc-body mt-2">{service.description}</p>
+            <p className="tc-link mt-3 text-[17px]">Ver servicio →</p>
           </Link>
         ))}
-      </section>
-
-      <section className="bg-tc-charcoal mt-10 rounded-[28px] p-8 text-center">
-        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
-          ¿Lo querés tener arreglado hoy?
-        </h2>
-        <p className="mt-3 text-tc-graphite dark:text-tc-ash">
-          Mandanos marca, modelo y qué le pasa. Pantalla y batería suelen salir
-          en 2 a 4 horas si el repuesto está en stock.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-4">
-          <Link
-            href="/presupuesto-reparacion#solicitar-presupuesto"
-            className="tc-btn tc-btn-primary"
-          >
-            Ir al formulario
-          </Link>
-          <TrackedCtaLink
-            href={whatsappUrl}
-            ctaName="reparaciones_bottom_whatsapp"
-            ctaLocation="reparaciones_bottom"
-            ctaVariant="whatsapp"
-            external
-            target="_blank"
-            className="rounded-full border border-tc-link px-8 py-4 font-semibold text-tc-link transition hover:bg-tc-link/10"
-          >
-            WhatsApp directo
-          </TrackedCtaLink>
-        </div>
       </section>
 
       <script
@@ -339,5 +312,14 @@ export default function ReparacionesPage() {
         }}
       />
     </section>
+      <ClosingCta title="¿Lo querés tener arreglado hoy?" text="Mandanos marca, modelo y qué le pasa. Pantalla y batería suelen salir en 2 a 4 horas si el repuesto está en stock.">
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="reparaciones_bottom_budget" ctaLocation="reparaciones_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary">
+          Pedir presupuesto
+        </TrackedCtaLink>
+        <TrackedCtaLink href={whatsappUrl} ctaName="reparaciones_bottom_whatsapp" ctaLocation="reparaciones_bottom" ctaVariant="whatsapp" external target="_blank" className="tc-btn tc-btn-ghost">
+          Consultar por WhatsApp
+        </TrackedCtaLink>
+      </ClosingCta>
+    </>
   );
 }

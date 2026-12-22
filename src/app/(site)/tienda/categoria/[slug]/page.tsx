@@ -150,7 +150,7 @@ export default async function CategoryPage({
             Tienda
           </Link>
           <span>/</span>
-          <span className="font-semibold text-tc-canvas dark:text-tc-silk">{category.name}</span>
+          <span className="font-semibold text-tc-canvas dark:text-tc-silk">{content.title}</span>
         </nav>
       </div>
 
@@ -191,14 +191,13 @@ export default async function CategoryPage({
           }}
           forcedCategoryName={category.name}
           siteUrl={SITE_URL}
-          title={`Productos en ${category.name}`}
-          emptyMessage={`No encontramos productos en ${category.name} con esos filtros. Prueba otra marca o rango de precio.`}
+          emptyMessage={`No encontramos productos en ${content.title} con esos filtros. Probá otra marca o rango de precio.`}
         />
       </section>
 
       <section aria-labelledby="category-buying-advice" className="mx-auto max-w-screen-2xl px-4 pt-8 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-tc-mist bg-tc-paper p-6 dark:border-tc-graphite/70 dark:bg-tc-charcoal">
-          <h2 id="category-buying-advice" className="text-xl font-semibold">Qué revisar antes de elegir</h2>
+        <div className="border-t border-tc-smoke pt-8">
+          <h2 id="category-buying-advice" className="tc-heading">Qué revisar antes de elegir</h2>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-tc-graphite dark:text-tc-ash">{content.buyingAdvice}</p>
           {relatedCategories.length > 0 ? (
             <p className="mt-4 text-sm leading-7">

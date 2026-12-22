@@ -53,7 +53,7 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
       { name: "Belgrano", slug: "belgrano" },
       { name: "Caballito", slug: "caballito" },
     ],
-    focusServices: ["pantalla", "bateria", "pin de carga", "microelectronica"],
+    focusServices: ["pantalla", "batería", "pin de carga", "microelectrónica"],
     faqs: [
       {
         q: "¿Cuál es la sucursal más cerca de Palermo?",
@@ -121,7 +121,7 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
       { name: "Balvanera", slug: "balvanera" },
       { name: "Palermo", slug: "palermo" },
     ],
-    focusServices: ["pantalla", "bateria", "pin de carga", "placa"],
+    focusServices: ["pantalla", "batería", "pin de carga", "placa"],
     faqs: [
       {
         q: "¿Atienden Caballito todos los días hábiles?",
@@ -188,7 +188,7 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
       { name: "Balvanera", slug: "balvanera" },
       { name: "Microcentro", slug: "microcentro" },
     ],
-    focusServices: ["pantalla", "bateria", "pin de carga", "diagnostico"],
+    focusServices: ["pantalla", "batería", "pin de carga", "diagnóstico"],
     faqs: [
       {
         q: "Atienden celulares de Almagro?",
@@ -259,7 +259,7 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
       { name: "Almagro", slug: "almagro" },
       { name: "Caballito", slug: "caballito" },
     ],
-    focusServices: ["pantalla", "carga", "bateria", "placa"],
+    focusServices: ["pantalla", "carga", "batería", "placa"],
     faqs: [
       {
         q: "¿Cuál es la sucursal más cerca de Once?",
@@ -330,7 +330,7 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
       { name: "Recoleta", slug: "recoleta" },
       { name: "Almagro", slug: "almagro" },
     ],
-    focusServices: ["pantalla", "bateria", "carga", "soporte empresas"],
+    focusServices: ["pantalla", "batería", "carga", "soporte empresas"],
     faqs: [
       {
         q: "Atienden Microcentro?",

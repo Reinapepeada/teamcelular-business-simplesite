@@ -2,16 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
-import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
+import ClosingCta from "@/components/brand/ClosingCta";
+import Rows from "@/components/brand/Rows";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
-import {
-  FaCheckCircle,
-  FaFlask,
-  FaMicrochip,
-  FaRocket,
-  FaShieldAlt,
-  FaTools,
-} from "react-icons/fa";
 
 const SITE_URL = getSiteUrl();
 const PAGE_URL = `${SITE_URL}/lab`;
@@ -45,25 +38,21 @@ export const metadata: Metadata = buildWebsiteMetadata({
 
 const services = [
   {
-    Icon: FaMicrochip,
     title: "Ensamble SMD",
     description:
       "Colocación y soldadura de componentes de montaje superficial. Trabajamos resistencias, capacitores, ICs y módulos en series cortas con control visual post-soldadura.",
   },
   {
-    Icon: FaTools,
     title: "Ensamble THT",
     description:
       "Soldadura de componentes through-hole: conectores, transformadores, headers y componentes de potencia. Mixto SMD+THT en la misma placa según diseño.",
   },
   {
-    Icon: FaFlask,
     title: "Testing funcional",
     description:
       "Verificación eléctrica y funcional de placas terminadas. Medición de tensiones, corrientes, señales y validación de comunicaciones (I2C, SPI, UART, USB).",
   },
   {
-    Icon: FaShieldAlt,
     title: "Diagnóstico de placa",
     description:
       "Análisis de fallas en PCBs que no funcionan. Medición con instrumental de laboratorio, identificación de componentes dañados y reporte técnico detallado.",
@@ -117,9 +106,9 @@ const faqs = [
 ];
 
 const stats = [
-  { value: "10+", label: "años en microelectrónica" },
+  { value: "15+", label: "años reparando equipos" },
   { value: "SMD/THT", label: "ensamble mixto en una placa" },
-  { value: "1+", label: "unidad mínima de serie" },
+  { value: "1", label: "unidad mínima de serie" },
   { value: "CABA", label: "laboratorio físico, Recoleta" },
 ];
 
@@ -166,7 +155,7 @@ export default function LabPage() {
   };
 
   return (
-    <section className="w-full max-w-6xl px-6 py-14 md:px-8">
+    <div className="w-full overflow-x-clip bg-tc-canvas text-tc-silk">
       <BreadcrumbJsonLd
         items={[
           { name: "Inicio", url: `${SITE_URL}/` },
@@ -174,296 +163,125 @@ export default function LabPage() {
         ]}
       />
 
-      {/* HERO */}
-      <header className="rounded-3xl border border-tc-paper/15 bg-tc-paper/5 p-10 shadow-xl backdrop-blur-2xl dark:border-tc-paper/10 dark:bg-tc-charcoal/30 md:p-14">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-2 rounded-full border border-tc-action/70 bg-tc-action px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-tc-paper">
-            <FaFlask />
-            División electrónica
-          </span>
-          <span className="rounded-full border border-tc-success-ink/80 bg-tc-success-ink px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-tc-paper">
-            Recoleta · CABA · Argentina
-          </span>
+      <header className="tc-section grid items-center gap-8 !pb-0 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
+        <div>
+          <p className="tc-eyebrow">TC Lab · Recoleta, CABA</p>
+          <h1 className="tc-display mt-4">Ensamble SMD/THT y testing de placas para proyectos en Argentina</h1>
+          <p className="mt-5 max-w-[36rem] text-pretty text-[19px] leading-relaxed text-tc-ash">
+            TC Lab, división de Team Celular en Paraguay 2451 Recoleta CABA, ensambla placas electrónicas SMD y THT y
+            realiza testing funcional para prototipos y series cortas. Trabajamos con startups, pymes y equipos de I+D
+            en Argentina, sin mínimos de producción industrial ni esperas de importación.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a href={LAB_URL} target="_blank" rel="noopener noreferrer" className="tc-btn tc-btn-primary">Ir a TC Lab</a>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="tc-btn tc-btn-ghost">Consultar por WhatsApp</a>
+          </div>
         </div>
-
-        <h1 className="mt-6 text-4xl font-black tracking-tight text-tc-charcoal dark:text-tc-paper md:text-5xl">
-          Ensamble SMD/THT y testing de placas para proyectos en Argentina
-        </h1>
-        <p className="mt-5 max-w-4xl text-lg leading-relaxed text-tc-graphite dark:text-tc-ash">
-          TC Lab, división de Team Celular en Paraguay 2451 Recoleta CABA, ensambla
-          placas electrónicas SMD y THT y realiza testing funcional para prototipos
-          y series cortas. Trabajamos con startups, pymes y equipos de I+D en Argentina
-          — sin mínimos de producción industrial ni esperas de importación.
-        </p>
-
-        {/* stat row */}
-        <div className="mt-8 flex flex-wrap gap-8 border-y border-tc-paper/15 py-6 dark:border-tc-paper/10">
-          {stats.map((s) => (
-            <div key={s.label}>
-              <p className="text-2xl font-black text-tc-link-ink dark:text-tc-link">{s.value}</p>
-              <p className="mt-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-tc-graphite dark:text-tc-ash">
-                {s.label}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-8 flex flex-wrap gap-4">
-          <a
-            href={LAB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-tc-action px-8 py-4 text-base font-bold text-tc-paper shadow-lg transition hover:bg-tc-action-hover hover:shadow-xl"
-          >
-            Ir a TC Lab →
-          </a>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full border border-tc-success-ink bg-tc-success-ink px-8 py-4 text-base font-bold text-tc-paper transition hover:bg-tc-success-hover"
-          >
-            WhatsApp directo
-          </a>
-        </div>
-        <p className="mt-4 text-sm text-tc-graphite dark:text-tc-ash">
-          TC Lab es una división de{" "}
-          <Link href="/" className="font-semibold text-tc-link-ink dark:text-tc-link hover:underline">
-            Team Celular
-          </Link>
-          . El laboratorio de electrónica de consumo y el de prototipos industriales
-          comparten instalaciones, instrumental y criterio técnico.
-        </p>
+        <Image
+          src="/images/landings/laboratorio-concepto-20261221.webp"
+          alt="Ilustración de un banco de trabajo con microscopio, estación de soldado y una placa"
+          width={1254} height={1254} priority
+          sizes="(min-width: 1200px) 520px, (min-width: 1024px) 44vw, 100vw"
+          className="tc-fade-edges aspect-[4/3] w-full object-cover lg:aspect-square"
+        />
       </header>
 
-      {/* VISUAL + COPY */}
-      <section className="mt-10 grid gap-6 rounded-3xl border border-tc-paper/15 bg-tc-paper/5 p-6 shadow-xl backdrop-blur-2xl dark:border-tc-paper/10 dark:bg-tc-charcoal/30 md:p-8">
-        <article className="space-y-4">
-          <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
-            Laboratorio real en Buenos Aires, no un intermediario
-          </h2>
-          <p className="text-tc-graphite dark:text-tc-ash">
-            Ensamblamos con instrumental propio: estación de soldadura de aire caliente,
-            microscopio de inspección y equipo de medición. Cada placa tiene inspección
-            visual post-soldadura y reporte de testing antes de salir del laboratorio.
-          </p>
-          <p className="text-tc-graphite dark:text-tc-ash">
-            No tercerizamos a China ni coordinamos producción remota. El trabajo lo hacemos
-            acá, en Recoleta, con respuesta en días — no en semanas.
-          </p>
-          <a
-            href={LAB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center rounded-full bg-tc-action px-5 text-sm font-semibold text-tc-paper transition hover:bg-tc-action-hover"
-          >
-            Ver TC Lab completo →
-          </a>
-        </article>
-      </section>
-
-      {/* SERVICIOS */}
-      <section className="mt-10 rounded-3xl border border-tc-paper/15 bg-tc-paper/5 p-8 shadow-lg backdrop-blur-2xl dark:border-tc-paper/10 dark:bg-tc-charcoal/30">
-        <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
-          Qué hacemos en TC Lab
-        </h2>
-        <p className="mt-2 text-tc-graphite dark:text-tc-ash">
-          Ensamble y testing. Sin diseño de PCB por ahora — trabajamos con placas
-          ya fabricadas que vos nos traés o enviás.
-        </p>
-        <div className="mt-6 grid gap-5 md:grid-cols-2">
-          {services.map((s) => {
-            const Icon = s.Icon;
-            return (
-              <article
-                key={s.title}
-                className="flex gap-4 rounded-2xl border border-tc-paper/15 bg-tc-paper/70 p-5 dark:border-tc-paper/10 dark:bg-tc-charcoal/45"
-              >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-tc-action/15 text-lg text-tc-link-ink dark:text-tc-link">
-                  <Icon aria-hidden />
-                </div>
-                <div>
-                  <h3 className="font-bold text-tc-charcoal dark:text-tc-silk">
-                    {s.title}
-                  </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-tc-graphite dark:text-tc-ash">
-                    {s.description}
-                  </p>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* PARA QUIÉN */}
-      <section className="mt-10 rounded-3xl border border-tc-paper/15 bg-tc-paper/5 p-8 shadow-lg backdrop-blur-2xl dark:border-tc-paper/10 dark:bg-tc-charcoal/30">
-        <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
-          Para quién es TC Lab
-        </h2>
-        <p className="mt-2 text-tc-graphite dark:text-tc-ash">
-          Cualquier equipo que necesite pasar de diseño a hardware físico sin
-          un proveedor industrial detrás.
-        </p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {targets.map((t) => (
-            <div
-              key={t.label}
-              className="rounded-xl border border-tc-paper/10 bg-tc-paper/70 p-5 dark:border-tc-paper/5 dark:bg-tc-charcoal/40"
-            >
-              <div className="flex items-center gap-2">
-                <FaCheckCircle className="shrink-0 text-tc-link-ink dark:text-tc-link" />
-                <h3 className="font-semibold text-tc-charcoal dark:text-tc-silk">
-                  {t.label}
-                </h3>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-tc-graphite dark:text-tc-ash">
-                {t.detail}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* VISUAL 2 */}
-      <section className="mt-10 grid gap-6 rounded-3xl border border-tc-paper/15 bg-tc-paper/5 p-6 shadow-xl backdrop-blur-2xl dark:border-tc-paper/10 dark:bg-tc-charcoal/30 md:grid-cols-[0.85fr_1.15fr] md:items-center md:p-8">
-        <div className="relative overflow-hidden rounded-2xl border border-tc-paper/15 bg-tc-charcoal/40 md:order-2">
-          <Image
-            src="/images/reparacion_placa.webp"
-            alt="Imagen ilustrativa de una placa electrónica y herramientas de medición"
-            width={1200}
-            height={900}
-            sizes="(max-width: 768px) 100vw, 55vw"
-            className="h-auto w-full object-cover"
-          />
-          <p className="px-4 py-3 text-sm text-tc-ash">Imagen ilustrativa de electrónica; no documenta un trabajo de TC Lab.</p>
-        </div>
-        <article className="space-y-4 md:order-1">
-          <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
-            ¿Tu placa no funciona y no sabés por qué?
-          </h2>
-          <p className="text-tc-graphite dark:text-tc-ash">
-            Diagnosticamos PCBs que no pasan testing, tienen fallas intermitentes
-            o llegaron mal del fabricante. Medimos tensiones, señales y corrientes
-            con instrumental de laboratorio y emitimos informe técnico con la causa
-            raíz identificada.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center rounded-full bg-tc-success-ink px-5 text-sm font-semibold text-tc-paper transition hover:bg-tc-success-hover"
-            >
-              Consultar por WhatsApp
-            </a>
-            <a
-              href={LAB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center rounded-full border border-tc-action/40 px-5 text-sm font-semibold text-tc-link-ink dark:text-tc-link transition hover:bg-tc-action/10"
-            >
-              Ver TC Lab →
-            </a>
+      <dl className="tc-section grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4">
+        {stats.map((s) => (
+          <div key={s.label} className="flex flex-col-reverse justify-end">
+            <dt className="tc-body mt-1">{s.label}</dt>
+            <dd className="tc-heading">{s.value}</dd>
           </div>
-        </article>
-      </section>
+        ))}
+      </dl>
 
-      {/* FAQ */}
-      <section className="mt-10 rounded-3xl border border-tc-paper/15 bg-tc-paper/5 p-8 shadow-lg backdrop-blur-2xl dark:border-tc-paper/10 dark:bg-tc-charcoal/30">
-        <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
-          Preguntas frecuentes
-        </h2>
-        <div className="mt-6 space-y-3">
-          {faqs.map((f) => (
-            <details
-              key={f.q}
-              className="group rounded-xl border border-tc-paper/15 bg-tc-paper/70 p-4 dark:border-tc-paper/10 dark:bg-tc-charcoal/45"
-            >
-              <summary className="flex min-h-11 items-center cursor-pointer list-none text-sm font-semibold text-tc-charcoal dark:text-tc-paper">
-                {f.q}
-              </summary>
-              <p className="mt-3 text-sm leading-relaxed text-tc-graphite dark:text-tc-ash">
-                {f.a}
-              </p>
-            </details>
-          ))}
+      <section className="tc-section grid gap-8 !pt-0 lg:grid-cols-2 lg:gap-14">
+        <h2 className="tc-heading">Laboratorio real en Buenos Aires, no un intermediario</h2>
+        <div className="tc-body space-y-4">
+          <p className="text-[19px] leading-relaxed text-tc-silk">
+            Ensamblamos con instrumental propio: estación de soldadura de aire caliente, microscopio de inspección y
+            equipo de medición. Cada placa tiene inspección visual post-soldadura y reporte de testing antes de salir
+            del laboratorio.
+          </p>
+          <p>
+            No tercerizamos a China ni coordinamos producción remota. El trabajo lo hacemos acá, en Recoleta, con
+            respuesta en días hábiles.
+          </p>
+          <p>
+            TC Lab es una división de <Link href="/" className="tc-link underline underline-offset-4">Team Celular</Link>.
+            El laboratorio de celulares y el de prototipos comparten instalaciones, instrumental y criterio técnico.
+          </p>
         </div>
       </section>
 
-      {/* RELACIÓN CON TEAM CELULAR */}
-      <section className="mt-10 rounded-3xl border border-tc-paper/15 bg-tc-paper/5 p-8 shadow-lg backdrop-blur-2xl dark:border-tc-paper/10 dark:bg-tc-charcoal/30">
-        <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
-          Por qué confiar en TC Lab
-        </h2>
-        <p className="mt-3 text-tc-graphite dark:text-tc-ash">
-          TC Lab nació de más de 15 años haciendo microelectrónica en el
-          laboratorio de Team Celular: microsoldadura, diagnóstico de placa y
-          recuperación de equipos con daño por líquidos.
-          El mismo instrumental, el mismo criterio técnico, aplicado a proyectos
-          de producto electrónico en Argentina. ¿Necesitás reparar un equipo
-          en lugar de ensamblar?{" "}
-          <Link href="/presupuesto-reparacion" className="font-semibold text-tc-link-ink dark:text-tc-link hover:underline">
-            Pedí diagnóstico en Team Celular
-          </Link>.
+      <section className="tc-section !pt-0">
+        <h2 className="tc-heading">Qué hacemos en TC Lab</h2>
+        <p className="tc-body mt-5 max-w-2xl">
+          Ensamble y testing. Por ahora no diseñamos PCB: trabajamos con placas ya fabricadas que nos traés o enviás.
         </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link
-            href="/guias/celular-mojado-que-hacer"
-            className="rounded-full border border-tc-paper/15 bg-tc-paper/70 px-4 py-2 text-sm font-semibold text-tc-smoke transition hover:border-tc-action/40 hover:text-tc-link-ink dark:hover:text-tc-link dark:border-tc-paper/10 dark:bg-tc-charcoal/45 dark:text-tc-ash"
-          >
-            Guía: celular mojado
-          </Link>
-          <Link
-            href="/reparaciones/reparacion-placa-caba"
-            className="rounded-full border border-tc-paper/15 bg-tc-paper/70 px-4 py-2 text-sm font-semibold text-tc-smoke transition hover:border-tc-action/40 hover:text-tc-link-ink dark:hover:text-tc-link dark:border-tc-paper/10 dark:bg-tc-charcoal/45 dark:text-tc-ash"
-          >
-            Servicio: reparación de placa CABA
-          </Link>
-          <Link
-            href="/sobrenosotros"
-            className="rounded-full border border-tc-paper/15 bg-tc-paper/70 px-4 py-2 text-sm font-semibold text-tc-smoke transition hover:border-tc-action/40 hover:text-tc-link-ink dark:hover:text-tc-link dark:border-tc-paper/10 dark:bg-tc-charcoal/45 dark:text-tc-ash"
-          >
-            Sobre Team Celular
-          </Link>
+        <Rows className="mt-10" items={services.map(({ title, description }) => ({ title, text: description }))} />
+      </section>
+
+      <section className="w-full bg-tc-silk text-tc-charcoal">
+        <div className="tc-section">
+          <h2 className="tc-heading !text-tc-charcoal">Para quién es TC Lab</h2>
+          <p className="mt-5 max-w-2xl text-[19px] leading-[1.42] text-tc-graphite">
+            Cualquier equipo que necesite pasar de diseño a hardware físico sin un proveedor industrial detrás.
+          </p>
+          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {targets.map((t) => (
+              <div key={t.label} className="border-t border-tc-steel pt-5">
+                <h3 className="tc-subheading !text-tc-charcoal">{t.label}</h3>
+                <p className="mt-2 text-[17px] leading-relaxed text-tc-graphite">{t.detail}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* BOTTOM CTA */}
-      <section className="mt-10 rounded-3xl border border-tc-paper/15 bg-gradient-to-br from-tc-action/10 via-tc-paper/5 to-tc-link/10 p-10 text-center backdrop-blur-2xl dark:border-tc-paper/10 dark:from-tc-charcoal/45 dark:via-tc-charcoal/30 dark:to-tc-charcoal/45 md:p-14">
-        <span className="inline-flex items-center gap-2 rounded-full bg-tc-action px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-tc-paper">
-          <FaRocket />
-          TC Lab · lab.teamcelular.com
-        </span>
-        <h2 className="mt-5 text-3xl font-black text-tc-charcoal dark:text-tc-paper">
-          Tenés un proyecto electrónico en Argentina. Hablemos.
-        </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-tc-graphite dark:text-tc-ash">
-          Contanos qué necesitás ensamblar o testear — cantidad, tipo de placa,
-          componentes. Te respondemos con plazo y presupuesto concreto.
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <a
-            href={LAB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-tc-action px-8 py-4 text-base font-bold text-tc-paper shadow-lg transition hover:bg-tc-action-hover"
-          >
-            Ir a TC Lab →
-          </a>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full border border-tc-success-ink bg-tc-success-ink px-8 py-4 text-base font-bold text-tc-paper transition hover:bg-tc-success-hover"
-          >
-            WhatsApp directo
-          </a>
+      <section className="tc-section grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+        <Image
+          src="/images/landings/diagnostico-placa-concepto-20261220.webp"
+          alt="Ilustración de dos puntas de medición sobre la placa de un equipo abierto"
+          width={1254} height={1254}
+          sizes="(min-width: 1024px) 540px, 100vw"
+          className="tc-fade-edges aspect-[4/3] w-full object-cover"
+        />
+        <div>
+          <h2 className="tc-heading">¿Tu placa no funciona y no sabés por qué?</h2>
+          <p className="tc-body mt-5">
+            Diagnosticamos PCBs que no pasan testing, tienen fallas intermitentes o llegaron mal del fabricante. Medimos
+            tensiones, señales y corrientes con instrumental de laboratorio y emitimos un informe técnico con la causa.
+          </p>
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="tc-btn tc-btn-ghost mt-4">Consultar por WhatsApp</a>
         </div>
-        <p className="mt-5 text-sm text-tc-graphite dark:text-tc-ash">
-          Laboratorio físico en Paraguay 2451, Recoleta, CABA · Envíos de todo el país
-        </p>
       </section>
+
+      <section className="tc-section !pt-0">
+        <h2 className="tc-heading">Preguntas frecuentes</h2>
+        <Rows className="mt-10" items={faqs.map(({ q, a }) => ({ title: q, text: a }))} />
+      </section>
+
+      <section className="tc-section grid gap-8 !pt-0 lg:grid-cols-2 lg:gap-14">
+        <h2 className="tc-heading">Por qué confiar en TC Lab</h2>
+        <div className="tc-body">
+          <p>
+            TC Lab nació de más de 15 años haciendo microelectrónica en el laboratorio de Team Celular: microsoldadura,
+            diagnóstico de placa y recuperación de equipos con daño por líquidos. ¿Necesitás reparar un equipo en lugar
+            de ensamblar? <Link href="/presupuesto-reparacion" className="tc-link underline underline-offset-4">Pedí diagnóstico en Team Celular</Link>.
+          </p>
+          <p className="mt-4 flex flex-wrap gap-x-6">
+            <Link href="/guias/celular-mojado-que-hacer" className="tc-link inline-flex min-h-11 items-center">Guía: celular mojado</Link>
+            <Link href="/reparaciones/reparacion-placa-caba" className="tc-link inline-flex min-h-11 items-center">Servicio: reparación de placa CABA</Link>
+            <Link href="/sobrenosotros" className="tc-link inline-flex min-h-11 items-center">Sobre Team Celular</Link>
+          </p>
+        </div>
+      </section>
+
+      <ClosingCta title="Tenés un proyecto electrónico en Argentina. Hablemos." text="Contanos cantidad, tipo de placa y componentes. Te respondemos con plazo y presupuesto.">
+        <a href={`${LAB_URL}/presupuesto`} target="_blank" rel="noopener noreferrer" className="tc-btn tc-btn-primary">Pedir presupuesto a TC Lab</a>
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="tc-btn tc-btn-ghost">Consultar por WhatsApp</a>
+      </ClosingCta>
 
       <script
         type="application/ld+json"
@@ -473,6 +291,6 @@ export default function LabPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-    </section>
+    </div>
   );
 }

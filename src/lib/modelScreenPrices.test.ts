@@ -68,7 +68,7 @@ test("ninguna batería se publica por debajo del piso de $69.900", () => {
   for (const table of [SAMSUNG_BATTERY_PRICES, MOTOROLA_BATTERY_PRICES, XIAOMI_BATTERY_PRICES]) {
     for (const row of table) assert.ok(row.from >= BATTERY_PRICE_FLOOR, `${row.model} bajo el piso`);
   }
-  const batteryFloors = Object.values(BRAND_REPAIR_PRICES).flat().filter((p) => p.name.includes("bateria")).map((p) => p.from);
+  const batteryFloors = Object.values(BRAND_REPAIR_PRICES).flat().filter((p) => p.name.includes("batería")).map((p) => p.from);
   assert.equal(Math.min(...batteryFloors), BATTERY_PRICE_FLOOR);
 });
 
@@ -86,7 +86,7 @@ test("las marcas con pocas órdenes siguen la misma regla y no contradicen las t
   // Mismo invariante que Samsung, Motorola y Xiaomi: el "desde" de la guía no supera lo cobrado.
   const pixelBattery = BRAND_CHARGED_PRICES["google pixel"].filter((r) => r.service === "batería").map((r) => r.from);
   const pixelGuide = getBrandGuideConfig("reparacion-google-pixel-buenos-aires").repairPrices ?? [];
-  assert.ok(pixelGuide.find((p) => p.name.includes("bateria"))!.from <= Math.min(...pixelBattery));
+  assert.ok(pixelGuide.find((p) => p.name.includes("batería"))!.from <= Math.min(...pixelBattery));
   for (const row of BRAND_CHARGED_PRICES.poco.filter((r) => r.service === "batería")) {
     assert.equal(XIAOMI_BATTERY_PRICES.find((x) => x.model === row.model)?.from, row.from, row.model);
   }

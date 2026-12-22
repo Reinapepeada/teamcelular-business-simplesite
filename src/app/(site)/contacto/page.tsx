@@ -1,3 +1,5 @@
+import RepairFaqList from "@/components/repairs/RepairFaqList";
+import ClosingCta from "@/components/brand/ClosingCta";
 import { WARRANTY_SCOPE_MESSAGE } from "@/lib/copyStandards";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -179,7 +181,7 @@ export default function ContactoPage() {
                 </nav>
 
                 <header className="max-w-3xl">
-                        <h1 className="text-[clamp(1.875rem,4.5vw,3rem)] font-semibold leading-tight tracking-tight text-tc-paper">
+                        <h1 className="tc-display">
                             Contacto directo con el laboratorio en CABA
                         </h1>
                         <p className="mt-4 text-base leading-7 text-tc-ash sm:text-lg">
@@ -204,17 +206,17 @@ export default function ContactoPage() {
                 </header>
 
                 <section id="ubicacion" className="scroll-mt-24 space-y-6">
-                    <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
+                    <h2 className="tc-heading">
                         Nuestras sucursales en CABA
                     </h2>
-                    <div className="grid gap-6 lg:grid-cols-2">
-                        <article className="rounded-[28px] bg-tc-charcoal p-6">
+                    <div className="grid gap-10 lg:grid-cols-2">
+                        <article className="border-t border-tc-smoke pt-6">
                             <div className="flex items-start gap-4">
                                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-tc-action/10 text-tc-link-ink dark:text-tc-link">
                                     <FaMapMarkerAlt className="text-2xl" />
                                 </div>
                                 <div>
-                                    <h3 className="text-xl font-semibold text-tc-charcoal dark:text-tc-silk">
+                                    <h3 className="tc-subheading">
                                         Sucursal Recoleta
                                     </h3>
                                     <p className="mt-1 text-lg text-tc-graphite dark:text-tc-ash">
@@ -252,27 +254,27 @@ export default function ContactoPage() {
                                 })}
                                 </div>
                             </details>
-                            <Link href={recoleta.url} className="tc-link mt-3 inline-flex min-h-11 items-center">
+                            <Link href={recoleta.url} className="tc-link mr-6 mt-3 inline-flex min-h-11 items-center">
                                 Ver contacto de Recoleta
                             </Link>
                             <Link
                                 href={recoleta.mapUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="tc-btn tc-btn-ghost mt-3 w-full"
+                                className="tc-btn tc-btn-ghost mt-3 w-full sm:w-auto"
                             >
                                 <FaDirections aria-hidden />
                                 Cómo llegar — Recoleta
                             </Link>
                         </article>
 
-                        <article className="rounded-[28px] bg-tc-charcoal p-6">
+                        <article className="border-t border-tc-smoke pt-6">
                             <div className="flex items-start gap-4">
                                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-tc-action/10 text-tc-link-ink dark:text-tc-link">
                                     <FaMapMarkerAlt className="text-2xl" />
                                 </div>
                                 <div>
-                                    <h3 className="text-xl font-semibold text-tc-charcoal dark:text-tc-silk">
+                                    <h3 className="tc-subheading">
                                         Sucursal Belgrano
                                     </h3>
                                     <p className="mt-1 text-lg text-tc-graphite dark:text-tc-ash">
@@ -312,14 +314,14 @@ export default function ContactoPage() {
                                 </div>
                                 </div>
                             </details>
-                            <Link href={belgrano.url} className="tc-link mt-3 inline-flex min-h-11 items-center">
+                            <Link href={belgrano.url} className="tc-link mr-6 mt-3 inline-flex min-h-11 items-center">
                                 Ver contacto de Belgrano
                             </Link>
                             <Link
                                 href={belgrano.mapUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="tc-btn tc-btn-ghost mt-3 w-full"
+                                className="tc-btn tc-btn-ghost mt-3 w-full sm:w-auto"
                             >
                                 <FaDirections aria-hidden />
                                 Cómo llegar — Belgrano
@@ -360,7 +362,7 @@ export default function ContactoPage() {
                                 ctaVariant={ctaVariant}
                                 external={external}
                                 target={external && method.href.startsWith("http") ? "_blank" : undefined}
-                                className="group border-t border-tc-smoke py-5"
+                                className="group border-t border-tc-smoke py-5 text-left"
                             >
                                 <Icon className="text-xl text-tc-ash" aria-hidden />
                                 <h2 className="tc-link mt-3 text-lg font-semibold">
@@ -378,7 +380,7 @@ export default function ContactoPage() {
                 </section>
 
                 <section className="border-t border-tc-smoke pt-6">
-                    <h2 className="text-2xl font-semibold text-tc-paper">
+                    <h2 className="tc-heading">
                         Seguinos en redes sociales
                     </h2>
                     <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -412,21 +414,10 @@ export default function ContactoPage() {
                 </section>
 
                 <section className="border-t border-tc-smoke pt-6">
-                    <h2 className="text-2xl font-semibold text-tc-paper">
+                    <h2 className="tc-heading">
                         Preguntas frecuentes
                     </h2>
-                    <div className="mt-6 grid gap-4 md:grid-cols-2">
-                        {contactFaqs.map((faq) => (
-                            <details key={faq.question} className="border-b border-tc-smoke py-3">
-                                <summary className="tc-link list-item min-h-11 cursor-pointer py-2 marker:text-tc-ash text-base font-semibold">
-                                    {faq.question}
-                                </summary>
-                                <p className="mt-3 text-sm leading-6 text-tc-graphite dark:text-tc-ash">
-                                    {faq.answer}
-                                </p>
-                            </details>
-                        ))}
-                    </div>
+                    <div className="mt-6"><RepairFaqList items={contactFaqs} /></div>
                 </section>
 
                 <script
@@ -461,6 +452,9 @@ export default function ContactoPage() {
                     }}
                 />
             </div>
+            <ClosingCta title="Contanos qué le pasa a tu celular" text="Elegí marca, modelo y falla. Te respondemos con precio y plazo antes de que lo traigas.">
+                <Link href="/presupuesto-reparacion#solicitar-presupuesto" className="tc-btn tc-btn-primary">Pedir presupuesto</Link>
+            </ClosingCta>
         </section>
     );
 }

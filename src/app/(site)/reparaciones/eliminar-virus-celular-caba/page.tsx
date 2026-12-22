@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BsWhatsapp } from "react-icons/bs";
 import { ArrowUpRight, Check, MapPin, ShieldCheck } from "lucide-react";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import ClosingCta from "@/components/brand/ClosingCta";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import VirusCleaningPlans from "@/components/repairs/VirusCleaningPlans";
 import { BRANCHES, BUSINESS_PROFILE } from "@/lib/businessProfile";
@@ -83,7 +84,7 @@ export default function EliminarVirusCelularPage() {
         <header className="grid items-center gap-8 pb-10 pt-6 lg:grid-cols-[1.3fr_0.7fr] lg:gap-12 lg:pb-16 lg:pt-12">
           <div>
             <p className="tc-eyebrow">Servicio técnico · Recoleta y Belgrano</p>
-            <h1 className="mt-4 text-balance text-[34px] font-semibold leading-[1.08] tracking-[-0.04em] sm:text-5xl lg:text-[64px]">Quitar virus y publicidad del celular en CABA</h1>
+            <h1 className="tc-display mt-4">Quitar virus y publicidad del celular en CABA</h1>
             <p className="mt-5 max-w-2xl text-pretty text-lg leading-7 text-tc-ash">¿Los anuncios no te dejan usar el teléfono? En Team Celular revisamos qué los provoca y limpiamos el equipo. <strong className="font-medium text-tc-paper">La limpieza simple conserva tus datos y cuesta {SIMPLE_PRICE}.</strong> Si hace falta reinstalar, hacemos un backup primero.</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               <TrackedCtaLink href={WHATSAPP_URL} ctaName="virus_hero_whatsapp" ctaLocation="virus_service_hero" ctaVariant="whatsapp" external className="tc-btn tc-btn-primary gap-2">
@@ -95,12 +96,12 @@ export default function EliminarVirusCelularPage() {
           </div>
 
           <aside className="rounded-[28px] bg-tc-silk p-6 text-tc-charcoal sm:p-8" aria-label="Opciones de limpieza">
-            <ShieldCheck size={32} className="text-tc-indigo" strokeWidth={1.5} aria-hidden />
+            <ShieldCheck size={32} className="text-tc-link-ink" strokeWidth={1.5} aria-hidden />
             <h2 className="mt-5 text-2xl font-semibold tracking-tight">Antes de borrar todo, revisemos la causa.</h2>
             <dl className="mt-5 divide-y divide-tc-line">
               {VIRUS_CLEANING_PLANS.map((plan) => <div key={plan.id} className="py-4"><dt className="text-sm text-tc-graphite">{plan.name}</dt><dd className="mt-1 text-3xl font-semibold tabular-nums">{formatArsPrice(plan.price)}</dd></div>)}
             </dl>
-            <a href="#precios" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-tc-indigo hover:underline">Ver qué incluye cada opción <ArrowUpRight size={16} aria-hidden /></a>
+            <a href="#precios" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-tc-link-ink hover:underline">Ver qué incluye cada opción <ArrowUpRight size={16} aria-hidden /></a>
           </aside>
         </header>
 
@@ -112,7 +113,7 @@ export default function EliminarVirusCelularPage() {
 
         <section id="sintomas" className="scroll-mt-24 py-10 md:py-16">
           <p className="tc-eyebrow">Lo que vemos en el teléfono</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">¿Te pasa alguna de estas cosas?</h2>
+          <h2 className="tc-heading mt-3">¿Te pasa alguna de estas cosas?</h2>
           <p className="mt-4 max-w-3xl text-base leading-7 text-tc-ash">“Tiene un virus” es una forma habitual de describir el problema. Para resolverlo, importa dónde aparece la publicidad y qué cambió antes de que empezara.</p>
           <div className="mt-7 divide-y divide-tc-paper/15">
             {symptoms.map((item) => <article key={item.title} className="grid gap-3 py-6 md:grid-cols-[1fr_1.2fr] md:gap-6"><h3 className="text-xl font-medium leading-7">{item.title}</h3><p className="text-base leading-7 text-tc-ash">{item.text}</p></article>)}
@@ -121,13 +122,13 @@ export default function EliminarVirusCelularPage() {
         </section>
 
         <section className="border-t border-tc-paper/15 py-10 md:py-16">
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Cómo hacemos la limpieza</h2>
+          <h2 className="tc-heading">Cómo hacemos la limpieza</h2>
           <div className="mt-6"><RepairWorkNotes notes={workNotes} /></div>
         </section>
 
         <section id="datos" className="scroll-mt-24 rounded-[28px] bg-tc-charcoal p-6 sm:p-10">
           <div className="grid gap-6 md:grid-cols-2 md:gap-12">
-            <div><p className="tc-eyebrow">Fotos, contactos y WhatsApp</p><h2 className="mt-3 text-3xl font-semibold tracking-tight">Tus datos se revisan antes de reinstalar.</h2><p className="mt-4 text-base leading-7 text-tc-ash">La diferencia entre las dos opciones es el trabajo que necesita el equipo. Si alcanza con quitar una app, no restablecemos el celular. Si hay que reinstalar, hacemos un backup y revisamos su contenido antes de borrar.</p></div>
+            <div><p className="tc-eyebrow">Fotos, contactos y WhatsApp</p><h2 className="tc-heading mt-3">Tus datos se revisan antes de reinstalar.</h2><p className="mt-4 text-base leading-7 text-tc-ash">La diferencia entre las dos opciones es el trabajo que necesita el equipo. Si alcanza con quitar una app, no restablecemos el celular. Si hay que reinstalar, hacemos un backup y revisamos su contenido antes de borrar.</p></div>
             <ul className="space-y-4 text-sm leading-7 text-tc-ash">
               {[
                 "Te avisamos si una foto, chat o dato de una app no se puede respaldar. La copia depende del acceso a las cuentas y del espacio disponible.",
@@ -139,7 +140,7 @@ export default function EliminarVirusCelularPage() {
         </section>
 
         <section id="sucursales" className="scroll-mt-24 py-10 md:py-16">
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Dónde llevar el celular en CABA</h2>
+          <h2 className="tc-heading">Dónde llevar el celular en CABA</h2>
           <p className="mt-4 text-base leading-7 text-tc-ash">Podés acercarte sin turno. {BUSINESS_PROFILE.hours.text}. Si necesitás saber el plazo antes de salir, consultanos por WhatsApp con tu modelo.</p>
           <div className="mt-7 grid gap-4 md:grid-cols-2">
             {BRANCHES.map((branch) => <article key={branch.shortName} className="rounded-[24px] border border-tc-paper/20 p-6"><MapPin size={22} className="text-tc-link" aria-hidden /><h3 className="mt-4 text-2xl font-semibold">{branch.shortName}</h3><p className="mt-2 text-lg text-tc-ash">{branch.street}, CABA</p><div className="mt-4 flex flex-wrap gap-x-6 gap-y-2"><TrackedCtaLink href={branch.mapUrl} external target="_blank" ctaName={`virus_map_${branch.shortName.toLowerCase()}`} ctaLocation="virus_service_branches" ctaVariant="other" className="inline-flex min-h-11 items-center gap-2 font-medium text-tc-link hover:underline">Cómo llegar <ArrowUpRight size={16} aria-hidden /></TrackedCtaLink><Link href={branch.url} className="inline-flex min-h-11 items-center text-sm text-tc-ash hover:text-tc-paper">Ver sucursal</Link></div></article>)}
@@ -147,14 +148,8 @@ export default function EliminarVirusCelularPage() {
         </section>
 
         <section className="border-t border-tc-paper/15 py-10 md:py-14">
-          <h2 className="text-3xl font-semibold tracking-tight">Antes de traerlo</h2>
+          <h2 className="tc-heading">Antes de traerlo</h2>
           <div className="mt-6 divide-y divide-tc-paper/15">{faqs.map((faq) => <details key={faq.q} className="group py-1"><summary className="min-h-14 cursor-pointer py-4 text-base font-medium marker:text-tc-link sm:text-lg">{faq.q}</summary><p className="max-w-4xl pb-5 text-sm leading-7 text-tc-ash">{faq.a}</p></details>)}</div>
-        </section>
-
-        <section className="rounded-[28px] bg-tc-silk p-6 text-tc-charcoal sm:p-10">
-          <h2 className="max-w-2xl text-3xl font-semibold tracking-tight">Contanos qué aparece en tu pantalla.</h2>
-          <p className="mt-3 max-w-2xl text-base leading-7 text-tc-graphite">No hace falta que sepas si es un virus. Mandanos la marca, el modelo y qué te está pasando para orientar la revisión.</p>
-          <TrackedCtaLink href={WHATSAPP_URL} ctaName="virus_final_whatsapp" ctaLocation="virus_service_final" ctaVariant="whatsapp" external className="tc-btn tc-btn-primary mt-6 gap-2"><BsWhatsapp aria-hidden /> Hablar con Team Celular</TrackedCtaLink>
         </section>
 
         <aside className="pt-8 text-sm leading-7 text-tc-ash">
@@ -162,6 +157,9 @@ export default function EliminarVirusCelularPage() {
           <p className="mt-2">Referencia técnica: <a href="https://support.google.com/chrome/answer/2765944?hl=es-419&co=GENIE.Platform%3DAndroid" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">ayuda de Google sobre apps y notificaciones no deseadas</a> y <a href="https://support.apple.com/es-lamr/102444" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">ayuda de Apple para eliminar calendarios no deseados</a>.</p>
         </aside>
       </div>
+      <ClosingCta title="Contanos qué aparece en tu pantalla" text="No hace falta que sepas si es un virus. Mandanos la marca, el modelo y qué te está pasando.">
+        <TrackedCtaLink href={WHATSAPP_URL} ctaName="virus_final_whatsapp" ctaLocation="virus_service_final" ctaVariant="whatsapp" external className="tc-btn tc-btn-primary gap-2"><BsWhatsapp aria-hidden /> Hablar con Team Celular</TrackedCtaLink>
+      </ClosingCta>
     </div>
   );
 }

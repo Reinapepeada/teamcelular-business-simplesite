@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ClosingCta from "@/components/brand/ClosingCta";
+import Rows from "@/components/brand/Rows";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { faqPageJsonLd, serializeJsonLd } from "@/lib/jsonLd";
@@ -111,7 +113,7 @@ export default function PhoneRepairEnglishPage() {
     // ruta. Sin este lang="en" en el subarbol, la pagina se declara en español
     // mientras su hreflang dice ingles: señales contradictorias justo en el eje
     // que esta pagina existe para servir, y lectores de pantalla en voz errada.
-    <section lang="en" className="w-full max-w-5xl px-6 py-14 pb-24 md:px-8">
+    <div lang="en" className="w-full overflow-x-clip bg-tc-canvas text-tc-silk">
       <BreadcrumbJsonLd
         items={[
           { name: "Home", url: `${SITE_URL}/` },
@@ -119,15 +121,13 @@ export default function PhoneRepairEnglishPage() {
         ]}
       />
 
-      <header>
-        <span className="inline-flex rounded-full bg-tc-action px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-tc-paper">
-          English spoken
-        </span>
-        <h1 className="mt-6 text-4xl font-bold tracking-tight text-tc-charcoal dark:text-tc-paper md:text-5xl">
+      <header className="tc-section !pb-0">
+        <p className="tc-eyebrow">English spoken</p>
+        <h1 className="tc-display mt-4">
           Phone repair in Buenos Aires
         </h1>
 
-        <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-tc-ash">
+        <p className="mt-5 max-w-[42rem] text-[19px] leading-relaxed text-tc-ash">
           Walk-in phone repairs in Recoleta (Paraguay 2451) and Belgrano (Amenábar 2032).
           English spoken. Monday to Friday, 10:30–18:00. We confirm the part, price and timing before you approve the repair.
         </p>
@@ -141,7 +141,7 @@ export default function PhoneRepairEnglishPage() {
             ctaLocation="en_hero"
             ctaVariant="whatsapp"
             external
-            className="inline-flex min-h-12 items-center rounded-full bg-tc-action px-8 py-4 text-base font-semibold text-tc-paper shadow-lg transition hover:bg-tc-action-hover"
+            className="tc-btn tc-btn-primary"
           >
             WhatsApp us in English
           </TrackedCtaLink>
@@ -150,7 +150,7 @@ export default function PhoneRepairEnglishPage() {
             ctaName="en_phone_repair_budget"
             ctaLocation="en_hero"
             ctaVariant="primary"
-            className="inline-flex min-h-12 items-center rounded-full border-2 border-tc-action px-8 py-4 text-base font-semibold text-tc-link-ink dark:text-tc-link transition hover:bg-tc-action/10"
+            className="tc-btn tc-btn-ghost"
           >
             Request a quote
           </TrackedCtaLink>
@@ -171,8 +171,8 @@ export default function PhoneRepairEnglishPage() {
         </details>
       </header>
 
-      <section className="mt-12">
-        <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
+      <section className="tc-section !pb-0">
+        <h2 className="tc-heading">
           Where are you located?
         </h2>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
@@ -180,20 +180,20 @@ export default function PhoneRepairEnglishPage() {
             branch ? (
               <article
                 key={branch.slug}
-                className="rounded-2xl border border-tc-mist bg-tc-paper p-6 dark:border-tc-graphite dark:bg-tc-charcoal"
+                className="border-t border-tc-smoke pt-5"
               >
-                <h3 className="text-lg font-semibold text-tc-charcoal dark:text-tc-silk">
+                <h3 className="tc-subheading">
                   {branch.neighborhood}
                 </h3>
-                <p className="mt-2 text-tc-graphite dark:text-tc-ash">{branch.street}</p>
-                <p className="mt-1 text-sm text-tc-graphite dark:text-tc-ash">
+                <p className="mt-2 text-tc-ash">{branch.street}</p>
+                <p className="mt-1 text-sm text-tc-ash">
                   Monday to Friday, 10:30–18:00
                 </p>
                 <a
                   href={branch.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-block font-semibold text-tc-link-ink dark:text-tc-link hover:underline"
+                  className="mt-3 inline-block font-semibold text-tc-link hover:underline"
                 >
                   Open in Google Maps →
                 </a>
@@ -203,51 +203,51 @@ export default function PhoneRepairEnglishPage() {
         </div>
       </section>
 
-      <section className="mt-12">
-        <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
+      <section className="tc-section !pb-0">
+        <h2 className="tc-heading">
           How much does a repair cost?
         </h2>
-        <p className="mt-3 text-tc-graphite dark:text-tc-ash">
+        <p className="mt-3 text-tc-ash">
           Prices in Argentine pesos, current as of {IPHONE_PRICES_UPDATED_EN}. Payment in
           cash, card, or three interest-free instalments.
         </p>
-        <div className="mt-6 divide-y divide-tc-mist rounded-2xl border border-tc-mist bg-tc-paper dark:divide-tc-graphite dark:border-tc-graphite dark:bg-tc-charcoal">
+        <div className="mt-8 divide-y divide-tc-smoke border-y border-tc-smoke">
           {priced.map((slug) => {
             const model = getIphoneModel(slug);
             if (!model) return null;
             return (
-              <div key={slug} className="grid grid-cols-3 gap-4 px-6 py-4 text-sm">
-                <span className="font-semibold text-tc-charcoal dark:text-tc-silk">
+              <div key={slug} className="grid gap-x-4 gap-y-1 py-4 text-[17px] sm:grid-cols-3">
+                <span className="font-semibold text-tc-silk">
                   {model.name}
                 </span>{" "}
-                <span className="text-tc-graphite dark:text-tc-ash">
+                <span className="text-tc-ash">
                   Screen {model.screen ? `${model.screenAlternative ? "from " : ""}${formatArs(lowestScreenPrice(model) ?? model.screen)}` : "on request"}
                 </span>{" "}
-                <span className="text-tc-graphite dark:text-tc-ash">
+                <span className="text-tc-ash">
                   Battery {model.battery ? formatArs(model.battery) : "on request"}
                 </span>
               </div>
             );
           })}
           {androidPriced.map((row) => (
-            <div key={row.name} className="grid grid-cols-3 gap-4 px-6 py-4 text-sm">
-              <span className="font-semibold text-tc-charcoal dark:text-tc-silk">{row.name}</span>{" "}
-              <span className="text-tc-graphite dark:text-tc-ash">Screen from {formatArs(row.screen)}</span>{" "}
-              <span className="text-tc-graphite dark:text-tc-ash">Battery from {formatArs(row.battery)}</span>
+            <div key={row.name} className="grid gap-x-4 gap-y-1 py-4 text-[17px] sm:grid-cols-3">
+              <span className="font-semibold text-tc-silk">{row.name}</span>{" "}
+              <span className="text-tc-ash">Screen from {formatArs(row.screen)}</span>{" "}
+              <span className="text-tc-ash">Battery from {formatArs(row.battery)}</span>
             </div>
           ))}
         </div>
-        <p className="mt-4 text-sm text-tc-graphite dark:text-tc-ash">
+        <p className="mt-4 text-sm text-tc-ash">
           Charging port replacement, any brand: {formatArs(CHARGING_PORT_PRICE.from)} to {formatArs(CHARGING_PORT_PRICE.to)}. For other brands and models, we confirm the inspection fee before accepting the phone. Send us the model and
           the fault on WhatsApp and we will give you a figure before you come.
         </p>
       </section>
 
-      <section className="mt-12 rounded-2xl border border-tc-mist bg-tc-paper p-8 dark:border-tc-graphite dark:bg-tc-charcoal">
-        <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
+      <section className="tc-section grid gap-6 !pb-0 lg:grid-cols-2 lg:gap-14">
+        <h2 className="tc-heading">
           Can you repair a phone bought outside Argentina?
         </h2>
-        <p className="mt-4 leading-relaxed text-tc-graphite dark:text-tc-ash">
+        <p className="tc-body">
           Yes. Where the phone was purchased does not change the technical work, only parts
           availability for some models, which we confirm before you leave the phone with us.
           If your phone is still under manufacturer warranty, check its coverage and service options
@@ -255,31 +255,28 @@ export default function PhoneRepairEnglishPage() {
         </p>
       </section>
 
-      <section className="mt-12">
-        <h2 className="text-2xl font-bold text-tc-charcoal dark:text-tc-paper">
+      <section className="tc-section !pb-0">
+        <h2 className="tc-heading">
           Common questions
         </h2>
-        <div className="mt-6 space-y-5">
-          {FAQS.map((item) => (
-            <div key={item.question}>
-              <h3 className="font-semibold text-tc-charcoal dark:text-tc-silk">{item.question}</h3>
-              <p className="mt-1 text-tc-graphite dark:text-tc-ash">{item.answer}</p>
-            </div>
-          ))}
-        </div>
+        <Rows className="mt-8" items={FAQS.map(({ question, answer }) => ({ title: question, text: answer }))} />
       </section>
 
-      <p className="mt-12 text-sm text-tc-graphite dark:text-tc-ash">
+      <p lang="es" className="tc-section !py-10 text-sm text-tc-ash">
         ¿Preferís leer esta página en español?{" "}
-        <Link href="/" className="font-semibold text-tc-link-ink dark:text-tc-link hover:underline">
-          Ir a la versión en español
-        </Link>
+        <Link href="/" className="tc-link font-semibold">Ir a la versión en español</Link>
       </p>
+
+      <ClosingCta title="Tell us your phone model" text="Send us the model and the problem. We confirm price and timing before you come in.">
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="en_phone_repair_bottom_budget" ctaLocation="en_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary">
+          Request a quote
+        </TrackedCtaLink>
+      </ClosingCta>
 
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd([serviceJsonLd, faqPageJsonLd(FAQS, "en")]) }}
       />
-    </section>
+    </div>
   );
 }

@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import ArticleSchema from "@/components/seo/ArticleSchema";
 import AuthorByline from "@/components/seo/AuthorByline";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import ClosingCta from "@/components/brand/ClosingCta";
+import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import GuideInterlinkSection from "@/components/seo/GuideInterlinkSection";
@@ -269,6 +271,7 @@ const faq = [
 
 export default function XiaomiRepairGuidePage() {
   return (
+    <>
     <div className="flex w-full justify-center px-4 py-8 sm:py-12">
       <ArticleSchema
         title="Reparacion de Xiaomi en Buenos Aires | Servicio Tecnico Team Celular"
@@ -435,8 +438,8 @@ export default function XiaomiRepairGuidePage() {
             </p>
           </DataBand>
 
-          <div className="space-y-4 rounded-[28px] bg-tc-charcoal p-6 md:p-8">
-            <h2 className="text-xl font-semibold text-tc-silk sm:text-2xl">
+          <div className="space-y-4 pt-8">
+            <h2 className="text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-tight text-tc-silk">
               ¿Cuánto cuesta reparar un Xiaomi, Redmi o POCO en Buenos Aires?
             </h2>
             <p className="text-[15px] leading-relaxed text-tc-ash">
@@ -586,5 +589,14 @@ export default function XiaomiRepairGuidePage() {
         />
       </article>
     </div>
+      <ClosingCta title="Pedí el precio para tu Xiaomi" text="Contanos modelo y falla. Te confirmamos precio, repuesto y plazo antes de abrirlo.">
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="guide_next_budget_reparacion_xiaomi_buenos_aires" ctaLocation="guide_article_interlink" ctaVariant="primary" className="tc-btn tc-btn-primary">
+          Pedir presupuesto
+        </TrackedCtaLink>
+        <BranchWhatsAppButton ctaName="guide_next_whatsapp_reparacion_xiaomi_buenos_aires" ctaLocation="guide_article_interlink" message="Hola Team Celular, leí la guía de Xiaomi y quiero una consulta. Modelo: __. Falla: __." className="tc-btn tc-btn-ghost">
+          Consultar por WhatsApp
+        </BranchWhatsAppButton>
+      </ClosingCta>
+    </>
   );
 }

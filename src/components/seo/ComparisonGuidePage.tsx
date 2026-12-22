@@ -1,9 +1,11 @@
+import RepairFaqList from "@/components/repairs/RepairFaqList";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import ArticleSchema from "@/components/seo/ArticleSchema";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import GuideByline from "@/components/seo/GuideByline";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
+import ClosingCta from "@/components/brand/ClosingCta";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { getSiteUrl } from "@/lib/seoMetadata";
 
@@ -13,6 +15,7 @@ export const COMPARISON_LINKS = [
   { href: "/guias/reparacion-pantalla-celular#comparar-pantallas", label: "Pantalla original, OLED o InCell" },
   { href: "/guias/reparar-celular-o-comprar-otro", label: "Reparar o comprar otro celular" },
   { href: "/guias/presupuesto-service-oficial-segunda-opinion", label: "Service oficial o independiente" },
+  { href: "/guias/team-celular-vs-gofix-view-phone", label: "Team Celular, GoFix o View Phone" },
 ];
 
 export function ComparisonTable({ caption, columns, rows }: {
@@ -75,31 +78,36 @@ export default function ComparisonGuidePage({ path, title, description, faq, chi
       <article className="mx-auto max-w-5xl space-y-10">
         <nav aria-label="Ruta de navegación" className="text-sm"><Link href="/">Inicio</Link> / <Link href="/guias">Guías</Link></nav>
         <header className="space-y-5 border-b border-tc-mist pb-10 dark:border-tc-paper/20">
-          <p className="text-sm font-semibold text-tc-link-ink dark:text-tc-link">Decisiones de reparación · Recoleta y Belgrano, CABA</p>
-          <h1 className="max-w-4xl text-balance text-3xl font-semibold leading-tight tracking-tight text-tc-canvas dark:text-tc-paper sm:text-5xl">{title}</h1>
+          <p className="tc-eyebrow">Decisiones de reparación · Recoleta y Belgrano, CABA</p>
+          <h1 className="tc-display max-w-4xl">{title}</h1>
           <p className="max-w-3xl text-lg leading-8">{description}</p>
           <GuideByline modifiedTime={COMPARISON_DATE} tone="light" />
           <p className="text-sm leading-6">Publicamos esta guía desde Team Celular, un taller independiente. Nuestra participación comercial está identificada en las comparaciones.</p>
           <ComparisonCta guideKey={guideKey} location="comparison_hero" />
         </header>
-        <div className="space-y-10 text-base leading-8 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:text-tc-canvas dark:[&_h2]:text-tc-paper [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-semibold [&_p]:my-4 [&_a:not(.tc-btn)]:text-tc-link-ink [&_a:not(.tc-btn)]:underline [&_a:not(.tc-btn)]:underline-offset-4 dark:[&_a:not(.tc-btn)]:text-tc-link [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:space-y-3 [&_ol]:pl-6">
+        <div className="space-y-10 text-base leading-8 [&_h2]:mb-4 [&_h2]:text-[clamp(1.6rem,3.2vw,2.25rem)] [&_h2]:font-semibold [&_h2]:leading-[1.1] [&_h2]:text-tc-silk [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-semibold [&_p]:my-4 [&_a:not(.tc-btn)]:text-tc-link-ink [&_a:not(.tc-btn)]:underline [&_a:not(.tc-btn)]:underline-offset-4 dark:[&_a:not(.tc-btn)]:text-tc-link [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:space-y-3 [&_ol]:pl-6">
           {children}
         </div>
         <section id="faq" className="space-y-3">
-          <h2 className="text-2xl font-semibold text-tc-canvas dark:text-tc-paper">Preguntas frecuentes</h2>
-          {faq.map(({ question, answer }) => <details key={question} className="border-b border-tc-mist py-4 dark:border-tc-paper/20"><summary className="min-h-11 cursor-pointer font-semibold text-tc-canvas dark:text-tc-paper">{question}</summary><p className="mt-3 leading-7">{answer}</p></details>)}
+          <h2 className="tc-heading">Preguntas frecuentes</h2>
+          <RepairFaqList items={faq} />
         </section>
         <aside className="border-y border-tc-mist py-8 dark:border-tc-paper/20">
           <h2 className="text-xl font-semibold text-tc-canvas dark:text-tc-paper">Comparativas técnicas para decidir</h2>
           <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">{COMPARISON_LINKS.filter((item) => !item.href.startsWith(path)).map((item) => <li key={item.href}><Link className="inline-flex min-h-11 items-center text-tc-link-ink underline dark:text-tc-link" href={item.href}>{item.label}</Link></li>)}</ul>
           <p className="mt-5"><Link className="inline-flex min-h-11 items-center text-tc-link-ink underline dark:text-tc-link" href="/reparaciones">Ver servicios de reparación en CABA</Link></p>
         </aside>
-        <footer>
-          <h2 className="text-2xl font-semibold text-tc-canvas dark:text-tc-paper">Contanos qué equipo tenés y qué le pasa</h2>
-          <p className="mt-4 leading-7">Te atendemos en Paraguay 2451, Recoleta, y Amenábar 2032, Belgrano. Lunes a viernes de 10:30 a 18:00. Confirmamos costo de revisión, repuesto y plazo antes de avanzar.</p>
-          <ComparisonCta guideKey={guideKey} location="comparison_footer" />
-        </footer>
       </article>
+      <div className="-mx-4 mt-6 sm:-mx-6">
+        <ClosingCta title="Contanos qué equipo tenés y qué le pasa" text="Te atendemos en Paraguay 2451, Recoleta, y Amenábar 2032, Belgrano, de lunes a viernes de 10:30 a 18:00.">
+          <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName={`comparison_budget_${guideKey}`} ctaLocation="comparison_footer" ctaVariant="primary" className="tc-btn tc-btn-primary">
+            Pedir presupuesto para mi equipo
+          </TrackedCtaLink>
+          <BranchWhatsAppButton ctaName={`comparison_whatsapp_${guideKey}`} ctaLocation="comparison_footer" message={`Hola Team Celular, leí la comparativa ${guideKey.replaceAll("_", " ")}. Quiero consultar opciones para mi equipo. Marca y modelo: __. Falla: __.`} className="tc-btn tc-btn-ghost">
+            Consultar por WhatsApp
+          </BranchWhatsAppButton>
+        </ClosingCta>
+      </div>
     </div>
   );
 }

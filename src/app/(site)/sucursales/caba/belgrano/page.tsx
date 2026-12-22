@@ -15,6 +15,7 @@ import { getGoogleReviews } from "@/lib/googleReviews";
 import { getBranch, whatsappUrl as buildWhatsappUrl } from "@/lib/businessProfile";
 import BranchMap from "@/components/cards/BranchMap";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
+import ClosingCta from "@/components/brand/ClosingCta";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import RepairPriceTable from "@/components/seo/RepairPriceTable";
 import PriceDateJsonLd from "@/components/seo/PriceDateJsonLd";
@@ -167,6 +168,7 @@ export default async function SucursalBelgranoPage() {
   };
 
   return (
+    <>
     <section className="w-full max-w-6xl px-6 py-14 pb-28 md:px-8 md:pb-20">
       <BreadcrumbJsonLd
         items={[
@@ -187,7 +189,7 @@ export default async function SucursalBelgranoPage() {
         />
         <div className="relative z-10 grid gap-8 md:grid-cols-5">
           <div className="space-y-5 md:col-span-3">
-            <p className="inline-flex rounded-full border border-tc-paper/30 bg-tc-paper/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-tc-silk">
+            <p className="tc-eyebrow">
               Sucursal oficial Team Celular · Belgrano
             </p>
             <h1 className="tc-display">
@@ -223,7 +225,7 @@ export default async function SucursalBelgranoPage() {
 
           <aside className="md:col-span-2">
             <div className="rounded-[28px] bg-tc-charcoal p-6">
-              <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-tc-silk">
+              <h2 className="tc-subheading">
                 Datos de la sucursal
               </h2>
               <ul className="mt-4 space-y-3 text-sm text-tc-silk">
@@ -252,9 +254,9 @@ export default async function SucursalBelgranoPage() {
           return (
             <article
               key={signal.title}
-              className="bg-tc-charcoal rounded-[28px] p-6"
+              className="border-t border-tc-smoke pt-6"
             >
-              <h2 className="flex items-center gap-2 text-xl font-semibold text-tc-charcoal dark:text-tc-silk">
+              <h2 className="tc-subheading flex items-center gap-2">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-tc-action/15 text-tc-link-ink dark:text-tc-link">
                   <Icon className="text-sm" />
                 </span>
@@ -266,12 +268,12 @@ export default async function SucursalBelgranoPage() {
         })}
       </section>
 
-      <section className="mt-10">
-        <RepairPriceTable brand="celular" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} singlePriceColumn />
+      <section className="mt-16">
+        <RepairPriceTable brand="celular" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} />
       </section>
 
-      <section className="bg-tc-charcoal mt-10 rounded-[28px] p-8">
-        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
+      <section className="mt-16">
+        <h2 className="tc-heading">
           ¿Qué reparaciones hacemos en la sucursal Belgrano?
         </h2>
         <p className="mt-2 text-tc-graphite dark:text-tc-ash">
@@ -294,30 +296,30 @@ export default async function SucursalBelgranoPage() {
             </div>
           ))}
         </div>
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Link
             href="/reparaciones"
-            className="tc-btn tc-btn-primary"
+            className="tc-btn tc-btn-ghost"
           >
             Ver todos los servicios
           </Link>
           <Link
             href="/sucursales"
-            className="rounded-full border border-tc-link/50 px-6 py-3 text-sm font-semibold text-tc-link transition hover:bg-tc-link/10"
+            className="tc-link inline-flex min-h-11 items-center"
           >
             Ver todas las sucursales
           </Link>
           <Link
             href="/presupuesto-reparacion#solicitar-presupuesto"
-            className="rounded-full border border-tc-action/40 px-6 py-3 text-sm font-semibold text-tc-link-ink dark:text-tc-link transition hover:bg-tc-action/10"
+            className="tc-link inline-flex min-h-11 items-center"
           >
             Pedir presupuesto
           </Link>
         </div>
       </section>
 
-      <section className="bg-tc-charcoal mt-10 rounded-[28px] p-8">
-        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
+      <section className="mt-16">
+        <h2 className="tc-heading">
           ¿Cómo llegar a la sucursal Belgrano?
         </h2>
         <p className="mt-3 text-tc-graphite dark:text-tc-ash">
@@ -337,12 +339,12 @@ export default async function SucursalBelgranoPage() {
         />
       </section>
 
-      <section className="mt-10">
+      <section className="mt-16">
         <GoogleReviewsAPI branch="belgrano" />
       </section>
 
-      <section className="bg-tc-charcoal mt-10 rounded-[28px] p-8">
-        <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
+      <section className="mt-16">
+        <h2 className="tc-heading">
           Preguntas frecuentes sobre la sucursal Belgrano
         </h2>
         <div className="mt-6"><RepairFaqList items={faqs.map(({ q, a }) => ({ question: q, answer: a }))} /></div>
@@ -358,5 +360,11 @@ export default async function SucursalBelgranoPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
     </section>
+      <ClosingCta title="Traelo a Belgrano con el precio sabido" text="Mandanos marca, modelo y falla antes de venir. Te confirmamos precio y plazo.">
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="branch_belgrano_bottom_budget" ctaLocation="branch_belgrano_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary">
+          Pedir presupuesto
+        </TrackedCtaLink>
+      </ClosingCta>
+    </>
   );
 }

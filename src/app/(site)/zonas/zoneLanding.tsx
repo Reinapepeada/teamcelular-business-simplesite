@@ -12,6 +12,7 @@ import {
 } from "react-icons/fa";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { BsWhatsapp } from "react-icons/bs";
+import ClosingCta from "@/components/brand/ClosingCta";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { BRANCHES, getBranch } from "@/lib/businessProfile";
@@ -164,7 +165,7 @@ function pageUrl(slug: string) {
 }
 
 function getZoneRelatedGuides(focusServices: string[]) {
-  const normalized = focusServices.join(" ").toLowerCase();
+  const normalized = focusServices.join(" ").toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
   const selected = new Map<string, ZoneRelatedGuide>();
 
   GUIDE_SIGNAL_MAP.forEach((entry) => {
@@ -309,7 +310,7 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
 
       {isPalermo && (
         <section id="precios" className="tc-section !pb-0 scroll-mt-24">
-          <RepairPriceTable brand="celular" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} singlePriceColumn />
+          <RepairPriceTable brand="celular" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} />
         </section>
       )}
 
@@ -331,13 +332,13 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
             </ul>
           </section>
       <section className="tc-section">
-        <div className={`tc-stagger grid gap-5 ${isPalermo ? "md:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3"}`}>
+        <div className={`tc-stagger grid gap-x-8 gap-y-10 ${isPalermo ? "md:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3"}`}>
           {config.highlights.map((item) => {
             const Icon = iconMap[item.icon];
             return (
-              <article key={item.title} className="tc-card flex min-h-[15rem] flex-col">
+              <article key={item.title} className="flex flex-col border-t border-tc-smoke pt-6">
                 <Icon className="text-3xl text-tc-silk" aria-hidden />
-                <h2 className="tc-subheading mt-auto pt-8">{item.title}</h2>
+                <h2 className="tc-subheading mt-5">{item.title}</h2>
                 <p className="tc-body mt-3">{item.desc}</p>
                 {item.href && <Link href={item.href} className="tc-link mt-5 inline-flex min-h-11 items-center" aria-label={`${item.title}: ver servicio`}>Ver servicio ›</Link>}
               </article>
@@ -373,7 +374,7 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
       </section>}
 
       <section className="tc-section">
-        <div className="tc-card tc-reveal grid gap-8 !p-8 sm:!p-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div className="tc-reveal grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div>
             <h2 className="tc-heading">¿Cómo llego desde {displayZone}?</h2>
             <p className="tc-body mt-4 max-w-2xl">{config.transportTip}</p>
@@ -417,7 +418,7 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
             Ver todas las guías ›
           </TrackedCtaLink>
         </div>
-        <div className="tc-stagger mt-10 grid gap-5 md:grid-cols-3">
+        <div className="tc-stagger mt-10 grid gap-8 md:grid-cols-3">
           {relatedGuides.map((guide) => (
             <TrackedCtaLink
               key={guide.href}
@@ -425,24 +426,13 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
               ctaName={`zone_related_guide_${config.slug}_${guide.href.replace("/guias/", "").replaceAll("-", "_")}`}
               ctaLocation={`zone_related_guides_${config.slug}`}
               ctaVariant="secondary"
-              className="tc-card group block transition-colors hover:bg-tc-hover"
+              className="group block border-t border-tc-smoke pt-6"
             >
-              <span className="tc-subheading block">{guide.title}</span>
+              <span className="tc-subheading block transition-colors group-hover:text-tc-link">{guide.title}</span>
               <span className="tc-body mt-3 block">{guide.description}</span>
               <span className="tc-link mt-5 block text-[17px]">Leer guía ›</span>
             </TrackedCtaLink>
           ))}
-        </div>
-        <div className="mt-10 text-center">
-          <TrackedCtaLink
-            href="/presupuesto-reparacion#solicitar-presupuesto"
-            ctaName="zone_related_guides_budget"
-            ctaLocation={`zone_related_guides_${config.slug}`}
-            ctaVariant="primary"
-            className="tc-btn tc-btn-primary"
-          >
-            Pedir diagnóstico
-          </TrackedCtaLink>
         </div>
       </section>
 
@@ -480,6 +470,12 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
           ))}
         </div>
       </section>
+
+      <ClosingCta title="Contanos qué le pasa a tu celular" text={`Mandanos marca, modelo y falla antes de salir de ${displayZone}. Te confirmamos precio y plazo.`}>
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="zone_bottom_budget" ctaLocation={`zone_bottom_${config.slug}`} ctaVariant="primary" className="tc-btn tc-btn-primary">
+          Pedir presupuesto
+        </TrackedCtaLink>
+      </ClosingCta>
 
       <script
         type="application/ld+json"

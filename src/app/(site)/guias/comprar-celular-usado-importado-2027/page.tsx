@@ -68,6 +68,7 @@ export default function UsedPhoneGuide() {
         { href: INFO_GUIDES.actualizaciones.path, label: "Hasta cuándo se actualiza tu celular" },
         { href: INFO_GUIDES.asistenteIphone.path, label: "Asistente de reparación de iPhone" },
         { href: "/guias/reparar-celular-o-comprar-otro", label: "Reparar o comprar otro celular" },
+        { href: INFO_GUIDES.celularPerdido.path, label: "Celular perdido o robado: cómo bloquearlo" },
         { href: "/presupuesto-reparacion", label: "Presupuesto de reparación" },
         { href: "/guias/reparacion-iphone-buenos-aires#costos-reparacion-iphone", label: "Precios de iPhone por modelo" },
       ]}

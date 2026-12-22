@@ -5,6 +5,7 @@ import GuideByline from "@/components/seo/GuideByline";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { REPAIR_CASE } from "@/lib/repairCase";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
+import ClosingCta from "@/components/brand/ClosingCta";
 
 const SITE_URL = getSiteUrl();
 const PAGE_URL = `${SITE_URL}${REPAIR_CASE.path}`;
@@ -17,6 +18,7 @@ export const metadata = buildWebsiteMetadata({
 
 export default function IphoneRepairCasePage() {
   return (
+    <>
     <article className="mx-auto w-full max-w-[1000px] space-y-10 bg-tc-canvas px-4 py-8 text-tc-silk sm:px-6 sm:py-12">
       <ArticleSchema title={REPAIR_CASE.title} description={REPAIR_CASE.description} publishedTime={REPAIR_CASE.publishedTime} modifiedTime={REPAIR_CASE.publishedTime} image={`${SITE_URL}/opengraph-image.png`} url={PAGE_URL} about={["Reparación de iPhone 16 Pro Max", "Pantalla en corto", "IC de imagen", "Cámara frontal"]} />
       <BreadcrumbJsonLd items={[{ name: "Inicio", url: `${SITE_URL}/` }, { name: "Guías", url: `${SITE_URL}/guias` }, { name: "Caso de iPhone 16 Pro Max", url: PAGE_URL }]} />
@@ -39,7 +41,7 @@ export default function IphoneRepairCasePage() {
       <section className="space-y-4">
         <h2 className="tc-heading !text-2xl">¿Qué se reparó y qué repuestos se instalaron?</h2>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[440px] text-left text-[15px] leading-6">
+          <table className="w-full text-left text-[15px] leading-6">
             <caption className="pb-4 text-left text-tc-ash">Intervenciones realizadas en este iPhone 16 Pro Max</caption>
             <thead className="border-y border-tc-graphite"><tr><th scope="col" className="px-3 py-4">Componente</th><th scope="col" className="px-3 py-4">Trabajo realizado</th></tr></thead>
             <tbody className="divide-y divide-tc-smoke text-tc-ash">
@@ -56,16 +58,17 @@ export default function IphoneRepairCasePage() {
         <p className="leading-relaxed text-tc-ash">{REPAIR_CASE.outcome}</p>
         <p className="leading-relaxed text-tc-ash">Este resultado corresponde al equipo de este caso. Otro iPhone con un golpe parecido puede tener daños distintos; el alcance de la reparación se define después de revisarlo.</p>
       </section>
-      <section className="border-t border-tc-smoke pt-6">
-        <h2 className="tc-heading !text-2xl">¿Tu iPhone quedó sin imagen después de un golpe?</h2>
-        <p className="mt-4 max-w-[65ch] leading-relaxed text-tc-ash">Contanos el modelo y qué ocurrió. Team Celular recibe equipos en Paraguay 2451, Recoleta, y Amenábar 2032, Belgrano. El presupuesto se confirma antes de reparar.</p>
-        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="case_iphone16promax_budget" ctaLocation="repair_case_end" ctaVariant="primary" className="tc-btn tc-btn-primary mt-6">Consultar mi equipo</TrackedCtaLink>
-        <ul className="mt-6 space-y-2">
-          <li><Link href="/guias/reparacion-iphone-buenos-aires" className="tc-link inline-block py-2">Reparación de iPhone en Buenos Aires →</Link></li>
-          <li><Link href="/reparaciones/reparacion-placa-caba" className="tc-link inline-block py-2">Diagnóstico y reparación de placa →</Link></li>
-          <li><Link href="/reparaciones/cambio-pantalla-caba" className="tc-link inline-block py-2">Cambio de pantalla →</Link></li>
+      <nav aria-label="Reparaciones relacionadas" className="border-t border-tc-smoke pt-6">
+        <ul className="flex flex-wrap gap-x-6">
+          <li><Link href="/guias/reparacion-iphone-buenos-aires" className="tc-link inline-block py-2">Reparación de iPhone en Buenos Aires</Link></li>
+          <li><Link href="/reparaciones/reparacion-placa-caba" className="tc-link inline-block py-2">Diagnóstico y reparación de placa</Link></li>
+          <li><Link href="/reparaciones/cambio-pantalla-caba" className="tc-link inline-block py-2">Cambio de pantalla</Link></li>
         </ul>
-      </section>
+      </nav>
     </article>
+      <ClosingCta title="¿Tu iPhone quedó sin imagen después de un golpe?" text="Contanos el modelo y qué ocurrió. Recibimos equipos en Recoleta y Belgrano, y confirmamos el presupuesto antes de reparar.">
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="case_iphone16promax_budget" ctaLocation="repair_case_end" ctaVariant="primary" className="tc-btn tc-btn-primary">Consultar mi equipo</TrackedCtaLink>
+      </ClosingCta>
+    </>
   );
 }
