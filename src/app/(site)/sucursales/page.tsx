@@ -6,6 +6,10 @@ import { getBranch, whatsappUrl as buildWhatsappUrl } from "@/lib/businessProfil
 import BranchMap from "@/components/cards/BranchMap";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
+import RepairPriceTable from "@/components/seo/RepairPriceTable";
+import { faqPageJsonLd, serializeJsonLd } from "@/lib/jsonLd";
+import { POPULAR_REPAIR_PRICES, PRICES_UPDATED_LABEL } from "@/lib/repairPrices";
+import { SAME_DAY_FAQ } from "@/lib/workshopStats";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_BASE_URL?.trim() || "https://teamcelular.com";
@@ -48,6 +52,22 @@ export const metadata: Metadata = {
     images: [`${SITE_URL}/opengraph-image.png`],
   },
 };
+
+// Search Console, 28 días al 20/12/2026: 1.873 impresiones y 5 clics. La búsqueda principal es
+// "servicio técnico celulares cerca de mí", que la página no respondía en ningún lado.
+const FAQS = [
+  {
+    question: "¿Dónde hay un servicio técnico de celulares cerca de mí en CABA?",
+    answer:
+      "Team Celular tiene dos locales de reparación de celulares en CABA. Si estás en Recoleta, Balvanera, Once, Barrio Norte o Palermo Chico, te queda más cerca Paraguay 2451. Si estás en Belgrano, Núñez, Colegiales, Las Cañitas o Palermo Hollywood, andá a Amenábar 2032.",
+  },
+  SAME_DAY_FAQ,
+  {
+    question: "¿Qué marcas arreglan?",
+    answer:
+      "iPhone, Samsung, Motorola, Xiaomi, Google Pixel y otras marcas. Somos un servicio técnico independiente, no un service oficial. Mandanos el modelo por WhatsApp y te decimos si hay repuesto antes de que vengas.",
+  },
+];
 
 export default function SucursalesPage() {
   const recoleta = getBranch("recoleta");
@@ -203,6 +223,25 @@ export default function SucursalesPage() {
         </Link>
       </p>
 
+      <section aria-labelledby="cerca-title" className="mt-14 grid gap-8 lg:grid-cols-2 lg:gap-14">
+        <div>
+          <h2 id="cerca-title" className="tc-heading text-balance">{FAQS[0].question}</h2>
+          <p className="tc-body mt-5">{FAQS[0].answer}</p>
+        </div>
+        <dl className="space-y-6 lg:pt-2">
+          {FAQS.slice(1).map(({ question, answer }) => (
+            <div key={question}>
+              <dt className="tc-subheading">{question}</dt>{" "}
+              <dd className="tc-body mt-1">{answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <div className="mt-14">
+        <RepairPriceTable brand="celular" title="¿Cuánto sale el arreglo de un celular?" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} singlePriceColumn />
+      </div>
+
       <section className="mt-10 grid gap-6 md:grid-cols-2">
         <BranchMap
           address={`${recoleta.street}, ${recoleta.neighborhood}, CABA`}
@@ -220,7 +259,7 @@ export default function SucursalesPage() {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd([collectionJsonLd, faqPageJsonLd(FAQS)]) }}
       />
     </section>
   );

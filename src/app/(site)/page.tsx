@@ -12,9 +12,9 @@ import KnowledgeGrid from "@/components/cards/KnowledgeGrid";
 import LoopVideo from "@/components/cards/LoopVideo";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
-import BranchMap from "@/components/cards/BranchMap";
+import BranchMaps from "@/components/cards/BranchMaps";
 import { REPAIR_BRANDS } from "@/components/repairs/RepairBrandLinks";
-import { BRANCHES, BUSINESS_PROFILE } from "@/lib/businessProfile";
+import { BUSINESS_PROFILE } from "@/lib/businessProfile";
 import { WARRANTY_SUMMARY_MESSAGE } from "@/lib/copyStandards";
 import { HOME_FAQS as faqs, type HomeFaq } from "@/lib/homeFaqs";
 import { buildWebsiteMetadata } from "@/lib/seoMetadata";
@@ -199,7 +199,11 @@ export default function Home() {
                     <dl>
                         {prices.map(([label, value]) => (
                             <div key={label} className="grid grid-cols-[1fr_auto] items-baseline gap-4 border-b border-tc-line py-3 first:pt-0 last:border-0 sm:py-4">
-                                <dt className="text-balance text-[16px] text-tc-graphite sm:text-[17px]">{label}</dt>
+                                <dt className="text-balance text-[16px] text-tc-graphite sm:text-[17px]">
+                                    {label === "Batería iPhone 13"
+                                        ? <Link href="/reparaciones/cambio-bateria-iphone-caba" className="text-tc-link-ink underline underline-offset-4">{label}</Link>
+                                        : label}
+                                </dt>
                                 {/* "desde" más chico: deja lugar al rubro para que entre en una línea en el celular. */}
                                 <dd className="whitespace-nowrap text-[19px] font-semibold tabular-nums sm:text-[21px]">
                                     {value.startsWith("desde ") ? <><span className="text-[15px] font-normal text-tc-graphite">desde</span> {value.slice(6)}</> : value}
@@ -298,22 +302,7 @@ export default function Home() {
             <section id="sucursales" data-home-branches aria-labelledby="locations-title" className="tc-section scroll-mt-24">
                 <h2 id="locations-title" className="tc-heading">¿Dónde reparar un celular cerca de vos?</h2>
                 {/* Dos sedes iguales lado a lado y las preguntas en una fila debajo: la sección queda pareja. */}
-                <ul className="mt-10 grid gap-10 md:grid-cols-2 md:gap-8">
-                    {BRANCHES.map((branch) => (
-                        <li key={branch.slug}>
-                            <BranchMap
-                                address={`${branch.street}, ${branch.neighborhood}, CABA`}
-                                name={branch.shortName}
-                                className="!rounded-[20px] !border-0"
-                            />
-                            <div className="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
-                                <p className="font-display text-[clamp(2rem,4vw,3rem)] font-semibold leading-none">{branch.shortName}</p>
-                                <Link href={branch.url} className="tc-link inline-flex min-h-11 items-center text-[17px]">Cómo llegar</Link>
-                            </div>
-                            <p className="tc-body mt-1">{branch.street}, {branch.neighborhood}.</p>
-                        </li>
-                    ))}
-                </ul>
+                <BranchMaps />
                 <Answers section="sucursales" className="mt-14 lg:grid lg:grid-cols-3 lg:gap-10 lg:space-y-0" />
             </section>
 

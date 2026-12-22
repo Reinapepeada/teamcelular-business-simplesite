@@ -44,7 +44,7 @@ for (const width of [320, 390, 1280]) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto('/guias/reparacion-samsung-buenos-aires');
         await expect(page.locator('h1')).toHaveCount(1);
-        const process = page.locator('summary').filter({ hasText: '¿Cómo es el proceso de reparación de Samsung' });
+        const process = page.locator('summary').filter({ hasText: 'Servicio técnico de Samsung: del diagnóstico' });
         await process.click();
         await expect(page.getByRole('heading', { name: 'Buscamos la falla de origen' })).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

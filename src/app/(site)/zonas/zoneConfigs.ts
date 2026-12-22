@@ -13,7 +13,7 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
     heroBadge: "Cobertura Palermo",
     heroTitle: "Reparación de celulares cerca de Palermo",
     heroIntro:
-      "Si estás en Palermo, te atendemos sin turno en Recoleta (Paraguay 2451) o Belgrano (Amenábar 2032). Desde Palermo Chico o Botánico, acercate a Recoleta; desde Hollywood o Las Cañitas, a Belgrano. Te confirmamos precio y plazo antes de reparar.",
+      "Si buscás servicio técnico de celulares en Palermo, te atendemos sin turno en Recoleta (Paraguay 2451) o Belgrano (Amenábar 2032). Desde Palermo Chico o Botánico, acercate a Recoleta; desde Hollywood o Las Cañitas, a Belgrano. Te confirmamos precio y plazo antes de reparar.",
     heroImage: "/images/dispositivoshdpro.webp",
     heroGlowClass:
       "bg-[radial-gradient(circle_at_84%_18%,rgba(59,130,246,0.32),transparent_44%)]",

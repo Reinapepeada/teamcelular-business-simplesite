@@ -65,7 +65,7 @@ export default function IphoneRepairAssistantGuide() {
       related={[
         { href: "/guias/reparacion-iphone-buenos-aires", label: "Reparación de iPhone en Buenos Aires" },
         { href: "/guias/reparacion-pantalla-celular#comparar-pantallas", label: "Pantalla original, OLED o InCell" },
-        { href: "/reparaciones/cambio-bateria-caba", label: "Cambio de batería en CABA" },
+        { href: "/reparaciones/cambio-bateria-iphone-caba", label: "Cambio de batería de iPhone" },
         { href: "/guias/face-id-touch-id-no-funciona", label: "Face ID o Touch ID no funciona" },
       ]}
     >

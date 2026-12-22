@@ -159,7 +159,7 @@ const faults: Fault[] = [
       "Para iPhone que se apagan con 20%, calientan o marcan salud por debajo del 80%. Medimos el consumo antes, por si el problema no es la batería.",
     facts: [["Tiempo, con repuesto en stock", "1 a 2 h"], ["Precio", `desde ${IPHONE_BATTERY_FROM}`]],
     next: "Es más urgente si la carga baja de golpe o la batería se hincha. Fijate la salud en Ajustes > Batería y pasanos el número.",
-    link: { href: "/reparaciones/cambio-bateria-caba", label: "Cambio de batería en CABA: precio y detalles" },
+    link: { href: "/reparaciones/cambio-bateria-iphone-caba", label: "Cambio de batería de iPhone: precio por modelo" },
   },
   {
     chip: "No carga",

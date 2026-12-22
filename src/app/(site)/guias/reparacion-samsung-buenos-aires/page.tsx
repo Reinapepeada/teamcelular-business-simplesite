@@ -327,7 +327,7 @@ export default function SamsungRepairGuidePage() {
               Reparación de Samsung en CABA: precios y opciones
             </h1>
             <p className="max-w-[65ch] text-base leading-relaxed text-tc-ash sm:text-lg">
-              Pantalla Galaxy A / M desde {formatArsPrice(SCREEN_A.from)} y S / Ultra desde {formatArsPrice(SCREEN_S.from)},
+              Servicio técnico independiente, no service oficial de Samsung. Pantalla Galaxy A / M desde {formatArsPrice(SCREEN_A.from)} y S / Ultra desde {formatArsPrice(SCREEN_S.from)},
               en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).
             </p>
             <TrackedCtaLink
@@ -514,7 +514,7 @@ export default function SamsungRepairGuidePage() {
         <details className="group border-y border-tc-smoke py-6">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tc-link [&::-webkit-details-marker]:hidden"><div>
             <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-tc-charcoal dark:text-tc-silk">
-              ¿Cómo es el proceso de reparación de Samsung en Team Celular?
+              Servicio técnico de Samsung: del diagnóstico a la entrega
             </h2>
             <p className="mt-2 text-lg text-tc-graphite dark:text-tc-ash">
               Así trabajamos cada Galaxy que entra al taller
