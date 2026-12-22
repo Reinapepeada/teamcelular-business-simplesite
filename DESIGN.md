@@ -71,6 +71,16 @@ Estándar visual para **todas las páginas**. Referencia: página de producto de
 3. Una banda clara (#F5F5F7, texto #1D1D1F) por página para datos duros (precios, tablas).
 4. Cierre centrado con un único CTA primario. En la home es la pantalla rota de un celular que se arma sola y se enciende desde el botón (`GlassScreen`): el texto queda fijo encima y el vidrio se oscurece detrás de él para mantener 7:1.
 
+## Llevar la estética de la home a otra página
+
+- **Base:** `tc-section` en cada bloque, `tc-display` en el H1, `tc-heading` en los H2, `tc-body` en los párrafos y `tc-btn tc-btn-primary` en la única acción principal. No escribir tamaños ni colores propios si ya hay una clase.
+- **Entradas:** `tc-reveal`, `tc-stagger` y `tc-zoom` alcanzan para la mayoría de los bloques. `RevealOnView` ya está en el layout del sitio.
+- **Isotipo animado:** `<AnimatedIsotipo />`, sin props y como mucho uno por página, junto a una cifra real del taller. El ancho lo da el contenedor, como en la home (`w-44 sm:w-56 lg:w-72`).
+- **Cierre:** `<GlassScreen>` envuelve un H2 con `tc-display`, una bajada y un único botón. Va uno por página, al final. No repetir el texto de la home: cada página cierra con su propio pedido.
+- **Celular de los pasos:** `RepairStoryPhone` queda solo en la home.
+- **Imagen junto a texto:** en compu, las dos columnas tienen alturas parecidas y van centradas entre sí (`lg:items-center`). Si la imagen queda mucho más alta, recortarla.
+- **Sin animación de marca** en tienda, carrito, checkout, formularios y páginas legales. Ahí la persona está completando algo.
+
 ## Do / Don't
 
 - **Do** conservar intención, entidades, enlaces y hechos al simplificar una página. Reescribir repeticiones y usar desplegables nativos para detalles, manteniendo su contenido en el HTML y su correspondencia con el schema.
