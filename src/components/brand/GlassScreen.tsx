@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { createProgram, motionContext, runWhileVisible } from "@/lib/glStage";
 import { SHARD_STRIDE, buildShards } from "@/lib/glassShards";
 
 // Cierre de la home: la pantalla rota de un celular se vuelve a armar sola. Los pedazos flotan, vuelan a su
@@ -114,19 +115,6 @@ void main() {
   gl_FragColor = vec4(clamp(col, 0., 1.) * alpha, alpha);
 }`;
 
-function createProgram(gl: WebGLRenderingContext) {
-  const program = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
-    const shader = gl.createShader(type);
-    if (!shader) return null;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-  }
-  gl.linkProgram(program);
-  return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null;
-}
-
 export default function GlassScreen({ children }: { readonly children: React.ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const screenRef = useRef<HTMLDivElement>(null);
@@ -135,10 +123,9 @@ export default function GlassScreen({ children }: { readonly children: React.Rea
 
   useEffect(() => {
     const root = rootRef.current, screen = screenRef.current, text = textRef.current, canvas = canvasRef.current;
-    if (!root || !screen || !text || !canvas || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // Sin placa de video la animación iría a saltos: ahí queda la versión quieta.
-    const gl = canvas.getContext("webgl", { antialias: true, failIfMajorPerformanceCaveat: true });
-    const program = gl && createProgram(gl);
+    if (!root || !screen || !text || !canvas) return;
+    const gl = motionContext(canvas);
+    const program = gl && createProgram(gl, VERTEX, FRAGMENT);
     if (!gl || !program) return;
 
     const uniform = (name: string) => gl.getUniformLocation(program, name);
@@ -159,7 +146,7 @@ export default function GlassScreen({ children }: { readonly children: React.Rea
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-    let frame = 0, count = 0, clock = 0, t = 0, last = 0;
+    let count = 0, clock = 0, t = 0;
     let playing = false, tapped = false;
     let width = 0, height = 0;
     let impact: [number, number] = [0, 0];
@@ -197,10 +184,7 @@ export default function GlassScreen({ children }: { readonly children: React.Rea
       crack();
     };
 
-    const draw = (now: number) => {
-      frame = requestAnimationFrame(draw);
-      const delta = Math.min((now - last) / 1000, 0.05);
-      last = now;
+    const draw = (delta: number) => {
       clock += delta;
       if (playing) t += delta;
       pointer.x += (pointer.toX - pointer.x) * 0.08;
@@ -212,12 +196,6 @@ export default function GlassScreen({ children }: { readonly children: React.Rea
       gl.drawArrays(gl.TRIANGLES, 0, count);
     };
 
-    const stop = () => { cancelAnimationFrame(frame); frame = 0; };
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio >= 0.35) playing = true;
-      if (!entry.isIntersecting) stop();
-      else if (!frame) { last = performance.now(); frame = requestAnimationFrame(draw); }
-    }, { threshold: [0, 0.35] });
     const resizer = new ResizeObserver(resize);
 
     const locate = (event: MouseEvent): [number, number] => {
@@ -235,12 +213,12 @@ export default function GlassScreen({ children }: { readonly children: React.Rea
       t = 0;
       crack();
     };
-    const onLost = () => { stop(); observer.disconnect(); resizer.disconnect(); delete root.dataset.glass; };
+    const stop = runWhileVisible(screen, draw, (ratio) => { if (ratio >= 0.35) playing = true; });
+    const onLost = () => { stop(); resizer.disconnect(); delete root.dataset.glass; };
 
     root.dataset.glass = "on";
     resizer.observe(root);
     resizer.observe(screen);
-    observer.observe(screen);
     root.addEventListener("pointermove", onMove);
     root.addEventListener("click", onClick);
     canvas.addEventListener("webglcontextlost", onLost);
