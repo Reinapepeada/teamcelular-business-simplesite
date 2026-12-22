@@ -44,7 +44,7 @@ export const BUSINESS_PROFILE = {
   },
   warrantyDays: 90,
   responseWindow: "hasta 2 horas hábiles por WhatsApp",
-  reviewCostRange: "ARS 15.000 a ARS 25.000",
+  reviewCost: "ARS 25.000",
   sameAs: [
     "https://www.instagram.com/teamcelular.ar/",
     "https://www.facebook.com/TeamCelular/",

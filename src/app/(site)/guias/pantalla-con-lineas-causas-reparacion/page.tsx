@@ -5,7 +5,7 @@ import HighIntentGuidePage, {
   type GuideRelatedLink,
 } from "@/components/seo/HighIntentGuidePage";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
-import { BRAND_REPAIR_PRICES, PLACA_REVISION_PRICE, formatArsPrice } from "@/lib/repairPrices";
+import { BRAND_REPAIR_PRICES, PLACA_REVISION_RANGE, formatArsPrice } from "@/lib/repairPrices";
 import { REVIEW_COST_MESSAGE } from "@/lib/copyStandards";
 import { INFO_GUIDES } from "@/lib/infoGuides";
 
@@ -115,7 +115,7 @@ const faq: GuideFaqItem[] = [
   },
   {
     question: "¿Cuánto sale arreglar una pantalla con líneas?",
-    answer: `Si hay que cambiar el módulo, sale desde ${formatArsPrice(samsung[0].from)} en Samsung Galaxy A y M, ${formatArsPrice(motorola[0].from)} en Moto E y G, y ${formatArsPrice(xiaomi[0].from)} en Redmi, Note y POCO. ${REVIEW_COST_MESSAGE} Si hace falta revisar la placa, cuesta ${formatArsPrice(PLACA_REVISION_PRICE)}: se cobra aunque no se repare y se descuenta si aceptás el arreglo.`,
+    answer: `Si hay que cambiar el módulo, sale desde ${formatArsPrice(samsung[0].from)} en Samsung Galaxy A y M, ${formatArsPrice(motorola[0].from)} en Moto E y G, y ${formatArsPrice(xiaomi[0].from)} en Redmi, Note y POCO. ${REVIEW_COST_MESSAGE} Si hace falta revisar la placa, cuesta de ${PLACA_REVISION_RANGE}: se cobra aunque no se repare y se descuenta si aceptás el arreglo.`,
   },
   {
     question: "¿Siempre hay que cambiar la pantalla cuando aparecen líneas?",

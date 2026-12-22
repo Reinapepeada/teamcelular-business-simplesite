@@ -10,7 +10,7 @@ import {
   SAMSUNG_BATTERY_PRICES, SAMSUNG_CHARGING_PORT_PRICES, SAMSUNG_SCREEN_PRICES,
   XIAOMI_BATTERY_PRICES, XIAOMI_SCREEN_PRICES, type ModelScreenPrice,
 } from "@/lib/modelScreenPrices";
-import { BATTERY_PRICE_FLOOR, CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_PRICE, PLACA_REVISION_PRICE } from "@/lib/repairPrices";
+import { BATTERY_PRICE_FLOOR, CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_PRICE, PLACA_REVISION_RANGE } from "@/lib/repairPrices";
 import { VIRUS_CLEANING_PLANS } from "@/lib/virusCleaning";
 import { SAME_DAY_FAQ } from "@/lib/workshopStats";
 
@@ -55,7 +55,7 @@ export function aiPricesText() {
     "### Otros trabajos", "",
     `- Cambio de batería de cualquier marca: desde ${formatArs(BATTERY_PRICE_FLOOR)}.`,
     `- Cambio de pin de carga: de ${formatArs(CHARGING_PORT_PRICE.from)} a ${formatArs(CHARGING_PORT_PRICE.to)} según el equipo. Limpieza técnica del pin: de ${formatArs(CHARGING_PORT_CLEANING_PRICE.from)} a ${formatArs(CHARGING_PORT_CLEANING_PRICE.to)}.`,
-    `- Revisión de placa de celular o notebook: ${formatArs(PLACA_REVISION_PRICE)}. Se cobra aunque el equipo no se repare y se descuenta si se repara.`,
+    `- Revisión de placa de celular o notebook: de ${PLACA_REVISION_RANGE}. Se cobra aunque el equipo no se repare y se descuenta si se repara.`,
     `- Tablets e iPad: pin de carga desde ${formatArs(TABLET_PRICES.chargingPortFrom)}, pantalla desde ${formatArs(TABLET_PRICES.screenFrom)}.`,
     `- Notebooks y MacBook: mantenimiento de ${formatArs(NOTEBOOK_PRICES.maintenance.from)} a ${formatArs(NOTEBOOK_PRICES.maintenance.to)}, software de ${formatArs(NOTEBOOK_PRICES.software.from)} a ${formatArs(NOTEBOOK_PRICES.software.to)}, reparación de placa desde ${formatArs(NOTEBOOK_PRICES.boardFrom)}.`,
     ...VIRUS_CLEANING_PLANS.map((plan) => `- Quitar virus, ${plan.name.toLowerCase()}: ${formatArs(plan.price)}.`), "",
@@ -75,7 +75,7 @@ export function llmsText() {
     `- Plazos: ${SCREEN_BATTERY_TIMING_MESSAGE}`,
     `- Entregas en el día: ${SAME_DAY_FAQ.answer}`,
     `- Presupuesto: ${BUDGET_RESPONSE_MESSAGE}`,
-    `- Revisión: ${REVIEW_COST_MESSAGE} La revisión de placa cuesta ${formatArs(PLACA_REVISION_PRICE)}, con informe en hasta 72 horas hábiles, y se descuenta si se repara. Los arreglos de placa llevan semanas; precio y plazo por escrito antes de empezar.`,
+    `- Revisión: ${REVIEW_COST_MESSAGE} La revisión de placa cuesta de ${PLACA_REVISION_RANGE}, con informe en hasta 72 horas hábiles, y se descuenta si se repara. Los arreglos de placa llevan semanas; precio y plazo por escrito antes de empezar.`,
     `- Garantía: ${WARRANTY_SCOPE_MESSAGE}`,
     `- Pago: ${INSTALLMENTS_MESSAGE}`,
     "- Pantalla: siempre se reemplaza el módulo completo (vidrio, táctil y display); no se separa solo el vidrio.",

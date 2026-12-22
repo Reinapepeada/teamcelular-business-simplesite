@@ -4,7 +4,7 @@ import BrandChargedPriceTable from "@/components/seo/BrandChargedPriceTable";
 import BrandWorkshopNotes from "@/components/seo/BrandWorkshopNotes";
 import { BRAND_CHARGED_PRICES } from "@/lib/modelScreenPrices";
 import { BUSINESS_PROFILE } from "@/lib/businessProfile";
-import { PLACA_REVISION_PRICE, PRICES_UPDATED_LABEL, formatArsPrice } from "@/lib/repairPrices";
+import { PLACA_REVISION_RANGE, PRICES_UPDATED_LABEL, formatArsPrice } from "@/lib/repairPrices";
 import {
   type BrandGuideSlug,
   getBrandGuideConfig,
@@ -30,7 +30,7 @@ export default function BrandGuidePage({ slug }: { slug: BrandGuideSlug }) {
       title={config.title}
       heroDescription={config.heroDescription}
       heroSummary={`Servicio técnico independiente de ${config.heroBrand} en CABA, no service oficial. Revisamos pantalla, batería, carga y placa en Recoleta y Belgrano. Contanos el modelo y qué le pasa para confirmar si podemos repararlo y qué repuesto necesita.`}
-      commercialNote={`Revisión técnica sin placa: ${BUSINESS_PROFILE.reviewCostRange}. Revisión de placa: ${formatArsPrice(PLACA_REVISION_PRICE)}, con informe en hasta 72 horas hábiles. Se cobra aunque no se repare y se descuenta si aceptás el arreglo. La reparación de placa lleva semanas; precio y plazo se confirman por escrito.`}
+      commercialNote={`Revisión técnica sin placa: ${BUSINESS_PROFILE.reviewCost}. Revisión de placa: ${PLACA_REVISION_RANGE}, con informe en hasta 72 horas hábiles. Se cobra aunque no se repare y se descuenta si aceptás el arreglo. La reparación de placa lleva semanas; precio y plazo se confirman por escrito.`}
       badge={config.badge}
       readingTime={config.readingTime}
       publishedTime={config.publishedTime}

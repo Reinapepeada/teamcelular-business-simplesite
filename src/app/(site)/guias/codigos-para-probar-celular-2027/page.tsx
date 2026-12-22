@@ -6,7 +6,7 @@ import ChoiceAdvisor, { type AdvisorOption } from "@/components/guides/ChoiceAdv
 import { IconSteps } from "@/components/guides/GuideVisuals";
 import { REVIEW_COST_MESSAGE } from "@/lib/copyStandards";
 import { INFO_GUIDES, infoGuide, infoGuideMetadata } from "@/lib/infoGuides";
-import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, PLACA_REVISION_PRICE, formatArsPrice } from "@/lib/repairPrices";
+import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, PLACA_REVISION_RANGE, formatArsPrice } from "@/lib/repairPrices";
 
 const guide = infoGuide("codigos");
 const SCREEN_FLOOR = BRAND_REPAIR_PRICES.samsung[0].from;
@@ -118,7 +118,7 @@ export default function DiagnosticCodesGuide() {
         ]} />
         <ShopNote title="Traé la captura de la prueba">
           <p>Si sacás una foto del resultado, nos ahorra parte del diagnóstico. {REVIEW_COST_MESSAGE}</p>
-          <p>El menú no mide consumos ni cortos en la placa, que se ven con instrumentos. La <Link href="/reparaciones/reparacion-placa-caba">revisión de placa</Link> cuesta {formatArsPrice(PLACA_REVISION_PRICE)}, se cobra aunque no se repare y se descuenta si se repara.</p>
+          <p>El menú no mide consumos ni cortos en la placa, que se ven con instrumentos. La <Link href="/reparaciones/reparacion-placa-caba">revisión de placa</Link> cuesta de {PLACA_REVISION_RANGE}, se cobra aunque no se repare y se descuenta si se repara.</p>
         </ShopNote>
       </GuideSection>
 

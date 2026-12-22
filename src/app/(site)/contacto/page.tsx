@@ -1,7 +1,7 @@
 import RepairFaqList from "@/components/repairs/RepairFaqList";
 import ClosingCta from "@/components/brand/ClosingCta";
 import { REVIEW_COST_MESSAGE, SCREEN_BATTERY_TIMING_MESSAGE, WARRANTY_SCOPE_MESSAGE } from "@/lib/copyStandards";
-import { PLACA_REVISION_PRICE, formatArsPrice } from "@/lib/repairPrices";
+import { PLACA_REVISION_RANGE, formatArsPrice } from "@/lib/repairPrices";
 import type { Metadata } from "next";
 import Link from "next/link";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
@@ -143,7 +143,7 @@ const repairFaqs = [
     {
         question: "¿La revisión técnica tiene costo?",
         answer:
-            `Sí. ${REVIEW_COST_MESSAGE} La revisión de placa cuesta ${formatArsPrice(PLACA_REVISION_PRICE)}, se cobra aunque no se repare y se descuenta si se repara. Te lo informamos antes de ingresar el equipo.`,
+            `Sí. ${REVIEW_COST_MESSAGE} La revisión de placa cuesta de ${PLACA_REVISION_RANGE}, se cobra aunque no se repare y se descuenta si se repara. Te lo informamos antes de ingresar el equipo.`,
     },
     {
         question: "¿Cuánto tarda una reparación típica?",

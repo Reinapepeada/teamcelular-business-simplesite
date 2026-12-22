@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BRANCHES, BUSINESS_PROFILE } from "@/lib/businessProfile";
-import { PLACA_REVISION_PRICE, formatArsPrice } from "@/lib/repairPrices";
+import { PLACA_REVISION_RANGE, formatArsPrice } from "@/lib/repairPrices";
 import ServiceLandingPage, {
   buildServiceMetadata,
 } from "../serviceLanding";
@@ -19,7 +19,7 @@ export default function RecuperacionCelularMojadoCabaPage() {
             <p className="tc-eyebrow">Revisión y presupuesto</p>
             <h2 className="tc-heading mt-3">¿Cuánto cuesta reparar un celular mojado?</h2>
             <p className="tc-body mt-5">
-              La revisión cuesta de {BUSINESS_PROFILE.reviewCostRange} y te
+              La revisión cuesta {BUSINESS_PROFILE.reviewCost} y te
               confirmamos el valor antes de ingresar el equipo. El arreglo no
               tiene un precio único: depende del modelo y de los componentes
               afectados. Preguntar por WhatsApp no tiene costo.
@@ -43,8 +43,8 @@ export default function RecuperacionCelularMojadoCabaPage() {
           </div>
         </div>
         <p className="tc-body mt-8 max-w-4xl">
-          Si hace falta una revisión de placa, corresponde otro servicio: cuesta{" "}
-          {formatArsPrice(PLACA_REVISION_PRICE)}, se cobra aunque no se repare y se
+          Si hace falta una revisión de placa, corresponde otro servicio: cuesta de{" "}
+          {PLACA_REVISION_RANGE}, se cobra aunque no se repare y se
           descuenta si aceptás el arreglo. Ese importe no es una tarifa de limpieza
           ni el precio total de recuperar un celular mojado. Consultá las{" "}
           <Link href="/reparaciones/reparacion-placa-caba" className="tc-link">condiciones de revisión de placa</Link>.

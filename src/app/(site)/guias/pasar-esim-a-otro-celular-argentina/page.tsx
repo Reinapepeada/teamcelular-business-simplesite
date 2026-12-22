@@ -6,7 +6,7 @@ import ChoiceAdvisor, { type AdvisorOption } from "@/components/guides/ChoiceAdv
 import { FlowDiagram } from "@/components/guides/GuideVisuals";
 import { REVIEW_COST_MESSAGE } from "@/lib/copyStandards";
 import { INFO_GUIDES, infoGuide, infoGuideMetadata } from "@/lib/infoGuides";
-import { PLACA_REVISION_PRICE, formatArsPrice } from "@/lib/repairPrices";
+import { PLACA_REVISION_RANGE, formatArsPrice } from "@/lib/repairPrices";
 
 const guide = infoGuide("esim");
 const CLARO_URL = "https://asistencia.claro.com.ar/asistencia/servicios-en-tu-celu/chip-y-esim/como-pido-una-esim";
@@ -130,7 +130,7 @@ export default function EsimGuide() {
         <p>La eSIM está en la placa: un cambio de pantalla, de batería o de pin de carga no la toca. Un restablecimiento puede borrarla si se elige esa opción, y Apple avisa que en ese caso hay que conseguir una nueva.</p>
         <ShopNote title="Si lo traés a Team Celular">
           <p>Avisanos al dejarlo si la línea es eSIM y si necesitás conservarla. {REVIEW_COST_MESSAGE}</p>
-          <p>Si no enciende y hay que revisar la placa, esa revisión cuesta {formatArsPrice(PLACA_REVISION_PRICE)}. Se cobra aunque no se repare y se descuenta si se repara. Mirá cómo trabajamos en <Link href="/reparaciones/reparacion-placa-caba">reparación de placa en CABA</Link>, o pedí el <Link href="/presupuesto-reparacion#solicitar-presupuesto">presupuesto</Link> con marca y modelo.</p>
+          <p>Si no enciende y hay que revisar la placa, esa revisión cuesta de {PLACA_REVISION_RANGE}. Se cobra aunque no se repare y se descuenta si se repara. Mirá cómo trabajamos en <Link href="/reparaciones/reparacion-placa-caba">reparación de placa en CABA</Link>, o pedí el <Link href="/presupuesto-reparacion#solicitar-presupuesto">presupuesto</Link> con marca y modelo.</p>
         </ShopNote>
       </GuideSection>
     </InfoGuidePage>

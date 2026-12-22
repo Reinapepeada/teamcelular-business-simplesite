@@ -14,7 +14,7 @@ import GuideByline from "@/components/seo/GuideByline";
 import RepairPriceTable from "@/components/seo/RepairPriceTable";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
-import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, PLACA_REVISION_PRICE, PRICES_UPDATED_LABEL, formatArsPrice, type RepairPrice } from "@/lib/repairPrices";
+import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, PLACA_REVISION_RANGE, PRICES_UPDATED_LABEL, formatArsPrice, type RepairPrice } from "@/lib/repairPrices";
 import { IPHONE_MODELS, IPHONE_MODELS_WITH_PAGE, priceLabel } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 
 // Precios citables: minimos reales de las mismas fuentes que las tablas.
@@ -345,7 +345,7 @@ export default function BatteryReplacementGuide() {
           <h2 className="tc-heading">Preguntas frecuentes sobre cambio de batería</h2>
           <Rows className="mt-10" items={faqBattery.map(({ question, answer }) => ({ title: question, text: answer }))} />
           <p className="tc-body mt-8 max-w-3xl">
-            {REVIEW_COST_MESSAGE} Si requiere revisión de placa, cuesta {formatArsPrice(PLACA_REVISION_PRICE)}, con informe en hasta 72 horas hábiles. Se cobra aunque no se repare y se descuenta si aceptás el arreglo, que lleva semanas y se presupuesta por escrito.
+            {REVIEW_COST_MESSAGE} Si requiere revisión de placa, cuesta de {PLACA_REVISION_RANGE}, con informe en hasta 72 horas hábiles. Se cobra aunque no se repare y se descuenta si aceptás el arreglo, que lleva semanas y se presupuesta por escrito.
           </p>
         </section>
 

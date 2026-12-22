@@ -14,7 +14,7 @@ for (const width of [320, 390, 1280]) {
         await expect(page.locator('h1')).toHaveCount(1);
         await expect(page.getByRole('navigation', { name: 'Reparaciones por marca' }).getByRole('link')).toHaveCount(4);
         expect((await page.locator('#repairs-title').boundingBox())!.y).toBeLessThan(1600);
-        await expect(page.locator('#precios')).toContainText('suele variar entre ARS 15.000 y ARS 25.000');
+        await expect(page.locator('#precios')).toContainText('La revisión técnica es arancelada y cuesta ARS 25.000');
         // Cada pregunta se responde a la vista en su bloque, sin acordeón, y coincide con el FAQPage.
         await expect(page.locator('details[data-faq-index]')).toHaveCount(0);
         const answer = page.locator('[data-faq-index="1"] dd');

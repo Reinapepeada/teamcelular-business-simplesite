@@ -472,7 +472,7 @@ export default function ServiceLandingPage({
               ))}
               </dl>
               {config.priceNote && <p className="pb-3 text-[15px] leading-6 text-tc-graphite">{config.priceNote}</p>}
-              {config.slug === "cambio-pantalla-caba" && <div className="pb-4"><p className="text-sm leading-6 text-tc-graphite">Precios orientativos. iPhone: {IPHONE_PRICES_UPDATED}; Samsung y Motorola: {PRICES_UPDATED_LABEL}.</p><p className="mt-3 text-sm leading-6 text-tc-graphite">Revisión técnica arancelada: {BUSINESS_PROFILE.reviewCostRange}. Confirmamos el valor antes de ingresar el equipo.</p><ScreenQuoteDetails light /></div>}
+              {config.slug === "cambio-pantalla-caba" && <div className="pb-4"><p className="text-sm leading-6 text-tc-graphite">Precios orientativos. iPhone: {IPHONE_PRICES_UPDATED}; Samsung y Motorola: {PRICES_UPDATED_LABEL}.</p><p className="mt-3 text-sm leading-6 text-tc-graphite">Revisión técnica arancelada: {BUSINESS_PROFILE.reviewCost}. Confirmamos el valor antes de ingresar el equipo.</p><ScreenQuoteDetails light /></div>}
             </div>
           ) : null}
           <aside className="tc-card flex-1">

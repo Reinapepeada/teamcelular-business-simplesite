@@ -3,7 +3,7 @@ import ComparisonGuidePage, { ComparisonCta, ComparisonTable } from "@/component
 import { buildWebsiteMetadata } from "@/lib/seoMetadata";
 import { REVIEW_COST_MESSAGE, WARRANTY_SCOPE_MESSAGE } from "@/lib/copyStandards";
 import RepairPriceTable from "@/components/seo/RepairPriceTable";
-import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, formatArsPrice, PLACA_REVISION_PRICE, POPULAR_REPAIR_PRICES, PRICES_UPDATED_LABEL } from "@/lib/repairPrices";
+import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, formatArsPrice, PLACA_REVISION_RANGE, POPULAR_REPAIR_PRICES, PRICES_UPDATED_LABEL } from "@/lib/repairPrices";
 import { INFO_GUIDES } from "@/lib/infoGuides";
 
 const PATH = "/guias/reparar-celular-o-comprar-otro";
@@ -18,7 +18,7 @@ export const metadata = buildWebsiteMetadata({ path: PATH, title: TITLE, descrip
 const faq = [
   { question: "¿Cuándo conviene reparar un celular en vez de comprar otro?", answer: "Puede convenir cuando la falla está localizada, el resto del equipo funciona para tu uso y el costo total es razonable frente a un reemplazo equivalente. Compará presupuesto, estado de batería y pantalla, soporte de software y tiempo sin equipo. La antigüedad o un porcentaje de precio no deciden por sí solos." },
   { question: "¿Qué porcentaje del valor del celular conviene gastar en repararlo?", answer: "No hay un porcentaje universal. Necesitás el precio final de la reparación y el costo de un reemplazo que realmente te sirva, con su estado y garantía. También pesan otras fallas del equipo, soporte de software y posibles trabajos adicionales. Evitá decidir solo con un precio desde." },
-  { question: "¿Vale la pena reparar la placa si el celular no enciende?", answer: `Primero hace falta diagnóstico: no encender no demuestra por sí solo una falla de placa. En Team Celular la revisión de placa cuesta ${formatArsPrice(PLACA_REVISION_PRICE)}, se cobra aunque no se repare y se descuenta si se repara. Informamos viabilidad, precio y plazo antes de autorizar el arreglo; la recuperación no está garantizada.` },
+  { question: "¿Vale la pena reparar la placa si el celular no enciende?", answer: `Primero hace falta diagnóstico: no encender no demuestra por sí solo una falla de placa. En Team Celular la revisión de placa cuesta de ${PLACA_REVISION_RANGE}, se cobra aunque no se repare y se descuenta si se repara. Informamos viabilidad, precio y plazo antes de autorizar el arreglo; la recuperación no está garantizada.` },
   { question: "¿Cambiar la batería permite seguir usando un celular viejo?", answer: "Puede resolver una batería degradada, pero no corrige otras causas de consumo ni agrega soporte de software. Antes de cambiarla conviene revisar batería, carga y consumo del equipo. Si el modelo todavía cubre tus necesidades y el resto funciona bien, pedí un presupuesto para comparar." },
   { question: "¿Recuperar los datos es lo mismo que reparar el celular?", answer: "No. El objetivo puede ser recuperar acceso a información aunque no convenga devolver el equipo al uso diario. Aclaralo antes de autorizar trabajos, borrados, restauraciones o reemplazos de placa. La posibilidad de recuperación depende del daño, del equipo y del acceso disponible; no se garantiza." },
 ];
@@ -45,7 +45,7 @@ export default function RepairOrReplaceGuide() {
         <p>Para reparar, anotá el presupuesto final aprobado y preguntá cómo se imputa la revisión: puede estar incluida, descontarse o cobrarse aparte según el trabajo. Sumá únicamente los importes que efectivamente debas pagar. También considerá el traslado y cuánto tiempo podés pasar sin el equipo. No cuentes dos veces una revisión que ya está descontada.</p>
         <p>Para reemplazar, buscá un equipo que cubra las mismas tareas que necesitás: llamadas, cámara, almacenamiento, aplicaciones de trabajo y conectividad. Agregá los gastos que correspondan, como accesorios que debas cambiar o financiación. Si pensás entregar el celular dañado como parte de pago, necesitás una tasación confirmada; no uses el valor publicado de uno funcionando como si fuera el tuyo.</p>
         <p>Compará ambos totales en la misma fecha y con el mismo criterio de pago. Una oferta en efectivo y un plan en cuotas no son importes directamente equivalentes. Conservá las cotizaciones y su vigencia. Esta guía no fija precios de equipos nuevos o usados: dependen del modelo, del estado y del vendedor.</p>
-        <p>{REVIEW_COST_MESSAGE} La revisión específica de placa cuesta {formatArsPrice(PLACA_REVISION_PRICE)}, se cobra aunque no se repare y se descuenta si se repara. Esa revisión no es el precio de reparar una placa: el arreglo requiere presupuesto propio. Podés consultar las condiciones en <Link href="/reparaciones/reparacion-placa-caba">reparación de placa en CABA</Link>.</p>
+        <p>{REVIEW_COST_MESSAGE} La revisión específica de placa cuesta de {PLACA_REVISION_RANGE}, se cobra aunque no se repare y se descuenta si se repara. Esa revisión no es el precio de reparar una placa: el arreglo requiere presupuesto propio. Podés consultar las condiciones en <Link href="/reparaciones/reparacion-placa-caba">reparación de placa en CABA</Link>.</p>
       </section>
       <section>
         <h2>¿Conviene cambiar la batería o comprar otro celular?</h2>

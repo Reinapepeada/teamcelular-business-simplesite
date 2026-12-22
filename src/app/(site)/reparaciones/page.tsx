@@ -6,7 +6,7 @@ import ClosingCta from "@/components/brand/ClosingCta";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { REVIEW_COST_MESSAGE, WARRANTY_SCOPE_MESSAGE, WARRANTY_SUMMARY_MESSAGE } from "@/lib/copyStandards";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
-import { PLACA_REVISION_PRICE, formatArsPrice } from "@/lib/repairPrices";
+import { PLACA_REVISION_RANGE, formatArsPrice } from "@/lib/repairPrices";
 import { IPHONE_MODELS_WITH_PAGE, getIphoneModel } from "./iphone/iphoneModels";
 import { SERVICE_CONFIGS } from "./serviceConfigs";
 
@@ -67,7 +67,7 @@ const REPAIR_SERVICES = [
   {
     title: "Revisión de placa",
     description:
-      `No prende, se reinicia solo o quedó en loop. Revisión de placa por ${formatArsPrice(PLACA_REVISION_PRICE)}, que se descuenta si se repara.`,
+      `No prende, se reinicia solo o quedó en loop. Revisión de placa de ${PLACA_REVISION_RANGE}, que se descuenta si se repara.`,
     href: "/reparaciones/reparacion-placa-caba",
   },
   {

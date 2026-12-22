@@ -156,7 +156,7 @@ export default function PhoneRepairEnglishPage() {
           </TrackedCtaLink>
         </div>
         <p className="mt-5 max-w-[65ch] text-sm leading-6 text-tc-ash">
-          Technical inspection: ARS 15,000–25,000. Board inspection: ARS 45,000, with a report in up to 72 business hours.
+          Technical inspection: ARS 25,000. Board inspection: ARS 45,000–65,000, with a report in up to 72 business hours.
           The inspection is charged even if you decline the repair, and deducted if you proceed.
           Board repairs take weeks; the repair price and timing are confirmed in writing.
         </p>

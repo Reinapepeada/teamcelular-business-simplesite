@@ -10,12 +10,12 @@ import Link from "next/link";
 import { INFO_GUIDES } from "@/lib/infoGuides";
 import RepairPriceInquiry from "@/components/repairs/RepairPriceInquiry";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
-import { CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_PRICE, PLACA_REVISION_PRICE, PRICES_UPDATED_LABEL, formatArsPrice } from "@/lib/repairPrices";
+import { CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_PRICE, PLACA_REVISION_RANGE, PRICES_UPDATED_LABEL, formatArsPrice } from "@/lib/repairPrices";
 
 // SXO 2026-09: "cuanto sale cambiar el pin de carga" llegaba aca sin precio visible.
 const PORT_FROM = formatArsPrice(CHARGING_PORT_PRICE.from);
 const PORT_TO = formatArsPrice(CHARGING_PORT_PRICE.to);
-const PLACA_REVISION = formatArsPrice(PLACA_REVISION_PRICE);
+const PLACA_REVISION = PLACA_REVISION_RANGE;
 
 const SITE_URL = getSiteUrl();
 const PAGE_PATH = "/guias/pin-de-carga-suelto-solucion";
@@ -158,7 +158,7 @@ const faq: GuideFaqItem[] = [
   {
     question: "¿Cuánto tarda el diagnóstico?",
     answer:
-      `El plazo depende de la falla: primero descartamos cable, cargador y suciedad. Si hace falta revisión de placa, cuesta ${PLACA_REVISION} y el informe se entrega en hasta 72 horas hábiles. El arreglo de placa lleva semanas, se presupuesta aparte y descontamos la revisión si aceptás repararlo.`,
+      `El plazo depende de la falla: primero descartamos cable, cargador y suciedad. Si hace falta revisión de placa, cuesta de ${PLACA_REVISION} y el informe se entrega en hasta 72 horas hábiles. El arreglo de placa lleva semanas, se presupuesta aparte y descontamos la revisión si aceptás repararlo.`,
   },
 ];
 
@@ -212,7 +212,7 @@ export default function ChargingPortGuidePage() {
         <section id="precios-pin-carga" className="scroll-mt-24 space-y-5 rounded-[28px] bg-tc-charcoal p-6 sm:p-8">
           <h2 className="text-2xl font-semibold text-tc-paper">Precio del cambio de pin de carga en CABA</h2>
           <p className="text-3xl font-semibold text-tc-paper tabular-nums">{PORT_FROM} a {PORT_TO}</p>
-          <p className="max-w-3xl leading-7 text-tc-ash">El rango corresponde al cambio de pin o flex, según dispositivo. Si alcanza con limpiar el conector, cuesta de {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.from)} a {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.to)}. La revisión técnica va de $15.000 a $25.000. Si requiere revisión de placa, cuesta {PLACA_REVISION}, con informe en hasta 72 horas hábiles. Informamos el costo antes de abrir el equipo y se descuenta si aceptás la reparación. El arreglo de placa lleva semanas y se presupuesta por separado.</p>
+          <p className="max-w-3xl leading-7 text-tc-ash">El rango corresponde al cambio de pin o flex, según dispositivo. Si alcanza con limpiar el conector, cuesta de {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.from)} a {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.to)}. La revisión técnica cuesta $25.000. Si requiere revisión de placa, cuesta de {PLACA_REVISION}, con informe en hasta 72 horas hábiles. Informamos el costo antes de abrir el equipo y se descuenta si aceptás la reparación. El arreglo de placa lleva semanas y se presupuesta por separado.</p>
           <p className="text-sm text-tc-ash">Precios vigentes al {PRICES_UPDATED_LABEL}. Confirmamos pieza, stock y plazo para tu modelo.</p>
           <div className="flex flex-wrap gap-4">
             <BranchWhatsAppButton ctaName="pin_guide_prices_whatsapp" ctaLocation="pin_guide_prices" message="Hola Team Celular, vi el rango de cambio de pin de carga y quiero confirmar el precio para mi equipo." className="tc-btn tc-btn-primary">Confirmar precio de mi pin de carga</BranchWhatsAppButton>

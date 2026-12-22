@@ -2,7 +2,7 @@ import Link from "next/link";
 import ComparisonGuidePage, { ComparisonCta, ComparisonTable } from "@/components/seo/ComparisonGuidePage";
 import { buildWebsiteMetadata } from "@/lib/seoMetadata";
 import { REVIEW_COST_MESSAGE, WARRANTY_SCOPE_MESSAGE, BUDGET_RESPONSE_MESSAGE, SCREEN_BATTERY_TIMING_MESSAGE } from "@/lib/copyStandards";
-import { formatArsPrice, PLACA_REVISION_PRICE } from "@/lib/repairPrices";
+import { formatArsPrice, PLACA_REVISION_RANGE } from "@/lib/repairPrices";
 
 const PATH = "/guias/presupuesto-service-oficial-segunda-opinion";
 const TITLE = "Service oficial vs taller independiente en CABA";
@@ -10,7 +10,7 @@ const TITLE = "Service oficial vs taller independiente en CABA";
 export const metadata = buildWebsiteMetadata({
   path: PATH,
   title: "Service Oficial vs Taller Independiente en CABA",
-  description: `Service oficial o independiente en CABA: compará cobertura y repuestos. Revisión de placa ${formatArsPrice(PLACA_REVISION_PRICE)} en Team Celular; se descuenta al reparar.`,
+  description: `Service oficial o independiente en CABA: compará cobertura y repuestos. Revisión de placa ${PLACA_REVISION_RANGE} en Team Celular; se descuenta al reparar.`,
   keywords: ["service oficial vs taller independiente", "servicio técnico oficial o independiente iPhone", "presupuesto service oficial caro", "segunda opinión reparación celular"],
   openGraphTitle: "Service oficial vs taller independiente en CABA | Team Celular",
   openGraphDescription: "Compará cobertura, repuestos, revisión y alcance antes de aceptar un presupuesto.",
@@ -24,7 +24,7 @@ const faq = [
   { question: "¿Conviene el servicio oficial o un taller independiente para mi iPhone?", answer: "Si el iPhone tiene cobertura, consultá primero con Apple o un proveedor autorizado. Fuera de cobertura, compará diagnóstico, repuesto, funciones, costo total y plazo. Team Celular es un taller independiente en Recoleta y Belgrano; no se presenta como proveedor autorizado ni como integrante del programa IRP de Apple." },
   { question: "¿Una reparación independiente anula toda la garantía?", answer: "No corresponde afirmarlo de forma automática para todos los casos. Apple distingue la reparación no autorizada y los daños causados por ella de la cobertura de su propia red. Si el equipo tiene garantía o un plan vigente, verificá sus condiciones con el fabricante antes de autorizar una intervención externa." },
   { question: "¿El service oficial siempre cambia la placa completa?", answer: "No se puede generalizar. La reparación propuesta depende de la marca, del modelo, de la falla y del centro. Si tu presupuesto indica reemplazo de placa, podés pedir una segunda opinión para evaluar si hay una reparación viable a nivel componente. No se garantiza que exista ni que sea más barata." },
-  { question: "¿Cuánto cuesta revisar una placa en Team Celular?", answer: `La revisión de placa cuesta ${formatArsPrice(PLACA_REVISION_PRICE)}. Se cobra aunque el equipo no se repare y se descuenta si se realiza la reparación. No equivale al precio del arreglo: después del diagnóstico te informamos viabilidad, importe y plazo para que decidas.` },
+  { question: "¿Cuánto cuesta revisar una placa en Team Celular?", answer: `La revisión de placa cuesta de ${PLACA_REVISION_RANGE}. Se cobra aunque el equipo no se repare y se descuenta si se realiza la reparación. No equivale al precio del arreglo: después del diagnóstico te informamos viabilidad, importe y plazo para que decidas.` },
   { question: "¿Qué pasa si el equipo no tiene reparación?", answer: "La revisión arancelada se cobra según el alcance informado al ingresar. No cobramos una reparación que no se realiza. Si la prioridad son tus datos, aclaralo antes: evaluamos ese objetivo por separado y no garantizamos recuperación ni que el equipo vuelva al uso diario." },
 ];
 
@@ -39,7 +39,7 @@ export default function SecondOpinionGuidePage() {
           { label: "Trabajo propuesto", values: ["Depende de marca, modelo, falla y procedimiento. Revisá el presupuesto del centro.", "Evaluamos pantalla, batería, carga y placa. Si corresponde, se cotiza reparación a nivel componente."] },
           { label: "Repuestos", values: ["Confirmá la pieza, el procedimiento y la disponibilidad con el centro autorizado.", "Informamos procedencia, condición y funciones de la opción disponible antes de presupuestar."] },
           { label: "Diagnóstico y plazo", values: ["Pedir plazo al centro para el modelo y la falla; no asignamos una demora general.", "Diagnóstico inicial dentro de 24 horas hábiles; placa puede requerir pruebas adicionales. Con stock, la pantalla suele llevar 2–4 h y la batería 1–2 h."] },
-          { label: "Precio", values: ["Solicitar cotización vigente y confirmar si hay cobertura. Samsung publica precios sugeridos fuera de garantía.", `Revisión general orientativa ARS 15.000–25.000; revisión de placa ${formatArsPrice(PLACA_REVISION_PRICE)}. Reparación con presupuesto propio.`] },
+          { label: "Precio", values: ["Solicitar cotización vigente y confirmar si hay cobertura. Samsung publica precios sugeridos fuera de garantía.", `Revisión general: ARS 25.000; revisión de placa ${PLACA_REVISION_RANGE}. Reparación con presupuesto propio.`] },
           { label: "Garantía del trabajo", values: ["Según marca, cobertura y reparación; pedir las condiciones del centro.", WARRANTY_SCOPE_MESSAGE] },
           { label: "Datos", values: ["Preguntar qué procedimiento se hará y si exige borrar o reemplazar componentes.", "Informar si la prioridad es recuperar datos. No garantizamos recuperación ni preservación en todos los casos."] },
         ]} />
@@ -72,7 +72,7 @@ export default function SecondOpinionGuidePage() {
       </section>
       <section>
         <h2>¿Cuánto cuesta la revisión y qué pasa si no reparás?</h2>
-        <p>{REVIEW_COST_MESSAGE} La revisión de placa cuesta {formatArsPrice(PLACA_REVISION_PRICE)}: se cobra aunque no se repare y se descuenta si se repara. Confirmamos qué revisión corresponde antes del ingreso. Una consulta inicial por WhatsApp orienta, pero no reemplaza el diagnóstico físico cuando hace falta medir el equipo.</p>
+        <p>{REVIEW_COST_MESSAGE} La revisión de placa cuesta de {PLACA_REVISION_RANGE}: se cobra aunque no se repare y se descuenta si se repara. Confirmamos qué revisión corresponde antes del ingreso. Una consulta inicial por WhatsApp orienta, pero no reemplaza el diagnóstico físico cuando hace falta medir el equipo.</p>
         <p>El costo de revisar no es el precio de arreglar. Después del diagnóstico te informamos viabilidad, alcance, importe y plazo. Si no aprobás el arreglo, no se realiza esa reparación y sigue correspondiendo el arancel de revisión informado. Conservá la orden para saber qué se autorizó y qué pruebas se hicieron.</p>
         <p>{BUDGET_RESPONSE_MESSAGE} Una placa puede requerir pruebas adicionales: te informamos el plazo propio del caso. {SCREEN_BATTERY_TIMING_MESSAGE} Esas referencias no son una promesa de entrega para cualquier falla. Consultá las condiciones completas en <Link href="/presupuesto-reparacion">presupuesto de reparación</Link> y <Link href="/reparaciones/reparacion-placa-caba">revisión de placa</Link>.</p>
       </section>

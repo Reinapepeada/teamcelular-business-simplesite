@@ -40,7 +40,7 @@ import {
 } from "@/lib/modelScreenPrices";
 import BrandWorkshopNotes from "@/components/seo/BrandWorkshopNotes";
 import { BRAND_WORKSHOPS } from "@/lib/workshopStats";
-import { BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, PLACA_REVISION_PRICE, PRICES_UPDATED_LABEL, buildPriceOffers, formatArsPrice, priceRangeOf } from "@/lib/repairPrices";
+import { BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, PLACA_REVISION_RANGE, PRICES_UPDATED_LABEL, buildPriceOffers, formatArsPrice, priceRangeOf } from "@/lib/repairPrices";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_BASE_URL?.trim() || "https://teamcelular.com";
@@ -197,7 +197,7 @@ const faults = [
     symptom: "Queda en el logo, se reinicia o se mojó",
     description:
       "Queda en el logo, se reinicia solo o no prende después de un golpe o de mojarse. El arreglo de placa lleva semanas y se confirma precio y plazo por escrito.",
-    facts: [["Informe de placa", "hasta 72 h hábiles"], ["Revisión de placa", formatArsPrice(PLACA_REVISION_PRICE)]],
+    facts: [["Informe de placa", "hasta 72 h hábiles"], ["Revisión de placa", PLACA_REVISION_RANGE]],
     next: "Si se mojó, no lo cargues ni le des calor: traelo apagado cuanto antes. La revisión se descuenta si se repara.",
     link: { href: "/reparaciones/reparacion-placa-caba", label: "Reparación de placa en CABA: cómo trabajamos" },
   },
@@ -231,8 +231,8 @@ const rangeRows = [
   ["Batería Galaxy S / Ultra", "1 a 2 h", formatRange(BATTERY_S)],
   ["Pin de carga, líneas S y A", "2 a 3 h", formatRange(CHARGING_PORT_PRICE)],
   ["Bisagra o flex de Z Fold y Z Flip", "24 a 72 h", "Consultar"],
-  ["Revisión técnica, sin placa", "plazo a confirmar al ingreso", "$15.000 a $25.000"],
-  ["Revisión de placa", "informe en hasta 72 h hábiles", formatArsPrice(PLACA_REVISION_PRICE)],
+  ["Revisión técnica, sin placa", "plazo a confirmar al ingreso", "$25.000"],
+  ["Revisión de placa", "informe en hasta 72 h hábiles", PLACA_REVISION_RANGE],
 ];
 
 const faq = [
@@ -275,7 +275,7 @@ const faq = [
   },
   {
     question: "¿Cuánto cuesta el diagnóstico si no hago la reparación?",
-    answer: `La revisión técnica va de $15.000 a $25.000, según la falla; la revisión de placa cuesta ${formatArsPrice(PLACA_REVISION_PRICE)} y su informe se entrega en hasta 72 horas hábiles. Informamos el costo antes de abrir el equipo. Si no reparás, pagás solo la revisión; si reparás, se descuenta del trabajo. Si requiere arreglo de placa, lleva semanas y confirmamos precio y plazo por escrito.`,
+    answer: `La revisión técnica cuesta $25.000; la revisión de placa cuesta de ${PLACA_REVISION_RANGE} y su informe se entrega en hasta 72 horas hábiles. Informamos el costo antes de abrir el equipo. Si no reparás, pagás solo la revisión; si reparás, se descuenta del trabajo. Si requiere arreglo de placa, lleva semanas y confirmamos precio y plazo por escrito.`,
   },
 ];
 

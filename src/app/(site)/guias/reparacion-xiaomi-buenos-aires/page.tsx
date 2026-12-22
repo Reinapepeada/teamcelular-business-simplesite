@@ -39,7 +39,7 @@ import {
 import BrandWorkshopNotes from "@/components/seo/BrandWorkshopNotes";
 import { BRAND_WORKSHOPS } from "@/lib/workshopStats";
 import { BRANCHES } from "@/lib/businessProfile";
-import { BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, PLACA_REVISION_PRICE, PRICES_UPDATED_LABEL, buildPriceOffers, formatArsPrice, priceRangeOf } from "@/lib/repairPrices";
+import { BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, PLACA_REVISION_RANGE, PRICES_UPDATED_LABEL, buildPriceOffers, formatArsPrice, priceRangeOf } from "@/lib/repairPrices";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_BASE_URL?.trim() || "https://teamcelular.com";
@@ -190,7 +190,7 @@ const faults = [
     symptom: "Queda en el logo, se reinicia o se mojó",
     description:
       "Queda en el logo, se reinicia, no prende o se quedó sin red después de una caída o de mojarse. Puede ser software, memoria, batería o placa. El arreglo de placa lleva semanas y se confirma precio y plazo por escrito.",
-    facts: [["Informe de placa", "hasta 72 h hábiles"], ["Revisión de placa", formatArsPrice(PLACA_REVISION_PRICE)]],
+    facts: [["Informe de placa", "hasta 72 h hábiles"], ["Revisión de placa", PLACA_REVISION_RANGE]],
     next: "Si se mojó, no lo cargues ni le des calor: traelo apagado cuanto antes. La revisión se descuenta si se repara.",
     link: { href: "/reparaciones/reparacion-placa-caba", label: "Reparación de placa en CABA: cómo trabajamos" },
   },
@@ -223,8 +223,8 @@ const rangeRows = [
   ["Batería Redmi, Redmi Note y POCO", "1 a 2 h", formatRange(BATTERY_REDMI)],
   ["Batería alta gama", "1 a 2 h", formatRange(BATTERY_HIGH)],
   ["Pin de carga USB-C", "2 a 3 h", formatRange(CHARGING_PORT_PRICE)],
-  ["Revisión técnica, sin placa", "plazo a confirmar al ingreso", "$15.000 a $25.000"],
-  ["Revisión de placa", "informe en hasta 72 h hábiles", formatArsPrice(PLACA_REVISION_PRICE)],
+  ["Revisión técnica, sin placa", "plazo a confirmar al ingreso", "$25.000"],
+  ["Revisión de placa", "informe en hasta 72 h hábiles", PLACA_REVISION_RANGE],
 ];
 
 const faq = [
@@ -265,7 +265,7 @@ const faq = [
   {
     question: "¿Cuánto cuesta el diagnóstico si no hago la reparación?",
     answer:
-      `La revisión técnica va de $15.000 a $25.000, según la falla; la revisión de placa cuesta ${formatArsPrice(PLACA_REVISION_PRICE)} y su informe se entrega en hasta 72 horas hábiles. Informamos el costo antes de abrir el equipo y se descuenta si aceptás la reparación. Si requiere arreglo de placa, lleva semanas y confirmamos precio y plazo por escrito.`,
+      `La revisión técnica cuesta $25.000; la revisión de placa cuesta de ${PLACA_REVISION_RANGE} y su informe se entrega en hasta 72 horas hábiles. Informamos el costo antes de abrir el equipo y se descuenta si aceptás la reparación. Si requiere arreglo de placa, lleva semanas y confirmamos precio y plazo por escrito.`,
   },
 ];
 

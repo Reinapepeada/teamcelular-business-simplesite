@@ -1,7 +1,7 @@
 import { BATTERY_WARRANTY_MESSAGE, SCREEN_WARRANTY_MESSAGE, CHARGING_PORT_WARRANTY_MESSAGE } from "@/lib/copyStandards";
 import type { ServiceLandingConfig } from "./serviceLanding";
 import { screenPriceLabel } from "./iphone/iphoneModels";
-import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_PRICE, PLACA_REVISION_PRICE, SAMSUNG_CHARGING_PORT_PRICES, formatArsPrice } from "@/lib/repairPrices";
+import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_PRICE, PLACA_REVISION_PRICE, PLACA_REVISION_RANGE, SAMSUNG_CHARGING_PORT_PRICES, formatArsPrice } from "@/lib/repairPrices";
 import { IPHONE_MODELS } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 import { BUSINESS_PROFILE } from "@/lib/businessProfile";
 import { INSTALLMENTS_MESSAGE, IPHONE_PARTS_WARRANTY_MESSAGE, SCREEN_BATTERY_TIMING_MESSAGE } from "@/lib/copyStandards";
@@ -12,7 +12,7 @@ import { WORKSHOP_PERIOD } from "@/lib/workshopStats";
 const IPHONE_13 = IPHONE_MODELS.find((m) => m.slug === "13");
 const IPHONE_13_SCREEN = IPHONE_13 ? screenPriceLabel(IPHONE_13) : "A consultar";
 const IPHONE_13_BATTERY = IPHONE_MODELS.find((m) => m.slug === "13")?.battery ?? 95000;
-const PLACA_REVISION = formatArsPrice(PLACA_REVISION_PRICE);
+const PLACA_REVISION = PLACA_REVISION_RANGE;
 const IPHONE_BATTERIES = IPHONE_MODELS.map((m) => m.battery).filter((v): v is number => v !== null);
 const IPHONE_BATTERY_FROM = Math.min(...IPHONE_BATTERIES);
 const IPHONE_BATTERY_TO = Math.max(...IPHONE_BATTERIES);
@@ -52,12 +52,12 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       "cambio de vidrio tablet",
       "tablet no carga",
     ],
-    intro: `Sí, reparamos tablets e iPad en CABA: las recibimos sin turno en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032). Revisamos vidrio o pantalla rota, batería que dura poco, pin de carga flojo y tablets que no encienden. La revisión cuesta ${BUSINESS_PROFILE.reviewCostRange} y te pasamos el presupuesto antes de reparar.`,
+    intro: `Sí, reparamos tablets e iPad en CABA: las recibimos sin turno en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032). Revisamos vidrio o pantalla rota, batería que dura poco, pin de carga flojo y tablets que no encienden. La revisión cuesta ${BUSINESS_PROFILE.reviewCost} y te pasamos el presupuesto antes de reparar.`,
     budgetCtaLabel: "Consultar por mi tablet",
     quoteHint: "Mandanos marca, modelo y qué le pasa: si se rompió el vidrio, si no carga o si no prende. El modelo figura en la tapa trasera o en Ajustes.",
     priceNote: "Los valores \"desde\" salen de trabajos cobrados en 2026 y son pocos casos. El precio de tu tablet depende del modelo y del repuesto, y lo confirmás por escrito antes de que reparemos.",
     prices: [
-      { label: "Revisión técnica", value: BUSINESS_PROFILE.reviewCostRange },
+      { label: "Revisión técnica", value: BUSINESS_PROFILE.reviewCost },
       { label: "Cambio de pin de carga", value: `desde ${formatArsPrice(TABLET_PRICES.chargingPortFrom)}` },
       { label: "Cambio de pantalla o módulo", value: `desde ${formatArsPrice(TABLET_PRICES.screenFrom)}` },
       { label: "Revisión de placa", value: PLACA_REVISION },
@@ -105,7 +105,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         title: "Si la falla es de placa",
-        desc: `La revisión de placa cuesta ${PLACA_REVISION}, se cobra aunque no se repare y se descuenta si se repara. El informe está en hasta 72 horas hábiles.`,
+        desc: `La revisión de placa cuesta de ${PLACA_REVISION}, se cobra aunque no se repare y se descuenta si se repara. El informe está en hasta 72 horas hábiles.`,
       },
     ],
     brandsText:
@@ -113,7 +113,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     faqs: [
       {
         q: "¿Cuánto sale arreglar una tablet?",
-        a: `Depende del modelo y de la pieza. En 2026 cobramos cambios de pin de carga desde ${formatArsPrice(TABLET_PRICES.chargingPortFrom)} y cambios de pantalla desde ${formatArsPrice(TABLET_PRICES.screenFrom)}. La revisión cuesta ${BUSINESS_PROFILE.reviewCostRange}; con el equipo abierto te pasamos el precio por escrito y decidís si seguimos. ${INSTALLMENTS_MESSAGE}`,
+        a: `Depende del modelo y de la pieza. En 2026 cobramos cambios de pin de carga desde ${formatArsPrice(TABLET_PRICES.chargingPortFrom)} y cambios de pantalla desde ${formatArsPrice(TABLET_PRICES.screenFrom)}. La revisión cuesta ${BUSINESS_PROFILE.reviewCost}; con el equipo abierto te pasamos el precio por escrito y decidís si seguimos. ${INSTALLMENTS_MESSAGE}`,
       },
       {
         q: "¿Reparan iPad?",
@@ -475,7 +475,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     ],
     prices: [
       { label: "Cambio de pin de carga", value: `${formatArsPrice(CHARGING_PORT_PRICE.from)} a ${formatArsPrice(CHARGING_PORT_PRICE.to)}` },
-      { label: "Diagnóstico", value: "$ 15.000 a $ 25.000" },
+      { label: "Diagnóstico", value: "$ 25.000" },
     ],
     priceFrom: CHARGING_PORT_PRICE.from,
     whatsappText:
@@ -512,7 +512,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿Cuánto sale cambiar el pin de carga?",
-        a: `Entre ${formatArsPrice(CHARGING_PORT_PRICE.from)} y ${formatArsPrice(CHARGING_PORT_PRICE.to)}, según el dispositivo. El diagnóstico cuesta entre ARS 15.000 y 25.000 y te confirmamos el número exacto antes de abrir el equipo.`,
+        a: `Entre ${formatArsPrice(CHARGING_PORT_PRICE.from)} y ${formatArsPrice(CHARGING_PORT_PRICE.to)}, según el dispositivo. El diagnóstico cuesta ARS 25.000 y te lo informamos antes de abrir el equipo.`,
       },
       {
         q: "¿Cuánto sale cambiar el pin de carga de un Samsung?",
@@ -535,10 +535,10 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
   "reparacion-placa-caba": {
     slug: "reparacion-placa-caba",
     h1: "Reparación de placa en CABA",
-    metaTitle: `Reparación de Placa de Celular en CABA | Revisión ${PLACA_REVISION}`,
-    metaDescription: `¿No prende o quedó en corto? Revisamos la placa en hasta 72 h hábiles por ${PLACA_REVISION}, que se descuentan si se repara. Recoleta y Belgrano.`,
+    metaTitle: `Reparación de Placa de Celular en CABA | Revisión desde ${formatArsPrice(PLACA_REVISION_PRICE.from)}`,
+    metaDescription: `¿No prende o quedó en corto? Revisamos la placa en hasta 72 h hábiles. Sale de ${PLACA_REVISION} y se descuenta si se repara. Recoleta y Belgrano.`,
     socialTitle: "Reparación de Placa en CABA | Team Celular",
-    socialDescription: `Team Celular, Paraguay 2451 Recoleta. Revisión de placa de celular o notebook por ${PLACA_REVISION} con informe escrito en 72 horas hábiles.`,
+    socialDescription: `Team Celular, Paraguay 2451 Recoleta. Revisión de placa de celular o notebook, de ${PLACA_REVISION}, con informe escrito en 72 horas hábiles.`,
     keywords: [
       "reparacion de placa celular CABA",
       "microsoldadura celulares",
@@ -546,7 +546,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       "celular no enciende reparacion",
       "reparacion placa notebook CABA",
     ],
-    intro: `Si tu celular no prende, se reinicia solo o quedó en corto, revisamos la placa en hasta 72 horas hábiles. La revisión sale ${PLACA_REVISION} y se descuenta si se repara. Si el arreglo es de placa, te pasamos precio y plazo por escrito antes de empezar: son trabajos que llevan semanas.`,
+    intro: `Si tu celular no prende, se reinicia solo o quedó en corto, revisamos la placa en hasta 72 horas hábiles. La revisión sale de ${PLACA_REVISION} y se descuenta si se repara. Si el arreglo es de placa, te pasamos precio y plazo por escrito antes de empezar: son trabajos que llevan semanas.`,
     budgetCtaLabel: "Consultar revisión de placa",
     quoteHint:
       "Contanos marca y modelo, qué falla y si el equipo ya tuvo una reparación. No envíes contraseñas.",
@@ -565,7 +565,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     breadcrumbLabel: "Reparación de placa (CABA)",
     serviceName: "Reparación de placa en CABA",
     serviceType: "Revisión y reparación de placa",
-    serviceDescription: `Revisión de placa de celulares y notebooks en CABA por ${PLACA_REVISION}, con informe escrito en hasta 72 horas hábiles. Precio y plazo del arreglo por escrito antes de empezar.`,
+    serviceDescription: `Revisión de placa de celulares y notebooks en CABA, de ${PLACA_REVISION}, con informe escrito en hasta 72 horas hábiles. Precio y plazo del arreglo por escrito antes de empezar.`,
     highlights: [
       {
         title: "Microsoldadura y reballing",
@@ -573,7 +573,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         title: "A veces no es la placa",
-        desc: `Un celular que no prende también puede tener la batería, el pin de carga o un flex dañado. Si la revisión encuentra eso, puede salir en el día con repuesto en stock y los ${PLACA_REVISION} se descuentan.`,
+        desc: `Un celular que no prende también puede tener la batería, el pin de carga o un flex dañado. Si la revisión encuentra eso, puede salir en el día con repuesto en stock y la revisión se descuenta.`,
       },
       {
         title: "Te decimos si vale la pena",
@@ -582,12 +582,12 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     ],
     conditions: [
       {
-        title: `La revisión sale ${PLACA_REVISION}`,
+        title: `La revisión sale de ${PLACA_REVISION}`,
         desc: "Cubre desarmar el equipo, medir la placa y el informe escrito. Se cobra aunque decidas no repararlo.",
       },
       {
         title: "Si lo reparás, se descuenta",
-        desc: `Si aceptás el arreglo, los ${PLACA_REVISION} se restan del total.`,
+        desc: `Si aceptás el arreglo, lo que pagaste por la revisión se resta del total.`,
       },
       {
         title: "Informe en hasta 72 horas hábiles",
@@ -617,7 +617,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         title: "Decidís vos",
-        desc: `Si aceptás, los ${PLACA_REVISION} se descuentan del total. Si no, pagás la revisión y retirás el equipo con el informe.`,
+        desc: `Si aceptás, la revisión se descuenta del total. Si no, pagás la revisión y retirás el equipo con el informe.`,
       },
     ],
     brandsText:
@@ -625,7 +625,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     faqs: [
       {
         q: "¿Cuánto cuesta arreglar la placa de un celular?",
-        a: `Depende de qué esté dañado: te pasamos el precio por escrito después de la revisión. La revisión sale ${PLACA_REVISION}, se cobra aunque decidas no repararlo y se descuenta del total si lo reparás.`,
+        a: `Depende de qué esté dañado: te pasamos el precio por escrito después de la revisión. La revisión sale de ${PLACA_REVISION}, se cobra aunque decidas no repararlo y se descuenta del total si lo reparás.`,
       },
       {
         q: "¿Qué es el reballing y cuánto sale en un celular?",
@@ -820,7 +820,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿Cuánto sale arreglar la cámara de un celular?",
-        a: `Depende del modelo y de si se cambia el vidrio del lente o el módulo entero. La revisión cuesta de ${BUSINESS_PROFILE.reviewCostRange} y te pasamos el precio antes de reparar.`,
+        a: `Depende del modelo y de si se cambia el vidrio del lente o el módulo entero. La revisión cuesta ${BUSINESS_PROFILE.reviewCost} y te pasamos el precio antes de reparar.`,
       },
       {
         q: "¿La cámara borrosa siempre se cambia?",
@@ -910,7 +910,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     faqs: [
       {
         q: "¿Cuánto sale arreglar el micrófono de un celular?",
-        a: `Depende del modelo y de la causa: puede alcanzar con una limpieza o hacer falta cambiar el micrófono o el flex. La revisión cuesta de ${BUSINESS_PROFILE.reviewCostRange} y te pasamos el precio antes de reparar.`,
+        a: `Depende del modelo y de la causa: puede alcanzar con una limpieza o hacer falta cambiar el micrófono o el flex. La revisión cuesta ${BUSINESS_PROFILE.reviewCost} y te pasamos el precio antes de reparar.`,
       },
       {
         q: "¿Si no me escuchan en llamadas, siempre es el micrófono roto?",
@@ -936,7 +936,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     metaTitle:
       "Celular mojado en CABA: servicio técnico | Team Celular",
     metaDescription:
-      `¿Se mojó tu celular? Apagalo y no lo cargues. Revisión: de ${BUSINESS_PROFILE.reviewCostRange}, o ${PLACA_REVISION} si es de placa. Recoleta y Belgrano.`,
+      `¿Se mojó tu celular? Apagalo y no lo cargues. Revisión: ${BUSINESS_PROFILE.reviewCost}, o de ${PLACA_REVISION} si es de placa. Recoleta y Belgrano.`,
     socialTitle: "Celular mojado en CABA: servicio técnico | Team Celular",
     socialDescription:
       "Revisión de celulares con daño por líquidos en Recoleta y Belgrano. Costo de revisión y alcance del trabajo informados antes de avanzar.",
@@ -950,7 +950,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       "recuperación de datos celular mojado",
     ],
     intro:
-      `Un celular mojado puede tener arreglo: depende del daño que encontremos. Traelo apagado a Paraguay 2451 (Recoleta) o Amenábar 2032 (Belgrano). La revisión cuesta de ${BUSINESS_PROFILE.reviewCostRange}; si hace falta revisar la placa, ${PLACA_REVISION}. Después te decimos si alcanza con limpieza, si hay que reparar o si conviene priorizar los datos.`,
+      `Un celular mojado puede tener arreglo: depende del daño que encontremos. Traelo apagado a Paraguay 2451 (Recoleta) o Amenábar 2032 (Belgrano). La revisión cuesta ${BUSINESS_PROFILE.reviewCost}; si hace falta revisar la placa, de ${PLACA_REVISION}. Después te decimos si alcanza con limpieza, si hay que reparar o si conviene priorizar los datos.`,
     asideNotes: [
       "Garantía escrita con alcance según el estado inicial y el trabajo realizado; se informa antes de avanzar.",
       "Diagnóstico inicial y reparación son etapas distintas. Confirmamos el plazo según el daño; placa tiene su propio proceso.",

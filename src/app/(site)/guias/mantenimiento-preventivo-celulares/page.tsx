@@ -132,7 +132,7 @@ const maintenancePlan = [
   {
     title: "Revisión técnica",
     description: "Medimos batería, carga, sensores y consumo, y te decimos qué conviene hacer antes de tocar nada.",
-    price: BUSINESS_PROFILE.reviewCostRange,
+    price: BUSINESS_PROFILE.reviewCost,
   },
   {
     title: "Limpieza y mantenimiento",

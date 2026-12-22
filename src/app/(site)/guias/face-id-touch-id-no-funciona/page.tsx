@@ -4,7 +4,7 @@ import HighIntentGuidePage, {
   type GuideItem,
   type GuideRelatedLink,
 } from "@/components/seo/HighIntentGuidePage";
-import { PLACA_REVISION_PRICE, formatArsPrice } from "@/lib/repairPrices";
+import { PLACA_REVISION_RANGE, formatArsPrice } from "@/lib/repairPrices";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 
 const SITE_URL = getSiteUrl();
@@ -95,7 +95,7 @@ const planSteps: GuideItem[] = [
   {
     title: "Intervención de microelectrónica",
     description:
-      `Si la falla está en la placa, la revisión cuesta ${formatArsPrice(PLACA_REVISION_PRICE)}. Se cobra aunque no repares y se descuenta si reparás. El precio y el plazo del arreglo van por escrito.`,
+      `Si la falla está en la placa, la revisión cuesta de ${PLACA_REVISION_RANGE}. Se cobra aunque no repares y se descuenta si reparás. El precio y el plazo del arreglo van por escrito.`,
   },
   {
     title: "Pruebas funcionales finales",

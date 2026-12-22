@@ -35,7 +35,7 @@ import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import IphonePriceQuote from "@/components/repairs/IphonePriceQuote";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
-import { CHARGING_PORT_PRICE, PLACA_REVISION_PRICE, formatArsPrice } from "@/lib/repairPrices";
+import { CHARGING_PORT_PRICE, PLACA_REVISION_RANGE, formatArsPrice } from "@/lib/repairPrices";
 import { BRANCHES, BUSINESS_PROFILE } from "@/lib/businessProfile";
 import {
   IPHONE_MODELS,
@@ -51,7 +51,7 @@ const IPHONE_SCREEN_FROM = formatArsPrice(
 const IPHONE_BATTERY_FROM = formatArsPrice(
   Math.min(...IPHONE_MODELS.map((m) => m.battery).filter((v): v is number => v !== null)),
 );
-const BOARD_REVIEW = formatArsPrice(PLACA_REVISION_PRICE);
+const BOARD_REVIEW = PLACA_REVISION_RANGE;
 const modelPrices = (slug: string) => {
   const model = IPHONE_MODELS.find((m) => m.slug === slug)!;
   return `En un ${model.name}, la pantalla sale ${screenPriceLabel(model)} y la batería, ${model.battery ? formatArsPrice(model.battery) : "a consultar"}.`;
@@ -268,7 +268,7 @@ const faq = [
   },
   {
     question: "¿Cuánto cuesta el diagnóstico si no hago la reparación?",
-    answer: `La revisión técnica cuesta de $15.000 a $25.000 según la falla, y la de placa, ${BOARD_REVIEW}. Informamos el monto antes de abrir el equipo. Si no reparás, pagás solo la revisión y te llevás el presupuesto por escrito. Si reparás, ese costo se descuenta del trabajo.`,
+    answer: `La revisión técnica cuesta $25.000, y la de placa, de ${BOARD_REVIEW}. Informamos el monto antes de abrir el equipo. Si no reparás, pagás solo la revisión y te llevás el presupuesto por escrito. Si reparás, ese costo se descuenta del trabajo.`,
   },
   {
     question: "¿La garantía cubre mano de obra y repuesto?",
@@ -487,7 +487,7 @@ export default function IphoneRepairGuidePage() {
           />
           <p className="max-w-[65ch] text-sm leading-6 text-tc-ash">
             Si tu falla es de carga, cámara o placa, necesitamos diagnosticarla.
-            La revisión técnica va de $15.000 a $25.000; la revisión de placa cuesta {BOARD_REVIEW}.
+            La revisión técnica cuesta $25.000; la revisión de placa cuesta de {BOARD_REVIEW}.
             Informamos el costo antes de abrir el equipo y se descuenta si avanzás con la reparación.
           </p>
           <TrackedCtaLink

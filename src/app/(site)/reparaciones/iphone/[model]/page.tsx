@@ -9,7 +9,7 @@ import RepairFaqList from "@/components/repairs/RepairFaqList";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { BUSINESS_PROFILE, businessId } from "@/lib/businessProfile";
 import { INSTALLMENTS_MESSAGE } from "@/lib/copyStandards";
-import { PLACA_REVISION_PRICE } from "@/lib/repairPrices";
+import { PLACA_REVISION_RANGE } from "@/lib/repairPrices";
 import {
   IPHONE_MODELS_WITH_PAGE,
   IPHONE_PRICES_UPDATED,
@@ -135,7 +135,7 @@ export default async function IphoneModelPage({
       lowPrice: null,
       priceText: priceLabel(null),
       time: "Revisión en hasta 72 h hábiles",
-      detail: `Revisión de placa ${formatArs(PLACA_REVISION_PRICE)}, que se descuenta si se repara. Precio y plazo del arreglo por escrito.`,
+      detail: `Revisión de placa ${PLACA_REVISION_RANGE}, que se descuenta si se repara. Precio y plazo del arreglo por escrito.`,
     },
   ];
 
@@ -331,7 +331,7 @@ export default async function IphoneModelPage({
         </h2>
         <p className="mt-4 leading-relaxed text-tc-ash">
           Si se mojó, traelo apagado cuanto antes y no lo cargues. Si no prende, la
-          revisión de placa sale {formatArs(PLACA_REVISION_PRICE)}: se cobra aunque no se
+          revisión de placa sale de {PLACA_REVISION_RANGE}: se cobra aunque no se
           repare y se descuenta si se repara. El arreglo de placa lleva semanas; te pasamos
           precio y plazo por escrito antes de empezar. El canal oficial, en cambio, ante una falla de
           placa cotiza el reemplazo completo.

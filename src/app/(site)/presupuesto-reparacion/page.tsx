@@ -7,7 +7,7 @@ import { BUDGET_RESPONSE_MESSAGE, REVIEW_COST_MESSAGE, SCREEN_BATTERY_TIMING_MES
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import GuideByline from "@/components/seo/GuideByline";
 import { INFO_GUIDES } from "@/lib/infoGuides";
-import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, PLACA_REVISION_PRICE, PRICES_UPDATED, formatArsPrice } from "@/lib/repairPrices";
+import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, PLACA_REVISION_RANGE, PRICES_UPDATED, formatArsPrice } from "@/lib/repairPrices";
 import { FaWhatsapp } from "react-icons/fa";
 import { BsCheckCircleFill } from "react-icons/bs";
 
@@ -80,7 +80,7 @@ const faqs = [
     },
     {
         question: "¿La revisión técnica tiene costo?",
-        answer: `Sí. ${REVIEW_COST_MESSAGE} La revisión de placa cuesta ${formatArsPrice(PLACA_REVISION_PRICE)}, se cobra aunque no se repare y se descuenta si se repara. Te lo informamos antes de ingresar el equipo.`,
+        answer: `Sí. ${REVIEW_COST_MESSAGE} La revisión de placa cuesta de ${PLACA_REVISION_RANGE}, se cobra aunque no se repare y se descuenta si se repara. Te lo informamos antes de ingresar el equipo.`,
     },
     {
         question: "¿Qué garantía ofrecen?",
@@ -239,12 +239,11 @@ export default function PresupuestoReparacionPage() {
                                 availability: "https://schema.org/InStock",
                                 url: PAGE_URL,
                                 description:
-                                    "Revisión técnica arancelada. Rango informado antes del ingreso del equipo.",
+                                    "Revisión técnica arancelada. Precio informado antes del ingreso del equipo.",
                                 priceSpecification: {
                                     "@type": "PriceSpecification",
                                     priceCurrency: "ARS",
-                                    minPrice: 15000,
-                                    maxPrice: 25000,
+                                    price: 25000,
                                 },
                             },
                         }),
