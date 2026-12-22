@@ -55,3 +55,34 @@ export const GA4_INIT_SCRIPT = `if (${JSON.stringify(PRODUCTION_HOSTS)}.includes
     else window.gtag('event', 'whatsapp_click', parameters);
   }, true);
 }`;
+
+/**
+ * El retorno del pago no carga analítica. Con el pago ya confirmado, abre GA4 sólo para
+ * `purchase` y lo apaga al enviarse: la medición mejorada de Google leería los enlaces de
+ * esta página, que llevan el número de pedido.
+ */
+export function openGa4ForPurchase() {
+  if (!isGa4ProductionHost(window.location.hostname) || window.gtag || window.navigator.doNotTrack === "1") return;
+  const browser = window as unknown as Record<string, unknown>;
+  const queue: unknown[] = [];
+  browser.dataLayer = queue;
+  // gtag.js sólo procesa objetos `arguments`; un array común lo ignora.
+  const push: (...args: unknown[]) => void = function () { queue.push(arguments); };
+  const page = window.location.origin + window.location.pathname;
+  push("js", new Date());
+  push("config", MEASUREMENT_ID, {
+    send_page_view: false,
+    page_location: page,
+    // Mercado Pago no debe quedarse con el origen de la venta.
+    page_referrer: page,
+    ignore_referrer: "true",
+  });
+  window.gtag = (command, name, params) => {
+    if (command !== "event" || name !== "purchase") return;
+    push(command, name, { ...params, event_callback: () => { browser[`ga-disable-${MEASUREMENT_ID}`] = true; } });
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`;
+    document.head.appendChild(script);
+  };
+}
