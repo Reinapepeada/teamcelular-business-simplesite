@@ -65,7 +65,7 @@ export default function RepairPriceTable({
                 </td>
                 <td className="py-3 pr-4 font-semibold tabular-nums text-tc-charcoal dark:text-tc-paper">
                   {singlePriceColumn && price.from !== price.to ? (
-                    <><span className="block">Desde <span className="block whitespace-nowrap">{formatArsPrice(price.from)}</span></span><span className="mt-1 block">hasta <span className="block whitespace-nowrap">{formatArsPrice(price.to)}</span></span></>
+                    <><span className="block">Desde <span className="block whitespace-nowrap">{formatArsPrice(price.from)}</span></span>{" "}<span className="mt-1 block">hasta <span className="block whitespace-nowrap">{formatArsPrice(price.to)}</span></span></>
                   ) : formatArsPrice(price.from)}
                 </td>
                 {!singlePriceColumn && <td className="py-3 font-semibold tabular-nums text-tc-charcoal dark:text-tc-paper">

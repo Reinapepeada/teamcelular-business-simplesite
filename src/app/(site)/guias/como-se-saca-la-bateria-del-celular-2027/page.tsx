@@ -71,6 +71,7 @@ export default function BatteryRemovalGuide() {
         { href: INFO_GUIDES.bateria.path, label: "Baterías reemplazables 2027" },
         { href: INFO_GUIDES.huellaPixel.path, label: "Calibrar la huella de un Pixel" },
         { href: "/guias/reparacion-iphone-buenos-aires", label: "Reparación de iPhone en Buenos Aires" },
+        { href: "/guias/reparacion-samsung-buenos-aires", label: "Reparación de Samsung: precios por modelo" },
       ]}
     >
       <GuideSection id="metodo" title="¿Qué método usa tu celular?">

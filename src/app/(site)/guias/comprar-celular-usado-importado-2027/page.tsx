@@ -69,6 +69,7 @@ export default function UsedPhoneGuide() {
         { href: INFO_GUIDES.asistenteIphone.path, label: "Asistente de reparación de iPhone" },
         { href: "/guias/reparar-celular-o-comprar-otro", label: "Reparar o comprar otro celular" },
         { href: "/presupuesto-reparacion", label: "Presupuesto de reparación" },
+        { href: "/guias/reparacion-iphone-buenos-aires#costos-reparacion-iphone", label: "Precios de iPhone por modelo" },
       ]}
     >
       <GuideSection id="lista" title="¿Qué revisar con el celular en la mano?" icon={<BsListCheck />}>

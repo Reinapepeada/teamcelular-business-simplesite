@@ -66,6 +66,8 @@ export default function BatteryHealthGuide() {
         { href: INFO_GUIDES.bateria.path, label: "Baterías reemplazables 2027" },
         { href: INFO_GUIDES.sacarBateria.path, label: "Cómo se saca la batería" },
         { href: INFO_GUIDES.cargador.path, label: "Qué cargador comprar" },
+        { href: "/guias/reparacion-iphone-buenos-aires#costos-reparacion-iphone", label: "Precios de iPhone por modelo" },
+        { href: "/guias/reparacion-samsung-buenos-aires", label: "Reparación de Samsung: precios por modelo" },
       ]}
     >
       <GuideSection id="donde" title="¿Dónde se ve la salud de la batería?">

@@ -7,11 +7,11 @@
 
 import { test, describe, afterEach } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
 import { preferredType, withVaryAccept, htmlToMarkdown, notFoundMarkdown } from "./agentMarkdown.ts";
 import { proxy } from "../proxy.ts";
+import { llmsText } from "./llmsText.ts";
 import { GET } from "../app/api/markdown/[[...slug]]/route.ts";
 
 const require = createRequire(import.meta.url);
@@ -220,7 +220,7 @@ describe("GET /api/markdown", () => {
 });
 
 test("llms.txt dice cuándo usarnos y cómo llamarnos", () => {
-    const llms = readFileSync(new URL("../../public/llms.txt", import.meta.url), "utf8");
+    const llms = llmsText();
     assert.match(llms, /^# Team Celular\n\n> /);
     assert.match(llms, /^## When to use Team Celular$/m);
     assert.match(llms, /wa\.me\/5491151034595/);

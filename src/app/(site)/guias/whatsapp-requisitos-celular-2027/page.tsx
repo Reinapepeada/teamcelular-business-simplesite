@@ -69,6 +69,7 @@ export default function WhatsAppRequirementsGuide() {
         { href: INFO_GUIDES.comprarUsado.path, label: "Comprar un celular usado" },
         { href: "/guias/reparar-celular-o-comprar-otro", label: "¿Reparar o comprar otro?" },
         { href: "/reparaciones/cambio-bateria-caba", label: "Cambio de batería" },
+        { href: "/guias/reparacion-iphone-buenos-aires#costos-reparacion-iphone", label: "Precios de iPhone por modelo" },
       ]}
     >
       <GuideSection id="tu-caso" title="¿Tu celular sigue teniendo WhatsApp?">

@@ -66,6 +66,9 @@ export default function DiagnosticCodesGuide() {
         { href: "/reparaciones/reparacion-audio-celular-caba", label: "Reparación de audio" },
         { href: "/reparaciones/cambio-pin-carga-caba", label: "Cambio de pin de carga" },
         { href: INFO_GUIDES.comprarUsado.path, label: "Comprar un celular usado" },
+        { href: "/guias/reparacion-samsung-buenos-aires", label: "Reparación de Samsung: precios por modelo" },
+        { href: "/guias/reparacion-xiaomi-buenos-aires", label: "Reparación de Xiaomi: precios por modelo" },
+        { href: "/guias/reparacion-motorola-buenos-aires", label: "Reparación de Motorola: precios por modelo" },
       ]}
     >
       <GuideSection id="tu-marca" title="¿Qué código va en tu celular?">

@@ -5,7 +5,7 @@
  * Solo precio de venta. Los costos de repuesto son datos internos y no se
  * publican ni se guardan acá.
  *
- * Lista de agosto de 2026, verificada como vigente en noviembre de 2026.
+ * Lista de agosto de 2026, verificada como vigente por el negocio el 22/12/2026.
  * Batería de 12 Mini, 12, 12 Pro, 13 Mini, 13, 13 Pro, 14 Pro y 15: menor
  * precio cobrado en órdenes cerradas de Fixbee desde el 1/8/2026 (ajuste del
  * 18/11/2026; "14P" en la orden es 14 Pro). Se excluyeron solo mano de obra,
@@ -13,7 +13,8 @@
  * El 13 Pro lo subió el negocio a $129.900 para quedar sobre el 13.
  */
 
-export const IPHONE_PRICES_UPDATED = "noviembre de 2026";
+export const IPHONE_PRICES_UPDATED = "diciembre de 2026";
+export const IPHONE_PRICES_UPDATED_EN = "December 2026";
 export const IPHONE_CONTENT_REVIEWED = "15 de octubre de 2026";
 
 export interface IphoneModelPrice {

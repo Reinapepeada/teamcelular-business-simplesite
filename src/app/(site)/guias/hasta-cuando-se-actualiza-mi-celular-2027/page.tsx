@@ -65,6 +65,8 @@ export default function UpdateSupportGuide() {
         { href: INFO_GUIDES.bateria.path, label: "Baterías reemplazables 2027" },
         { href: "/reparaciones/cambio-pantalla-caba", label: "Cambio de pantalla en CABA" },
         { href: "/reparaciones/eliminar-virus-celular-caba", label: "Quitar virus y publicidad" },
+        { href: "/guias/reparacion-samsung-buenos-aires", label: "Reparación de Samsung: precios por modelo" },
+        { href: "/guias/reparacion-motorola-buenos-aires", label: "Reparación de Motorola: precios por modelo" },
       ]}
     >
       <GuideSection id="buscador" title="¿Hasta cuándo recibe parches tu modelo?">

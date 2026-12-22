@@ -78,6 +78,8 @@ export default function RepairModeGuide() {
         { href: "/sucursales", label: "Sucursales de Recoleta y Belgrano" },
         { href: "/guias/celular-mojado-que-hacer", label: "Celular mojado: qué hacer" },
         { href: "/guias/reparar-celular-o-comprar-otro", label: "Reparar o comprar otro celular" },
+        { href: "/guias/reparacion-samsung-buenos-aires", label: "Reparación de Samsung: precios por modelo" },
+        { href: "/guias/reparacion-google-pixel-buenos-aires", label: "Reparación de Google Pixel: precios por modelo" },
       ]}
     >
       <GuideSection id="tu-marca" title="¿Qué tiene tu marca?" icon={<BsShieldLock />}>

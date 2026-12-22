@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
+import { faqPageJsonLd, serializeJsonLd } from "@/lib/jsonLd";
+import { BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE } from "@/lib/repairPrices";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { BRANCHES, businessId } from "@/lib/businessProfile";
 import {
-  IPHONE_PRICES_UPDATED,
+  IPHONE_PRICES_UPDATED_EN,
   formatArs,
   getIphoneModel,
   lowestScreenPrice,
@@ -44,7 +46,38 @@ export const metadata: Metadata = buildWebsiteMetadata({
     "Same-day screen and battery repair in Recoleta and Belgrano. English spoken.",
 });
 
-const priced = ["11", "12", "13", "14-pro-max"] as const;
+const priced = ["11", "12", "13", "14", "14-pro-max", "15", "16"] as const;
+
+const androidPriced = [
+  { name: "Samsung Galaxy A / M", screen: BRAND_REPAIR_PRICES.samsung[0].from, battery: BRAND_REPAIR_PRICES.samsung[2].from },
+  { name: "Samsung Galaxy S / Ultra", screen: BRAND_REPAIR_PRICES.samsung[1].from, battery: BRAND_REPAIR_PRICES.samsung[3].from },
+  { name: "Motorola Moto E / G", screen: BRAND_REPAIR_PRICES.motorola[0].from, battery: BRAND_REPAIR_PRICES.motorola[3].from },
+  { name: "Xiaomi Redmi / Note / Poco", screen: BRAND_REPAIR_PRICES.xiaomi[0].from, battery: BRAND_REPAIR_PRICES.xiaomi[2].from },
+];
+
+const iphone13 = getIphoneModel("13");
+const FAQS = [
+  ...(iphone13?.battery ? [{
+    question: "How much does it cost to replace an iPhone screen or battery in Buenos Aires?",
+    answer: `It depends on the model. For an iPhone 13, Team Celular charges from ARS ${lowestScreenPrice(iphone13)!.toLocaleString("en-US")} for the screen and ARS ${iphone13.battery.toLocaleString("en-US")} for the battery, with a 90-day written warranty.`,
+  }] : []),
+  {
+    question: "Do I need an appointment?",
+    answer: "No. Walk in during opening hours and we will look at the phone. Sending a message first only helps us confirm we have the part in stock.",
+  },
+  {
+    question: "How long does a screen replacement take?",
+    answer: "Usually 2 to 4 hours depending on the model and stock. If you are short on time, message us before coming so we can check availability.",
+  },
+  {
+    question: "My phone got wet and will not turn on. Is it worth trying?",
+    answer: "Often yes, but it needs board-level work rather than a part swap: cleaning, inspection under a microscope and component repair. Bring it switched off and do not charge it. We will tell you honestly if it cannot be recovered.",
+  },
+  {
+    question: "Can I pay by card?",
+    answer: "Yes, including three interest-free instalments. Cash is also accepted.",
+  },
+];
 
 export default function PhoneRepairEnglishPage() {
   const recoleta = BRANCHES.find((branch) => branch.slug === "recoleta");
@@ -166,7 +199,7 @@ export default function PhoneRepairEnglishPage() {
           How much does a repair cost?
         </h2>
         <p className="mt-3 text-tc-graphite dark:text-tc-ash">
-          Prices in Argentine pesos, current as of {IPHONE_PRICES_UPDATED === "noviembre de 2026" ? "November 2026" : IPHONE_PRICES_UPDATED}. Payment in
+          Prices in Argentine pesos, current as of {IPHONE_PRICES_UPDATED_EN}. Payment in
           cash, card, or three interest-free instalments.
         </p>
         <div className="mt-6 divide-y divide-tc-mist rounded-2xl border border-tc-mist bg-tc-paper dark:divide-tc-graphite dark:border-tc-graphite dark:bg-tc-charcoal">
@@ -177,19 +210,26 @@ export default function PhoneRepairEnglishPage() {
               <div key={slug} className="grid grid-cols-3 gap-4 px-6 py-4 text-sm">
                 <span className="font-semibold text-tc-charcoal dark:text-tc-silk">
                   {model.name}
-                </span>
+                </span>{" "}
                 <span className="text-tc-graphite dark:text-tc-ash">
                   Screen {model.screen ? `${model.screenAlternative ? "from " : ""}${formatArs(lowestScreenPrice(model) ?? model.screen)}` : "on request"}
-                </span>
+                </span>{" "}
                 <span className="text-tc-graphite dark:text-tc-ash">
                   Battery {model.battery ? formatArs(model.battery) : "on request"}
                 </span>
               </div>
             );
           })}
+          {androidPriced.map((row) => (
+            <div key={row.name} className="grid grid-cols-3 gap-4 px-6 py-4 text-sm">
+              <span className="font-semibold text-tc-charcoal dark:text-tc-silk">{row.name}</span>{" "}
+              <span className="text-tc-graphite dark:text-tc-ash">Screen from {formatArs(row.screen)}</span>{" "}
+              <span className="text-tc-graphite dark:text-tc-ash">Battery from {formatArs(row.battery)}</span>
+            </div>
+          ))}
         </div>
         <p className="mt-4 text-sm text-tc-graphite dark:text-tc-ash">
-          For other brands and models, we confirm the inspection fee before accepting the phone. Send us the model and
+          Charging port replacement, any brand: {formatArs(CHARGING_PORT_PRICE.from)} to {formatArs(CHARGING_PORT_PRICE.to)}. For other brands and models, we confirm the inspection fee before accepting the phone. Send us the model and
           the fault on WhatsApp and we will give you a figure before you come.
         </p>
       </section>
@@ -211,27 +251,10 @@ export default function PhoneRepairEnglishPage() {
           Common questions
         </h2>
         <div className="mt-6 space-y-5">
-          {[
-            {
-              q: "Do I need an appointment?",
-              a: "No. Walk in during opening hours and we will look at the phone. Sending a message first only helps us confirm we have the part in stock.",
-            },
-            {
-              q: "How long does a screen replacement take?",
-              a: "Usually 2 to 4 hours depending on the model and stock. If you are short on time, message us before coming so we can check availability.",
-            },
-            {
-              q: "My phone got wet and will not turn on. Is it worth trying?",
-              a: "Often yes, but it needs board-level work rather than a part swap: cleaning, inspection under a microscope and component repair. Bring it switched off and do not charge it. We will tell you honestly if it cannot be recovered.",
-            },
-            {
-              q: "Can I pay by card?",
-              a: "Yes, including three interest-free instalments. Cash is also accepted.",
-            },
-          ].map((item) => (
-            <div key={item.q}>
-              <h3 className="font-semibold text-tc-charcoal dark:text-tc-silk">{item.q}</h3>
-              <p className="mt-1 text-tc-graphite dark:text-tc-ash">{item.a}</p>
+          {FAQS.map((item) => (
+            <div key={item.question}>
+              <h3 className="font-semibold text-tc-charcoal dark:text-tc-silk">{item.question}</h3>
+              <p className="mt-1 text-tc-graphite dark:text-tc-ash">{item.answer}</p>
             </div>
           ))}
         </div>
@@ -246,7 +269,7 @@ export default function PhoneRepairEnglishPage() {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd([serviceJsonLd, faqPageJsonLd(FAQS, "en")]) }}
       />
     </section>
   );
