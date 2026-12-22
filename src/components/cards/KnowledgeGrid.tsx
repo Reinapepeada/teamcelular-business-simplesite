@@ -63,7 +63,7 @@ export default function KnowledgeGrid() {
   return (
     <section className="grid w-full gap-5 border-y border-tc-line py-7 sm:gap-8 sm:py-10 lg:grid-cols-[0.65fr_1.35fr] lg:gap-12 dark:border-tc-graphite">
       <header>
-        <h2 className="text-balance text-3xl font-extrabold tracking-[-0.025em] text-tc-canvas md:text-4xl dark:text-tc-paper">
+        <h2 className="tc-heading">
           Guías del taller por marca y por falla
         </h2>
         <p className="mt-4 max-w-md text-pretty leading-7 text-tc-graphite dark:text-tc-ash">
@@ -72,7 +72,7 @@ export default function KnowledgeGrid() {
         <Link
           href="/guias"
           prefetch={false}
-          className="mt-6 inline-flex min-h-11 items-center gap-2 font-bold text-tc-indigo hover:underline dark:text-tc-link"
+          className="tc-link mt-6 inline-flex min-h-11 items-center text-[17px]"
         >
           Ver todas las guías
         </Link>
