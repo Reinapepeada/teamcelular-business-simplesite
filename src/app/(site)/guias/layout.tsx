@@ -7,31 +7,20 @@ import Link from "next/link";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import { BsWhatsapp } from "react-icons/bs";
 import {
-  FaApple,
   FaBatteryHalf,
   FaBookOpen,
   FaBuilding,
   FaMicrochip,
   FaMobileAlt,
 } from "react-icons/fa";
-import { SiSamsung, SiXiaomi } from "react-icons/si";
+import { REPAIR_BRANDS } from "@/components/repairs/RepairBrandLinks";
 
 const quickGuideLinks = [
-  {
-    href: "/guias/reparacion-iphone-buenos-aires",
-    label: "iPhone",
-    Icon: FaApple,
-  },
-  {
-    href: "/guias/reparacion-samsung-buenos-aires",
-    label: "Samsung",
-    Icon: SiSamsung,
-  },
-  {
-    href: "/guias/reparacion-xiaomi-buenos-aires",
-    label: "Xiaomi",
-    Icon: SiXiaomi,
-  },
+  ...REPAIR_BRANDS.map(({ label, slug, Icon }) => ({
+    href: `/guias/reparacion-${slug}-buenos-aires`,
+    label,
+    Icon,
+  })),
   {
     href: "/guias/reparacion-pantalla-celular",
     label: "Pantallas",
@@ -39,7 +28,7 @@ const quickGuideLinks = [
   },
   {
     href: "/guias/cambio-bateria-celular",
-    label: "Baterias",
+    label: "Baterías",
     Icon: FaBatteryHalf,
   },
   {
@@ -91,7 +80,7 @@ export default function GuidesLayout({
               <span className="truncate">Guías</span>
             </Link>
             <p className="hidden text-[12px] text-tc-ash md:block">
-              Guias por marca y por falla con procesos reales, tiempos y garantia.
+              Guías por marca y por falla, con precios, plazos y garantía.
             </p>
           </div>
 
@@ -113,7 +102,7 @@ export default function GuidesLayout({
                 >
                   <Icon className="text-[13px]" aria-hidden />
                   {item.label}
-                  {isActive ? <span className="sr-only"> (estas aca)</span> : null}
+                  {isActive ? <span className="sr-only"> (estás acá)</span> : null}
                 </Link>
               );
             })}

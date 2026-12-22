@@ -321,7 +321,7 @@ export default function MotorolaRepairGuidePage() {
               Reparación de Motorola en Buenos Aires
             </h1>
             <p className="max-w-[65ch] text-base leading-relaxed text-tc-ash sm:text-lg">
-              Taller independiente, no service oficial de Motorola. Pantalla Moto E / G desde {formatArsPrice(SCREEN_G.from)},
+              Servicio técnico independiente, no service oficial de Motorola. Pantalla Moto E / G desde {formatArsPrice(SCREEN_G.from)},
               en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).
             </p>
             <TrackedCtaLink
@@ -533,7 +533,7 @@ export default function MotorolaRepairGuidePage() {
         <details className="group border-y border-tc-smoke py-6">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tc-link [&::-webkit-details-marker]:hidden"><div>
             <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-tc-silk">
-              ¿Cómo trabajamos tu Motorola de punta a punta?
+              Servicio técnico de Motorola: del diagnóstico a la entrega
             </h2>
             <p className="mt-2 text-lg text-tc-ash">
               Confirmamos la falla antes de tocar el equipo
