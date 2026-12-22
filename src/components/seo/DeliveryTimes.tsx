@@ -5,7 +5,7 @@ export default function DeliveryTimes({ repair }: { repair: keyof typeof DELIVER
     <section className="tc-section" aria-labelledby="plazos-reales">
       <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
-          <h2 id="plazos-reales" className="tc-heading">Vení antes de las 14</h2>
+          <h2 id="plazos-reales" className="tc-heading">Vení antes de las 13</h2>
           <p className="tc-body mt-5">
             Así entregamos los {DELIVERY_LABELS[repair]} que entraron antes de esa hora. Más tarde, es menos probable que salga en el día.
           </p>
