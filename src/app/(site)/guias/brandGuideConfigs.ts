@@ -36,7 +36,7 @@ const REVISED_DIAGNOSIS = {
     "Opiniones de clientes en Google de la sucursal Recoleta.",
   ],
   diagnosisAnswerOverride:
-    `El plazo depende de la falla. La revisión técnica sin placa cuesta $25.000; confirmamos costo y plazo antes de abrir el equipo. La revisión de placa cuesta de ${PLACA_REVISION_RANGE}, con informe en hasta 72 horas hábiles. Se cobra aunque no se repare y se descuenta del total si aceptás el arreglo. La reparación de placa lleva semanas, con precio y plazo por escrito antes de empezar. Pantalla, batería y puerto dependen del modelo y del repuesto disponible.`,
+    `El plazo depende de la falla. La revisión técnica sin placa cuesta $25.000 y se descuenta si reparás; confirmamos costo y plazo antes de abrir el equipo. La revisión de placa cuesta de ${PLACA_REVISION_RANGE}, con informe en hasta 72 horas hábiles. Se cobra aunque no se repare y se descuenta del total si aceptás el arreglo. La reparación de placa lleva semanas, con precio y plazo por escrito antes de empezar. Pantalla, batería y puerto dependen del modelo y del repuesto disponible.`,
 };
 
 export type BrandGuideSlug =
@@ -521,7 +521,7 @@ const BRAND_GUIDE_SEEDS: BrandGuideSeed[] = [
       {
         question: "¿Cobran el diagnóstico si al final no lo reparo?",
         answer:
-          `Sí, la revisión es arancelada aunque no aceptes el arreglo. Sin revisión de placa, cuesta ARS 25.000; te lo informamos antes de abrir el equipo. Si requiere revisión de placa, cuesta de ${PLACA_REVISION_RANGE} y se descuenta del total si aceptás reparar. El presupuesto del arreglo se informa por separado antes de empezar.`,
+          `Sí, la revisión es arancelada aunque no aceptes el arreglo. Sin revisión de placa, cuesta ARS 25.000; te lo informamos antes de abrir el equipo. Si requiere revisión de placa, cuesta de ${PLACA_REVISION_RANGE}. En los dos casos se descuenta del total si aceptás reparar. El presupuesto del arreglo se informa por separado antes de empezar.`,
       },
     ],
     brand: "Alcatel",

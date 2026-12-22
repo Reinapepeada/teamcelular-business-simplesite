@@ -1,5 +1,5 @@
 export const REVIEW_COST_MESSAGE =
-  "La revisión técnica es arancelada y cuesta ARS 25.000.";
+  "La revisión técnica es arancelada y cuesta ARS 25.000. Se descuenta si reparás el equipo.";
 
 export const WARRANTY_SUMMARY_MESSAGE =
   "Garantía escrita de hasta 90 días según la reparación";

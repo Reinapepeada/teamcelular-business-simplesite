@@ -78,7 +78,7 @@ const FAQS = [
   },
   {
     question: "Do you repair laptops and MacBooks?",
-    answer: `Yes, at our Recoleta lab (Paraguay 2451). We repair HP, Lenovo, Dell, Asus, Acer and MacBook laptops: cleaning, Windows, SSD upgrades, hinges and board repair. The inspection costs ARS ${NOTEBOOK_PRICES.revision.from.toLocaleString("en-US")} to ${NOTEBOOK_PRICES.revision.to.toLocaleString("en-US")}, and we send you a quote before we repair anything.`,
+    answer: `Yes, at our Recoleta lab (Paraguay 2451). We repair HP, Lenovo, Dell, Asus, Acer and MacBook laptops: cleaning, Windows, SSD upgrades, hinges and board repair. The inspection costs ARS ${NOTEBOOK_PRICES.revision.toLocaleString("en-US")}, deducted if you go ahead with the repair, and we send you a quote before we repair anything.`,
   },
   {
     question: "Do you fix tablets and iPads?",
@@ -156,7 +156,7 @@ export default function PhoneRepairEnglishPage() {
           </TrackedCtaLink>
         </div>
         <p className="mt-5 max-w-[65ch] text-sm leading-6 text-tc-ash">
-          Technical inspection: ARS 25,000. Board inspection: ARS 45,000–65,000, with a report in up to 72 business hours.
+          Technical inspection: ARS 25,000. Board inspection: ARS 45,000–65,000, with a report in up to 72 business hours. Either one is deducted if you go ahead with the repair.
           The inspection is charged even if you decline the repair, and deducted if you proceed.
           Board repairs take weeks; the repair price and timing are confirmed in writing.
         </p>

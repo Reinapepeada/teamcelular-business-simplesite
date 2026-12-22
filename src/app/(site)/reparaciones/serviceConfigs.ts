@@ -22,7 +22,7 @@ const IPHONE_AND_OTHERS_WARRANTY = `${IPHONE_PARTS_WARRANTY_MESSAGE} Para otras 
 
 // Rangos cobrados en notebooks y PC de Team Celular (Fixbee, nov 2025 a nov 2026). Pocos casos por trabajo: revisar al actualizar.
 export const NOTEBOOK_PRICES = {
-  revision: { from: 20000, to: 45000 },
+  revision: 25000, // Fijado por el negocio el 22/12/2026. La revisión de placa va aparte.
   maintenance: { from: 60000, to: 150000 },
   software: { from: 49000, to: 160000 },
   boardFrom: 120000,
@@ -141,7 +141,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     slug: "reparacion-notebook-caba",
     h1: "Reparación de notebooks en CABA",
     metaTitle: "Reparación de Notebooks y MacBook en CABA | Team Celular",
-    metaDescription: `Reparación de notebooks y MacBook en Recoleta, CABA. Revisión desde ${formatArsPrice(NOTEBOOK_PRICES.revision.from)} y presupuesto antes de reparar. HP, Lenovo, Dell, Asus y Acer.`,
+    metaDescription: `Reparación de notebooks y MacBook en Recoleta, CABA. Revisión ${formatArsPrice(NOTEBOOK_PRICES.revision)} y presupuesto antes de reparar. HP, Lenovo, Dell, Asus y Acer.`,
     socialTitle: "Reparación de Notebooks en CABA | Team Celular",
     socialDescription:
       "Team Celular, Paraguay 2451 Recoleta. Reparamos notebooks, MacBook y PC: limpieza, Windows, SSD, bisagras y placa.",
@@ -154,12 +154,12 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       "notebook no prende",
       "notebook se calienta",
     ],
-    intro: `Sí, reparamos notebooks y MacBook en nuestro laboratorio de Recoleta, CABA: HP, Lenovo, Dell, Asus, Acer y Apple. La revisión cuesta entre ${formatArsPrice(NOTEBOOK_PRICES.revision.from)} y ${formatArsPrice(NOTEBOOK_PRICES.revision.to)} y te pasamos el presupuesto antes de tocar nada. Los arreglos más pedidos son limpieza con cambio de pasta térmica, reinstalación de Windows con respaldo de archivos, cambio a disco SSD, bisagras y reparación de placa.`,
+    intro: `Sí, reparamos notebooks y MacBook en nuestro laboratorio de Recoleta, CABA: HP, Lenovo, Dell, Asus, Acer y Apple. La revisión cuesta ${formatArsPrice(NOTEBOOK_PRICES.revision)}, se descuenta si reparás, y te pasamos el presupuesto antes de tocar nada. Los arreglos más pedidos son limpieza con cambio de pasta térmica, reinstalación de Windows con respaldo de archivos, cambio a disco SSD, bisagras y reparación de placa.`,
     budgetCtaLabel: "Consultar por mi notebook",
     quoteHint: "Mandanos marca, modelo y qué hace: si no prende, si se calienta, si está lenta o si se rompió la bisagra.",
     priceNote: "Rangos de trabajos cobrados en 2026. El precio final depende del modelo y de lo que encontremos en la revisión, y lo confirmás antes de que reparemos.",
     prices: [
-      { label: "Revisión y presupuesto", value: `${formatArsPrice(NOTEBOOK_PRICES.revision.from)} a ${formatArsPrice(NOTEBOOK_PRICES.revision.to)}` },
+      { label: "Revisión y presupuesto", value: formatArsPrice(NOTEBOOK_PRICES.revision) },
       { label: "Limpieza y pasta térmica", value: `${formatArsPrice(NOTEBOOK_PRICES.maintenance.from)} a ${formatArsPrice(NOTEBOOK_PRICES.maintenance.to)}` },
       { label: "Windows con respaldo", value: `${formatArsPrice(NOTEBOOK_PRICES.software.from)} a ${formatArsPrice(NOTEBOOK_PRICES.software.to)}` },
       { label: "Reparación de placa", value: `desde ${formatArsPrice(NOTEBOOK_PRICES.boardFrom)}` },
@@ -200,7 +200,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     faqs: [
       {
         q: "¿Cuánto sale reparar una notebook?",
-        a: `La revisión cuesta entre ${formatArsPrice(NOTEBOOK_PRICES.revision.from)} y ${formatArsPrice(NOTEBOOK_PRICES.revision.to)}. Una limpieza con pasta térmica va de ${formatArsPrice(NOTEBOOK_PRICES.maintenance.from)} a ${formatArsPrice(NOTEBOOK_PRICES.maintenance.to)} y una reparación de placa arranca en ${formatArsPrice(NOTEBOOK_PRICES.boardFrom)}. El precio exacto te lo pasamos después de revisarla.`,
+        a: `La revisión cuesta ${formatArsPrice(NOTEBOOK_PRICES.revision)} y se descuenta si reparás; si hace falta revisar la placa, cuesta de ${PLACA_REVISION}. Una limpieza con pasta térmica va de ${formatArsPrice(NOTEBOOK_PRICES.maintenance.from)} a ${formatArsPrice(NOTEBOOK_PRICES.maintenance.to)} y una reparación de placa arranca en ${formatArsPrice(NOTEBOOK_PRICES.boardFrom)}. El precio exacto te lo pasamos después de revisarla.`,
       },
       {
         q: "¿Reparan MacBook?",
@@ -512,7 +512,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿Cuánto sale cambiar el pin de carga?",
-        a: `Entre ${formatArsPrice(CHARGING_PORT_PRICE.from)} y ${formatArsPrice(CHARGING_PORT_PRICE.to)}, según el dispositivo. El diagnóstico cuesta ARS 25.000 y te lo informamos antes de abrir el equipo.`,
+        a: `Entre ${formatArsPrice(CHARGING_PORT_PRICE.from)} y ${formatArsPrice(CHARGING_PORT_PRICE.to)}, según el dispositivo. El diagnóstico cuesta ARS 25.000, te lo informamos antes de abrir el equipo y se descuenta si reparás.`,
       },
       {
         q: "¿Cuánto sale cambiar el pin de carga de un Samsung?",
@@ -950,7 +950,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       "recuperación de datos celular mojado",
     ],
     intro:
-      `Un celular mojado puede tener arreglo: depende del daño que encontremos. Traelo apagado a Paraguay 2451 (Recoleta) o Amenábar 2032 (Belgrano). La revisión cuesta ${BUSINESS_PROFILE.reviewCost}; si hace falta revisar la placa, de ${PLACA_REVISION}. Después te decimos si alcanza con limpieza, si hay que reparar o si conviene priorizar los datos.`,
+      `Un celular mojado puede tener arreglo: depende del daño que encontremos. Traelo apagado a Paraguay 2451 (Recoleta) o Amenábar 2032 (Belgrano). La revisión cuesta ${BUSINESS_PROFILE.reviewCost}; si hace falta revisar la placa, de ${PLACA_REVISION}. En los dos casos se descuenta si reparás. Después te decimos si alcanza con limpieza, si hay que reparar o si conviene priorizar los datos.`,
     asideNotes: [
       "Garantía escrita con alcance según el estado inicial y el trabajo realizado; se informa antes de avanzar.",
       "Diagnóstico inicial y reparación son etapas distintas. Confirmamos el plazo según el daño; placa tiene su propio proceso.",
