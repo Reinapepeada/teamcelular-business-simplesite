@@ -433,91 +433,48 @@ main :is(p, li, dt, dd) { overflow-wrap: break-word; }
 	.tc-icon[data-reveal] .tc-icon-fill { animation: tc-charge 1.2s ease-out .5s both; }
 }
 
-/* ---- Isotipo animado (components/brand/AnimatedIsotipo.tsx) ----
-   Quieto: isotipo azul completo con los pines encendidos. */
-@keyframes tc-mark-in { from { opacity: 0; } }
-@keyframes tc-current { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-/* El pin se enciende cuando llega la chispa de su pista (mismo ciclo y retraso). */
-@keyframes tc-pad { 0%, 100% { opacity: 1; } 30%, 88% { opacity: .3; } }
-@keyframes tc-spark { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1; } }
-@keyframes tc-sheen { 0% { transform: translateX(0); } 30%, 100% { transform: translateX(2300px); } }
-@keyframes tc-halo { 50% { opacity: .6; transform: scale(1.1); } }
-.tc-mark { overflow: visible; }
-.tc-mark-trace path { stroke-dasharray: 1; }
-.tc-mark-wire { opacity: .35; }
-.tc-mark-current, .tc-mark-spark, .tc-mark-sheen-wrap { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-	.tc-mark-current, .tc-mark-spark, .tc-mark-sheen-wrap { display: inline; }
-	.tc-mark-current path { stroke-dasharray: .05 .95; animation: tc-current 4s linear infinite; }
-	.tc-mark-current path + path { animation-delay: -2s; }
-	.tc-mark-pads circle { animation: tc-pad 3.5s ease-in-out infinite; }
-	.tc-mark-spark { stroke-dasharray: .14 .86; animation: tc-spark 3.5s linear infinite; }
-	.tc-mark-sheen { animation: tc-sheen 7s ease-in-out infinite 1s; }
-	.tc-halo { animation: tc-halo 6s ease-in-out infinite; }
-	.tc-mark[data-reveal] .tc-mark-trace path { animation: tc-draw 1.6s ease-in-out both; }
-	.tc-mark[data-reveal] .tc-mark-fill { animation: tc-mark-in .9s ease-out 1.2s both; }
-}
+/* ---- Animaciones WebGL de la home (AnimatedIsotipo y RepairStoryPhone en components/brand) ----
+   El SVG es la versión quieta: se esconde solo cuando el canvas ya dibuja. */
+.tc-gl[data-gl="on"] > svg { visibility: hidden; }
 
 /* ---- Pasos animados (components/brand/RepairStoryPhone.tsx y PlayOnView.tsx) ----
-   «Del mostrador a tu WhatsApp», 6 s, una sola vez al entrar en pantalla:
-   0-1 s llega roto, 1-2 s diagnóstico, 2-3,5 s cambio de pantalla, 3,5-4,5 s arranque, 4,5-6 s aviso.
-   Cada paso de la lista se enciende cuando la animación llega a él.
-   Sin atributo data-anim (sin JS o con movimiento reducido) se ve el cuadro final, quieto.
-   Solo se animan transform, opacity y stroke-dashoffset. */
-.tc-ps { overflow: visible; }
-.tc-ps-old, .tc-ps-scan, .tc-ps-flash, .tc-ps-logo, .tc-ps-sheen { opacity: 0; }
-.tc-ps-old, .tc-ps-new, .tc-ps-mark, .tc-ps-pulse, .tc-ps-logo, .tc-ps-batt { transform-box: fill-box; transform-origin: center; }
-.tc-ps-batt { transform-origin: left center; }
+   «Del mostrador a tu WhatsApp», una sola vez al entrar en pantalla: 0 s llega roto, 1,4 s diagnóstico,
+   3,3 s cambio de módulo, 4,8 s arranque, 6 s aviso. Son los tiempos del celular 3D.
+   Sin atributo data-anim (sin JS o con movimiento reducido) se ve el cuadro final, quieto. */
 .tc-story-fill { transform-origin: top; }
-.tc-story-step:nth-child(1) { --tc-step: 0s; --tc-next: .55s; }
-.tc-story-step:nth-child(2) { --tc-step: 1s; --tc-next: 1.55s; }
-.tc-story-step:nth-child(3) { --tc-step: 2s; --tc-next: 4.05s; }
-.tc-story-step:nth-child(4) { --tc-step: 4.5s; }
+.tc-story-step:nth-child(1) { --tc-step: 0s; --tc-next: .95s; }
+.tc-story-step:nth-child(2) { --tc-step: 1.4s; --tc-next: 2.85s; }
+.tc-story-step:nth-child(3) { --tc-step: 3.3s; --tc-next: 5.55s; }
+.tc-story-step:nth-child(4) { --tc-step: 6s; }
 
-@keyframes tc-ps-glitch { 0% { opacity: 1; } 20% { opacity: .15; } 35% { opacity: 1; } 55% { opacity: .3; } 75% { opacity: .9; } 100% { opacity: .45; } }
-@keyframes tc-ps-scan { 0% { opacity: 0; transform: translateY(0); } 12%, 88% { opacity: 1; } 100% { opacity: 0; transform: translateY(560px); } }
-@keyframes tc-ps-mark-in { from { opacity: 0; transform: scale(.3); } }
-@keyframes tc-ps-pulse { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(2.2); } }
-@keyframes tc-ps-out {
-	0% { opacity: 1; transform: none; }
-	25% { opacity: 1; transform: translateY(-2%) scale(1.03); }
-	100% { opacity: 0; transform: translate(-46%, -6%) rotate(-11deg) scale(1.03); }
-}
-@keyframes tc-ps-in {
-	0% { opacity: 0; transform: translate(46%, -5%) rotate(9deg) scale(1.03); }
-	70% { opacity: 1; transform: translateX(-1%) scale(1.01); }
-	100% { opacity: 1; transform: none; }
-}
-@keyframes tc-ps-flash { 0% { opacity: 0; stroke-dashoffset: 0; } 15%, 75% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -1; } }
-@keyframes tc-ps-fade-in { from { opacity: 0; } }
-@keyframes tc-ps-logo { 0% { opacity: 0; transform: scale(.82); } 28% { opacity: 1; transform: scale(1); } 72% { opacity: 1; transform: scale(1.02); } 100% { opacity: 0; transform: scale(1.06); } }
-@keyframes tc-ps-rise { from { opacity: 0; transform: translateY(10px); } }
-@keyframes tc-ps-charge { from { transform: scaleX(.06); } }
 @keyframes tc-ps-note { from { opacity: 0; transform: translateY(-18px) scale(.94); } }
-@keyframes tc-ps-sheen { 0% { transform: translateX(0); } 28%, 100% { transform: translateX(560px); } }
 @keyframes tc-story-ring { from { opacity: 0; transform: scale(.6); } }
 /* Igual que tc-draw, pero con otro nombre: así el paso arranca con su propio tiempo
    en vez de heredar el avance de la animación general de los íconos. */
 @keyframes tc-story-draw { from { stroke-dashoffset: 1; } }
 
 @media (prefers-reduced-motion: no-preference) {
-	.tc-story[data-anim] .tc-ps-glitch { animation: tc-ps-glitch 1s steps(1) .2s both; }
-	.tc-story[data-anim] .tc-ps-scan { animation: tc-ps-scan 1s ease-in-out 1s both; }
-	.tc-story[data-anim] .tc-ps-mark { animation: tc-ps-mark-in .35s cubic-bezier(.3, 1.4, .5, 1) both; }
-	.tc-story[data-anim] .tc-ps-pulse { animation: tc-ps-pulse .9s ease-out 3 both; }
-	.tc-story[data-anim] .tc-ps-old { animation: tc-ps-out .9s ease-in-out 2s both; }
-	.tc-story[data-anim] .tc-ps-new { animation: tc-ps-in .75s cubic-bezier(.22, 1, .36, 1) 2.55s both; }
-	.tc-story[data-anim] .tc-ps-flash { animation: tc-ps-flash .8s ease-out 3.25s both; }
-	.tc-story[data-anim] .tc-ps-on { animation: tc-ps-fade-in .5s ease-out 3.5s both; }
-	.tc-story[data-anim] .tc-ps-glow { animation: tc-ps-fade-in .9s ease-out 3.6s both; }
-	.tc-story[data-anim] .tc-ps-logo { animation: tc-ps-logo 1.05s ease-out 3.55s both; }
-	.tc-story[data-anim] .tc-ps-lock { animation: tc-ps-rise .5s ease-out 4.45s both; }
-	.tc-story[data-anim] .tc-ps-batt { animation: tc-ps-charge .8s cubic-bezier(.3, 0, .2, 1) 3.75s both; }
-	.tc-story[data-anim] .tc-ps-note { animation: tc-ps-note .65s cubic-bezier(.2, 1.1, .3, 1) 4.5s both; }
-	.tc-story[data-anim] .tc-ps-sheen { opacity: 1; animation: tc-ps-sheen 7s ease-in-out 6.2s infinite both; }
+	.tc-story[data-anim] .tc-ps-note { animation: tc-ps-note .65s cubic-bezier(.2, 1.1, .3, 1) 6s both; }
 	.tc-story[data-anim] .tc-story-ring { animation: tc-story-ring .5s cubic-bezier(.3, 1.4, .5, 1) var(--tc-step) both; }
 	.tc-story[data-anim] .tc-story-step .tc-icon-draw { animation: tc-story-draw .7s ease-out var(--tc-step) both; }
 	.tc-story[data-anim] .tc-story-fill { animation: tc-grow-y .45s ease-in-out var(--tc-next) both; }
 	/* Antes de entrar en pantalla todo queda quieto en el primer cuadro. */
 	.tc-story[data-anim="ready"] * { animation-play-state: paused !important; }
 }
+
+/* ---- Cierre de la home (components/brand/GlassScreen.tsx) ----
+   Marco de aluminio de un celular: parado en el teléfono, acostado en compu.
+   Quieto se ve la pantalla encendida; con data-glass="on" la dibuja el canvas y el fondo queda apagado. */
+.tc-gs-frame {
+	border-radius: 56px;
+	padding: 11px;
+	background:
+		linear-gradient(#030304, #030304) padding-box,
+		linear-gradient(115deg, #5f656d, #eef1f4 12%, #8e959e 30%, #cfd4da 52%, #7d848d 72%, #f6f8fa 88%, #5f656d) border-box;
+	border: 3px solid transparent;
+}
+.tc-gs-screen {
+	border-radius: 42px;
+	background: radial-gradient(120% 130% at 50% 0%, #0f2a7a, #050b22 60%, #020309);
+}
+[data-glass="on"] .tc-gs-screen { background: #020203; }

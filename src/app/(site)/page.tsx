@@ -4,6 +4,7 @@ import { FPC_GUIDE } from "@/lib/fpcGuide";
 import { BatteryIcon, ChargePortIcon, InspectIcon, ScreenIcon, ScrewdriverIcon, ShopIcon, WarrantyIcon } from "@/components/icons/RepairIcons";
 import BannerHome from "@/components/banners/BannerHome";
 import AnimatedIsotipo from "@/components/brand/AnimatedIsotipo";
+import GlassScreen from "@/components/brand/GlassScreen";
 import PlayOnView from "@/components/brand/PlayOnView";
 import RepairStoryPhone from "@/components/brand/RepairStoryPhone";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
@@ -117,7 +118,7 @@ export default function Home() {
     ];
 
     return (
-        <div className="w-full bg-tc-canvas text-tc-silk">
+        <div className="w-full overflow-x-clip bg-tc-canvas text-tc-silk">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
@@ -177,9 +178,7 @@ export default function Home() {
             <section aria-label="Team Celular en números" className="tc-section grid items-center gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
                 {/* Corrido a la izquierda en móvil: los pines suman ancho a la izquierda y el cuadrado se veía descentrado. */}
                 <div className="relative mx-auto w-44 max-lg:-translate-x-[6%] sm:w-56 lg:order-2 lg:w-72">
-                    {/* Halo azul fijo detrás del isotipo: brillo sin filtros que repinten en cada cuadro. */}
-                    <div aria-hidden className="tc-halo absolute -inset-1/4 rounded-full bg-[radial-gradient(closest-side,rgb(47_107_255/0.45),transparent)]" />
-                    <AnimatedIsotipo className="relative h-auto w-full" />
+                    <AnimatedIsotipo />
                 </div>
                 <p className="tc-reveal text-pretty text-[clamp(1.75rem,3.4vw,2.75rem)] font-semibold leading-[1.2] text-tc-silk">
                     Hace más de <Figure>15 años</Figure> que reparamos celulares. En el último año entregamos <Figure>7 de cada 10</Figure> pines de carga el mismo día.
@@ -235,11 +234,11 @@ export default function Home() {
             </section>
 
             <section aria-labelledby="steps-title" className="tc-section">
-                <h2 id="steps-title" className="tc-heading tc-reveal max-w-2xl">Qué pasa con tu celular desde que lo dejás</h2>
+                <h2 id="steps-title" className="tc-heading tc-reveal relative z-[1] max-w-2xl">Qué pasa con tu celular desde que lo dejás</h2>
                 {/* El celular cuenta lo mismo que los pasos y cada paso se enciende cuando la animación llega a él. */}
                 <PlayOnView className="tc-story mt-12 grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
                     <RepairStoryPhone />
-                    <ol className="grid gap-10">
+                    <ol className="relative grid gap-10">
                         {steps.map(({ Icon, title, text }, i) => (
                             <li key={title} className="tc-story-step relative grid grid-cols-[3.5rem_1fr] items-start gap-x-5">
                                 {i < steps.length - 1 && (
@@ -322,20 +321,15 @@ export default function Home() {
                 <KnowledgeGrid />
             </div>
 
-            <section aria-labelledby="final-cta-title" className="tc-section tc-reveal grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-                <Image
-                    src="/images/landings/celular-reparado-concepto-20261220.webp"
-                    alt="Ilustración de un celular cerrado y encendido sobre la mesa de trabajo, con las herramientas a un costado"
-                    width={1254} height={1254} sizes="(min-width: 1024px) 540px, 100vw"
-                    className="tc-fade-edges tc-zoom aspect-square w-full object-cover lg:order-2"
-                />
-                <div>
-                <h2 id="final-cta-title" className="tc-heading max-w-3xl">Pedí presupuesto con marca, modelo y falla</h2>
-                <p className="tc-body mt-5 max-w-xl">Contanos qué le pasa al equipo. Si tenés una foto, sumala. Respondemos {BUSINESS_PROFILE.responseWindow}.</p>
-                <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="home_bottom_budget" ctaLocation="home_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary mt-8">
-                    Pedir presupuesto
-                </TrackedCtaLink>
-                </div>
+            {/* Cierre: la pantalla rota se arma sola detrás del texto y se enciende desde el botón. */}
+            <section aria-labelledby="final-cta-title">
+                <GlassScreen>
+                    <h2 id="final-cta-title" className="tc-display mx-auto max-w-2xl">¿Se rompió? Contanos y lo vemos</h2>
+                    <p className="tc-body mx-auto mt-5 max-w-md text-balance !text-tc-silk">Mandanos marca, modelo y falla. Si tenés una foto, sumala. Respondemos en {BUSINESS_PROFILE.responseWindow}.</p>
+                    <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="home_bottom_budget" ctaLocation="home_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary mt-9">
+                        Pedir presupuesto
+                    </TrackedCtaLink>
+                </GlassScreen>
             </section>
         </div>
     );

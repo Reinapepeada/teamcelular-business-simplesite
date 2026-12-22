@@ -15,6 +15,8 @@ export default function PlayOnView({ className = "", children }: { readonly clas
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       el.dataset.anim = "play";
+      // Para que la animación en canvas arranque a la par del CSS aunque esté lista un momento después.
+      el.dataset.animAt = String(performance.now());
       observer.disconnect();
     }, { rootMargin: "0px 0px -35% 0px" });
     observer.observe(el);
