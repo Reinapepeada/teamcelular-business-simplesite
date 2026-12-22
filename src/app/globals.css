@@ -433,7 +433,35 @@ main :is(p, li, dt, dd) { overflow-wrap: break-word; }
 	.tc-icon[data-reveal] .tc-icon-fill { animation: tc-charge 1.2s ease-out .5s both; }
 }
 
-/* ---- Animaciones WebGL de la home (AnimatedIsotipo y RepairStoryPhone en components/brand) ----
+/* ---- Isotipo animado (components/brand/AnimatedIsotipo.tsx) ----
+   Quieto: isotipo azul completo con los pines encendidos. */
+@keyframes tc-mark-in { from { opacity: 0; } }
+@keyframes tc-comet { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* El pin se enciende y late cuando llega la chispa de su pista (mismo ciclo y retraso). */
+@keyframes tc-pad { 0%, 100% { opacity: 1; } 35%, 90% { opacity: .4; } }
+@keyframes tc-pulse { 0% { opacity: .8; transform: scale(1); } 35%, 100% { opacity: 0; transform: scale(4.5); } }
+@keyframes tc-spark { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1; } }
+@keyframes tc-sheen { 0% { transform: translateX(0); } 30%, 100% { transform: translateX(2300px); } }
+@keyframes tc-halo { 50% { opacity: .6; transform: scale(1.1); } }
+.tc-mark { overflow: visible; }
+.tc-mark-trace path { stroke-dasharray: 1; }
+.tc-mark-wire { opacity: .45; }
+.tc-mark-pulse { transform-box: fill-box; transform-origin: center; }
+.tc-mark-comet, .tc-mark-spark, .tc-mark-sheen-wrap, .tc-mark-pulse { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+	.tc-mark-comet, .tc-mark-spark, .tc-mark-sheen-wrap, .tc-mark-pulse { display: inline; }
+	.tc-mark-comet path { animation: tc-comet linear infinite; }
+	.tc-mark-pad { animation: tc-pad 3.5s ease-in-out infinite; }
+	.tc-mark-pulse { animation: tc-pulse 3.5s ease-out infinite both; }
+	.tc-mark-spark { stroke-dasharray: .14 .86; animation: tc-spark 3.5s linear infinite; }
+	.tc-mark-sheen { animation: tc-sheen 7s ease-in-out infinite 2.6s; }
+	.tc-halo { animation: tc-halo 6s ease-in-out infinite; }
+	.tc-mark[data-reveal] .tc-mark-trace path { animation: tc-draw 1.6s ease-in-out both; }
+	.tc-mark[data-reveal] .tc-mark-fill { animation: tc-mark-in .9s ease-out 1.1s both; }
+	.tc-mark[data-reveal] .tc-mark-comet { animation: tc-mark-in .8s ease-out 1.7s both; }
+}
+
+/* ---- Celular WebGL de los pasos (components/brand/RepairStoryPhone.tsx) ----
    El SVG es la versión quieta: se esconde solo cuando el canvas ya dibuja. */
 .tc-gl[data-gl="on"] > svg { visibility: hidden; }
 

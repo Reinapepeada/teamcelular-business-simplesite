@@ -1,4 +1,4 @@
-// Lo común de las animaciones WebGL de la home: GlassScreen, AnimatedIsotipo y RepairStoryPhone.
+// Lo común de las animaciones WebGL de la home: GlassScreen y RepairStoryPhone.
 
 type Shaders = readonly (readonly [vertex: string, fragment: string])[];
 type Setup = (gl: WebGL2RenderingContext, programs: WebGLProgram[]) => (() => void) | void;

@@ -71,6 +71,16 @@ Estándar visual para **todas las páginas**. Referencia: página de producto de
 3. Una banda clara (#F5F5F7, texto #1D1D1F) por página para datos duros (precios, tablas).
 4. Cierre centrado con un único CTA primario. En la home es la pantalla rota de un celular que se arma sola y se enciende desde el botón (`GlassScreen`): el texto queda fijo encima y el vidrio se oscurece detrás de él para mantener 7:1.
 
+## Llevar la estética de la home a otra página
+
+- **Base:** `tc-section` en cada bloque, `tc-display` en el H1, `tc-heading` en los H2, `tc-body` en los párrafos y `tc-btn tc-btn-primary` en la única acción principal. No escribir tamaños ni colores propios si ya hay una clase.
+- **Entradas:** `tc-reveal`, `tc-stagger` y `tc-zoom` alcanzan para la mayoría de los bloques. `RevealOnView` ya está en el layout del sitio.
+- **Isotipo animado:** `<AnimatedIsotipo />`, sin props y como mucho uno por página, junto a una cifra real del taller. El ancho lo da el contenedor, como en la home (`w-44 sm:w-56 lg:w-72`).
+- **Cierre:** `<GlassScreen>` envuelve un H2 con `tc-display`, una bajada y un único botón. Va uno por página, al final. No repetir el texto de la home: cada página cierra con su propio pedido.
+- **Celular de los pasos:** `RepairStoryPhone` queda solo en la home.
+- **Imagen junto a texto:** en compu, las dos columnas tienen alturas parecidas y van centradas entre sí (`lg:items-center`). Si la imagen queda mucho más alta, recortarla.
+- **Sin animación de marca** en tienda, carrito, checkout, formularios y páginas legales. Ahí la persona está completando algo.
+
 ## Do / Don't
 
 - **Do** conservar intención, entidades, enlaces y hechos al simplificar una página. Reescribir repeticiones y usar desplegables nativos para detalles, manteniendo su contenido en el HTML y su correspondencia con el schema.
@@ -88,7 +98,7 @@ El cliente necesita identificar el servicio, entender las condiciones y elegir c
 - Los iconos acompañan etiquetas. Reutilizar Bootstrap Icons y, para las marcas, Simple Icons ya instalado. No usar logos como avales ni como sustituto del nombre accesible.
 - Responder cada pregunta frecuente a la vista, en el bloque donde surge la duda, sin acordeón. Usar `details` y `summary` para proceso y comparaciones extensas. Deben funcionar sin JavaScript, por teclado, con foco visible y objetivos de al menos 44 px.
 - En compu, cada sección con imagen o animación la pone del lado contrario a la anterior (hero a la derecha, reparaciones a la izquierda, cifras a la derecha, pasos a la izquierda, video a la derecha, guías a la izquierda); el cierre va centrado. En celular van arriba o abajo del texto.
-- Las tres animaciones 3D de la home (`AnimatedIsotipo`, `RepairStoryPhone` y `GlassScreen`) comparten la corriente azul sobre negro. El isotipo va siempre en azul plano de marca, con el marco y la T del mismo tono: nada de metal ni reflejos realistas. Solo dibujan mientras están en pantalla, no mueven el texto y tienen una versión quieta para movimiento reducido o equipos sin WebGL.
+- Las tres animaciones de la home (`AnimatedIsotipo`, `RepairStoryPhone` y `GlassScreen`) comparten la corriente azul sobre negro. El isotipo va siempre en azul plano de marca, con el marco y la T del mismo tono: nada de metal ni reflejos realistas. Se anima en SVG, que se ve igual en todos los equipos; la versión WebGL se rompía en algunas placas de video. Las otras dos usan WebGL: solo dibujan mientras están en pantalla y no usan operaciones de shader sin resultado definido, como `atan(0, 0)` o `pow` de un negativo. Ninguna mueve el texto y todas tienen una versión quieta para movimiento reducido.
 - Costos de revisión, garantía, disponibilidad, restricciones y fecha de precios quedan cerca de la oferta. No esconder una condición necesaria para decidir en un desplegable.
 - Mantener párrafos legibles, con contraste mínimo de 7:1 y ancho aproximado de 65 caracteres. Revisar 320, 390 y 1280 px; tablas y precios no deben ensanchar toda la página.
 - Las imágenes generadas son ilustraciones de componentes, con pie y texto alternativo claros. No presentarlas como fotos del local, personal, repuestos disponibles o reparaciones realizadas. Las fotos reales siguen siendo la evidencia de trabajo.
