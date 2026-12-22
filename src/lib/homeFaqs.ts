@@ -24,7 +24,7 @@ export const HOME_FAQS: HomeFaq[] = [
     {
         section: "reparaciones",
         question: "¿Qué marcas reparan?",
-        answer: "Trabajamos con iPhone, Samsung, Motorola, Xiaomi y la mayoría de las marcas actuales. Si tu modelo es poco común, consultanos disponibilidad antes de acercarte.",
+        answer: "Trabajamos con todas las marcas: iPhone, Samsung, Motorola, Xiaomi, Google Pixel y las demás. Si tu modelo es poco común, consultanos si hay repuesto antes de acercarte.",
     },
     {
         section: "sucursales",
