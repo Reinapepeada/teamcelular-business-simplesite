@@ -437,8 +437,8 @@ export default function XiaomiRepairGuidePage() {
             </p>
           </DataBand>
 
-          <div className="space-y-4 rounded-[28px] bg-tc-charcoal p-6 md:p-8">
-            <h2 className="text-xl font-semibold text-tc-silk sm:text-2xl">
+          <div className="space-y-4 pt-8">
+            <h2 className="text-[clamp(1.5rem,3.5vw,2.25rem)] font-semibold leading-tight text-tc-silk">
               ¿Cuánto cuesta reparar un Xiaomi, Redmi o POCO en Buenos Aires?
             </h2>
             <p className="text-[15px] leading-relaxed text-tc-ash">

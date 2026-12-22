@@ -209,14 +209,14 @@ export default function ContactoPage() {
                     <h2 className="tc-heading">
                         Nuestras sucursales en CABA
                     </h2>
-                    <div className="grid gap-6 lg:grid-cols-2">
-                        <article className="rounded-[28px] bg-tc-charcoal p-6">
+                    <div className="grid gap-10 lg:grid-cols-2">
+                        <article className="border-t border-tc-smoke pt-6">
                             <div className="flex items-start gap-4">
                                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-tc-action/10 text-tc-link-ink dark:text-tc-link">
                                     <FaMapMarkerAlt className="text-2xl" />
                                 </div>
                                 <div>
-                                    <h3 className="text-xl font-semibold text-tc-charcoal dark:text-tc-silk">
+                                    <h3 className="tc-subheading">
                                         Sucursal Recoleta
                                     </h3>
                                     <p className="mt-1 text-lg text-tc-graphite dark:text-tc-ash">
@@ -254,27 +254,27 @@ export default function ContactoPage() {
                                 })}
                                 </div>
                             </details>
-                            <Link href={recoleta.url} className="tc-link mt-3 inline-flex min-h-11 items-center">
+                            <Link href={recoleta.url} className="tc-link mr-6 mt-3 inline-flex min-h-11 items-center">
                                 Ver contacto de Recoleta
                             </Link>
                             <Link
                                 href={recoleta.mapUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="tc-btn tc-btn-ghost mt-3 w-full"
+                                className="tc-btn tc-btn-ghost mt-3 w-full sm:w-auto"
                             >
                                 <FaDirections aria-hidden />
                                 Cómo llegar — Recoleta
                             </Link>
                         </article>
 
-                        <article className="rounded-[28px] bg-tc-charcoal p-6">
+                        <article className="border-t border-tc-smoke pt-6">
                             <div className="flex items-start gap-4">
                                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-tc-action/10 text-tc-link-ink dark:text-tc-link">
                                     <FaMapMarkerAlt className="text-2xl" />
                                 </div>
                                 <div>
-                                    <h3 className="text-xl font-semibold text-tc-charcoal dark:text-tc-silk">
+                                    <h3 className="tc-subheading">
                                         Sucursal Belgrano
                                     </h3>
                                     <p className="mt-1 text-lg text-tc-graphite dark:text-tc-ash">
@@ -314,14 +314,14 @@ export default function ContactoPage() {
                                 </div>
                                 </div>
                             </details>
-                            <Link href={belgrano.url} className="tc-link mt-3 inline-flex min-h-11 items-center">
+                            <Link href={belgrano.url} className="tc-link mr-6 mt-3 inline-flex min-h-11 items-center">
                                 Ver contacto de Belgrano
                             </Link>
                             <Link
                                 href={belgrano.mapUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="tc-btn tc-btn-ghost mt-3 w-full"
+                                className="tc-btn tc-btn-ghost mt-3 w-full sm:w-auto"
                             >
                                 <FaDirections aria-hidden />
                                 Cómo llegar — Belgrano

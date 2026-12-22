@@ -16,23 +16,23 @@ export default function BrandChargedPriceTable({ brand, prices }: { brand: strin
   if (prices.length === 0) return null;
 
   return (
-    <section id="precios-cobrados" className="scroll-mt-24 rounded-[28px] bg-tc-charcoal">
-      <div className="border-b border-tc-smoke px-6 py-5 sm:px-8">
-        <h2 className="tc-heading !text-2xl">¿Cuánto sale reparar un {brand}?</h2>
-        <p className="mt-1 text-[0.95rem] text-tc-ash">
+    <section id="precios-cobrados" className="scroll-mt-24">
+      <div>
+        <h2 className="tc-heading !text-[clamp(1.5rem,3.5vw,2.25rem)]">¿Cuánto sale reparar un {brand}?</h2>
+        <p className="tc-body mt-4 max-w-3xl">
           Último precio cobrado en Team Celular por modelo y reparación, en trabajos terminados
           de {MODEL_SCREEN_PRICES_PERIOD}. Es un valor de referencia &quot;desde&quot;: la calidad
           del repuesto y el stock pueden cambiarlo, y te confirmamos el número antes de reparar. Precios vigentes, confirmados por el
           taller el {MODEL_PRICES_CONFIRMED_ON}.
         </p>
       </div>
-      <div className="overflow-x-auto px-6 py-2 sm:px-8">
-        <table className="w-full border-collapse text-left text-sm">
+      <div className="mt-6 overflow-x-auto">
+        <table className="w-full border-collapse text-left text-[16px]">
           <caption className="sr-only">
             Precios cobrados por reparaciones de {brand} en CABA, {MODEL_SCREEN_PRICES_PERIOD}
           </caption>
           <thead>
-            <tr className="border-b border-tc-smoke">
+            <tr className="border-y border-tc-smoke">
               <th scope="col" className="py-3 pr-4 font-semibold text-tc-silk">Modelo</th>
               <th scope="col" className="py-3 pr-4 font-semibold text-tc-silk">Reparación</th>
               <th scope="col" className="py-3 pr-4 font-semibold text-tc-silk">Desde (ARS)</th>
@@ -49,7 +49,7 @@ export default function BrandChargedPriceTable({ brand, prices }: { brand: strin
           </tbody>
         </table>
       </div>
-      <p className="px-6 pb-6 sm:px-8 pt-2 text-sm leading-6 text-tc-ash">
+      <p className="border-t border-tc-smoke pt-4 text-sm leading-6 text-tc-ash">
         Si tu modelo no figura, pedinos el presupuesto por WhatsApp. {CHARGING_PORT_WARRANTY_MESSAGE}
       </p>
     </section>
