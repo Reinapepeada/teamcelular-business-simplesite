@@ -196,10 +196,12 @@ export default function SucursalesPage() {
         <Link href="/zonas/balvanera" className="tc-link inline-flex min-h-11 items-center underline underline-offset-4">
           Desde Balvanera / Once
         </Link>
+      </nav>
+      <p className="text-center text-sm">
         <Link href="/en/phone-repair-buenos-aires" hrefLang="en" lang="en" className="tc-link inline-flex min-h-11 items-center underline underline-offset-4">
           Phone repair in English
         </Link>
-      </nav>
+      </p>
 
       <section className="mt-10 grid gap-6 md:grid-cols-2">
         <BranchMap
