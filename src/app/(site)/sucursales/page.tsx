@@ -17,7 +17,7 @@ const SITE_URL =
 const PAGE_URL = `${SITE_URL}/sucursales`;
 
 export const metadata: Metadata = {
-  title: "Sucursales Team Celular en CABA | Recoleta y Belgrano",
+  title: "Servicio Técnico de Celulares Cerca Tuyo | Recoleta y Belgrano",
   description:
     "Servicio técnico de celulares cerca tuyo en CABA: Paraguay 2451 (Recoleta) y Amenábar 2032 (Belgrano). Lunes a viernes de 10:30 a 18:00, sin turno.",
   alternates: {
@@ -114,13 +114,13 @@ export default function SucursalesPage() {
         />
         <div className="relative z-10 mx-auto max-w-4xl text-center">
           <p className="tc-eyebrow">
-            Recoleta y Belgrano
+            Sucursales Team Celular
           </p>
           <h1 className="tc-display mt-4">
-            Sucursales Team Celular en CABA
+            Servicio técnico de celulares en Recoleta y Belgrano
           </h1>
           <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-tc-ash">
-            Elegí el servicio técnico de celulares que te quede más cerca: Paraguay 2451, en Recoleta, o
+            Elegí la sucursal de Team Celular que te quede más cerca: Paraguay 2451, en Recoleta, o
             Amenábar 2032, en Belgrano. Atendemos sin turno, de lunes a viernes de 10:30 a 18:00.
           </p>
           {/* CRO 2026-12: 0 leads en 17 sesiones orgánicas; el WhatsApp de cada sede estaba debajo y sin medir. */}

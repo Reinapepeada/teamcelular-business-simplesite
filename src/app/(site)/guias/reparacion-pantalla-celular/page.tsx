@@ -1,6 +1,7 @@
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import Image from "next/image";
 import Link from "next/link";
+import { deliveryTimesText } from "@/lib/workshopStats";
 import type { Metadata } from "next";
 import ArticleSchema from "@/components/seo/ArticleSchema";
 import { ComparisonTable } from "@/components/seo/ComparisonGuidePage";
@@ -223,7 +224,7 @@ const faqScreen = [
   },
   {
     question: "¿Cuánto tiempo tarda el cambio de pantalla?",
-    answer: "De 2 a 4 horas si el repuesto está en stock. Si hay que pedirlo, te confirmamos el plazo al cotizar.",
+    answer: `De 2 a 4 horas si el repuesto está en stock. Si hay que pedirlo, te confirmamos el plazo al cotizar. ${deliveryTimesText("screen")}`,
   },
   {
     question: "¿La pantalla nueva viene con garantía?",

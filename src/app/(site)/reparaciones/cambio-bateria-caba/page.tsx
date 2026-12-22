@@ -9,6 +9,7 @@ import {
   IPHONE_PRICES_UPDATED,
 } from "../iphone/iphoneModels";
 import { formatArsPrice } from "@/lib/repairPrices";
+import DeliveryTimes from "@/components/seo/DeliveryTimes";
 
 const config = SERVICE_CONFIGS["cambio-bateria-caba"];
 
@@ -61,6 +62,7 @@ export default function CambioBateriaCabaPage() {
           </div>
         </div>
       </section>
+      <DeliveryTimes repair="battery" />
     </ServiceLandingPage>
   );
 }

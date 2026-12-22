@@ -18,6 +18,24 @@ export const SAME_DAY_FAQ = {
   answer: `Depende de la reparación y del repuesto. Team Celular entregó el mismo día 59 de 83 arreglos de pin de carga, 59 de 113 cambios de batería y 100 de 235 cambios de pantalla ${WORKSHOP_PERIOD}. ${QUOTE_TIMING}`,
 };
 
+/**
+ * Equipos ingresados antes de las 13. Misma fuente y período; consulta del 22/12/2026 sobre
+ * órdenes finalizadas. Porcentajes acumulados, en días corridos.
+ * Medido: pantalla 67, 82 y 89 % (84 casos); batería 65, 79 y 88 % (43 casos). Se publica redondeado a "X de cada 10".
+ */
+export const DELIVERY_TIMES = [
+  { outOfTen: 7, when: "el mismo día" },
+  { outOfTen: 8, when: "hasta el día siguiente" },
+  { outOfTen: 9, when: "dentro de los 3 días" },
+] as const;
+
+export const DELIVERY_LABELS = { screen: "cambios de pantalla", battery: "cambios de batería" } as const;
+
+export function deliveryTimesText(repair: keyof typeof DELIVERY_LABELS) {
+  const [sameDay, nextDay, threeDays] = DELIVERY_TIMES;
+  return `De los ${DELIVERY_LABELS[repair]} que entraron antes de las 13, entregamos cerca de ${sameDay.outOfTen} de cada 10 ${sameDay.when}, ${nextDay.outOfTen} de cada 10 ${nextDay.when} y ${threeDays.outOfTen} de cada 10 ${threeDays.when} (órdenes finalizadas ${WORKSHOP_PERIOD}). Más tarde, es menos probable que salga en el día.`;
+}
+
 export const BRAND_WORKSHOPS = {
   samsung: {
     period: WORKSHOP_PERIOD,

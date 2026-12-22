@@ -140,7 +140,7 @@ export default function FaceIdTouchIdGuidePage() {
       siteUrl={SITE_URL}
       pagePath={PAGE_PATH}
       pageLabel="Face ID / Touch ID"
-      title="Face ID o Touch ID no funciona: causas y solucion"
+      title="Face ID o Touch ID no funciona: causas y solución"
       heroDescription="Cuando Face ID o Touch ID dejan de andar, la falla puede ser de software, flex, sensores o placa. En Team Celular revisamos el equipo en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032). Después te confirmamos el plazo."
       badge="Diagnóstico avanzado"
       readingTime="6 min"

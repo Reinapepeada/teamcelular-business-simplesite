@@ -5,7 +5,7 @@ import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_CLEANING_PRICE,
 import { IPHONE_MODELS } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 import { BUSINESS_PROFILE } from "@/lib/businessProfile";
 import { INSTALLMENTS_MESSAGE, IPHONE_PARTS_WARRANTY_MESSAGE, SCREEN_BATTERY_TIMING_MESSAGE } from "@/lib/copyStandards";
-import { WORKSHOP_PERIOD } from "@/lib/workshopStats";
+import { WORKSHOP_PERIOD, deliveryTimesText } from "@/lib/workshopStats";
 
 // Precios del primer parrafo de cambio de pantalla: misma fuente que las tablas.
 // "desde" el piso del modelo: el iPhone 13 tiene una opción de pantalla más económica.
@@ -276,7 +276,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     faqs: [
       {
         q: "¿Cuánto tarda el cambio de batería?",
-        a: "1 a 2 horas si reservás con una seña y el repuesto está en stock. Si no, unas 4 horas, siempre que lo traigas antes de las 13. Te confirmamos el plazo antes de abrir el equipo.",
+        a: `1 a 2 horas si reservás con una seña y el repuesto está en stock. Si no, unas 4 horas, siempre que lo traigas antes de las 13. Te confirmamos el plazo antes de abrir el equipo. ${deliveryTimesText("battery")}`,
       },
       {
         q: "¿Cuánto sale cambiar la batería del celular?",
@@ -433,7 +433,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿Cuánto demora el cambio de pantalla?",
-        a: SCREEN_BATTERY_TIMING_MESSAGE,
+        a: `${SCREEN_BATTERY_TIMING_MESSAGE} ${deliveryTimesText("screen")}`,
       },
       {
         q: "¿La pantalla nueva tiene garantía?",

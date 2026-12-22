@@ -149,7 +149,7 @@ export default function WetPhoneGuidePage() {
       siteUrl={SITE_URL}
       pagePath={PAGE_PATH}
       pageLabel="Celular mojado"
-      title="Celular mojado: que hacer en las primeras 2 horas"
+      title="Celular mojado: qué hacer en las primeras 2 horas"
       heroDescription="Si se te mojó el celular: apagalo, no lo cargues y no lo metas en arroz ni le pases secador. La corrosión puede avanzar aunque el equipo prenda. Team Celular, en Paraguay 2451 Recoleta y Amenábar 2032 Belgrano (CABA), evalúa el daño bajo microscopio. Confirmamos el plazo según el estado del equipo; si requiere revisión de placa, el informe lleva hasta 72 horas hábiles."
       badge="Emergencia técnica"
       readingTime="5 min"
