@@ -21,7 +21,7 @@ export default function RepairPriceTable({
 }) {
   return (
     <section className="w-full">
-      <h2 className="text-2xl font-bold tracking-tight text-tc-charcoal dark:text-tc-paper md:text-3xl">
+      <h2 className="tc-heading">
         {title ?? `¿Cuánto sale reparar un ${brand} en CABA?`}
       </h2>
       {showIntroduction && <p className="mt-3 max-w-3xl text-[15px] leading-7 text-tc-graphite dark:text-tc-ash">
@@ -33,7 +33,7 @@ export default function RepairPriceTable({
 
       {!singlePriceColumn && <p className="mt-4 text-sm text-tc-ash sm:hidden">Deslizá la tabla para ver todos los precios.</p>}
       <div className="mt-6 overflow-x-auto" role="region" aria-label={`Precios de reparación de ${brand}`} tabIndex={singlePriceColumn ? undefined : 0}>
-        <table className={`w-full border-collapse text-left text-sm ${singlePriceColumn ? "table-fixed" : "min-w-[34rem]"}`}>
+        <table className={`w-full border-collapse text-left text-[16px] ${singlePriceColumn ? "table-fixed" : "min-w-[34rem]"}`}>
           <caption className="sr-only">
             Precios de reparación de {brand} en CABA, actualizados{singlePriceColumn ? ": " : " el "}
             {updatedLabel}
@@ -65,7 +65,7 @@ export default function RepairPriceTable({
                 </td>
                 <td className="py-3 pr-4 font-semibold tabular-nums text-tc-charcoal dark:text-tc-paper">
                   {singlePriceColumn && price.from !== price.to ? (
-                    <><span className="block">Desde <span className="block whitespace-nowrap">{formatArsPrice(price.from)}</span></span>{" "}<span className="mt-1 block">hasta <span className="block whitespace-nowrap">{formatArsPrice(price.to)}</span></span></>
+                    <><span className="whitespace-nowrap">{formatArsPrice(price.from)}</span> a <span className="whitespace-nowrap">{formatArsPrice(price.to)}</span></>
                   ) : formatArsPrice(price.from)}
                 </td>
                 {!singlePriceColumn && <td className="py-3 font-semibold tabular-nums text-tc-charcoal dark:text-tc-paper">

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import ArticleSchema from "@/components/seo/ArticleSchema";
 import AuthorByline from "@/components/seo/AuthorByline";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import ClosingCta from "@/components/brand/ClosingCta";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import GuideInterlinkSection from "@/components/seo/GuideInterlinkSection";
@@ -274,6 +275,7 @@ const faq = [
 
 export default function MotorolaRepairGuidePage() {
   return (
+    <>
     <div className="flex w-full justify-center px-4 py-8 sm:py-12">
       <ArticleSchema
         title="Reparación de Motorola en Buenos Aires | Servicio Técnico Team Celular"
@@ -592,5 +594,11 @@ export default function MotorolaRepairGuidePage() {
         />
       </article>
     </div>
+      <ClosingCta title="Pedí el precio para tu Motorola" text="Contanos modelo y falla. Te confirmamos precio, repuesto y plazo antes de abrirlo.">
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="motorola_guide_bottom_budget" ctaLocation="motorola_guide_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary">
+          Pedir presupuesto
+        </TrackedCtaLink>
+      </ClosingCta>
+    </>
   );
 }

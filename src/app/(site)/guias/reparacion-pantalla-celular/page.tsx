@@ -1,10 +1,13 @@
-import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import ArticleSchema from "@/components/seo/ArticleSchema";
 import { ComparisonTable } from "@/components/seo/ComparisonGuidePage";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import GuideInterlinkSection from "@/components/seo/GuideInterlinkSection";
+import ClosingCta from "@/components/brand/ClosingCta";
+import Rows from "@/components/brand/Rows";
+import { faqPageJsonLd, serializeJsonLd } from "@/lib/jsonLd";
 import { REVIEW_COST_MESSAGE, SCREEN_WARRANTY_MESSAGE } from "@/lib/copyStandards";
 import GuideByline from "@/components/seo/GuideByline";
 import RepairPriceTable from "@/components/seo/RepairPriceTable";
@@ -12,19 +15,6 @@ import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import RepairPriceInquiry from "@/components/repairs/RepairPriceInquiry";
 import { BRAND_REPAIR_PRICES, PRICES_UPDATED_LABEL, formatArsPrice } from "@/lib/repairPrices";
 import { IPHONE_MODELS, IPHONE_MODELS_WITH_PAGE, IPHONE_PRICES_UPDATED, lowestScreenPrice } from "@/app/(site)/reparaciones/iphone/iphoneModels";
-import {
-  FaMobileAlt,
-  FaTools,
-  FaCheckCircle,
-  FaShieldAlt,
-  FaClock,
-  FaExclamationTriangle,
-  FaEye,
-  FaFingerprint,
-  FaApple,
-  FaAndroid,
-  FaChartLine,
-} from "react-icons/fa";
 
 const SITE_URL = process.env.NEXT_PUBLIC_BASE_URL?.trim() || "https://teamcelular.com";
 
@@ -133,43 +123,31 @@ const damageTypes = [
   {
     title: "Pantalla rota o quebrada",
     description: "Vidrio frontal con grietas, astillas o completamente destrozado. El touch puede funcionar o no.",
-    Icon: FaExclamationTriangle,
-    severity: "Media-Alta",
     urgency: "Reparar pronto para evitar cortes",
   },
   {
     title: "Touch no responde",
     description: "La pantalla se ve bien pero no responde al tacto, responde parcialmente o tiene zonas muertas.",
-    Icon: FaFingerprint,
-    severity: "Alta",
     urgency: "Reparación urgente",
   },
   {
     title: "Manchas o líneas en display",
     description: "Manchas negras, líneas verticales/horizontales, pixeles muertos o colores distorsionados.",
-    Icon: FaEye,
-    severity: "Media",
     urgency: "Puede empeorar con el tiempo",
   },
   {
     title: "Pantalla negra (no enciende)",
     description: "El celular funciona (suena, vibra) pero la pantalla permanece negra o muy tenue.",
-    Icon: FaMobileAlt,
-    severity: "Crítica",
     urgency: "Reparación inmediata",
   },
   {
     title: "Pantalla despegada o levantada",
     description: "El display se separa del marco, puede ser por golpe, batería hinchada o adhesivo deteriorado.",
-    Icon: FaExclamationTriangle,
-    severity: "Alta",
     urgency: "Riesgo de daño mayor",
   },
   {
     title: "Brillo bajo o parpadeo",
     description: "Brillo muy bajo incluso al máximo, parpadeo constante o backlight intermitente.",
-    Icon: FaEye,
-    severity: "Media",
     urgency: "Puede ser pantalla o placa",
   },
 ];
@@ -179,31 +157,26 @@ const replacementProcess = [
     step: "1. Diagnóstico completo",
     detail: "Verificamos que el problema sea realmente la pantalla y no la placa lógica. Probamos touch, Face ID/Touch ID, sensores de proximidad y cámaras. Fotografiamos el estado inicial.",
     duration: "15-20 min",
-    Icon: FaTools,
   },
   {
     step: "2. Desmontaje profesional",
     detail: "Abrimos el equipo, desconectamos batería por seguridad, removemos pantalla dañada y verificamos estado de conectores flex.",
     duration: "20-30 min",
-    Icon: FaMobileAlt,
   },
   {
     step: "3. Transferencia de componentes",
     detail: "Según el modelo, conservamos o transferimos los componentes necesarios y revisamos el estado de los sensores originales. Te avisamos si el golpe dañó alguna función antes de avanzar.",
     duration: "15-25 min",
-    Icon: FaFingerprint,
   },
   {
     step: "4. Instalación y calibración",
     detail: "Instalamos la pantalla, conectamos los flex y renovamos el adhesivo. La configuración o calibración depende del modelo y del repuesto; abrir el equipo no garantiza recuperar la resistencia al agua original.",
     duration: "20-30 min",
-    Icon: FaCheckCircle,
   },
   {
     step: "5. Test de calidad",
     detail: "Probamos touch en todas las zonas, Face ID/Touch ID, sensores, brillo y colores, y te informamos la cobertura en el presupuesto.",
     duration: "15 min",
-    Icon: FaShieldAlt,
   },
 ];
 
@@ -268,7 +241,7 @@ const faqScreen = [
 
 export default function ScreenReplacementGuide() {
   return (
-    <div className="flex w-full justify-center px-4 py-16">
+    <div className="w-full overflow-x-clip bg-tc-canvas text-tc-silk">
       <ArticleSchema
         title="Cambio de pantalla de celular: precios por marca en CABA"
         description={`Precios de cambio de pantalla desde ${SCREEN_FROM}, según modelo y repuesto. Consulta por WhatsApp en Recoleta y Belgrano.`}
@@ -284,49 +257,40 @@ export default function ScreenReplacementGuide() {
           { name: "Cambio de pantalla", url: `${SITE_URL}/guias/reparacion-pantalla-celular` },
         ]}
       />
-      <article className="w-full max-w-6xl space-y-16">
-        {/* Breadcrumbs */}
-        <nav className="flex items-center gap-2 text-sm text-tc-graphite dark:text-tc-ash">
-          <Link href="/" className="hover:text-tc-link-ink dark:hover:text-tc-link transition">
-            Inicio
-          </Link>
-          <span>/</span>
-          <Link href="/guias" className="hover:text-tc-link-ink dark:hover:text-tc-link transition">
-            Guías
-          </Link>
-          <span>/</span>
-          <span className="text-tc-charcoal dark:text-tc-silk font-semibold">
-            Cambio de Pantalla
-          </span>
-        </nav>
-
-        <header className="space-y-5 rounded-[28px] bg-tc-charcoal p-5 sm:p-10 md:p-12">
-          <p className="text-sm font-semibold text-tc-link">Recoleta y Belgrano · CABA</p>
-          <h1 className="max-w-4xl text-[clamp(1.9rem,4.5vw,3.25rem)] font-semibold leading-tight tracking-tight text-tc-paper">
-            Cambio de pantalla de celular: precios y opciones para tu modelo
-          </h1>
-          <p className="max-w-3xl text-lg leading-8 text-tc-ash">
-            {SCREEN_ANSWER}{" "}
-            El precio depende del modelo y del repuesto; no todas las pantallas cuestan lo mismo.
-            Te confirmamos el valor, las funciones del repuesto y el stock antes de reparar.
-            Con repuesto disponible, el cambio suele llevar de 2 a 4 horas.
-          </p>
-          <p className="text-sm leading-6 text-tc-ash">
-            Paraguay 2451, Recoleta · Amenábar 2032, Belgrano.
-          </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-            <Link href="#precios-pantalla" className="inline-flex min-h-11 items-center font-semibold text-tc-link underline underline-offset-4">Ver precios por marca y modelo</Link>
-            <GuideByline modifiedTime="2026-11-27T00:00:00Z" tone="light" />
-          </div>
+      <article>
+        <header className="tc-section !pb-0 !pt-6">
+          <nav aria-label="Ruta de navegación" className="flex flex-wrap items-center gap-2 text-sm text-tc-ash">
+            <Link href="/" className="inline-flex min-h-11 items-center hover:text-tc-paper">Inicio</Link>
+            <span aria-hidden>/</span>
+            <Link href="/guias" className="inline-flex min-h-11 items-center hover:text-tc-paper">Guías</Link>
+            <span aria-hidden>/</span>
+            <span>Cambio de pantalla</span>
+          </nav>
+          <h1 className="tc-display mt-6 max-w-5xl">Cambio de pantalla de celular: precios y opciones para tu modelo</h1>
+          <div className="mt-8 grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
+            <div>
+              <p className="text-pretty text-[19px] leading-relaxed text-tc-ash">
+                {SCREEN_ANSWER}{" "}
+                El precio depende del modelo y del repuesto; no todas las pantallas cuestan lo mismo.
+                Te confirmamos el valor, las funciones del repuesto y el stock antes de reparar.
+                Con repuesto disponible, el cambio suele llevar de 2 a 4 horas.
+              </p>
+              <p className="mt-4 text-[15px] text-tc-ash">Paraguay 2451, Recoleta · Amenábar 2032, Belgrano.</p>
+              <Link href="#precios-pantalla" className="tc-link mt-3 inline-flex min-h-11 items-center text-[17px] underline underline-offset-4">Ver precios por marca y modelo</Link>
+              <div className="mt-3"><GuideByline modifiedTime="2026-11-27T00:00:00Z" tone="light" /></div>
+            </div>
+            <div>
           <RepairPriceInquiry
             repair="cambiar la pantalla de mi celular"
             symptoms={["Vidrio roto", "Líneas o manchas", "Táctil no responde", "Pantalla negra", "Pantalla levantada"]}
             ctaName="screen_guide_price_whatsapp"
             ctaLocation="screen_guide_hero"
           />
+            </div>
+          </div>
         </header>
 
-        <section id="precios-pantalla" className="scroll-mt-24 space-y-6">
+        <section id="precios-pantalla" className="tc-section scroll-mt-24 space-y-10">
           <nav aria-label="Precios de pantalla por marca" className="flex flex-wrap gap-3">
             {SCREEN_PRICE_GROUPS.map((group) => (
               <Link key={group.id} href={`#precios-pantalla-${group.id}`} className="inline-flex min-h-11 items-center rounded-full border border-tc-line px-4 py-2 font-semibold text-tc-link-ink underline underline-offset-4 dark:border-tc-graphite dark:text-tc-link">{group.brand}</Link>
@@ -356,72 +320,36 @@ export default function ScreenReplacementGuide() {
           </BranchWhatsAppButton>
         </section>
 
-        <section className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+        <section className="tc-section grid gap-8 !pt-0 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           <div>
-            <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-tc-charcoal dark:text-tc-silk">
-              Lo que más nos preguntan antes de cambiar la pantalla
-            </h2>
-            <p className="mt-4 text-lg leading-8 text-tc-graphite dark:text-tc-ash">
+            <h2 className="tc-heading">Lo que más nos preguntan antes de cambiar la pantalla</h2>
+            <p className="tc-body mt-5">
               El cambio de pantalla no borra los datos. Antes de reparar revisamos si el daño está en el
               módulo, en el flex o en la placa, y te confirmamos el precio. El plazo depende del stock y del diagnóstico.
             </p>
-            <Link
-              href="/reparaciones/cambio-pantalla-caba"
-              className="mt-6 inline-flex min-h-12 items-center rounded-full bg-tc-action px-6 py-3 font-semibold text-tc-paper transition hover:bg-tc-action-hover"
-            >
-              Ver precio para tu modelo
-            </Link>
+            <Link href="/reparaciones/cambio-pantalla-caba" className="tc-link mt-4 inline-flex min-h-11 items-center text-[17px]">Ver precio para tu modelo ›</Link>
           </div>
-          <div className="divide-y divide-tc-mist dark:divide-tc-graphite">
-            {quickAnswers.map((item) => (
-              <div key={item.question} className="py-5 first:pt-0">
-                <h3 className="text-lg font-semibold text-tc-charcoal dark:text-tc-silk">{item.question}</h3>
-                <p className="mt-2 leading-7 text-tc-graphite dark:text-tc-ash">{item.answer}</p>
-              </div>
-            ))}
+          <Rows stacked items={quickAnswers.map(({ question, answer }) => ({ title: question, text: answer }))} />
+        </section>
+
+        <section className="tc-section grid items-start gap-8 !pt-0 lg:grid-cols-2 lg:gap-14">
+          <div className="lg:order-2 lg:sticky lg:top-28">
+            <Image
+              src="/images/guias/fallas/pantalla.webp"
+              alt="Ilustración de un celular con el vidrio, la pantalla y el cuerpo separados en capas"
+              width={800} height={600} sizes="(min-width: 1024px) 540px, 100vw"
+              className="tc-fade-edges aspect-[4/3] w-full object-cover"
+            />
+          </div>
+          <div>
+            <h2 className="tc-heading">Tipos de daños en pantallas de celular</h2>
+            <Rows stacked className="mt-8" items={damageTypes.map(({ title, description, urgency }) => ({ title, text: description, note: urgency }))} />
           </div>
         </section>
 
-        {/* Tipos de daños */}
-        <section className="space-y-8">
-          <div className="text-center">
-            <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-tc-charcoal dark:text-tc-silk">
-              Tipos de daños en pantallas de celular
-            </h2>
-            <p className="mt-3 text-lg text-tc-graphite dark:text-tc-ash">
-              Identificá el problema de tu pantalla
-            </p>
-          </div>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {damageTypes.map((damage) => {
-              const Icon = damage.Icon;
-              return (
-                <div
-                  key={damage.title}
-                  className="bg-tc-charcoal rounded-[28px] p-6 transition"
-                >
-                  <div className="mb-4 flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-tc-link-soft text-2xl text-tc-link-ink dark:bg-tc-link-ink/40 dark:text-tc-link">
-                      <Icon />
-                    </div>
-                    <span className="rounded-full bg-tc-link-soft px-3 py-1 text-xs font-semibold text-tc-link-ink dark:bg-tc-link-ink/40 dark:text-tc-link">
-                      {damage.severity}
-                    </span>
-                  </div>
-                  <h3 className="mb-2 text-xl font-semibold text-tc-charcoal dark:text-tc-silk">
-                    {damage.title}
-                  </h3>
-                  <p className="mb-3 text-tc-graphite dark:text-tc-ash">{damage.description}</p>
-                  <p className="text-sm font-semibold text-tc-link">{damage.urgency}</p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        <section id="comparar-pantallas" className="scroll-mt-24 space-y-6 text-tc-graphite dark:text-tc-ash">
-          <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-paper md:text-3xl">Pantalla original, Soft OLED, Hard OLED o InCell: ¿qué conviene?</h2>
-          <p className="leading-8">Para comparar presupuestos de iPhone, separá procedencia y tecnología. Original indica el origen de una pieza; OLED y LCD describen tecnologías de pantalla. En los repuestos ofrecidos como InCell hablamos de una alternativa LCD, no de OLED. Soft OLED y Hard OLED son dos construcciones de panel OLED. Ningún nombre comercial garantiza por sí solo todas las funciones del teléfono.</p>
+        <section id="comparar-pantallas" className="tc-section scroll-mt-24 space-y-6 text-tc-ash">
+          <h2 className="tc-heading max-w-4xl">Pantalla original, Soft OLED, Hard OLED o InCell: ¿qué conviene?</h2>
+          <p className="tc-body max-w-[75ch]">Para comparar presupuestos de iPhone, separá procedencia y tecnología. Original indica el origen de una pieza; OLED y LCD describen tecnologías de pantalla. En los repuestos ofrecidos como InCell hablamos de una alternativa LCD, no de OLED. Soft OLED y Hard OLED son dos construcciones de panel OLED. Ningún nombre comercial garantiza por sí solo todas las funciones del teléfono.</p>
           <ComparisonTable caption="Opciones de pantalla: disponibilidad y resultado a confirmar para cada modelo" columns={["Criterio", "Original", "Soft OLED", "Hard OLED", "InCell LCD"]} rows={[
             { label: "Qué describe", values: ["Procedencia: confirmar si es nueva, usada o reacondicionada.", "Panel OLED alternativo con sustrato flexible.", "Panel OLED alternativo con sustrato rígido.", "Conjunto LCD alternativo con tecnología in-cell."] },
             { label: "Qué conviene comprobar", values: ["Origen, condición, compatibilidad y proceso de configuración.", "Proveedor, ajuste, brillo y funciones para el modelo.", "Ajuste, terminación y condiciones de uso para el modelo.", "Compatibilidad, brillo, contraste y funciones frente al panel de fábrica."] },
@@ -429,136 +357,53 @@ export default function ScreenReplacementGuide() {
             { label: "Lo que no asegura el nombre", values: ["Que sea nueva, que esté configurada o que no tenga desgaste previo.", "Funciones idénticas al original ni calibración automática.", "Un precio o una resistencia universal frente a Soft OLED.", "Equivalencia a OLED ni un resultado igual en todos los modelos."] },
             { label: "Precio instalado", values: ["Pedir cotización por modelo y condición.", "Pedir cotización por modelo y proveedor.", "Pedir cotización por modelo y proveedor.", "Pedir cotización por modelo y proveedor."] },
           ]} />
-          <p className="leading-8">No todos los iPhone traen OLED: por ejemplo, el <a href="https://www.apple.com/la/iphone/compare/?modelList=iphone-11,iphone-11-pro" className="text-tc-link-ink underline dark:text-tc-link" rel="noopener noreferrer">iPhone 11 común usa LCD y el 11 Pro usa OLED</a>. En Android también cambia según el modelo exacto. No recomendamos una tecnología por el nombre de una familia completa. Los precios por marca de esta guía son referencias del catálogo publicado; no son un tarifario de cada calidad de panel.</p>
+          <p className="tc-body max-w-[75ch]">No todos los iPhone traen OLED: por ejemplo, el <a href="https://www.apple.com/la/iphone/compare/?modelList=iphone-11,iphone-11-pro" className="tc-link underline underline-offset-4" rel="noopener noreferrer">iPhone 11 común usa LCD y el 11 Pro usa OLED</a>. En Android también cambia según el modelo exacto. No recomendamos una tecnología por el nombre de una familia completa. Los precios por marca de esta guía son referencias del catálogo publicado; no son un tarifario de cada calidad de panel.</p>
           <BranchWhatsAppButton ctaName="screen_comparison_whatsapp" ctaLocation="screen_comparison_after_table" message="Hola Team Celular, quiero comparar pantallas original, OLED o InCell para mi equipo. Marca y modelo: __. Falla: __. Quiero saber el precio instalado y las funciones de cada opción." className="tc-btn tc-btn-primary w-full sm:w-auto">Comparar opciones para mi modelo</BranchWhatsAppButton>
-          <h3 className="text-xl font-semibold text-tc-charcoal dark:text-tc-paper">¿Original significa nuevo y sin avisos?</h3>
-          <p className="leading-8">No necesariamente. Pedí que se aclare si la pieza es nueva, retirada de otro equipo o reacondicionada. Una pantalla reacondicionada puede conservar un panel original con otras partes reemplazadas; la palabra original, sola, no explica ese trabajo ni el estado del conjunto. La configuración necesaria depende del iPhone y de la pieza utilizada.</p>
-          <p className="leading-8">Apple explica cómo consultar el historial de piezas y servicios en los modelos compatibles y qué mensajes pueden aparecer. Un aviso requiere interpretación para ese equipo; no ofrecemos borrarlo como promesa general. Revisamos antes de reparar qué funciones se pueden conservar y qué debe quedar asentado en el presupuesto.</p>
-          <h3 className="text-xl font-semibold text-tc-charcoal dark:text-tc-paper">¿Qué probamos antes de entregar la pantalla?</h3>
-          <p className="leading-8">Probamos imagen, brillo, respuesta táctil y las funciones relacionadas con el trabajo. El estado previo de sensores, flex y cámaras importa: cambiar el display no repara por sí solo un sensor dañado. True Tone, funciones de pantalla y configuración se confirman según modelo y repuesto; no dependen solo de que la etiqueta diga OLED.</p>
-          <p className="leading-8">La apertura tampoco garantiza recuperar la resistencia al agua de fábrica. Preguntá por el adhesivo y los cuidados que correspondan al trabajo. Si el costo del módulo te hace dudar, compará el presupuesto con <Link href="/guias/reparar-celular-o-comprar-otro" className="text-tc-link-ink underline dark:text-tc-link">la alternativa de comprar otro celular</Link>. Si tenés cobertura vigente, revisá primero <Link href="/guias/presupuesto-service-oficial-segunda-opinion" className="text-tc-link-ink underline dark:text-tc-link">el canal oficial y las opciones independientes</Link>.</p>
-          <h3 className="text-xl font-semibold text-tc-charcoal dark:text-tc-paper">¿Qué fuentes usamos para esta comparación?</h3>
-          <p className="text-sm leading-7">Revisada el 15 de octubre de 2026. Fuentes: <a href="https://support.apple.com/es-lamr/103256" className="text-tc-link-ink underline dark:text-tc-link" rel="noopener noreferrer">Apple: pantallas originales, funciones e historial de piezas</a>; <a href="https://www.phonerepairspares.com/products/screens-grade-guide" className="text-tc-link-ink underline dark:text-tc-link" rel="noopener noreferrer">PRSPARES: clasificación de sus paneles Soft OLED, Hard OLED e InCell</a>. La clasificación del proveedor explica términos comerciales, no acredita las prestaciones de un repuesto instalado por Team. Confirmamos la pieza disponible y sus condiciones antes de cotizar.</p>
-          <p className="leading-8">Para cotizar tu equipo, consultá el <Link href="/reparaciones/cambio-pantalla-caba" className="text-tc-link-ink underline dark:text-tc-link">servicio de cambio de pantalla en CABA</Link>. Indicá marca, modelo y falla: confirmamos las opciones disponibles, la condición del repuesto y el precio instalado antes de avanzar.</p>
+          <h3 className="tc-subheading pt-4">¿Original significa nuevo y sin avisos?</h3>
+          <p className="tc-body max-w-[75ch]">No necesariamente. Pedí que se aclare si la pieza es nueva, retirada de otro equipo o reacondicionada. Una pantalla reacondicionada puede conservar un panel original con otras partes reemplazadas; la palabra original, sola, no explica ese trabajo ni el estado del conjunto. La configuración necesaria depende del iPhone y de la pieza utilizada.</p>
+          <p className="tc-body max-w-[75ch]">Apple explica cómo consultar el historial de piezas y servicios en los modelos compatibles y qué mensajes pueden aparecer. Un aviso requiere interpretación para ese equipo; no ofrecemos borrarlo como promesa general. Revisamos antes de reparar qué funciones se pueden conservar y qué debe quedar asentado en el presupuesto.</p>
+          <h3 className="tc-subheading pt-4">¿Qué probamos antes de entregar la pantalla?</h3>
+          <p className="tc-body max-w-[75ch]">Probamos imagen, brillo, respuesta táctil y las funciones relacionadas con el trabajo. El estado previo de sensores, flex y cámaras importa: cambiar el display no repara por sí solo un sensor dañado. True Tone, funciones de pantalla y configuración se confirman según modelo y repuesto; no dependen solo de que la etiqueta diga OLED.</p>
+          <p className="tc-body max-w-[75ch]">La apertura tampoco garantiza recuperar la resistencia al agua de fábrica. Preguntá por el adhesivo y los cuidados que correspondan al trabajo. Si el costo del módulo te hace dudar, compará el presupuesto con <Link href="/guias/reparar-celular-o-comprar-otro" className="tc-link underline underline-offset-4">la alternativa de comprar otro celular</Link>. Si tenés cobertura vigente, revisá primero <Link href="/guias/presupuesto-service-oficial-segunda-opinion" className="tc-link underline underline-offset-4">el canal oficial y las opciones independientes</Link>.</p>
+          <h3 className="tc-subheading pt-4">¿Qué fuentes usamos para esta comparación?</h3>
+          <p className="max-w-[90ch] text-sm leading-7">Revisada el 15 de octubre de 2026. Fuentes: <a href="https://support.apple.com/es-lamr/103256" className="tc-link underline underline-offset-4" rel="noopener noreferrer">Apple: pantallas originales, funciones e historial de piezas</a>; <a href="https://www.phonerepairspares.com/products/screens-grade-guide" className="tc-link underline underline-offset-4" rel="noopener noreferrer">PRSPARES: clasificación de sus paneles Soft OLED, Hard OLED e InCell</a>. La clasificación del proveedor explica términos comerciales, no acredita las prestaciones de un repuesto instalado por Team. Confirmamos la pieza disponible y sus condiciones antes de cotizar.</p>
+          <p className="tc-body max-w-[75ch]">Para cotizar tu equipo, consultá el <Link href="/reparaciones/cambio-pantalla-caba" className="tc-link underline underline-offset-4">servicio de cambio de pantalla en CABA</Link>. Indicá marca, modelo y falla: confirmamos las opciones disponibles, la condición del repuesto y el precio instalado antes de avanzar.</p>
         </section>
 
-        {/* Proceso de reemplazo */}
-        <section className="space-y-8">
-          <div className="text-center">
-            <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-tc-charcoal dark:text-tc-silk">
-              Proceso de cambio de pantalla
-            </h2>
-            <p className="mt-3 text-lg text-tc-graphite dark:text-tc-ash">
-              Del diagnóstico a las pruebas de entrega
-            </p>
-          </div>
-          <div className="space-y-6">
-            {replacementProcess.map((process) => {
-              const Icon = process.Icon;
-              return (
-                <div
-                  key={process.step}
-                  className="bg-tc-charcoal rounded-[28px] p-8 transition"
-                >
-                  <div className="flex flex-col md:flex-row gap-6">
-                    <div className="flex-shrink-0">
-                      <div className="flex h-16 w-16 items-center justify-center rounded-[20px] bg-tc-smoke text-tc-link">
-                        <Icon />
-                      </div>
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between mb-3">
-                        <h3 className="text-xl font-semibold text-tc-link dark:text-tc-link">
-                          {process.step}
-                        </h3>
-                        <span className="flex items-center gap-2 rounded-full bg-tc-link-soft px-3 py-1 text-sm font-semibold text-tc-link-ink dark:bg-tc-link-ink/40 dark:text-tc-link">
-                          <FaClock />
-                          {process.duration}
-                        </span>
-                      </div>
-                      <p className="leading-relaxed text-tc-graphite dark:text-tc-ash">
-                        {process.detail}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="space-y-8">
-          <div className="text-center">
-            <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-tc-charcoal dark:text-tc-silk">
-              Preguntas frecuentes sobre cambio de pantalla
-            </h2>
-            <p className="mt-3 text-lg text-tc-graphite dark:text-tc-ash">
-              Respondemos las dudas más comunes
-            </p>
-          </div>
-          <div className="space-y-4">
-            {faqScreen.slice(quickAnswers.length).map((faq, index) => (
-              <details
-                key={index}
-                className="bg-tc-charcoal group rounded-[28px] p-6 transition"
-              >
-                <summary className="flex min-h-11 items-center cursor-pointer text-lg font-semibold text-tc-link group-hover:text-tc-link-ink dark:group-hover:text-tc-link dark:text-tc-link">
-                  {faq.question}
-                </summary>
-                <p className="mt-4 leading-relaxed text-tc-graphite dark:text-tc-ash">
-                  {faq.answer}
-                </p>
-              </details>
+        <section className="tc-section !pt-0">
+          <h2 className="tc-heading">Proceso de cambio de pantalla</h2>
+          <ol className="mt-10 grid gap-x-14 gap-y-10 md:grid-cols-2">
+            {replacementProcess.map((process) => (
+              <li key={process.step}>
+                <h3 className="tc-subheading">{process.step}</h3>
+                <p className="mt-1 text-[15px] text-tc-link">{process.duration}</p>
+                <p className="tc-body mt-2">{process.detail}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
 
-        {/* CTA Final */}
-        <section className="bg-tc-charcoal rounded-[28px] p-10 text-center md:p-16">
-          <h2 className="mb-6 text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1.1] text-tc-charcoal dark:text-tc-silk">
-            ¿Tu pantalla está rota o no funciona?
-          </h2>
-          <p className="mx-auto mb-8 max-w-2xl text-lg text-tc-graphite dark:text-tc-ash">
-            {REVIEW_COST_MESSAGE} Confirmá modelo, precio y stock con la sucursal que te quede más cerca.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <BranchWhatsAppButton
-              ctaName="screen_guide_footer_whatsapp"
-              ctaLocation="screen_guide_footer"
-              message="Hola Team Celular, leí la guía de cambio de pantalla. Quiero consultar el precio para mi celular."
-              className="tc-btn tc-btn-primary"
-            >
-              Consultar precio por WhatsApp
-            </BranchWhatsAppButton>
-            <Link
-              href="/contacto"
-              className="rounded-full border-2 border-tc-link px-8 py-4 text-lg font-semibold text-tc-link transition hover:bg-tc-link/10"
-            >
-              Visitar laboratorio
-            </Link>
-          </div>
+        <section className="tc-section !pt-0">
+          <h2 className="tc-heading">Preguntas frecuentes sobre cambio de pantalla</h2>
+          <Rows className="mt-10" items={faqScreen.slice(quickAnswers.length).map(({ question, answer }) => ({ title: question, text: answer }))} />
+          <p className="tc-body mt-8 max-w-3xl">{REVIEW_COST_MESSAGE}</p>
         </section>
 
-        <GuideInterlinkSection currentGuide="/guias/reparacion-pantalla-celular" />
+        <div className="tc-section !pt-0"><GuideInterlinkSection currentGuide="/guias/reparacion-pantalla-celular" /></div>
 
-        {/* Schema.org */}
+        <ClosingCta title="¿Tu pantalla está rota o no funciona?" text="Confirmá modelo, precio y stock con la sucursal que te quede más cerca.">
+          <BranchWhatsAppButton
+            ctaName="screen_guide_footer_whatsapp"
+            ctaLocation="screen_guide_footer"
+            message="Hola Team Celular, leí la guía de cambio de pantalla. Quiero consultar el precio para mi celular."
+            className="tc-btn tc-btn-primary"
+          >
+            Consultar precio por WhatsApp
+          </BranchWhatsAppButton>
+        </ClosingCta>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              "mainEntity": faqScreen.map((faq) => ({
-                "@type": "Question",
-                "name": faq.question,
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": faq.answer,
-                },
-              })),
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqPageJsonLd(faqScreen)) }}
         />
       </article>
     </div>

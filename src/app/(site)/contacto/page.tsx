@@ -1,3 +1,4 @@
+import ClosingCta from "@/components/brand/ClosingCta";
 import { WARRANTY_SCOPE_MESSAGE } from "@/lib/copyStandards";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -179,7 +180,7 @@ export default function ContactoPage() {
                 </nav>
 
                 <header className="max-w-3xl">
-                        <h1 className="text-[clamp(1.875rem,4.5vw,3rem)] font-semibold leading-tight tracking-tight text-tc-paper">
+                        <h1 className="tc-display">
                             Contacto directo con el laboratorio en CABA
                         </h1>
                         <p className="mt-4 text-base leading-7 text-tc-ash sm:text-lg">
@@ -204,7 +205,7 @@ export default function ContactoPage() {
                 </header>
 
                 <section id="ubicacion" className="scroll-mt-24 space-y-6">
-                    <h2 className="text-2xl font-semibold text-tc-charcoal dark:text-tc-silk">
+                    <h2 className="tc-heading">
                         Nuestras sucursales en CABA
                     </h2>
                     <div className="grid gap-6 lg:grid-cols-2">
@@ -378,7 +379,7 @@ export default function ContactoPage() {
                 </section>
 
                 <section className="border-t border-tc-smoke pt-6">
-                    <h2 className="text-2xl font-semibold text-tc-paper">
+                    <h2 className="tc-heading">
                         Seguinos en redes sociales
                     </h2>
                     <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -412,7 +413,7 @@ export default function ContactoPage() {
                 </section>
 
                 <section className="border-t border-tc-smoke pt-6">
-                    <h2 className="text-2xl font-semibold text-tc-paper">
+                    <h2 className="tc-heading">
                         Preguntas frecuentes
                     </h2>
                     <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -461,6 +462,9 @@ export default function ContactoPage() {
                     }}
                 />
             </div>
+            <ClosingCta title="Contanos qué le pasa a tu celular" text="Elegí marca, modelo y falla. Te respondemos con precio y plazo antes de que lo traigas.">
+                <Link href="/presupuesto-reparacion#solicitar-presupuesto" className="tc-btn tc-btn-primary">Pedir presupuesto</Link>
+            </ClosingCta>
         </section>
     );
 }

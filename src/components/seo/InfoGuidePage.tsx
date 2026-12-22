@@ -5,6 +5,7 @@ import ArticleSchema from "@/components/seo/ArticleSchema";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import GuideByline from "@/components/seo/GuideByline";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
+import ClosingCta from "@/components/brand/ClosingCta";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import { faqPageJsonLd, serializeJsonLd } from "@/lib/jsonLd";
@@ -59,6 +60,7 @@ export default function InfoGuidePage({ guide, eyebrow, lead, keyPoints, toc, fa
   const url = `${siteUrl}${guide.path}`;
   const guideKey = guide.path.split("/").at(-1)!.replaceAll("-", "_");
   return (
+    <>
     <article className="mx-auto w-full max-w-[808px] space-y-10 bg-tc-canvas px-4 py-8 text-tc-ash sm:px-6 sm:py-12 [&_p]:leading-7 [&_li]:leading-7 [&_a:not(.tc-btn)]:text-tc-link [&_a:not(.tc-btn)]:underline [&_a:not(.tc-btn)]:underline-offset-4">
       <ArticleSchema title={guide.title} description={guide.description} publishedTime={guide.publishedTime} modifiedTime={guide.publishedTime} image={`${siteUrl}/opengraph-image.png`} url={url} about={[...guide.about]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqPageJsonLd(faq)) }} />
@@ -110,17 +112,16 @@ export default function InfoGuidePage({ guide, eyebrow, lead, keyPoints, toc, fa
           {sources.map((source) => <li key={source.href}><a href={source.href} rel="noopener noreferrer">{source.label}</a></li>)}
         </ul>
       </section>
-      <footer className="space-y-4 border-t border-tc-smoke pt-6">
-        <h2 className="text-xl font-semibold text-tc-silk">¿Tu celular ya tiene un problema?</h2>
-        <p>Contanos marca, modelo y qué le pasa. Atendemos en Paraguay 2451, Recoleta, y Amenábar 2032, Belgrano, de lunes a viernes de 10:30 a 18:00.</p>
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName={`info_guide_budget_${guideKey}`} ctaLocation="info_guide_footer" ctaVariant="primary" className="tc-btn tc-btn-primary">Pedir presupuesto</TrackedCtaLink>
-          <BranchWhatsAppButton ctaName={`info_guide_whatsapp_${guideKey}`} ctaLocation="info_guide_footer" message={`Hola Team Celular, leí la guía «${guide.label}» y tengo una consulta. Marca y modelo: __.`} className="tc-btn tc-btn-ghost">Consultar por WhatsApp</BranchWhatsAppButton>
-        </div>
+      <nav aria-label="Seguí leyendo" className="border-t border-tc-smoke pt-6">
         <ul className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
           {related.map((item) => <li key={item.href}><Link href={item.href} prefetch={false} className="inline-flex min-h-11 items-center">{item.label}</Link></li>)}
         </ul>
-      </footer>
+      </nav>
     </article>
+    <ClosingCta title="¿Tu celular ya tiene un problema?" text="Contanos marca, modelo y qué le pasa. Atendemos en Paraguay 2451, Recoleta, y Amenábar 2032, Belgrano, de lunes a viernes de 10:30 a 18:00.">
+      <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName={`info_guide_budget_${guideKey}`} ctaLocation="info_guide_footer" ctaVariant="primary" className="tc-btn tc-btn-primary">Pedir presupuesto</TrackedCtaLink>
+      <BranchWhatsAppButton ctaName={`info_guide_whatsapp_${guideKey}`} ctaLocation="info_guide_footer" message={`Hola Team Celular, leí la guía «${guide.label}» y tengo una consulta. Marca y modelo: __.`} className="tc-link inline-flex min-h-11 items-center text-[17px]">Consultar por WhatsApp ›</BranchWhatsAppButton>
+    </ClosingCta>
+    </>
   );
 }

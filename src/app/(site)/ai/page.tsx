@@ -3,6 +3,7 @@ import { AI_DESCRIPTION, AI_DISAMBIGUATION, AI_FILES, AI_PAGES, createAiGraph } 
 import { BRANCHES, BUSINESS_PROFILE } from "@/lib/businessProfile";
 import { HOME_FAQS } from "@/lib/homeFaqs";
 import { REPAIR_CASE } from "@/lib/repairCase";
+import ClosingCta from "@/components/brand/ClosingCta";
 import RepairPriceTable from "@/components/seo/RepairPriceTable";
 import { POPULAR_REPAIR_PRICES, PRICES_UPDATED_LABEL } from "@/lib/repairPrices";
 import { buildWebsiteMetadata } from "@/lib/seoMetadata";
@@ -90,6 +91,10 @@ export default function AiBrandPage() {
           ))}
         </ul>
       </section>
+
+      <ClosingCta title="¿Tenés un equipo para reparar?" text="Contanos marca, modelo y falla. Te confirmamos precio y plazo antes de empezar.">
+        <Link href="/presupuesto-reparacion#solicitar-presupuesto" className="tc-btn tc-btn-primary">Pedir presupuesto</Link>
+      </ClosingCta>
     </div>
   );
 }

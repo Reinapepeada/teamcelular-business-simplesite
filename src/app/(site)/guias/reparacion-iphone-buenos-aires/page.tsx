@@ -30,6 +30,7 @@ import BrandMark from "@/components/guides/BrandMark";
 import ChoicePanels from "@/components/guides/ChoicePanels";
 import FaultPanel from "@/components/guides/FaultPanel";
 import { BRAND_WORKSHOPS } from "@/lib/workshopStats";
+import ClosingCta from "@/components/brand/ClosingCta";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import IphonePriceQuote from "@/components/repairs/IphonePriceQuote";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
@@ -292,6 +293,7 @@ const faq = [
 
 export default function IphoneRepairGuidePage() {
   return (
+    <>
     <div className="flex w-full justify-center px-4 py-8 sm:py-12">
       <ArticleSchema
         title="Reparación de iPhone en CABA: precios por modelo"
@@ -609,5 +611,11 @@ export default function IphoneRepairGuidePage() {
         />
       </article>
     </div>
+      <ClosingCta title="Pedí el precio para tu iPhone" text="Contanos modelo y falla. Te confirmamos precio, repuesto y plazo antes de abrirlo.">
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="iphone_guide_bottom_budget" ctaLocation="iphone_guide_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary">
+          Pedir presupuesto
+        </TrackedCtaLink>
+      </ClosingCta>
+    </>
   );
 }

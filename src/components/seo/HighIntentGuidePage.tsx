@@ -5,6 +5,7 @@ import { BsPlus, BsWhatsapp } from "react-icons/bs";
 import ArticleSchema from "@/components/seo/ArticleSchema";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import GuideByline from "@/components/seo/GuideByline";
+import ClosingCta from "@/components/brand/ClosingCta";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
 
@@ -82,6 +83,7 @@ export default function HighIntentGuidePage({
   const uniqueRelatedLinks = relatedLinks.filter((link, index, links) => links.findIndex(candidate => candidate.href === link.href) === index);
   const guideKey = pagePath.replace("/guias/", "").replaceAll("-", "_");
   return (
+    <>
     <article className="mx-auto w-full max-w-[1100px] space-y-10 bg-tc-canvas px-4 py-8 text-tc-silk sm:px-6 sm:py-12">
       <ArticleSchema title={title} description={heroDescription} publishedTime={publishedTime} modifiedTime={modifiedTime} image={imageUrl} url={pageUrl} about={articleAbout} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
@@ -140,5 +142,11 @@ export default function HighIntentGuidePage({
         </ul>
       </section>
     </article>
+    <ClosingCta title="Contanos qué le pasa a tu celular" text="Mandanos marca, modelo y falla. Te confirmamos precio y plazo antes de repararlo.">
+      <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName={`guide_high_intent_bottom_budget_${guideKey}`} ctaLocation="guide_high_intent_footer" ctaVariant="primary" className="tc-btn tc-btn-primary">
+        Pedir presupuesto
+      </TrackedCtaLink>
+    </ClosingCta>
+    </>
   );
 }
