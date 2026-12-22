@@ -55,8 +55,7 @@ for (const width of [320, 390, 1280]) {
             expect(geometry.overflow).toBe(false);
             expect(geometry.cellsWithinContainer).toBe(true);
             for (const row of await table.locator('tbody tr').all()) {
-                await expect(row.locator('td').last()).toContainText('Desde');
-                await expect(row.locator('td').last()).toContainText('hasta');
+                await expect(row.locator('td').last()).toHaveText(/^\$\s?[\d.]+ a \$\s?[\d.]+$/);
             }
         }
     });
