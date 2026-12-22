@@ -63,7 +63,7 @@ const SERVICES: [ModelPriceService, string, string][] = [
 ];
 
 // Una sola fecha para metadata, schema y las dos firmas visibles.
-const MODIFIED_TIME = "2026-12-03T00:00:00Z";
+const MODIFIED_TIME = "2026-12-22T00:00:00Z";
 
 export const metadata: Metadata = {
   title: "Servicio Técnico Motorola en CABA | Precios",

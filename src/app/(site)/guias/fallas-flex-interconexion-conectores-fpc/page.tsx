@@ -11,7 +11,6 @@ import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 
 const SITE_URL = getSiteUrl();
 const PAGE_URL = `${SITE_URL}${FPC_GUIDE.path}`;
-const MODIFIED_TIME = "2026-12-22T00:00:00-03:00";
 
 export const metadata = buildWebsiteMetadata({
   path: FPC_GUIDE.path,
@@ -26,7 +25,7 @@ export const metadata = buildWebsiteMetadata({
 export default function FpcGuidePage() {
   return (
     <article className="mx-auto w-full max-w-[808px] space-y-9 bg-tc-canvas px-4 py-8 text-tc-silk sm:px-6 sm:py-12">
-      <ArticleSchema title={FPC_GUIDE.title} description={FPC_GUIDE.description} publishedTime={FPC_GUIDE.publishedTime} modifiedTime={MODIFIED_TIME} image={`${SITE_URL}${FPC_GUIDE.image}`} url={PAGE_URL} about={["Flex de interconexión", "Conectores FPC", "Diagnóstico de celulares"]} />
+      <ArticleSchema title={FPC_GUIDE.title} description={FPC_GUIDE.description} publishedTime={FPC_GUIDE.publishedTime} modifiedTime={FPC_GUIDE.modifiedTime} image={`${SITE_URL}${FPC_GUIDE.image}`} url={PAGE_URL} about={["Flex de interconexión", "Conectores FPC", "Diagnóstico de celulares"]} />
       <VideoSchema name="Limpieza del conector de un flex bajo microscopio" description="Un cepillo trabaja sobre el conector del extremo de un flex. Fragmento sin audio de una etapa del proceso; no documenta el diagnóstico completo ni la prueba final del equipo." contentPath={FPC_GUIDE.video} thumbnailPath={FPC_GUIDE.poster} uploadDate={FPC_GUIDE.publishedTime} duration="PT25S" />
       <VideoSchema name="Resoldadura de un conector FPC bajo microscopio" description="Trabajo de resoldadura sobre las uniones de un conector montado en placa. Fragmento del proceso de laboratorio, sin audio; las pruebas funcionales se realizan por separado." contentPath="/videos/guias/fpc/resoldadura-conector-fpc.mp4" thumbnailPath="/images/guias/fpc/resoldadura-conector-poster.jpg" uploadDate={FPC_GUIDE.publishedTime} duration="PT50S" />
       <VideoSchema name="Comprobación de la pantalla del equipo en el taller" description="El teléfono se muestra encendido y se interactúa con la pantalla. Fragmento sin audio de la comprobación; no muestra todas las pruebas de carga, señal ni estabilidad." contentPath="/videos/guias/fpc/comprobacion-equipo.mp4" thumbnailPath="/images/guias/fpc/comprobacion-equipo-poster.jpg" uploadDate={FPC_GUIDE.publishedTime} duration="PT12.983S" />
@@ -39,7 +38,7 @@ export default function FpcGuidePage() {
         <p className="tc-eyebrow">Conexiones internas · Fotos del laboratorio</p>
         <h1 className="text-balance text-[clamp(1.75rem,4.5vw,3rem)] font-semibold leading-[1.12] tracking-[-0.025em]">{FPC_GUIDE.title}</h1>
         <p className="text-[17px] leading-7 text-tc-ash">El FPC de un celular es un circuito impreso flexible: una lámina fina con pistas que une partes del teléfono. En el taller le decimos flex. Hay flex de carga, de pantalla y de botones; el que une las dos placas se suele llamar flex main.</p>
-        <GuideByline modifiedTime={MODIFIED_TIME} />
+        <GuideByline modifiedTime={FPC_GUIDE.modifiedTime} />
       </header>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
         <p>¿Tu celular ya tiene un problema?</p>

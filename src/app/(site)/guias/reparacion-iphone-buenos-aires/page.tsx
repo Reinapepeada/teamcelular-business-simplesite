@@ -63,7 +63,7 @@ const PAGE_PATH = "/guias/reparacion-iphone-buenos-aires";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 // Una sola fecha para metadata, schema y las dos firmas visibles.
-const MODIFIED_TIME = "2026-12-03T00:00:00Z";
+const MODIFIED_TIME = "2026-12-22T00:00:00Z";
 
 export const metadata: Metadata = {
   title: "Reparación de iPhone en CABA | Precios por Modelo",
