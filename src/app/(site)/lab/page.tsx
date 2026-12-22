@@ -106,7 +106,7 @@ const faqs = [
 ];
 
 const stats = [
-  { value: "15+", label: "años en microelectrónica" },
+  { value: "15+", label: "años reparando equipos" },
   { value: "SMD/THT", label: "ensamble mixto en una placa" },
   { value: "1", label: "unidad mínima de serie" },
   { value: "CABA", label: "laboratorio físico, Recoleta" },
