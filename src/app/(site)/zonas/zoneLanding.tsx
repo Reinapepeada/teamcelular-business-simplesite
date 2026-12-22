@@ -165,7 +165,7 @@ function pageUrl(slug: string) {
 }
 
 function getZoneRelatedGuides(focusServices: string[]) {
-  const normalized = focusServices.join(" ").toLowerCase();
+  const normalized = focusServices.join(" ").toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
   const selected = new Map<string, ZoneRelatedGuide>();
 
   GUIDE_SIGNAL_MAP.forEach((entry) => {

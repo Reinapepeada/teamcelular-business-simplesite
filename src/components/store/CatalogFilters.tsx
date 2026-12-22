@@ -91,7 +91,7 @@ export default function CatalogFilters({
                 </span>
             </summary>
             <p className="mt-1 hidden text-sm text-tc-graphite lg:block dark:text-tc-ash">
-                Filtra por marca, categoria, precio o una palabra clave.
+                Filtrá por marca, categoría, precio o una palabra clave.
             </p>
 
             {hasActiveFilters ? (

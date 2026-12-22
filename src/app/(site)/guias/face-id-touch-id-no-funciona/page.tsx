@@ -105,12 +105,12 @@ const planSteps: GuideItem[] = [
 
 const faq: GuideFaqItem[] = [
   {
-    question: "Cambiar pantalla puede afectar Face ID o Touch ID?",
+    question: "¿Cambiar la pantalla puede afectar Face ID o Touch ID?",
     answer:
       "Si se instala un módulo de baja calidad o se manipulan mal conectores, puede impactar sensores biométricos.",
   },
   {
-    question: "Siempre se puede recuperar Face ID?",
+    question: "¿Siempre se puede recuperar Face ID?",
     answer:
       "Depende del tipo de daño. Hay casos recuperables y otros donde el daño es irreversible en componentes clave.",
   },
