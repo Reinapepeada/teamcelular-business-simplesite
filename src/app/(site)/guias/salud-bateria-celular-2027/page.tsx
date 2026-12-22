@@ -63,6 +63,7 @@ export default function BatteryHealthGuide() {
       ]}
       related={[
         { href: "/reparaciones/cambio-bateria-caba", label: "Cambio de batería" },
+        { href: "/reparaciones/cambio-bateria-iphone-caba", label: "Cambio de batería de iPhone" },
         { href: INFO_GUIDES.bateria.path, label: "Baterías reemplazables 2027" },
         { href: INFO_GUIDES.sacarBateria.path, label: "Cómo se saca la batería" },
         { href: INFO_GUIDES.cargador.path, label: "Qué cargador comprar" },

@@ -355,8 +355,8 @@ export default async function IphoneModelPage({
         <Link href="/reparaciones/cambio-pantalla-caba" className="inline-flex min-h-11 items-center font-semibold text-tc-link-ink dark:text-tc-link hover:underline">
           Qué incluye el cambio de pantalla
         </Link>
-        <Link href="/reparaciones/cambio-bateria-caba" className="inline-flex min-h-11 items-center font-semibold text-tc-link-ink dark:text-tc-link hover:underline">
-          Cómo revisamos la batería
+        <Link href="/reparaciones/cambio-bateria-iphone-caba" className="inline-flex min-h-11 items-center font-semibold text-tc-link-ink dark:text-tc-link hover:underline">
+          Cambio de batería de iPhone: precio por modelo
         </Link>
       </nav>
 

@@ -31,7 +31,7 @@ const batteryPriceRows: RepairPrice[] = [
     name: "Cambio de batería iPhone",
     from: IPHONE_BATTERY_FROM,
     to: Math.max(...IPHONE_MODELS.map((model) => model.battery).filter((value): value is number => value !== null)),
-    href: "/reparaciones/cambio-bateria-caba",
+    href: "/reparaciones/cambio-bateria-iphone-caba",
   },
   ...Object.entries(BRAND_REPAIR_PRICES).map(([brand, prices]) => {
     const batteries = prices.filter((price) => /bater/i.test(price.name));

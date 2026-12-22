@@ -12,6 +12,7 @@ import {
   getIphoneModel,
   lowestScreenPrice,
 } from "@/app/(site)/reparaciones/iphone/iphoneModels";
+import { NOTEBOOK_PRICES } from "@/app/(site)/reparaciones/serviceConfigs";
 
 const SITE_URL = getSiteUrl();
 const PAGE_PATH = "/en/phone-repair-buenos-aires";
@@ -72,6 +73,14 @@ const FAQS = [
   {
     question: "My phone got wet and will not turn on. Is it worth trying?",
     answer: "Often yes, but it needs board-level work rather than a part swap: cleaning, inspection under a microscope and component repair. Bring it switched off and do not charge it. We will tell you honestly if it cannot be recovered.",
+  },
+  {
+    question: "Do you repair laptops and MacBooks?",
+    answer: `Yes, at our Recoleta lab (Paraguay 2451). We repair HP, Lenovo, Dell, Asus, Acer and MacBook laptops: cleaning, Windows, SSD upgrades, hinges and board repair. The inspection costs ARS ${NOTEBOOK_PRICES.revision.from.toLocaleString("en-US")} to ${NOTEBOOK_PRICES.revision.to.toLocaleString("en-US")}, and we send you a quote before we repair anything.`,
+  },
+  {
+    question: "Do you fix tablets and iPads?",
+    answer: "Yes, in Recoleta and Belgrano: glass, screen, battery and charging port. We confirm the part and the price for your exact model before starting.",
   },
   {
     question: "Can I pay by card?",

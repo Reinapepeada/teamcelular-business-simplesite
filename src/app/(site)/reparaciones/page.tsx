@@ -23,6 +23,12 @@ const REPAIR_SERVICES = [
     href: "/reparaciones/cambio-bateria-caba",
   },
   {
+    title: "Batería de iPhone",
+    description:
+      "Precio de cada modelo, del iPhone 11 al 16 Pro Max. Tarda 1 a 2 horas si el repuesto está en stock.",
+    href: "/reparaciones/cambio-bateria-iphone-caba",
+  },
+  {
     title: "Cambio de pantalla",
     description:
       "Vidrio astillado, líneas, manchas o touch que no responde. Cambiamos el módulo completo, nunca solo el vidrio.",

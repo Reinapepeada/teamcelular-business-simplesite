@@ -218,7 +218,7 @@ export default async function SucursalBelgranoPage() {
                 </li>
               )}
             </ul>
-            <p className="max-w-[56ch] text-lg leading-relaxed text-tc-ash">Team Celular Belgrano está en Amenábar 2032, cerca de la estación Juramento de la línea D. Atendemos sin turno de lunes a viernes de 10:30 a 18:00 y reparamos pantalla, batería, carga y placa de iPhone, Samsung, Motorola y Xiaomi. Te informamos el costo de revisión y detallamos el trabajo y su cobertura en el presupuesto.</p>
+            <p className="max-w-[56ch] text-lg leading-relaxed text-tc-ash">Team Celular Belgrano es un servicio técnico de celulares independiente. Está en Amenábar 2032, cerca de la estación Juramento de la línea D. Atendemos sin turno de lunes a viernes de 10:30 a 18:00 y reparamos pantalla, batería, carga y placa de iPhone, Samsung, Motorola y Xiaomi. Te informamos el costo de revisión y detallamos el trabajo y su cobertura en el presupuesto.</p>
           </div>
 
           <aside className="md:col-span-2">
