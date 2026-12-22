@@ -19,31 +19,21 @@ export const SAME_DAY_FAQ = {
 };
 
 /**
- * Entrega según la hora de ingreso. Misma fuente y período; consulta del 22/12/2026 sobre
+ * Equipos ingresados antes de las 14. Misma fuente y período; consulta del 22/12/2026 sobre
  * 215 cambios de pantalla y 113 de batería finalizados. Porcentajes acumulados, en días corridos.
+ * Medido: pantalla 61, 81 y 91 %; batería 63, 83 y 90 %. Se publica redondeado a "X de cada 10".
  */
-export const DELIVERY_TIMES = {
-  screen: {
-    label: "cambios de pantalla",
-    rows: [
-      { arrival: "Antes de las 14", sameDay: 61, nextDay: 81, threeDays: 91 },
-      { arrival: "De 14 a 16", sameDay: 31, nextDay: 67, threeDays: 83 },
-      { arrival: "Desde las 16", sameDay: 9, nextDay: 42, threeDays: 80 },
-    ],
-  },
-  battery: {
-    label: "cambios de batería",
-    rows: [
-      { arrival: "Antes de las 14", sameDay: 63, nextDay: 83, threeDays: 90 },
-      { arrival: "De 14 a 16", sameDay: 48, nextDay: 74, threeDays: 87 },
-      { arrival: "Desde las 16", sameDay: 27, nextDay: 64, threeDays: 77 },
-    ],
-  },
-} as const;
+export const DELIVERY_TIMES = [
+  { outOfTen: 6, when: "el mismo día" },
+  { outOfTen: 8, when: "hasta el día siguiente" },
+  { outOfTen: 9, when: "dentro de los 3 días" },
+] as const;
 
-export function deliveryTimesText(repair: keyof typeof DELIVERY_TIMES) {
-  const { label, rows } = DELIVERY_TIMES[repair];
-  return `De los ${label} que entraron antes de las 14, entregamos el ${rows[0].sameDay} % el mismo día; de los que entraron desde las 16, el ${rows[2].sameDay} % (órdenes finalizadas ${WORKSHOP_PERIOD}).`;
+export const DELIVERY_LABELS = { screen: "cambios de pantalla", battery: "cambios de batería" } as const;
+
+export function deliveryTimesText(repair: keyof typeof DELIVERY_LABELS) {
+  const [sameDay, nextDay, threeDays] = DELIVERY_TIMES;
+  return `De los ${DELIVERY_LABELS[repair]} que entraron antes de las 14, entregamos cerca de ${sameDay.outOfTen} de cada 10 ${sameDay.when}, ${nextDay.outOfTen} de cada 10 ${nextDay.when} y ${threeDays.outOfTen} de cada 10 ${threeDays.when} (órdenes finalizadas ${WORKSHOP_PERIOD}). Más tarde, es menos probable que salga en el día.`;
 }
 
 export const BRAND_WORKSHOPS = {
