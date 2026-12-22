@@ -141,20 +141,20 @@ export default function Home() {
                     <h2 id="repairs-title" className="tc-heading max-w-2xl">Pantalla, batería y carga: lo que más nos traen</h2>
                     <Link href="/reparaciones" className="tc-link inline-flex min-h-11 items-center text-[17px]">Todas las reparaciones</Link>
                 </div>
-                <div className="mt-8 grid items-start gap-7 lg:grid-cols-2 lg:gap-14">
+                <div className="mt-8 grid items-center gap-7 lg:grid-cols-2 lg:gap-14">
                     <div className="grid gap-2">
                         <Image
                             src="/images/landings/cambio-bateria-concepto-20261220.webp"
                             alt="Ilustración de una batería nueva junto a una hinchada, mientras una espátula despega el adhesivo dentro de un celular abierto"
                             width={1254} height={1254} sizes="(min-width: 1024px) 540px, 100vw"
-                            className="tc-fade-edges tc-zoom aspect-square w-full object-cover lg:aspect-[3/2]"
+                            className="tc-fade-edges tc-zoom aspect-square w-full object-cover lg:aspect-video"
                         />
                         {/* En móvil va una sola imagen para no alargar la sección. */}
                         <Image
                             src="/images/landings/puerto-carga-concepto-20261220.webp"
                             alt="Ilustración de una pinza y un soldador fino sobre el conector de carga USB-C de un celular abierto"
                             width={1254} height={1254} sizes="540px"
-                            className="tc-fade-edges tc-zoom hidden aspect-[3/2] w-full object-cover object-[center_65%] lg:block"
+                            className="tc-fade-edges tc-zoom hidden aspect-video w-full object-cover object-[center_65%] lg:block"
                         />
                     </div>
                     <div>
