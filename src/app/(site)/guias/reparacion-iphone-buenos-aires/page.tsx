@@ -420,6 +420,7 @@ export default function IphoneRepairGuidePage() {
                       </th>
                       <td className="py-2.5 pr-3 align-top tabular-nums">
                         {model.screen ? screenPriceLabel(model) : "Consultar"}
+                        {" "}
                         {model.screenQuality || model.screenAlternative ? (
                           <span className="block text-xs text-tc-graphite">
                             {[

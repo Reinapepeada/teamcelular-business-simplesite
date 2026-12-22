@@ -3,6 +3,8 @@ import { AI_DESCRIPTION, AI_DISAMBIGUATION, AI_FILES, AI_PAGES, createAiGraph } 
 import { BRANCHES, BUSINESS_PROFILE } from "@/lib/businessProfile";
 import { HOME_FAQS } from "@/lib/homeFaqs";
 import { REPAIR_CASE } from "@/lib/repairCase";
+import RepairPriceTable from "@/components/seo/RepairPriceTable";
+import { POPULAR_REPAIR_PRICES, PRICES_UPDATED_LABEL } from "@/lib/repairPrices";
 import { buildWebsiteMetadata } from "@/lib/seoMetadata";
 
 export const metadata = buildWebsiteMetadata({
@@ -38,6 +40,10 @@ export default function AiBrandPage() {
         </div>
       </section>
 
+      <section className="tc-section border-b border-tc-paper/15">
+        <RepairPriceTable brand="celular" title="¿Cuánto sale reparar un celular en CABA?" prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} singlePriceColumn />
+      </section>
+
       <section id="faq" className="tc-section border-b border-tc-paper/15" aria-labelledby="faq-title">
         <h2 id="faq-title" className="tc-heading">Antes de traer el equipo.</h2>
         <div className="mt-8 max-w-3xl divide-y divide-tc-paper/15">
@@ -60,7 +66,7 @@ export default function AiBrandPage() {
 
       <section className="tc-section border-b border-tc-paper/15" aria-labelledby="sources-title">
         <h2 id="sources-title" className="tc-heading">Consultá la fuente de cada dato.</h2>
-        <p className="mt-5 max-w-3xl text-lg text-tc-ash">Los precios, el stock y las condiciones se consultan en la página del servicio o producto. El presupuesto final se confirma antes de avanzar.</p>
+        <p className="mt-5 max-w-3xl text-lg text-tc-ash">El precio de cada modelo, el stock y las condiciones están en la página del servicio o producto. El presupuesto final se confirma antes de avanzar.</p>
         <ul className="mt-8 grid gap-x-10 sm:grid-cols-2">
           {AI_PAGES.filter(([path]) => path !== "/ai").map(([path, title]) => (
             <li key={path} className="border-b border-tc-paper/10"><Link href={path} className="tc-link inline-block py-3">{title} →</Link></li>

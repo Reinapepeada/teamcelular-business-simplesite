@@ -19,6 +19,10 @@ export const AI_PAGES = [
   ["/reparaciones/cambio-pin-carga-caba", "Puerto de carga"],
   ["/reparaciones/reparacion-placa-caba", "Reparación de placa"],
   ["/reparaciones/recuperacion-celular-mojado-caba", "Celular mojado"],
+  ["/reparaciones/reparacion-tablets-caba", "Reparación de tablets e iPad"],
+  ["/reparaciones/reparacion-notebook-caba", "Reparación de notebooks y MacBook"],
+  ["/en/phone-repair-buenos-aires", "Phone repair in Buenos Aires (English)"],
+  ["/guias", "Todas las guías"],
   ["/guias/reparacion-iphone-buenos-aires", "Guía de iPhone"],
   [REPAIR_CASE.path, "Caso real: iPhone 16 Pro Max golpeado"],
   ["/guias/reparacion-samsung-buenos-aires", "Guía de Samsung"],
@@ -34,8 +38,8 @@ export const AI_PAGES = [
 ] as const;
 
 export const AI_FILES = [
-  ["/llms.txt", "Mapa de páginas"],
-  ["/llms-full.txt", "Ficha completa y preguntas frecuentes"],
+  ["/llms.txt", "Mapa de páginas y precios por modelo"],
+  ["/llms-full.txt", "Ficha completa, preguntas frecuentes y precios"],
   ["/ai-feed.jsonld", "Datos estructurados de la marca"],
   ["/knowledge-graph.json", "Grafo de entidades"],
   ["/sitemap-ai.xml", "Páginas prioritarias"],

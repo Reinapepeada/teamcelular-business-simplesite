@@ -131,7 +131,8 @@ export default function SucursalesPage() {
             Paraguay 2451 · Lun–Vie 10:30–18:00
           </p>
           <p className="mt-3 text-tc-graphite dark:text-tc-ash">
-            Laboratorio principal: pantalla, batería, carga y trabajos de placa bajo microscopio. También tablets y notebooks. Confirmamos repuesto y plazo antes de avanzar.
+            Laboratorio principal: pantalla, batería, carga y trabajos de placa bajo microscopio. También <Link href="/reparaciones/reparacion-tablets-caba" className="tc-link underline underline-offset-4">tablets</Link> y{" "}
+            <Link href="/reparaciones/reparacion-notebook-caba" className="tc-link underline underline-offset-4">notebooks</Link>. Confirmamos repuesto y plazo antes de avanzar.
           </p>
           <a href={`tel:${recoleta.phone.replace(/[^\d+]/g, "")}`} aria-label={`${recoleta.shortName}: ${recoleta.phone}`} className="tc-link mt-3 inline-flex min-h-11 items-center gap-2">
             <FaPhoneAlt aria-hidden className="shrink-0" /> {recoleta.phone}
@@ -196,6 +197,11 @@ export default function SucursalesPage() {
           Desde Balvanera / Once
         </Link>
       </nav>
+      <p className="text-center text-sm">
+        <Link href="/en/phone-repair-buenos-aires" hrefLang="en" lang="en" className="tc-link inline-flex min-h-11 items-center underline underline-offset-4">
+          Phone repair in English
+        </Link>
+      </p>
 
       <section className="mt-10 grid gap-6 md:grid-cols-2">
         <BranchMap

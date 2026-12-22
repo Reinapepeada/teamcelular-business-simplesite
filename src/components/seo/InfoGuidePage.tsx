@@ -7,6 +7,7 @@ import GuideByline from "@/components/seo/GuideByline";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
+import { faqPageJsonLd, serializeJsonLd } from "@/lib/jsonLd";
 import { getSiteUrl } from "@/lib/seoMetadata";
 import type { InfoGuide } from "@/lib/infoGuides";
 
@@ -60,6 +61,7 @@ export default function InfoGuidePage({ guide, eyebrow, lead, keyPoints, toc, fa
   return (
     <article className="mx-auto w-full max-w-[808px] space-y-10 bg-tc-canvas px-4 py-8 text-tc-ash sm:px-6 sm:py-12 [&_p]:leading-7 [&_li]:leading-7 [&_a:not(.tc-btn)]:text-tc-link [&_a:not(.tc-btn)]:underline [&_a:not(.tc-btn)]:underline-offset-4">
       <ArticleSchema title={guide.title} description={guide.description} publishedTime={guide.publishedTime} modifiedTime={guide.publishedTime} image={`${siteUrl}/opengraph-image.png`} url={url} about={[...guide.about]} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqPageJsonLd(faq)) }} />
       <BreadcrumbJsonLd items={[{ name: "Inicio", url: `${siteUrl}/` }, { name: "Guías", url: `${siteUrl}/guias` }, { name: guide.label, url }]} />
       <nav aria-label="Ruta de navegación" className="flex flex-wrap items-center gap-2 text-sm text-tc-ash">
         <Link href="/guias" className="inline-flex min-h-11 items-center">Guías</Link>
