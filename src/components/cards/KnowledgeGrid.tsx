@@ -34,6 +34,12 @@ const ARTICLES: KnowledgeItem[] = [
     href: "/guias/reparacion-motorola-buenos-aires",
   },
   {
+    title: "Reparación de Google Pixel en Buenos Aires",
+    summary:
+      "Qué revisamos en un Pixel, con las fallas que más recibimos: batería y pantalla.",
+    href: "/guias/reparacion-google-pixel-buenos-aires",
+  },
+  {
     title: "Celular que no prende: revisión de placa",
     summary:
       "Cuánto sale la revisión, qué pasa si es placa y por qué esos arreglos llevan semanas.",

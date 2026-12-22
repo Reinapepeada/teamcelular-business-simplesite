@@ -4,7 +4,7 @@ import { BsWhatsapp } from "react-icons/bs";
 import { FaRegCalendarCheck } from "react-icons/fa";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
-import RepairBrandLinks from "@/components/repairs/RepairBrandLinks";
+import RepairBrandLinks, { HOME_REPAIR_BRANDS } from "@/components/repairs/RepairBrandLinks";
 import HeroReviews from "@/components/banners/HeroReviews";
 
 // Hero corto: marcas, precios y sucursales tienen su propio bloque más abajo.
@@ -44,8 +44,8 @@ export default function BannerHome() {
                     </figure>
                 </div>
                 <div className="mt-12 border-t border-tc-smoke pt-6">
-                    <p className="text-[15px] text-tc-ash">Elegí tu marca</p>
-                    <RepairBrandLinks dividers={false} />
+                    <p className="text-center text-[17px] text-tc-ash">Trabajamos con todas las marcas</p>
+                    <RepairBrandLinks dividers={false} brands={HOME_REPAIR_BRANDS} />
                 </div>
             </div>
         </section>

@@ -354,6 +354,7 @@ main :is(p, li, dt, dd) { overflow-wrap: break-word; }
 	.tc-stagger[data-reveal] > :nth-child(2) { animation-delay: .1s; }
 	.tc-stagger[data-reveal] > :nth-child(3) { animation-delay: .2s; }
 	.tc-stagger[data-reveal] > :nth-child(4) { animation-delay: .3s; }
+	.tc-stagger[data-reveal] > :nth-child(5) { animation-delay: .4s; }
 	.tc-zoom[data-reveal] { animation: tc-zoom 1.1s cubic-bezier(.2,.7,.2,1) both; }
 	/* Hasta que aparece, todo lo de adentro queda quieto en su primer cuadro. */
 	[data-reveal="wait"], [data-reveal="wait"] * { animation-play-state: paused !important; }
