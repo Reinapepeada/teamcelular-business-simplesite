@@ -4,6 +4,7 @@ import { BsWhatsapp } from "react-icons/bs";
 import { FaRegCalendarCheck } from "react-icons/fa";
 import HeroReviews from "@/components/banners/HeroReviews";
 import AnimatedIsotipo from "@/components/brand/AnimatedIsotipo";
+import GlassScreen from "@/components/brand/GlassScreen";
 import BranchMaps from "@/components/cards/BranchMaps";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
@@ -61,7 +62,7 @@ function Answers({ items, light = false, className = "" }: { readonly items: rea
 
 export default function CambioBateriaIphoneCabaPage() {
   return (
-    <div className="w-full bg-tc-canvas text-tc-silk">
+    <div className="w-full overflow-x-clip bg-tc-canvas text-tc-silk">
       <BreadcrumbJsonLd
         items={[
           { name: "Inicio", url: `${SITE_URL}/` },
@@ -183,8 +184,7 @@ export default function CambioBateriaIphoneCabaPage() {
 
       <section aria-label="Cambios de batería de iPhone en números" className="tc-section grid items-center gap-10 !pt-0 lg:grid-cols-[3fr_2fr] lg:gap-16">
         <div className="relative mx-auto w-44 max-lg:-translate-x-[6%] sm:w-56 lg:order-2 lg:w-72">
-          <div aria-hidden className="tc-halo absolute -inset-1/4 rounded-full bg-[radial-gradient(closest-side,rgb(47_107_255/0.45),transparent)]" />
-          <AnimatedIsotipo className="relative h-auto w-full" />
+          <AnimatedIsotipo />
         </div>
         <div className="tc-reveal">
           <p className="text-pretty text-[clamp(1.75rem,3.4vw,2.75rem)] font-semibold leading-[1.2] text-tc-silk">
@@ -222,24 +222,19 @@ export default function CambioBateriaIphoneCabaPage() {
         <BranchMaps />
       </section>
 
-      <section aria-labelledby="cierre-title" className="tc-section tc-reveal grid items-center gap-8 !pt-0 lg:grid-cols-2 lg:gap-14">
-        <Image
-          src="/images/landings/celular-reparado-concepto-20261220.webp"
-          alt="Ilustración de un celular cerrado y encendido sobre la mesa de trabajo, con las herramientas a un costado"
-          width={1254} height={1254} sizes="(min-width: 1024px) 540px, 100vw"
-          className="tc-fade-edges tc-zoom aspect-square w-full object-cover lg:order-2"
-        />
-        <div>
-          <h2 id="cierre-title" className="tc-heading">Pedí el precio para tu iPhone</h2>
-          <p className="tc-body mt-5 max-w-xl">{config.closingDescription}</p>
-          <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="service_bottom_form" ctaLocation={`service_bottom_${config.slug}`} ctaVariant="primary" className="tc-btn tc-btn-primary mt-8">
+      <section aria-label="Otras marcas" className="tc-section !pt-0">
+        <p className="text-[15px] text-tc-ash">{config.brandsText}</p>
+        <RepairBrandLinks dividers={false} />
+      </section>
+
+      <section aria-labelledby="cierre-title">
+        <GlassScreen>
+          <h2 id="cierre-title" className="tc-display mx-auto max-w-2xl">Pedí el precio para tu iPhone</h2>
+          <p className="tc-body mx-auto mt-5 max-w-md text-balance !text-tc-silk">{config.closingDescription}</p>
+          <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="service_bottom_form" ctaLocation={`service_bottom_${config.slug}`} ctaVariant="primary" className="tc-btn tc-btn-primary mt-9">
             Pedir presupuesto
           </TrackedCtaLink>
-          <div className="mt-10 border-t border-tc-smoke pt-6">
-            <p className="text-[15px] text-tc-ash">{config.brandsText}</p>
-            <RepairBrandLinks dividers={false} />
-          </div>
-        </div>
+        </GlassScreen>
       </section>
     </div>
   );
