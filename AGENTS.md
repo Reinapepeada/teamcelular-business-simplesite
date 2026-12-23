@@ -1,15 +1,38 @@
-# Trabajo de comercio
+# teamcelular.com
 
-Leer y actualizar ../../mvp-scalarbee/docs/commerce/ESTADO_IMPLEMENTACION.md como fuente única de avance y próximo paso. Coordinar contratos con backend y frontend Fixbee.
+Web pública y tienda de Team Celular. El catálogo y el checkout usan la API de `../../mvp-scalarbee`; un cambio de contrato se coordina con ese repo. Este repositorio es público: no escribir datos sensibles del negocio ni de clientes.
 
-Usar caveman ultra y ponytail full instaladas. Mantener claridad, seguridad y pruebas monetarias/concurrencia; documentos en prosa normal. Revalidar hallazgos y corregir la causa con el cambio mínimo.
+## Estado del trabajo
 
-Conservar ramas existentes y cambios ajenos. No cobros, envíos ni mutaciones de datos comerciales sin autorización específica. PostgreSQL de pruebas debe ser aislado y descartable; nunca usar base configurada de desarrollo/producción. Actualizar estado tras cada unidad y antes de terminar.
+`../../mvp-scalarbee/docs/commerce/ESTADO_IMPLEMENTACION.md` es la fuente única de avance, autorizaciones y próximo paso de comercio. Es largo: leer «Reglas vigentes» y buscar el tema con `rg`, sin cargarlo entero. Actualizarlo al cerrar cada unidad.
 
-## Desarrollo y entrega
+## Límites
 
-No desarrollar ni hacer commits directamente en `main`. Usar `develop` o `dev` actualizado, o una rama `feature/`, `fix/` o `chore/` desde `origin/main`; conservar trabajo divergente. El flujo solicitado por el usuario incluye commits, push y PR de cambios autorizados. Auditar el diff, seguridad, SEO y contratos del catálogo; ejecutar las pruebas, lint, TypeScript y build pertinentes y exigir `validate` aprobado en el último commit antes de integrar, salvo instrucción expresa de no publicar.
+- Cobros, envíos, cambios en datos comerciales y costos nuevos requieren autorización del usuario para cada caso.
+- Las pruebas usan la API ficticia de `tests/fixtures/`, nunca servicios reales.
+- La fecha de una página (`modifiedTime`, `dateModified`, `lastmod` o texto visible) cambia solo cuando cambia su contenido, porque Google trata lo contrario como señal de alerta.
+- Conservar ramas, worktrees y cambios ajenos: suele haber otras sesiones trabajando sobre este repo.
+- Español en documentos, con prosa normal.
 
-`main` es producción en Vercel. Aplicar el contrato de [DEPLOYMENT.md](DEPLOYMENT.md): antes de integrar exigir `validate` de GitHub Actions y el status de deployment `Vercel` en `success`, ambos correspondientes al último commit del PR, además de verificar el preview y resolver las conversaciones. `Vercel Preview Comments` no valida un deployment; los checks de Netlify pertenecen a una integración obsoleta cuya desconexión administrativa sigue pendiente. No integrar con el preview fallido o ausente ni usar un éxito de producción para darlo por validado. Después del merge comprobar el deployment del commit integrado y la página o endpoint afectado. Conservar la protección de main; no afirmar que sus checks requeridos fueron configurados sin verificarlos.
+## Comprobaciones
 
-La fecha de una página (`modifiedTime`, `dateModified`, `lastmod` o texto visible) cambia solo cuando cambia su contenido. Google trata lo contrario como señal de alerta. `scripts/content-dates.test.mjs` frena un diff que solo mueva fechas.
+- Correr una vez las pruebas de lo que cambió y, al final, `bash scripts/check.sh`. No repetir pruebas que ya pasaron ni medir rendimiento salvo pedido.
+- Las pruebas de navegador se corren por archivo (`npm run test:browser -- tests/store`): la suite completa tarda unos 15 minutos y puede agotar la memoria.
+- En pagos, envíos o un error difícil de reproducir, comprobar todo lo que haga falta. Para ver el cambio funcionando, seguir `.claude/skills/verify/SKILL.md`.
+- Hacer lo pedido con el cambio mínimo en la causa raíz y sin dependencias nuevas. Si aparece otro trabajo que valga la pena, listarlo al final sin tocarlo.
+
+## Entrega
+
+`main` es producción en Vercel: trabajar en `feature/`, `fix/` o `chore/` desde `origin/main` e integrar por PR.
+
+Antes de integrar, el último commit del PR necesita `validate` de GitHub Actions y el status `Vercel` en `success`, el preview revisado y las conversaciones resueltas. `Vercel Preview Comments` y los checks de Netlify no validan un deployment. Después del merge, comprobar el deployment de ese commit y la página o endpoint afectado. El contrato completo está en [DEPLOYMENT.md](DEPLOYMENT.md).
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
