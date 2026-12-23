@@ -53,7 +53,7 @@ const SERVICE_IMAGES: Record<string, ServiceImage> = {
 const WORKFLOW = [
   {
     title: "La falla que encontramos",
-    desc: "Lo probamos con vos adelante y buscamos la falla de origen, no solo el síntoma que se ve.",
+    desc: "Lo probamos con vos adelante y buscamos de dónde viene la falla.",
   },
   {
     title: "Precio, plazo y repuesto",
@@ -79,12 +79,12 @@ const DEFAULT_RELATED_GUIDES: RelatedGuide[] = [
   {
     href: "/guias/reparacion-pantalla-celular",
     title: "Guía de pantalla",
-    description: "Cómo evaluar daño de módulo y elegir repuesto según uso real.",
+    description: "Precios por marca y qué cambia entre original, OLED e InCell.",
   },
   {
     href: "/guias/cambio-bateria-celular",
     title: "Guía de batería",
-    description: "Señales de desgaste y criterios para reemplazo sin gastar de más.",
+    description: "Cómo saber si la batería está gastada y cuánto sale cambiarla.",
   },
   {
     href: "/guias/presupuesto-service-oficial-segunda-opinion",
@@ -98,7 +98,7 @@ const SERVICE_RELATED_GUIDES: Record<string, RelatedGuide[]> = {
     {
       href: "/guias/reparacion-pantalla-celular",
       title: "Guía de pantalla",
-      description: "Diferencias entre módulo, vidrio y criterios de calidad post-reparación.",
+      description: "Precios por marca y qué cambia entre original, OLED e InCell.",
     },
     {
       href: "/guias/pantalla-con-lineas-causas-reparacion",
@@ -108,24 +108,24 @@ const SERVICE_RELATED_GUIDES: Record<string, RelatedGuide[]> = {
     {
       href: "/guias/reparacion-samsung-buenos-aires",
       title: "Guía Samsung",
-      description: "Escenarios frecuentes de AMOLED, touch y calibración final.",
+      description: "Precio de pantalla por modelo de Galaxy.",
     },
   ],
   "cambio-bateria-caba": [
     {
       href: "/guias/cambio-bateria-celular",
       title: "Guía de batería",
-      description: "Cómo detectar desgaste real y evitar cambios innecesarios.",
+      description: "Cómo saber si la batería está gastada antes de cambiarla.",
     },
     {
       href: "/guias/mantenimiento-preventivo-celulares",
       title: "Guía de mantenimiento",
-      description: "Rutinas para alargar autonomía y reducir nuevas fallas.",
+      description: "Cada cuánto revisar la batería y qué podés hacer vos.",
     },
     {
       href: "/guias/reparacion-xiaomi-buenos-aires",
       title: "Guía Xiaomi",
-      description: "Referencia útil para equipos con carga rápida y consumo irregular.",
+      description: "Precio de batería por modelo de Xiaomi, Redmi y POCO.",
     },
   ],
   "cambio-pin-carga-caba": [
@@ -137,12 +137,12 @@ const SERVICE_RELATED_GUIDES: Record<string, RelatedGuide[]> = {
     {
       href: "/guias/reparacion-samsung-buenos-aires",
       title: "Guía Samsung",
-      description: "Casos comunes de USB-C, humedad y falso contacto en Galaxy.",
+      description: "Precio del pin de carga por modelo de Galaxy.",
     },
     {
       href: "/guias/reparacion-xiaomi-buenos-aires",
       title: "Guía Xiaomi",
-      description: "Recomendaciones para puertos exigidos por carga rápida diaria.",
+      description: "Qué revisamos si un Xiaomi, Redmi o POCO no carga.",
     },
   ],
   "reparacion-placa-caba": [
@@ -171,7 +171,7 @@ const SERVICE_RELATED_GUIDES: Record<string, RelatedGuide[]> = {
     {
       href: "/guias/reparacion-iphone-buenos-aires",
       title: "Guía iPhone",
-      description: "Referencia para fallas de botones, cámara y módulos internos.",
+      description: "Qué revisamos en un iPhone según la falla.",
     },
     {
       href: "/guias/fallas-flex-interconexion-conectores-fpc",
@@ -183,7 +183,7 @@ const SERVICE_RELATED_GUIDES: Record<string, RelatedGuide[]> = {
     {
       href: "/guias/reparacion-pantalla-celular",
       title: "Guía de pantalla",
-      description: "Qué revisar cuando hay golpes combinados en frente y parte trasera.",
+      description: "Si el golpe también rompió el frente: precios de pantalla por marca.",
     },
     {
       href: "/reparaciones/cambio-bateria-caba",
@@ -193,41 +193,41 @@ const SERVICE_RELATED_GUIDES: Record<string, RelatedGuide[]> = {
     {
       href: "/guias/reparacion-iphone-buenos-aires",
       title: "Guía iPhone",
-      description: "Referencia para equipos con tapa trasera quebrada y uso intensivo.",
+      description: "Precio de pantalla y batería de cada iPhone.",
     },
   ],
   "cambio-camara-caba": [
     {
       href: "/guias/reparacion-iphone-buenos-aires",
       title: "Guía iPhone",
-      description: "Referencias para sensores y módulos de cámara en equipos Apple.",
+      description: "Qué revisamos si un iPhone saca fotos borrosas o la cámara vibra.",
     },
     {
       href: "/guias/reparacion-samsung-buenos-aires",
       title: "Guía Samsung",
-      description: "Casos frecuentes de cámara en líneas Galaxy con uso intensivo.",
+      description: "Qué revisamos en un Galaxy y precios por modelo.",
     },
     {
       href: "/guias/reparacion-xiaomi-buenos-aires",
       title: "Guía Xiaomi",
-      description: "Escenarios de enfoque, lente y estabilidad en cámara Xiaomi.",
+      description: "Qué revisamos en Xiaomi, Redmi y POCO y precios por modelo.",
     },
   ],
   "reparacion-audio-celular-caba": [
     {
       href: "/guias/pin-de-carga-suelto-solucion",
       title: "Guía de pin de carga",
-      description: "Fallas que suelen convivir con problemas de audio y conectores.",
+      description: "Si además carga mal o hay que mover el cable.",
     },
     {
       href: "/guias/mantenimiento-preventivo-celulares",
       title: "Guía de mantenimiento",
-      description: "Buenas prácticas para evitar deterioro de micrófono y parlante.",
+      description: "Qué incluye la limpieza interna y cada cuánto conviene.",
     },
     {
       href: "/guias/celular-mojado-que-hacer",
       title: "Guía de celular mojado",
-      description: "Protocolo útil cuando el audio falla después de humedad o líquidos.",
+      description: "Qué hacer si el audio falla después de mojarse.",
     },
   ],
   "reparacion-tablets-caba": [
@@ -268,7 +268,7 @@ const SERVICE_RELATED_GUIDES: Record<string, RelatedGuide[]> = {
     {
       href: "/guias/celular-mojado-que-hacer",
       title: "Guía de celular mojado",
-      description: "Pasos urgentes para reducir daño y mejorar chances de recuperación.",
+      description: "Apagalo y no lo cargues: los primeros pasos, en orden.",
     },
     {
       href: "/guias/pin-de-carga-suelto-solucion",
@@ -278,7 +278,7 @@ const SERVICE_RELATED_GUIDES: Record<string, RelatedGuide[]> = {
     {
       href: "/guias/face-id-touch-id-no-funciona",
       title: "Guía de sensores",
-      description: "Referencia para fallas en sensores que aparecen después de humedad.",
+      description: "Si después de mojarse no anda Face ID o la huella.",
     },
   ],
 };

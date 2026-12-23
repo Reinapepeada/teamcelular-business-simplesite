@@ -49,7 +49,7 @@ const symptoms: GuideItem[] = [
   {
     title: "Falla tras golpe o cambio de pantalla",
     description:
-      "Intervenciones previas o impacto pueden afectar sensores, flex o calibración.",
+      "Un golpe o un arreglo anterior pueden dañar los sensores, el flex o la calibración.",
   },
   {
     title: "Cámara frontal con comportamiento raro",
@@ -67,17 +67,17 @@ const diagnostics: GuideItem[] = [
   {
     title: "Prueba de módulos asociados",
     description:
-      "Revisamos cámara frontal, sensor de proximidad y flex vinculados al sistema biométrico.",
+      "Revisamos la cámara frontal, el sensor de proximidad y sus flex.",
   },
   {
     title: "Control de conectores y soldaduras",
     description:
-      "Validamos continuidad física y eléctrica para descartar cortes o sulfatación.",
+      "Medimos si hay cortes o sulfato en los conectores.",
   },
   {
     title: "Diagnóstico de placa lógica",
     description:
-      "Cuando el módulo está sano, analizamos circuito para confirmar si requiere microelectrónica.",
+      "Si el módulo está sano, medimos el circuito de la placa.",
   },
 ];
 
@@ -85,7 +85,7 @@ const planSteps: GuideItem[] = [
   {
     title: "Descartar problema de software",
     description:
-      "Primero se revisa configuración, actualización y estado del sistema para evitar cambios innecesarios.",
+      "Primero miramos la configuración y las actualizaciones pendientes.",
   },
   {
     title: "Reparar o reemplazar flex/módulo",
@@ -93,7 +93,7 @@ const planSteps: GuideItem[] = [
       "Si el flex o el módulo están dañados, te decimos qué repuesto hay y qué funciones conserva antes de cambiarlo.",
   },
   {
-    title: "Intervención de microelectrónica",
+    title: "Reparar la placa",
     description:
       `Si la falla está en la placa, la revisión cuesta de ${PLACA_REVISION_RANGE}. Se cobra aunque no repares y se descuenta si reparás. El precio y el plazo del arreglo van por escrito.`,
   },
@@ -153,13 +153,13 @@ export default function FaceIdTouchIdGuidePage() {
         "Si el iPhone muestra «Finalizar reparación», falta calibrar la pieza que se cambió.",
       ]}
       symptomsTitle="¿Cuáles son los síntomas habituales en sensores biométricos?"
-      symptomsDescription="Estos escenarios son los que más vemos en equipos que llegan a laboratorio."
+      symptomsDescription="Son las fallas que más vemos en el taller."
       symptoms={symptoms}
       diagnosisTitle="¿Cómo diagnosticamos Face ID y Touch ID en taller?"
-      diagnosisDescription="El objetivo es confirmar el origen real y evitar intervenciones que no solucionan el problema."
+      diagnosisDescription="Vamos de lo más simple a la placa."
       diagnostics={diagnostics}
       planTitle="¿Cuál es la ruta de solución recomendada?"
-      planDescription="Se prioriza el camino menos invasivo y se escala solo si hace falta."
+      planDescription="Empezamos por lo que no obliga a cambiar piezas."
       planSteps={planSteps}
       faq={faq}
       relatedLinks={relatedLinks}

@@ -64,7 +64,7 @@ const stats = [
 ];
 
 const promises = [
-    ["Sin compromiso", "Si no te conviene el precio, no pagás nada por preguntar."],
+    ["Preguntar es gratis", "Si no te conviene el precio, no lo traés y listo."],
     ["Sin turno", "Lunes a viernes de 10:30 a 18:00 en las dos sucursales."],
     ["Precio antes de tocarlo", "Nunca intervenimos el equipo sin tu confirmación."],
 ];

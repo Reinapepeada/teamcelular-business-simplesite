@@ -12,25 +12,25 @@ const ARTICLES: KnowledgeItem[] = [
   {
     title: "Reparación de iPhone en Buenos Aires",
     summary:
-      "Conocé nuestro proceso de diagnóstico para iPhone, los tiempos de entrega y los costos orientativos de pantalla, batería y placa lógica.",
+      "Precio de pantalla y batería de cada modelo, cuánto tarda y qué pasa si la falla es de placa.",
     href: "/guias/reparacion-iphone-buenos-aires",
   },
   {
     title: "Reparación de Samsung Galaxy en Buenos Aires",
     summary:
-      "Diagnóstico por falla, tiempos y opciones de pantalla, batería, carga y placa para las líneas Galaxy S, A, Note, Z Fold y Z Flip.",
+      "Qué revisamos y cuánto sale en Galaxy S, A, Note, Z Fold y Z Flip.",
     href: "/guias/reparacion-samsung-buenos-aires",
   },
   {
     title: "Reparación de Xiaomi, Redmi y POCO",
     summary:
-      "Fallas frecuentes, tiempos y opciones de pantalla, batería, carga rápida y placa para equipos Xiaomi, Redmi Note y POCO.",
+      "Las fallas que más nos traen y el último precio que cobramos por modelo.",
     href: "/guias/reparacion-xiaomi-buenos-aires",
   },
   {
     title: "Reparación de Motorola en Buenos Aires",
     summary:
-      "Diagnóstico, tiempos y opciones de pantalla, batería, carga y placa para las líneas Moto G, Edge, E y ThinkPhone.",
+      "Moto G, Edge, E y ThinkPhone: precios por modelo y plazos de cada arreglo.",
     href: "/guias/reparacion-motorola-buenos-aires",
   },
   {
@@ -48,13 +48,13 @@ const ARTICLES: KnowledgeItem[] = [
   {
     title: "Soporte técnico para empresas y gremios",
     summary:
-      "Planes de mantenimiento, SLAs y beneficios de tercerizar el servicio técnico de dispositivos móviles para organizaciones.",
+      "Desde 5 equipos: retiro en CABA, presupuesto por escrito, factura A o B y plazos firmados.",
     href: "/guias/soporte-empresas-servicio-tecnico",
   },
   {
     title: "Mantenimiento preventivo de celulares",
     summary:
-      "Buenas prácticas para extender la vida útil de tus dispositivos y reconocer fallas antes de que se vuelvan críticas.",
+      "Qué limpiamos y medimos, cada cuánto conviene y desde cuánto sale.",
     href: "/guias/mantenimiento-preventivo-celulares",
   },
 ];

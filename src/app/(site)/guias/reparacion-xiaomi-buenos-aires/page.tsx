@@ -256,7 +256,7 @@ const faq = [
   {
     question: "¿Reparan POCO X6, F6 y otros modelos POCO?",
     answer:
-      "Sí. Diagnosticamos POCO X, F, M y C según disponibilidad de repuesto. Revisamos especialmente carga, temperatura, batería, pantalla y placa en equipos de uso intensivo.",
+      "Sí. Trabajamos POCO X, F, M y C si hay repuesto. Revisamos carga, temperatura, batería, pantalla y placa.",
   },
   {
     question: "¿Qué incluye la garantía?",

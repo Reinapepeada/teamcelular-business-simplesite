@@ -61,22 +61,22 @@ const diagnostics: GuideItem[] = [
   {
     title: "Evaluación de ingreso de líquido",
     description:
-      "Analizamos por dónde entró el líquido y qué módulos tienen mayor riesgo de corrosión.",
+      "Buscamos por dónde entró el líquido y qué partes tocó.",
   },
   {
-    title: "Limpieza química especializada",
+    title: "Limpieza química",
     description:
-      "Aplicamos limpieza técnica para remover residuos conductivos y detener corrosión activa.",
+      "Sacamos los restos de líquido y frenamos la corrosión.",
   },
   {
     title: "Secado controlado de componentes",
     description:
-      "No usamos métodos caseros. Se realiza secado en condiciones seguras para placa y conectores.",
+      "Secamos la placa y los conectores con el equipo abierto, sin métodos caseros.",
   },
   {
     title: "Prueba de encendido y consumo",
     description:
-      "Validamos estabilidad eléctrica para decidir si alcanza mantenimiento o requiere microsoldadura.",
+      "Medimos el consumo para saber si alcanza con la limpieza o hay que soldar en la placa.",
   },
 ];
 

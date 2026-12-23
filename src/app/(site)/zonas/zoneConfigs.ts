@@ -69,7 +69,7 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
       },
       {
         q: "¿Puedo pedir cotización sin ir?",
-        a: "Sí. Con marca, modelo y síntomas te damos una orientación clara. Si hace falta revisión física, te lo decimos de frente.",
+        a: "Sí. Mandanos marca, modelo y qué le pasa. Si hay que revisarlo para darte un precio, te lo decimos.",
       },
       {
         q: "¿Trabajan con garantía por escrito?",
