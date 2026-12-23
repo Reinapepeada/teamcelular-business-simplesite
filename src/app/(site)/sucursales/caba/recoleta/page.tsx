@@ -42,7 +42,7 @@ const faqs = [
   },
   {
     q: "¿Atienden gente de otros barrios?",
-    a: "Sí. Viene gente de toda CABA; si te queda más cerca Belgrano, tenemos sucursal en Amenábar 2032.",
+    a: "Sí, de toda CABA. Esta sucursal queda cerca de Barrio Norte, Once, Balvanera y Palermo Chico. Si te queda mejor Belgrano, estamos en Amenábar 2032.",
   },
   {
     q: "¿Dan garantía escrita?",

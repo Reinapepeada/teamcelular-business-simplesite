@@ -13,9 +13,11 @@ export const WORKSHOP_PERIOD = "en los 12 meses previos al 25 de noviembre de 20
 
 const QUOTE_TIMING = "Te confirmamos el plazo al cotizar, según el diagnóstico y el repuesto disponible.";
 
+export const CHARGING_PORT_SAME_DAY = "59 de 83 arreglos de pin de carga";
+
 export const SAME_DAY_FAQ = {
   question: "¿Reparan el celular en el momento?",
-  answer: `Depende de la reparación y del repuesto. Team Celular entregó el mismo día 59 de 83 arreglos de pin de carga, 59 de 113 cambios de batería y 100 de 235 cambios de pantalla ${WORKSHOP_PERIOD}. ${QUOTE_TIMING}`,
+  answer: `Depende de la reparación y del repuesto. Team Celular entregó el mismo día ${CHARGING_PORT_SAME_DAY}, 59 de 113 cambios de batería y 100 de 235 cambios de pantalla ${WORKSHOP_PERIOD}. ${QUOTE_TIMING}`,
 };
 
 /**
