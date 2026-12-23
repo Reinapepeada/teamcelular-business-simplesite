@@ -364,6 +364,7 @@ export default function ScreenReplacementGuide() {
 
         <section id="comparar-pantallas" className="tc-section scroll-mt-24 space-y-6 text-tc-ash">
           <h2 className="tc-heading max-w-4xl">Pantalla original, Soft OLED, Hard OLED o InCell: ¿qué conviene?</h2>
+          <p className="tc-body max-w-[75ch]">Si tu iPhone trae OLED, una OLED alternativa se parece más a la de fábrica. La InCell cuesta menos, pero es LCD y pierde contraste. La original conviene si priorizás la procedencia de la pieza y aceptás pagar más. En un iPhone que ya trae LCD, como el 11, la diferencia con una InCell es menor.</p>
           <p className="tc-body max-w-[75ch]">Para comparar presupuestos de iPhone, separá procedencia y tecnología. Original indica el origen de una pieza; OLED y LCD describen tecnologías de pantalla. En los repuestos ofrecidos como InCell hablamos de una alternativa LCD, no de OLED. Soft OLED y Hard OLED son dos construcciones de panel OLED. Ningún nombre comercial garantiza por sí solo todas las funciones del teléfono.</p>
           <ComparisonTable caption="Opciones de pantalla: disponibilidad y resultado a confirmar para cada modelo" columns={["Criterio", "Original", "Soft OLED", "Hard OLED", "InCell LCD"]} rows={[
             { label: "Qué describe", values: ["Procedencia: confirmar si es nueva, usada o reacondicionada.", "Panel OLED alternativo con sustrato flexible.", "Panel OLED alternativo con sustrato rígido.", "Conjunto LCD alternativo con tecnología in-cell."] },

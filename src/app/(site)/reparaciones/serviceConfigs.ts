@@ -5,7 +5,7 @@ import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_CLEANING_PRICE,
 import { IPHONE_MODELS } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 import { BUSINESS_PROFILE } from "@/lib/businessProfile";
 import { INSTALLMENTS_MESSAGE, IPHONE_PARTS_WARRANTY_MESSAGE, SCREEN_BATTERY_TIMING_MESSAGE } from "@/lib/copyStandards";
-import { WORKSHOP_PERIOD, deliveryTimesText } from "@/lib/workshopStats";
+import { CHARGING_PORT_SAME_DAY, WORKSHOP_PERIOD, deliveryTimesText } from "@/lib/workshopStats";
 
 // Precios del primer parrafo de cambio de pantalla: misma fuente que las tablas.
 // "desde" el piso del modelo: el iPhone 13 tiene una opción de pantalla más económica.
@@ -459,7 +459,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       "ficha de carga celular",
     ],
     intro:
-      "Cambiamos el pin de carga con garantía escrita de 90 días. Antes lo revisamos con microscopio: a veces alcanza con una limpieza técnica.",
+      "Si tu celular no carga, traelo sin turno a Paraguay 2451 (Recoleta, zona de Barrio Norte) o a Amenábar 2032 (Belgrano). A veces alcanza con una limpieza técnica. Si hay que cambiar el pin, tiene garantía escrita de 90 días.",
     budgetCtaLabel: "Consultar precio para mi modelo",
     quoteHint: "Mandanos marca, modelo y qué pasa al cargar: si no reconoce el cable, hace falso contacto o carga lento. Si requiere revisión física, te lo indicamos.",
     priceNote: "El valor depende del dispositivo. Te confirmamos el costo de revisión antes de abrir el equipo y el presupuesto de reparación antes de avanzar. Si alcanza con una limpieza, te lo informamos antes de indicar un cambio.",
@@ -503,6 +503,10 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       "Servicio para iPhone (Lightning y USB-C), Samsung, Motorola, Xiaomi y otras marcas.",
     faqs: [
       {
+        q: "Mi celular no carga: ¿a dónde lo llevo en Recoleta o Barrio Norte?",
+        a: "A Team Celular, en Paraguay 2451, a unas cuadras de Santa Fe y Pueyrredón. Atendemos sin turno, de lunes a viernes de 10:30 a 18:00. Si te queda mejor Belgrano, estamos en Amenábar 2032 con el mismo horario.",
+      },
+      {
         q: "¿Siempre hay que cambiar el pin cuando no carga?",
         a: "No. A veces el problema es suciedad en el puerto, un cable defectuoso o la batería. Primero hacemos diagnóstico para no hacer un gasto innecesario.",
       },
@@ -520,7 +524,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿Cuánto tarda reparar la carga?",
-        a: "Si el repuesto está disponible, suele resolverse en el día. Te confirmamos el plazo al cotizar.",
+        a: `Si el repuesto está disponible, suele resolverse en el día: entregamos el mismo día ${CHARGING_PORT_SAME_DAY} ${WORKSHOP_PERIOD}. Te confirmamos el plazo al cotizar.`,
       },
       {
         q: "¿Conviene seguir forzando el cable?",
@@ -999,6 +1003,10 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     brandsText:
       "Trabajamos iPhone y Android con protocolos de microelectrónica según nivel de daño por líquido.",
     faqs: [
+      {
+        q: "Se me cayó el celular al agua: ¿a dónde lo llevo en CABA?",
+        a: "A Team Celular, apagado y sin cargarlo: Paraguay 2451 (Recoleta) o Amenábar 2032 (Belgrano), sin turno, de lunes a viernes de 10:30 a 18:00. Traelo aunque hayan pasado días. Un cliente contó en Google que trajo un Xiaomi 14T Pro más de una semana después de que se mojó con agua salada y se lo devolvimos funcionando en menos de 4 días. No todos los casos terminan así: depende del daño.",
+      },
       {
         q: "¿Tiene arreglo un celular mojado que ya no prende?",
         a: "Puede tenerlo, pero no se puede confirmar por el síntoma solo. Revisamos placa, conectores y componentes afectados antes de proponer el trabajo. No lo cargues ni intentes encenderlo repetidamente: necesitamos evaluar el daño sin sumar pruebas de uso.",

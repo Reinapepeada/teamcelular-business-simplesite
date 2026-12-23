@@ -43,6 +43,10 @@ const faqs = [
     a: "Sí. Cambiamos pantalla, batería y pin de carga de iPhone. Somos un servicio técnico independiente, no el oficial de Apple.",
   },
   {
+    q: "¿Qué barrios quedan cerca de la sucursal Belgrano?",
+    a: "Núñez, Colegiales, Las Cañitas y Palermo Hollywood. Si venís de Barrio Norte, Once o Palermo Chico, te queda más cerca la sucursal Recoleta, en Paraguay 2451.",
+  },
+  {
     q: "¿Dan garantía escrita en Belgrano?",
     a: WARRANTY_SCOPE_MESSAGE,
   },
