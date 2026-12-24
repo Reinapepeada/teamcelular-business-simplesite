@@ -89,7 +89,7 @@ const GUIDE_SIGNAL_MAP: Array<{ token: string; guide: ZoneRelatedGuide }> = [
     guide: {
       href: "/guias/reparacion-pantalla-celular",
       title: "Guía de pantalla",
-      description: "Cómo validar el daño del módulo y evitar reemplazos que duran poco.",
+      description: "Precios por marca y qué cambia entre original, OLED e InCell.",
     },
   },
   {
@@ -97,7 +97,7 @@ const GUIDE_SIGNAL_MAP: Array<{ token: string; guide: ZoneRelatedGuide }> = [
     guide: {
       href: "/guias/cambio-bateria-celular",
       title: "Guía de batería",
-      description: "Señales reales de desgaste y recomendaciones por tipo de uso.",
+      description: "Cómo saber si la batería está gastada y cuánto sale cambiarla.",
     },
   },
   {
@@ -129,7 +129,7 @@ const GUIDE_SIGNAL_MAP: Array<{ token: string; guide: ZoneRelatedGuide }> = [
     guide: {
       href: "/guias/mantenimiento-preventivo-celulares",
       title: "Guía de mantenimiento",
-      description: "Checklist para reducir fallas repetidas y extender la vida útil.",
+      description: "Qué limpiamos y medimos, y cada cuánto conviene.",
     },
   },
 ];
@@ -138,7 +138,7 @@ const GUIDE_FALLBACK: ZoneRelatedGuide[] = [
   {
     href: "/guias/reparacion-iphone-buenos-aires",
     title: "Reparación de iPhone",
-    description: "Casos reales de reparación de equipos Apple en CABA.",
+    description: "Precio de pantalla y batería de cada modelo.",
   },
   {
     href: "/guias/reparacion-samsung-buenos-aires",
@@ -394,7 +394,7 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
           <div>
             <h2 className="tc-heading">Guías técnicas recomendadas para {displayZone}</h2>
             <p className="tc-body mt-4 max-w-2xl">
-              Si querés comparar opciones antes de traer el equipo, estas lecturas te ayudan a decidir mejor.
+              Precios y fallas, para mirar antes de traer el equipo.
             </p>
           </div>
           <TrackedCtaLink

@@ -52,53 +52,53 @@ const timeline = [
         location: "Venezuela",
         title: "Nuestros comienzos",
         description:
-            "Empezamos como un taller familiar especializado en reparación de dispositivos móviles.",
+            "Empezamos arreglando celulares en un taller familiar.",
     },
     {
         year: "2012",
         location: "Venezuela",
-        title: "Expansión técnica",
+        title: "Reparación de placas",
         description:
-            "Sumamos microelectrónica y reparación a nivel placa para resolver fallas que otros no tomaban.",
+            "Sumamos microelectrónica para tomar fallas de placa que otros talleres rechazaban.",
     },
     {
         year: "2015",
         location: "Panamá",
-        title: "Operación en Panamá",
+        title: "Segundo país",
         description:
-            "Abrimos una operación en Panamá y consolidamos metodología y trazabilidad.",
+            "Abrimos también en Panamá.",
     },
     {
         year: "2018",
         location: "Argentina",
         title: "Llegada a Buenos Aires",
         description:
-            "Instalamos nuestro laboratorio principal en Recoleta y profundizamos el foco en microelectrónica.",
+            "Abrimos el laboratorio de Recoleta, en Paraguay 2451. Sigue siendo el principal.",
     },
     {
         year: "2025",
         location: "Recoleta · Belgrano",
-        title: "Expansión en CABA",
+        title: "Segundo taller",
         description:
-            "Con miles de equipos reparados, abrimos segunda sucursal en Belgrano (Amenábar 2032) para cubrir más de CABA con el mismo nivel técnico.",
+            "Abrimos la sucursal de Belgrano, en Amenábar 2032.",
     },
 ];
 
 const values = [
     {
-        title: "Diagnóstico antes que cambio",
+        title: "Medimos antes de cambiar",
         description:
-            "Medimos y evaluamos antes de recomendar. No cambiamos piezas por descarte.",
+            "Si no carga, primero descartamos el cable y la suciedad del conector. Recién después hablamos de cambiar una pieza.",
     },
     {
-        title: "Equipamiento real de laboratorio",
+        title: "Con qué trabajamos",
         description:
-            "Microscopios, estaciones de soldadura y herramientas de precisión para trabajo fino.",
+            "Microscopio, estación de soldadura y fuente de laboratorio.",
     },
     {
-        title: "Presupuesto claro antes de avanzar",
+        title: "Precio antes de reparar",
         description:
-            "Te explicamos la falla, el costo y el riesgo antes de tocar el equipo.",
+            "Te decimos qué tiene, cuánto sale y qué riesgo hay. Si no te cierra, te lo llevás y pagás solo la revisión.",
     },
     {
         title: "Cobertura por tipo de reparación",
@@ -109,28 +109,20 @@ const values = [
 
 const differentiators = [
     {
-        title: "Protocolos ESD",
-        description: "Protección antiestática y trazabilidad en el banco de trabajo.",
+        title: "Banco antiestático",
+        description: "Trabajamos con protección ESD para que una descarga no dañe la placa.",
     },
     {
         title: "Microsoldadura",
-        description: "Placa, pin de carga y flex a nivel componente, bajo microscopio.",
-    },
-    {
-        title: "Equipamiento profesional",
-        description: "Laboratorio preparado para reparaciones finas y controles reales.",
+        description: "Reparamos placas, pines de carga y flex bajo microscopio.",
     },
     {
         title: "Repuestos identificados",
         description: "Te decimos qué repuesto es y qué opciones hay para tu modelo antes de colocarlo.",
     },
     {
-        title: "Empresa familiar",
-        description: "Trato cercano y seguimiento personalizado en cada caso.",
-    },
-    {
-        title: "Experiencia internacional",
-        description: "Más de 15 años reparando en Venezuela, Panamá y Argentina.",
+        title: "Avisos por WhatsApp",
+        description: "Te escribimos cuando está listo o si aparece algo que no estaba en el presupuesto.",
     },
 ];
 
@@ -158,7 +150,7 @@ export default function SobreNosotrosPage() {
                     <span>Sobre nosotros</span>
                 </nav>
                 <h1 className="tc-display mt-6 max-w-5xl">
-                    Más de 15 años reparando celulares con criterio técnico y cobertura informada en el presupuesto
+                    Reparamos celulares hace más de 15 años, en Recoleta y Belgrano
                 </h1>
                 <p className="mt-6 max-w-[42rem] text-pretty text-[19px] leading-relaxed text-tc-ash">
                     Team Celular es un laboratorio familiar con más de 15 años reparando celulares y microelectrónica,
@@ -228,7 +220,7 @@ export default function SobreNosotrosPage() {
             </section>
 
             <section className="tc-section">
-                <h2 className="tc-heading">Nuestros valores</h2>
+                <h2 className="tc-heading">Cómo trabajamos</h2>
                 <Rows className="mt-10" items={values.map(({ title, description }) => ({ title, text: description }))} />
             </section>
 
@@ -241,28 +233,12 @@ export default function SobreNosotrosPage() {
                     className="tc-fade-edges aspect-square w-full object-cover lg:sticky lg:top-28"
                 />
                 <div>
-                    <h2 className="tc-heading">Por qué elegirnos</h2>
+                    <h2 className="tc-heading">En el taller</h2>
                     <Rows stacked className="mt-8" items={differentiators.map(({ title, description }) => ({ title, text: description }))} />
                 </div>
             </section>
 
-            <section className="tc-section grid gap-10 !pt-0 md:grid-cols-2 md:gap-14">
-                <div>
-                    <h2 className="tc-heading">Nuestra misión</h2>
-                    <p className="tc-body mt-5">
-                        Recuperar rápido y bien el equipo que necesitás todos los días, con un precio claro antes de
-                        empezar y seguimiento hasta la entrega.
-                    </p>
-                </div>
-                <div>
-                    <h2 className="tc-heading">Nuestra visión</h2>
-                    <p className="tc-body mt-5">
-                        Ser referencia en reparación de celulares y microelectrónica en Buenos Aires.
-                    </p>
-                </div>
-            </section>
-
-            <ClosingCta title="¿Querés conocer nuestro laboratorio?" text="Estamos en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032), de lunes a viernes de 10:30 a 18:00, sin turno.">
+            <ClosingCta title="Vení a conocer el taller" text="Estamos en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032), de lunes a viernes de 10:30 a 18:00, sin turno.">
                 <Link href="/contacto" className="tc-btn tc-btn-primary">Cómo llegar</Link>
                 <Link href="/presupuesto-reparacion" className="tc-link inline-flex min-h-11 items-center text-[17px]">Solicitar presupuesto ›</Link>
             </ClosingCta>

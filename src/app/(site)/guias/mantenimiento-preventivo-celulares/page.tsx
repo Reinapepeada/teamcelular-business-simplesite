@@ -60,7 +60,7 @@ export const metadata: Metadata = {
       },
     ],
     publishedTime: "2024-04-05T00:00:00Z",
-    modifiedTime: "2026-11-25T00:00:00Z",
+    modifiedTime: "2026-12-23T00:00:00Z",
     section: "Guías Técnicas",
   },
   twitter: {
@@ -80,23 +80,23 @@ const maintenanceTips = [
   {
     title: "Controlar la salud de la batería",
     detail:
-      "Revisá los ciclos de carga cada 3 meses y evitá descensos por debajo del 20%. Si la salud de la batería cae bajo 80%, es momento de programar un reemplazo preventivo para evitar apagones inesperados y pérdida de datos.",
+      "Mirá la salud de la batería cada 3 meses y tratá de no bajar del 20 % de carga. Si la salud marca menos de 80 %, conviene cambiarla antes de que el equipo empiece a apagarse solo.",
     frequency: "Cada 3 meses",
   },
   {
-    title: "Actualizar software y parches de seguridad",
+    title: "Actualizar el sistema",
     detail:
-      "Instalá las últimas versiones de iOS o Android para prevenir vulnerabilidades de seguridad, mejorar el rendimiento y acceder a nuevas funcionalidades. Las actualizaciones corrigen bugs que pueden afectar la estabilidad del sistema.",
+      "Instalá la última versión de iOS o Android que admita tu modelo. Trae arreglos de seguridad y corrige errores que cuelgan el equipo o cierran las apps.",
     frequency: "Mensual",
   },
   {
-    title: "Limpieza profesional interna y externa",
+    title: "Limpieza por dentro y por fuera",
     detail:
-      "Realizamos limpieza interna con aire ionizado, ultrasonido para componentes delicados y reemplazo de adhesivos según el modelo. Abrir o volver a sellar un equipo no garantiza recuperar la resistencia al agua de fábrica.",
+      "Limpiamos por dentro con aire ionizado y ultrasonido, y cambiamos los adhesivos según el modelo. Abrir o volver a sellar un equipo no garantiza recuperar la resistencia al agua de fábrica.",
     frequency: "Cada 6-12 meses",
   },
   {
-    title: "Backup automático y protección de datos",
+    title: "Copia de seguridad automática",
     detail:
       "Activá la copia automática de iCloud o de Google y la verificación en dos pasos. Lo hacés vos desde tu cuenta: nosotros no te pedimos la contraseña. Si el equipo falla o te lo roban, las fotos y los contactos quedan a salvo.",
     frequency: "Automático diario",
@@ -109,20 +109,20 @@ const maintenanceTips = [
 
 const warningSignals = [
   {
-    signal: "Batería que se descarga rápidamente",
-    action: "Verificar salud de la batería y apps con alto consumo de energía",
+    signal: "La batería se descarga rápido",
+    action: "Mirá la salud de la batería y qué app gasta más",
   },
   {
-    signal: "Sobrecalentamiento durante uso normal",
-    action: "Revisar procesos en segundo plano y estado de la batería",
+    signal: "Se calienta con el uso normal",
+    action: "Fijate qué apps quedan abiertas en segundo plano y cómo está la batería",
   },
   {
-    signal: "Rendimiento lento o apps que se cierran",
-    action: "Liberar almacenamiento y actualizar el sistema; antes de formatear, hacer una copia de los datos",
+    signal: "Anda lento o se cierran las apps",
+    action: "Liberá espacio y actualizá el sistema. Antes de formatear, hacé una copia",
   },
   {
-    signal: "Problemas de carga o conexión inestable",
-    action: "Limpiar puerto de carga, verificar cable y adaptador originales",
+    signal: "Carga mal o se corta la conexión",
+    action: "Probá con el cable y el cargador originales. El conector no lo limpies en casa: es fácil doblar los pines",
   },
 ];
 
@@ -140,8 +140,8 @@ const maintenancePlan = [
     price: "Desde $25.000",
   },
   {
-    title: "Plan Corporativo - Flotas de Dispositivos",
-    description: "Servicio técnico para empresas con flotas: visitas programadas y un reporte por equipo. La disponibilidad de equipos de reemplazo se confirma en la propuesta.",
+    title: "Plan para empresas",
+    description: "Visitas programadas y un reporte por equipo. Si hay equipos de reemplazo, lo confirmamos en la propuesta.",
     price: "A convenir según flota",
   },
 ];
@@ -150,12 +150,12 @@ const faqMaintenance = [
   {
     question: "¿Cada cuánto tiempo debo hacer mantenimiento preventivo?",
     answer:
-      "Recomendamos una revisión completa cada 6 meses para usuarios particulares. Para empresas con flotas de dispositivos, sugerimos inspecciones trimestrales con reportes de estado por equipo. Si notás caída de rendimiento, problemas de carga o sobrecalentamiento, agendá una revisión antes del período establecido.",
+      "Cada 6 meses si es tu celular personal. En empresas, cada 3 meses y con un reporte por equipo. Si anda lento, carga mal o se calienta, traelo antes.",
   },
   {
     question: "¿Qué incluye el servicio de limpieza profesional?",
     answer:
-      "Nuestro servicio incluye: apertura del dispositivo en ambiente controlado ESD, limpieza de placa lógica con ultrasonido, remoción de polvo y residuos con aire ionizado, limpieza de conectores (Lightning/USB-C) con IPA 99%, reemplazo de adhesivos según el modelo y verificación de los componentes bajo microscopio. Abrir o volver a sellar el equipo no garantiza recuperar la resistencia al agua de fábrica.",
+      "Abrimos el equipo con protección antiestática (ESD), limpiamos la placa con ultrasonido, sacamos el polvo con aire ionizado y limpiamos el conector Lightning o USB-C con alcohol isopropílico al 99 %. Cambiamos los adhesivos según el modelo y revisamos los componentes bajo microscopio. Abrir o volver a sellar el equipo no garantiza recuperar la resistencia al agua de fábrica.",
   },
   {
     question: "¿El mantenimiento preventivo anula la garantía del fabricante?",
@@ -165,12 +165,12 @@ const faqMaintenance = [
   {
     question: "¿Ofrecen planes de mantenimiento para empresas?",
     answer:
-      "Sí, diseñamos planes corporativos según el tamaño de la flota y la criticidad operativa. Incluimos visitas programadas, reportes por equipo y soporte por WhatsApp y email. La disponibilidad de equipos de reemplazo y su costo se confirman en la propuesta.",
+      "Sí. El plan depende de cuántos equipos son y de cuánto los necesitan para trabajar. Incluye visitas programadas, un reporte por equipo y consultas por WhatsApp y mail. Los equipos de reemplazo y su costo se confirman en la propuesta.",
   },
   {
     question: "¿Puedo hacer mantenimiento preventivo en casa?",
     answer:
-      "Algunas tareas básicas sí: limpieza externa con paño de microfibra, actualización de software, configuración de backups automáticos y monitoreo de salud de batería desde ajustes del sistema. Para limpieza interna, reemplazo de componentes o diagnóstico de placa, consultá a un servicio técnico: abrir el equipo puede dañarlo o afectar su resistencia al agua.",
+      "Lo básico, sí: limpiarlo por fuera con un paño de microfibra, actualizar el sistema, activar la copia automática y mirar la salud de la batería. Para limpiarlo por dentro, cambiar piezas o revisar la placa, llevalo a un taller: abrirlo en casa puede dañarlo o quitarle resistencia al agua.",
   },
 ];
 
@@ -181,7 +181,7 @@ export default function PreventiveMaintenanceGuide() {
         title="Mantenimiento Preventivo de Celulares | Team Celular"
         description="Guía completa de mantenimiento preventivo para smartphones: checklist profesional, cuidado de batería, actualización de software y limpieza especializada."
         publishedTime="2024-04-05T00:00:00Z"
-        modifiedTime="2026-11-25T00:00:00Z"
+        modifiedTime="2026-12-23T00:00:00Z"
         image="https://teamcelular.com/opengraph-image.png"
         url={PAGE_URL}
       />
@@ -213,7 +213,7 @@ export default function PreventiveMaintenanceGuide() {
                 <Link href="/presupuesto-reparacion#solicitar-presupuesto" className="tc-btn tc-btn-primary">Pedir presupuesto</Link>
                 <Link href="/contacto" className="tc-link inline-flex min-h-11 items-center text-[17px]">Ver dónde llevarlo ›</Link>
               </div>
-              <div className="mt-6"><GuideByline modifiedTime="2026-11-25T00:00:00Z" tone="light" /></div>
+              <div className="mt-6"><GuideByline modifiedTime="2026-12-23T00:00:00Z" tone="light" /></div>
             </div>
             <Image
               src="/images/landings/despiece-smartphone-v3.webp"
@@ -233,13 +233,11 @@ export default function PreventiveMaintenanceGuide() {
               pelusa o humedad que no llegó a dañar la placa.
             </p>
             <p>
-              También te ayuda a decidir con datos. Si medimos la batería y la carga, sabés si conviene cambiar una pieza
-              ahora o seguir usándolo. Lo hacemos hace más de 15 años, para particulares y para{" "}
+              Si medimos la batería y la carga, sabés si conviene cambiar una pieza ahora o seguir usándolo. Lo hacemos hace más de 15 años, para particulares y para{" "}
               <Link href="/guias/soporte-empresas-servicio-tecnico" className="tc-link underline underline-offset-4">empresas con flotas</Link>.
             </p>
             <p>
-              Un equipo con espacio libre, el sistema al día y la batería sana responde mejor. Y si después lo querés
-              vender, un celular cuidado y con todo funcionando es más fácil de revender.
+              Con espacio libre, el sistema al día y la batería sana, el equipo anda mejor y después es más fácil de vender.
             </p>
           </div>
         </section>
@@ -313,10 +311,10 @@ export default function PreventiveMaintenanceGuide() {
             <p className="tc-body mt-5">El procedimiento se define según el modelo y el estado del equipo.</p>
           </div>
           <ol className="tc-body list-decimal space-y-3 pl-6 text-[19px] text-tc-silk marker:text-tc-link">
-            <li>Diagnóstico completo con software especializado</li>
-            <li>Limpieza con ultrasonido y aire ionizado</li>
-            <li>Verificación bajo microscopio 20x-45x</li>
-            <li>Reporte fotográfico de cada etapa</li>
+            <li>Medimos batería, carga, sensores y consumo</li>
+            <li>Limpiamos con ultrasonido y aire ionizado</li>
+            <li>Revisamos la placa bajo microscopio, de 20x a 45x</li>
+            <li>Sacamos fotos de cada etapa</li>
             <li>{WARRANTY_SCOPE_MESSAGE}</li>
           </ol>
         </section>

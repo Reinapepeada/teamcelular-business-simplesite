@@ -57,7 +57,7 @@ export const metadata: Metadata = {
       },
     ],
     publishedTime: "2024-03-10T00:00:00Z",
-    modifiedTime: "2026-11-25T00:00:00Z",
+    modifiedTime: "2026-12-23T00:00:00Z",
     section: "Guías Técnicas",
   },
   twitter: {
@@ -79,19 +79,19 @@ const benefits = [
       "Revisamos la falla y entregamos un presupuesto antes de reparar. Si requiere revisión de placa, el informe tarda hasta 72 horas hábiles; la reparación lleva semanas y se confirma precio y plazo por escrito.",
   },
   {
-    title: "Logística corporativa puerta a puerta",
+    title: "Retiro y entrega en CABA",
     detail:
-      "Coordinamos retiros y entregas programadas dentro de CABA. Consultá cobertura, costo y disponibilidad de equipos de reemplazo antes de contratar el plan.",
+      "Pasamos a buscar los equipos y los devolvemos en fechas programadas. Consultá cobertura, costo y si hay equipos de reemplazo antes de contratar el plan.",
   },
   {
-    title: "Mesa de ayuda técnica multicanal",
+    title: "WhatsApp, mail y teléfono",
     detail:
-      "Contacto por WhatsApp, email y teléfono. Acordamos con tu organización quién recibe el presupuesto y cómo se informa el avance de cada equipo.",
+      "Acordamos con tu empresa quién recibe el presupuesto y cómo avisamos el avance de cada equipo.",
   },
   {
     title: "Planes de mantenimiento preventivo",
     detail:
-      "Inspecciones programadas y revisión de conectores, batería y software según el estado de cada equipo. Definimos las tareas y su costo en la propuesta; el ahorro depende de las fallas y del uso de la flota.",
+      "Revisamos conectores, batería y software en fechas programadas. Las tareas y su costo van en la propuesta. Cuánto se ahorra depende de las fallas y del uso que tengan los equipos.",
   },
 ];
 
@@ -99,27 +99,27 @@ const industries = [
   {
     sector: "Logística y delivery",
     description:
-      "Empresas de reparto, couriers y flotas comerciales que dependen de dispositivos móviles para coordinación en tiempo real.",
+      "Repartidores y choferes que reciben pedidos y avisan entregas desde el celular.",
   },
   {
     sector: "Fuerzas de seguridad y gremios",
     description:
-      "Organizaciones sindicales, cuerpos de seguridad privada y delegaciones que requieren disponibilidad continua de comunicaciones.",
+      "Sindicatos, delegaciones y empresas de seguridad privada que no pueden quedar incomunicados.",
   },
   {
     sector: "Call centers y contact centers",
     description:
-      "Operaciones de atención al cliente con equipos móviles para agentes remotos o sistemas de telefonía empresarial.",
+      "Agentes que atienden clientes desde un celular, en la oficina o en su casa.",
   },
   {
     sector: "Startups y equipos remotos",
     description:
-      "Empresas tecnológicas con work-from-home que proveen dispositivos corporativos a colaboradores distribuidos geográficamente.",
+      "Empresas que les dan un celular a empleados que trabajan desde su casa.",
   },
   {
     sector: "Retail y comercio",
     description:
-      "Cadenas de locales comerciales, vendedores de campo y personal de piso que utiliza dispositivos móviles para cobros y gestión de inventario.",
+      "Vendedores y personal de salón que cobran o controlan stock con el celular.",
   },
 ];
 
@@ -145,27 +145,27 @@ const faqBusiness = [
   {
     question: "¿Cuál es el volumen mínimo de dispositivos para planes corporativos?",
     answer:
-      "Trabajamos con organizaciones desde 5 dispositivos en adelante. El alcance del plan (SLA, logística y frecuencia de visitas) se arma según el tamaño de la flota y queda por escrito antes de empezar. Con menos de 5 equipos, cada reparación se cotiza por separado.",
+      "Desde 5 equipos. El alcance del plan (SLA, logística y frecuencia de visitas) depende de cuántos sean y queda por escrito antes de empezar. Con menos de 5, cada reparación se cotiza por separado.",
   },
   {
     question: "¿Ofrecen servicio on-site o solo en taller?",
     answer:
-      "Nuestro servicio se realiza en los talleres de Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032), donde contamos con equipamiento profesional: microscopio, estación de soldadura y cámara de diagnóstico. Para diagnósticos iniciales o mantenimientos preventivos programados coordinamos visitas on-site en CABA sin cargo adicional en planes anuales.",
+      "Reparamos en los talleres de Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032), con microscopio, estación de soldadura y cámara de diagnóstico. Para un primer diagnóstico o un mantenimiento programado coordinamos una visita a tu oficina en CABA, sin cargo adicional en planes anuales.",
   },
   {
     question: "¿Qué marcas y modelos están incluidos en el soporte corporativo?",
     answer:
-      "Reparamos todas las marcas comerciales: iPhone, Samsung Galaxy, Motorola, Xiaomi, OnePlus, Huawei, LG y otras. También trabajamos con dispositivos menos comunes si nos notificás con anticipación para asegurar disponibilidad de repuestos. Consultanos por modelos específicos o equipos ruggedizados para industria.",
+      "Reparamos todas las marcas: iPhone, Samsung Galaxy, Motorola, Xiaomi, OnePlus, Huawei, LG y otras. Si usan un modelo poco común o un equipo reforzado para industria, avisanos con tiempo para ver si hay repuesto.",
   },
   {
     question: "¿Cómo facturan los servicios corporativos?",
     answer:
-      "Emitimos factura A o B según tu requerimiento. Podés optar por facturación mensual consolidada de todos los servicios o facturación individual por reparación. Aceptamos transferencia bancaria, cheques y pagos con tarjeta corporativa. Planes anuales con opción de pago trimestral o semestral.",
+      "Emitimos factura A o B: una por mes con todo junto o una por reparación. Aceptamos transferencia, cheque y tarjeta corporativa. Los planes anuales se pueden pagar por trimestre o por semestre.",
   },
   {
     question: "¿Qué sucede con los datos sensibles durante la reparación?",
     answer:
-      "Firmamos acuerdos de confidencialidad (NDA) sin cargo adicional. Recomendamos realizar backup y borrado remoto antes del envío. Si la reparación no requiere acceso al sistema operativo (pantalla, batería, carcasa), el dispositivo permanece bloqueado todo el tiempo. Para reparaciones de placa base, solicitamos desbloqueo temporal con credenciales provisorias.",
+      "Firmamos un acuerdo de confidencialidad (NDA) sin cargo adicional. Antes de mandar el equipo, recomendamos hacer una copia y borrarlo en forma remota. Para cambiar pantalla, batería o carcasa, el equipo queda bloqueado todo el tiempo. Si hay que trabajar la placa, te pedimos un acceso temporal con una clave provisoria.",
   },
 ];
 
@@ -184,7 +184,7 @@ export default function BusinessSupportGuide() {
         title="Servicio Técnico de Celulares para Empresas y Organizaciones | Team Celular"
         description="Soporte técnico corporativo especializado en reparación de dispositivos móviles con SLA acordado por escrito, logística puerta a puerta y planes preventivos en CABA."
         publishedTime="2024-03-10T00:00:00Z"
-        modifiedTime="2026-11-25T00:00:00Z"
+        modifiedTime="2026-12-23T00:00:00Z"
         image="https://teamcelular.com/opengraph-image.png"
         url={PAGE_URL}
       />
@@ -215,7 +215,7 @@ export default function BusinessSupportGuide() {
                 <Link href="/contacto" className="tc-btn tc-btn-primary">Solicitar reunión</Link>
                 <Link href="/presupuesto-reparacion" className="tc-link inline-flex min-h-11 items-center text-[17px]">Pedir propuesta de SLA ›</Link>
               </div>
-              <div className="mt-6"><GuideByline modifiedTime="2026-11-25T00:00:00Z" tone="light" /></div>
+              <div className="mt-6"><GuideByline modifiedTime="2026-12-23T00:00:00Z" tone="light" /></div>
             </div>
             <video controls preload="none" poster="/images/poster-microscopio.jpg" playsInline className="aspect-video w-full rounded-[28px] object-cover">
               <source src="/videos/microscopio.mp4" type="video/mp4" />
@@ -233,12 +233,11 @@ export default function BusinessSupportGuide() {
             </p>
             <p>
               Team Celular, con talleres en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032), entrega diagnóstico y
-              presupuesto por escrito, y trabaja con SLA firmado. Llevamos más de 15 años reparando dispositivos móviles
-              con microscopio e instrumental de laboratorio.
+              presupuesto por escrito, y trabaja con SLA firmado. Reparamos celulares hace más de 15 años.
             </p>
             <p>
               Coordinamos retiro y entrega en CABA, emitimos factura A o B, firmamos NDA sin cargo adicional y
-              generamos reportes mensuales para IT, compras o compliance.
+              mandamos un reporte por mes para sistemas, compras o auditoría.
             </p>
           </div>
         </section>
@@ -279,13 +278,13 @@ export default function BusinessSupportGuide() {
             <p className="text-[19px] text-tc-silk">Los reportes mensuales sirven para:</p>
             <p><strong className="font-semibold text-tc-silk">Auditorías internas:</strong> control de costos, tiempos de respuesta y disponibilidad de equipos.</p>
             <p><strong className="font-semibold text-tc-silk">Compañías de seguros:</strong> documentación para reclamos por daños accidentales o robo.</p>
-            <p><strong className="font-semibold text-tc-silk">Proveedores de telefonía:</strong> trazabilidad de reparaciones para equipos en garantía o planes corporativos.</p>
-            <p><strong className="font-semibold text-tc-silk">Áreas de IT y compras:</strong> histórico de intervenciones, costo total de propiedad y renovación de la flota.</p>
+            <p><strong className="font-semibold text-tc-silk">Proveedores de telefonía:</strong> historial de reparaciones de equipos en garantía o en planes corporativos.</p>
+            <p><strong className="font-semibold text-tc-silk">Áreas de IT y compras:</strong> qué se le hizo a cada equipo, cuánto costó y cuáles conviene renovar.</p>
             <p>
               Si un equipo no prende, mirá las condiciones de la{" "}
               <Link href="/reparaciones/reparacion-placa-caba" className="tc-link underline underline-offset-4">revisión de placa</Link>.
-              También podés sumar soporte on-site, capacitaciones técnicas para tu equipo de IT y consultoría para
-              ordenar el mantenimiento de la flota.
+              También podés sumar visitas a tu oficina, capacitación para tu equipo de sistemas y ayuda para ordenar
+              el mantenimiento de los celulares.
             </p>
           </div>
         </section>

@@ -42,7 +42,7 @@ const GUIDE_INTERLINKS: Record<GuidePath, GuideInterlinkConfig> = {
         href: "/guias/mantenimiento-preventivo-celulares",
         title: "Mantenimiento preventivo",
         description:
-          "Checklist para extender autonomía, estabilidad y vida útil del equipo.",
+          "Qué limpiamos y medimos, cada cuánto conviene y desde cuánto sale.",
       },
       {
         href: "/guias/reparacion-iphone-buenos-aires",
@@ -60,19 +60,19 @@ const GUIDE_INTERLINKS: Record<GuidePath, GuideInterlinkConfig> = {
         href: "/guias/cambio-bateria-celular",
         title: "Cambio de batería",
         description:
-          "Señales reales de batería degradada y pasos para un reemplazo seguro.",
+          "Cómo saber si la batería está gastada y cuánto sale cambiarla.",
       },
       {
         href: "/guias/reparacion-pantalla-celular",
         title: "Reparación de pantalla",
         description:
-          "Qué validar antes de cambiar el display y cómo cuidar el módulo nuevo.",
+          "Precios por marca y qué cambia entre original, OLED e InCell.",
       },
       {
         href: "/guias/soporte-empresas-servicio-tecnico",
         title: "Soporte para empresas",
         description:
-          "Planificá mantenimiento por flota con SLA y trazabilidad completa.",
+          "Desde 5 equipos, con plazos firmados y un reporte por mes.",
       },
     ],
   },
@@ -84,19 +84,19 @@ const GUIDE_INTERLINKS: Record<GuidePath, GuideInterlinkConfig> = {
         href: "/guias/reparacion-samsung-buenos-aires",
         title: "Reparación de Samsung",
         description:
-          "Síntomas típicos de Galaxy y tiempos de taller según tipo de falla.",
+          "Precio de pantalla, batería y pin de carga por modelo de Galaxy.",
       },
       {
         href: "/guias/reparacion-motorola-buenos-aires",
         title: "Reparación de Motorola",
         description:
-          "Guía para Moto G, Edge y E: pantalla, batería y pin de carga, con plazo confirmado según diagnóstico y stock.",
+          "Moto G, Edge y E: pantalla, batería y pin de carga.",
       },
       {
         href: "/guias/reparacion-pantalla-celular",
         title: "Guía de cambio de pantalla",
         description:
-          "Referencia transversal para decidir módulo y control de calidad final.",
+          "Precios por marca y qué cambia entre original, OLED e InCell.",
       },
     ],
   },
@@ -114,13 +114,13 @@ const GUIDE_INTERLINKS: Record<GuidePath, GuideInterlinkConfig> = {
         href: "/guias/reparacion-iphone-buenos-aires",
         title: "Reparación de iPhone",
         description:
-          "Proceso para conservar funciones delicadas como Face ID y calibraciones.",
+          "Precio de pantalla por modelo y qué pasa con Face ID al cambiarla.",
       },
       {
         href: "/guias/reparacion-samsung-buenos-aires",
         title: "Reparación de Samsung",
         description:
-          "Casos AMOLED, USB-C y placa para equipos Galaxy con uso intensivo.",
+          "Precio de pantalla, batería y pin de carga por modelo de Galaxy.",
       },
     ],
   },
@@ -132,7 +132,7 @@ const GUIDE_INTERLINKS: Record<GuidePath, GuideInterlinkConfig> = {
         href: "/guias/reparacion-samsung-buenos-aires",
         title: "Reparación de Samsung",
         description:
-          "Fallas de Galaxy S, A y Z Fold con tiempos reales de taller.",
+          "Precio de pantalla, batería y pin de carga por modelo de Galaxy.",
       },
       {
         href: "/guias/reparacion-xiaomi-buenos-aires",
@@ -162,7 +162,7 @@ const GUIDE_INTERLINKS: Record<GuidePath, GuideInterlinkConfig> = {
         href: "/guias/reparacion-motorola-buenos-aires",
         title: "Reparación de Motorola",
         description:
-          "Guía para Moto G, Edge y E con foco en pantalla, batería y pin de carga.",
+          "Moto G, Edge y E: pantalla, batería y pin de carga.",
       },
       {
         href: "/guias/presupuesto-service-oficial-segunda-opinion",
@@ -210,13 +210,13 @@ const GUIDE_INTERLINKS: Record<GuidePath, GuideInterlinkConfig> = {
         href: "/guias/mantenimiento-preventivo-celulares",
         title: "Mantenimiento preventivo",
         description:
-          "Rutinas que reducen incidencias y mejoran la vida útil de la flota.",
+          "Qué se revisa en cada equipo, cada cuánto y desde cuánto sale.",
       },
       {
         href: "/guias/reparacion-pantalla-celular",
         title: "Reparación de pantallas",
         description:
-          "Guía para estandarizar criterios de recambio en equipos de uso diario.",
+          "Precios por marca y qué cambia entre original, OLED e InCell.",
       },
     ],
   },

@@ -819,7 +819,7 @@ function buildBrandGuide(seed: BrandGuideSeed): BrandGuideConfig {
     {
       title: `Fallas encadenadas en ${seed.brand}`,
       description:
-        "Una falla sin resolver suele arrastrar audio, cámara o sensores. Por eso el ingreso incluye un control completo, no solo del síntoma que traés.",
+        "Una falla sin resolver suele arrastrar audio, cámara o sensores. Por eso, al ingresar, probamos el equipo completo.",
     },
   ];
 
@@ -837,12 +837,12 @@ function buildBrandGuide(seed: BrandGuideSeed): BrandGuideConfig {
     {
       title: "Inspección bajo microscopio",
       description:
-        "Corrosión, pistas cortadas y soldaduras frías. Acá aparece lo que el reemplazo de módulo no resuelve.",
+        "Corrosión, pistas cortadas y soldaduras frías. Son fallas que no se arreglan cambiando el módulo.",
     },
     {
       title: "Prueba en uso real",
       description:
-        "El equipo se prueba encendido y en uso antes de entregarlo, no solo al terminar la soldadura.",
+        "Antes de entregarlo, lo probamos encendido y en uso.",
     },
   ];
 
