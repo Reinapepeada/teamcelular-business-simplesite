@@ -7,7 +7,7 @@ const token = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
 const host = process.env.NEXT_PUBLIC_POSTHOG_HOST;
 
 if (isPostHogPublicPage(window.location.hostname, window.location.pathname)) window.tcMeasure = measure;
-// Antes que el listener de GA4 (afterInteractive): el clic ya mide y navega con la palabra del reel.
+// Antes que el listener de GA4 (afterInteractive): el clic ya mide y navega con el origen.
 installReelWhatsappRewrite(document);
 
 if (token && host && isPostHogPublicPage(window.location.hostname, window.location.pathname)) {
