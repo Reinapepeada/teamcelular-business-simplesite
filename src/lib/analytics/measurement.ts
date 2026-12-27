@@ -20,7 +20,8 @@ const LABELS = new Set([
   "error_code", "field_name", "payment_result", "shipping_tier", "payment_type", "item_list_id",
   "item_id", "item_name", "item_variant", "page_type", "conversion_kind", "measurement_source",
   "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "referrer_domain",
-  "entry_path", "content_path", "acquisition_channel", "first_source", "first_medium", "first_campaign", "first_landing_path",
+  "entry_path", "content_path", "acquisition_channel", "first_source", "first_medium", "first_campaign", "first_content", "first_term",
+  "first_landing_path", "reel_keyword",
   "inp_load_state", "inp_interaction_type",
 ]);
 const NUMBERS = new Set([
@@ -81,10 +82,20 @@ export function pageType(path: string): string {
   return "other";
 }
 
+/** Nombre de la red a partir de utm_source o del dominio; Instagram marca el link del perfil como "ig". */
+export function socialNetwork(source: unknown): string | null {
+  if (typeof source !== "string") return null;
+  const value = source.toLowerCase();
+  if (/^ig$|instagram/.test(value)) return "Instagram";
+  if (/^fb$|facebook/.test(value)) return "Facebook";
+  if (/tiktok/.test(value)) return "TikTok";
+  return null;
+}
+
 export function channel(source: string, medium: string): string {
   if (/^(cpc|ppc|paid|paid_social|display)$/.test(medium)) return "paid";
   if (/chatgpt|perplexity|claude|copilot|gemini/.test(source)) return "ai_referral";
   if (/google|bing|yahoo|duckduckgo/.test(source)) return "organic_search";
-  if (/instagram|facebook|tiktok|linkedin|youtube/.test(source)) return "social";
+  if (socialNetwork(source) || /linkedin|youtube/.test(source)) return "social";
   return source === "direct" ? "direct" : "referral";
 }
