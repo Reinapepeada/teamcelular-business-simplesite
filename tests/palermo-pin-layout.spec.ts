@@ -22,6 +22,8 @@ for (const width of [320, 390, 1280]) {
         expect(await table.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         await expect(page.locator('article a[href^="/reparaciones/"]')).toHaveCount(4);
+        await expect(page.locator('header a[href="#opiniones"]')).toHaveText('12 reseñas en Google de Recoleta');
+        await expect(page.locator('#opiniones').getByRole('heading', { name: 'Reseñas en Google de Recoleta', exact: true })).toBeVisible();
         await table.screenshot({ path: test.info().outputPath(`palermo-${width}.png`) });
     });
 

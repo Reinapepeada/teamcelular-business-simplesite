@@ -12,7 +12,9 @@ import {
 } from "react-icons/fa";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { BsWhatsapp } from "react-icons/bs";
+import HeroReviews from "@/components/banners/HeroReviews";
 import ClosingCta from "@/components/brand/ClosingCta";
+import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { BRANCHES, getBranch } from "@/lib/businessProfile";
@@ -264,6 +266,7 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
           </TrackedCtaLink>
           {isPalermo && <a href="#precios" className="tc-link inline-flex min-h-11 items-center text-[17px]">Ver precios de reparación</a>}
         </div>
+        {isPalermo && <div className="flex justify-center"><HeroReviews /></div>}
         <p className="mt-4 text-[14px] text-tc-ash">
           Atención presencial en Recoleta y Belgrano, sin turno.
         </p>
@@ -459,6 +462,12 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
           ))}
         </div>
       </section>
+
+      {isPalermo && (
+        <div id="opiniones" className="tc-section scroll-mt-24 !pt-0">
+          <GoogleReviewsAPI />
+        </div>
+      )}
 
       <ClosingCta title="Contanos qué le pasa a tu celular" text={`Mandanos marca, modelo y falla antes de salir de ${displayZone}. Te confirmamos precio y plazo.`}>
         <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="zone_bottom_budget" ctaLocation={`zone_bottom_${config.slug}`} ctaVariant="primary" className="tc-btn tc-btn-primary">
