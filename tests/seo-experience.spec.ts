@@ -114,3 +114,13 @@ test('Presupuesto: conserva precio, revisión y sucursal', async ({ page }) => {
     expect(url.searchParams.get('text')).toContain('Pantalla');
     expect(url.searchParams.get('text')).toContain('Placa');
 });
+
+test('Presupuesto: sin falla ni modelo, el WhatsApp no lleva campos vacíos', async ({ page }) => {
+    await page.route('https://wa.me/**', route => route.fulfill({ contentType: 'text/html', body: '<p>WhatsApp ficticio de prueba</p>' }));
+    await page.route('**/api/lead-interactions', route => route.fulfill({ json: { ok: true } }));
+    await page.goto('/presupuesto-reparacion#solicitar-presupuesto');
+    const destination = page.waitForRequest(request => request.url().startsWith('https://wa.me/'));
+    await page.getByRole('button', { name: 'Pedir presupuesto en Belgrano', exact: true }).click();
+    const text = new URL((await destination).url()).searchParams.get('text');
+    expect(text).toContain('Falla: sin especificar\nModelo: sin especificar');
+});

@@ -114,7 +114,7 @@ export default function RepairsForm() {
         // directo a WhatsApp. Si vuelve, recuperar el POST a /api/repair-lead.
         const message = [
             "Hola Team Celular, quiero un presupuesto.",
-            `Falla: ${repairTypeLabel}`,
+            `Falla: ${repairTypeLabel || UNKNOWN}`,
             `Modelo: ${modelValue}`,
         ].join("\n");
         const destination = branchWhatsappUrl(branch, message);
