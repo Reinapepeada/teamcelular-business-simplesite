@@ -8,7 +8,6 @@ import { measure } from "@/lib/analytics/posthog";
 import {
   branchWhatsappUrl,
   distanceKm,
-  readBranchPreference,
   saveBranchPreference,
   type BranchSelectionMethod,
   type BranchSlug,
@@ -142,9 +141,7 @@ export default function BranchWhatsAppButton({
 }: ButtonProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState<BranchSlug | "">("");
   const redirected = useRef(false);
-  const destination = selected ? branchWhatsappUrl(selected, message) : undefined;
 
   useLayoutEffect(() => {
     // Abrir con el contenido montado evita medir y enfocar un diálogo vacío.
@@ -155,7 +152,6 @@ export default function BranchWhatsAppButton({
   function openSelector() {
     redirected.current = false;
     setOpen(true);
-    setSelected(readBranchPreference()?.slug ?? "");
     // La medición de apertura puede esperar al pintado del selector.
     requestAnimationFrame(() => {
       setTimeout(() => recordLeadInteraction({
@@ -167,24 +163,20 @@ export default function BranchWhatsAppButton({
     });
   }
 
-  function choose(slug: BranchSlug, method: BranchSelectionMethod) {
-    measure("branch_preference_selected", { preferred_branch: slug, selection_method: method });
-    setSelected(slug);
-    saveBranchPreference(slug, method);
-  }
-
-  function continueToWhatsApp() {
-    if (!selected) return;
+  function continueToWhatsApp(slug: BranchSlug) {
+    measure("branch_preference_selected", { preferred_branch: slug, selection_method: "manual" });
+    saveBranchPreference(slug, "manual");
     redirected.current = true;
     recordLeadInteraction({
       eventName: "branch_whatsapp_redirect",
-      preferredBranch: selected,
-      ctaName: `${ctaName}_${selected}`,
+      preferredBranch: slug,
+      ctaName: `${ctaName}_${slug}`,
       ctaLocation,
       ctaVariant: "whatsapp",
-      destination,
+      destination: branchWhatsappUrl(slug, message),
     });
-    dialogRef.current?.close();
+    // Cerrar en este mismo turno puede cancelar la apertura del enlace.
+    setTimeout(() => dialogRef.current?.close(), 0);
   }
 
   return (
@@ -211,7 +203,7 @@ export default function BranchWhatsAppButton({
                   conserva su nombre accesible via aria-labelledby. */}
               <p id={`${ctaName}-branch-title`} className="text-xl font-bold">¿Con qué sucursal querés hablar?</p>
               <p className="mt-2 text-sm leading-6 text-tc-graphite dark:text-tc-ash">
-                Ambas realizan todo tipo de reparaciones. La elección es una preferencia y podés cambiarla.
+                Ambas realizan todo tipo de reparaciones.
               </p>
             </div>
             <button
@@ -223,23 +215,22 @@ export default function BranchWhatsAppButton({
               <FaTimes aria-hidden />
             </button>
           </div>
-          <div className="mt-5">
-            <BranchPreferencePicker value={selected} onChange={choose} compact />
+          <div className="mt-5 grid gap-3">
+            {BRANCHES.map((branch) => (
+              <a
+                key={branch.slug}
+                href={branchWhatsappUrl(branch.slug, message)}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-whatsapp-tracked="true"
+                onClick={() => continueToWhatsApp(branch.slug)}
+                className="flex min-h-14 flex-col items-center justify-center rounded-2xl bg-tc-success-ink px-5 py-3 text-tc-paper transition hover:bg-tc-success-hover"
+              >
+                <span className="inline-flex items-center gap-2 font-semibold"><FaWhatsapp aria-hidden /> WhatsApp {branch.shortName}</span>
+                <span className="text-sm">{branch.street}</span>
+              </a>
+            ))}
           </div>
-          <a
-            href={destination}
-            role="link"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-disabled={!selected}
-            tabIndex={selected ? 0 : -1}
-            data-whatsapp-tracked="true"
-            onClick={continueToWhatsApp}
-            className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-tc-success-ink px-5 py-3 text-sm font-semibold text-tc-paper transition hover:bg-tc-success-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-tc-success-ink/25 aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
-          >
-            <FaWhatsapp aria-hidden />
-            {selected ? `Continuar con ${BRANCHES.find((branch) => branch.slug === selected)?.shortName}` : "Elegí una sucursal"}
-          </a>
         </div>}
       </dialog>
     </>

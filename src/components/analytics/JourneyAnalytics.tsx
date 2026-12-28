@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { isPostHogPublicPage, measure } from "@/lib/analytics/posthog";
+import { branchFromHref } from "@/lib/branchPreference";
 
 export default function JourneyAnalytics() {
   const pathname = usePathname();
@@ -67,9 +68,9 @@ export default function JourneyAnalytics() {
       if (!link || link.dataset.analyticsTracked === "true") return;
       const location = link.closest("[data-cta-location]")?.getAttribute("data-cta-location")
         || (link.closest("nav") ? "nav" : link.closest("footer") ? "footer" : "body");
-      if (link.protocol === "tel:") measure("phone_click", { cta_variant: "phone", cta_location: location });
+      if (link.protocol === "tel:") measure("phone_click", { cta_variant: "phone", cta_location: location, preferred_branch: branchFromHref(link.href) });
       else if (link.protocol === "mailto:") measure("email_click", { cta_variant: "email", cta_location: location });
-      else if (/maps\.app\.goo\.gl|share\.google\/|google\.[^/]+\/maps/.test(link.href)) measure("directions_click", { cta_location: location });
+      else if (/maps\.app\.goo\.gl|share\.google\/|maps\.google\.|google\.[^/]+\/maps/.test(link.href)) measure("directions_click", { cta_location: location, preferred_branch: branchFromHref(link.href) });
       else if (link.origin === window.location.origin && link.closest("nav")) measure("navigation_click", { cta_name: new URL(link.href).pathname, cta_location: location });
     };
     const toggle = (event: Event) => {

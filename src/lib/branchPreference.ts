@@ -43,6 +43,14 @@ export function branchWhatsappUrl(slug: BranchSlug, text?: string) {
   return withOrigin(whatsappUrl(text || branch.whatsappText, branch.whatsapp), socialOrigin());
 }
 
+/** Sucursal de un enlace a su WhatsApp, teléfono o ficha de Maps. */
+export function branchFromHref(href: string): BranchSlug | undefined {
+  const digits = (value: string) => value.replace(/\D/g, "");
+  const target = href.startsWith("tel:") ? digits(href) : digits(href.split("?")[0]);
+  return BRANCHES.find((branch) => href.startsWith(branch.mapUrl)
+    || (/^(tel:|https:\/\/wa\.me\/)/.test(href) && (target === digits(branch.whatsapp) || target === digits(branch.phone))))?.slug;
+}
+
 export function distanceKm(
   latitude: number,
   longitude: number,
