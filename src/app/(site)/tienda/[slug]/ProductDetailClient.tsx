@@ -24,6 +24,7 @@ import {
 } from '@/services/products';
 import { getProductWarranty, type Product } from '@/app/tienda/product';
 import useCartStore from '@/store/cartStore';
+import { claveDeCarrito } from "@/lib/cartKey";
 import TrackView from '@/components/analytics/TrackView';
 import { etiquetaCondicion } from '@/lib/fixbeeCatalog';
 import { slugify } from '@/lib/productSlug';
@@ -140,7 +141,15 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
     // suma y deja seguir mirando, como en MercadoLibre y Amazon.
     const handleBuyNow = () => {
         if (product) {
-            addToCart(product, selectedVariant, quantity, storeSlugProp ?? null);
+            // Si ya está en el carrito, solo completa hasta la cantidad elegida.
+            const key = claveDeCarrito(product.id, selectedVariant?.id, storeSlugProp ?? null);
+            const item = useCartStore.getState().getItemByKey(key);
+            const faltan = Math.max(0, quantity - (item?.quantity ?? 0));
+            // Con 0 unidades igual actualiza precio, stock y envío del carrito guardado.
+            const cambio = item && (item.product.retail_price !== product.retail_price
+                || item.variant?.stock !== selectedVariant?.stock
+                || item.shipping_enabled !== (product.shipping_enabled !== false));
+            if (faltan > 0 || cambio) addToCart(product, selectedVariant, faltan, storeSlugProp ?? null);
             openCart();
         }
     };

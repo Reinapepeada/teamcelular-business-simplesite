@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readBranchPreference, saveBranchPreference } from "./branchPreference";
+import { branchFromHref, readBranchPreference, saveBranchPreference } from "./branchPreference";
 
 test("elegir sucursal tolera almacenamiento bloqueado o lleno y conserva la preferencia cuando está disponible", (t) => {
   const originalWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
@@ -31,4 +31,11 @@ test("elegir sucursal tolera almacenamiento bloqueado o lleno y conserva la pref
   saveBranchPreference("belgrano", "manual");
   assert.equal(readBranchPreference()?.slug, "belgrano");
   assert.equal(readBranchPreference()?.method, "manual");
+});
+
+test("la sucursal sale del enlace de WhatsApp, teléfono o mapa, y no de otros", () => {
+  assert.equal(branchFromHref("https://wa.me/5491131739099?text=Hola%205491151034595"), "belgrano");
+  assert.equal(branchFromHref("tel:+541151034595"), "recoleta");
+  assert.equal(branchFromHref("https://maps.google.com/?cid=15909603957918930500"), "belgrano");
+  assert.equal(branchFromHref("https://example.com/5491151034595"), undefined);
 });

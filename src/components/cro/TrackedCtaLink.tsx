@@ -9,6 +9,7 @@ import {
   type LeadInteractionCtaVariant,
 } from "@/lib/analytics/leadInteractions";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
+import { branchFromHref } from "@/lib/branchPreference";
 
 type CtaVariant = LeadInteractionCtaVariant;
 
@@ -42,12 +43,20 @@ function trackCta(
     destination: href,
   });
 
+  // Los enlaces directos usan el mismo evento que el selector y los enlaces sueltos.
+  let measured = eventName;
+  if (eventName === "cta_click") {
+    if (ctaVariant === "whatsapp" && href.startsWith("https://wa.me/")) measured = "branch_whatsapp_redirect";
+    else if (href.startsWith("tel:")) measured = "phone_click";
+    else if (/^https:\/\/maps\.google\./.test(href)) measured = "directions_click";
+  }
   recordLeadInteraction({
-    eventName,
+    eventName: measured,
     ctaName,
     ctaLocation,
     ctaVariant,
     destination: href,
+    preferredBranch: branchFromHref(href),
   });
 }
 

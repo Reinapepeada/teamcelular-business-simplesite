@@ -63,13 +63,13 @@ export default async function GoogleReviewsAPI({ branch: slug = "recoleta" }: { 
                                         : <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-tc-charcoal font-semibold text-tc-silk">{review.author_name.trim().charAt(0).toUpperCase()}</span>}
                                     <div className="min-w-0">
                                         <p className="break-words font-semibold text-tc-paper">
-                                            {review.author_url ? <a href={review.author_url} target="_blank" rel="noopener noreferrer" className="tc-link underline underline-offset-4">{review.author_name}</a> : review.author_name}
+                                            {review.author_url ? <a data-analytics-tracked="true" href={review.author_url} target="_blank" rel="noopener noreferrer" className="tc-link underline underline-offset-4">{review.author_name}</a> : review.author_name}
                                         </p>
                                         {review.relative_time_description && <p className="mt-1 text-xs text-tc-ash">{review.relative_time_description}</p>}
                                     </div>
                                 </div>
                                 <StarRating rating={review.rating} />
-                                <a href={review.review_url} target="_blank" rel="noopener noreferrer" className="tc-link inline-flex min-h-11 items-center text-sm underline underline-offset-4">Ver reseña original</a>
+                                <a data-analytics-tracked="true" href={review.review_url} target="_blank" rel="noopener noreferrer" className="tc-link inline-flex min-h-11 items-center text-sm underline underline-offset-4">Ver reseña original</a>
                             </div>
                         </article>
                     ))}
@@ -78,7 +78,7 @@ export default async function GoogleReviewsAPI({ branch: slug = "recoleta" }: { 
 
             <footer className="flex flex-wrap items-center gap-x-5 gap-y-3">
                 <p translate="no" className="whitespace-nowrap text-sm font-normal not-italic tracking-normal text-tc-paper">Google Maps</p>
-                <a href={branch.mapUrl} target="_blank" rel="noopener noreferrer" className="tc-btn tc-btn-ghost">Ver reseñas de {branch.shortName} en Google Maps</a>
+                <a data-analytics-tracked="true" href={branch.mapUrl} target="_blank" rel="noopener noreferrer" className="tc-btn tc-btn-ghost">Ver reseñas de {branch.shortName} en Google Maps</a>
             </footer>
         </article>
     );
