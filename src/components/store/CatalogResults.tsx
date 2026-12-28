@@ -1,4 +1,5 @@
 ﻿import StoreImage from "./StoreImage";
+import { merchantId } from "@/lib/merchantId";
 import Link from "next/link";
 import CatalogRetryButton from "./CatalogRetryButton";
 import { etiquetaCondicion, type VidrieraProduct } from "@/lib/fixbeeCatalog";
@@ -276,7 +277,7 @@ export default async function CatalogResults({
             <TrackView eventName={products.length ? "view_item_list" : "catalog_no_results"} properties={{
                 item_list_id: basePath, result_count: total, page_number: currentPage,
                 has_search: !!filters.search, has_filters: !!(filters.categories.length || filters.brands.length || filters.minPrice || filters.maxPrice || filters.sort),
-                items: products.map(product => ({ item_id: product.storeSlug, item_name: product.name, price: product.retail_price, quantity: 1 })),
+                items: products.map(product => ({ item_id: merchantId(product.storeSlug || ""), item_name: product.name, price: product.retail_price, quantity: 1 })),
             }} />
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h2 className="text-lg font-semibold text-tc-canvas sm:text-2xl dark:text-tc-silk">

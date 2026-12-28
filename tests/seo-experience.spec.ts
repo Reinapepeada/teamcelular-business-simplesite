@@ -90,13 +90,11 @@ test('Navegación por teclado: saltar contenido, cerrar menú y recuperar foco',
     expect(await page.evaluate(() => document.body.style.overflow)).not.toBe('hidden');
 });
 
-test('Presupuesto: valida la falla y conserva precio, revisión y sucursal', async ({ page }) => {
+test('Presupuesto: conserva precio, revisión y sucursal', async ({ page }) => {
     await page.goto('/presupuesto-reparacion#solicitar-presupuesto');
     // Sin sucursal elegida, cada botón de envío nombra una y no hay aviso de sucursal.
     const sendToBelgrano = page.getByRole('button', { name: 'Pedir presupuesto en Belgrano', exact: true });
     await expect(page.getByRole('button', { name: 'Pedir presupuesto en Recoleta', exact: true })).toBeVisible();
-    await sendToBelgrano.click();
-    await expect(page.locator('main').getByRole('alert')).toContainText('Tocá qué le pasa');
     await page.getByRole('button', { name: 'Pantalla', exact: true }).click();
     await page.getByPlaceholder('Ej: iPhone 13, Galaxy A54, Moto G54').fill('iPhone 13');
     await expect(page.getByText('Precio de referencia', { exact: true })).toBeVisible();

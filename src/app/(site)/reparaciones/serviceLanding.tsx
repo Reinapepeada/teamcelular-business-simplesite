@@ -319,6 +319,8 @@ export interface ServiceLandingConfig {
   prices?: { label: string; value: string }[];
   /** Piso del servicio según la fuente de precios: es el "desde" que ya se muestra y va al Offer. */
   priceFrom?: number;
+  /** Rango de un cargo concreto (la revisión), no el precio del arreglo. */
+  offerRange?: { name: string; from: number; to: number };
   /** Reemplaza las dos ultimas lineas de "¿Dónde reparamos?" cuando la garantia o el plazo general no aplican. */
   asideNotes?: [string, string];
   /** Reglas que el cliente tiene que leer antes de dejar el equipo. */
@@ -394,6 +396,12 @@ export default function ServiceLandingPage({
       availability: "https://schema.org/InStock",
       ...(config.priceFrom
         ? { priceSpecification: { "@type": "PriceSpecification", priceCurrency: "ARS", minPrice: config.priceFrom } }
+        : {}),
+      ...(config.offerRange
+        ? {
+          itemOffered: { "@type": "Service", name: config.offerRange.name },
+          priceSpecification: { "@type": "PriceSpecification", priceCurrency: "ARS", minPrice: config.offerRange.from, maxPrice: config.offerRange.to },
+        }
         : {}),
     },
   };

@@ -327,7 +327,7 @@ export interface CheckoutPayload {
 
 export const createOrder = (payload: CheckoutPayload) =>
     pedir<StoreOrder>("/store/checkout", { method: "POST", body: JSON.stringify(payload) }).then(order => {
-        rememberAnalyticsOrder(order);
+        rememberAnalyticsOrder(order, undefined, payload.items);
         return order;
     });
 

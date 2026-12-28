@@ -6,6 +6,7 @@ import { getBranch, whatsappUrl as buildWhatsappUrl } from "@/lib/businessProfil
 import BranchMap from "@/components/cards/BranchMap";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import ClosingCta from "@/components/brand/ClosingCta";
+import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import RepairPriceTable from "@/components/seo/RepairPriceTable";
 import { faqPageJsonLd, serializeJsonLd } from "@/lib/jsonLd";
@@ -262,7 +263,10 @@ export default function SucursalesPage() {
       />
     </section>
       <ClosingCta title="Contanos qué le pasa a tu celular" text="Mandanos marca, modelo y falla. Te decimos precio, plazo y qué sucursal te conviene.">
-        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="branches_bottom_budget" ctaLocation="branches_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary">
+        <BranchWhatsAppButton ctaName="branches_bottom_whatsapp" ctaLocation="branches_bottom" message="Hola Team Celular, necesito una reparación. Marca y modelo: " className="tc-btn tc-btn-primary">
+          Consultar por WhatsApp
+        </BranchWhatsAppButton>
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="branches_bottom_budget" ctaLocation="branches_bottom" ctaVariant="primary" className="tc-link inline-flex min-h-11 items-center text-[17px]">
           Pedir presupuesto
         </TrackedCtaLink>
       </ClosingCta>

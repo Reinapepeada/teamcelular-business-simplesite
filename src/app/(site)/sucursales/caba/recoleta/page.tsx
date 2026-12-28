@@ -10,7 +10,7 @@ import {
   FaUserCheck,
 } from "react-icons/fa";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
-import { getBranch, whatsappUrl as buildWhatsappUrl } from "@/lib/businessProfile";
+import { BUSINESS_PROFILE, getBranch, whatsappUrl as buildWhatsappUrl } from "@/lib/businessProfile";
 import BranchMap from "@/components/cards/BranchMap";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
 import ClosingCta from "@/components/brand/ClosingCta";
@@ -212,6 +212,10 @@ export default async function SucursalRecoletaPage() {
                 Pedir presupuesto
               </Link>
             </div>
+            <p className="flex flex-wrap items-center gap-x-3 text-[15px] text-tc-silk">
+              <span>{branch.street}, {branch.neighborhood} · {BUSINESS_PROFILE.hours.text}</span>
+              <a href={branch.mapUrl} target="_blank" rel="noopener noreferrer" className="tc-link inline-flex min-h-11 items-center gap-2"><FaMapMarkerAlt aria-hidden /> Cómo llegar en Maps</a>
+            </p>
             <ul className="flex flex-wrap gap-x-5 gap-y-3 text-sm text-tc-ash">
               <li className="flex items-center gap-2"><FaShieldAlt aria-hidden className="text-tc-link" /> {WARRANTY_SUMMARY_MESSAGE}</li>
               {place && (
@@ -242,7 +246,6 @@ export default async function SucursalRecoletaPage() {
                   Pantalla, batería, carga, placa y notebook
                 </li>
               </ul>
-              <a href={branch.mapUrl} target="_blank" rel="noopener noreferrer" className="tc-link mt-4 inline-flex min-h-11 items-center gap-2 text-[17px]"><FaMapMarkerAlt aria-hidden /> Cómo llegar en Maps</a>
             </div>
           </aside>
         </div>
@@ -302,6 +305,12 @@ export default async function SucursalRecoletaPage() {
             className="tc-btn tc-btn-ghost"
           >
             Ver servicios
+          </Link>
+          <Link href="/reparaciones/reparacion-tablets-caba" className="tc-link inline-flex min-h-11 items-center">
+            Reparación de tablets
+          </Link>
+          <Link href="/reparaciones/eliminar-virus-celular-caba" className="tc-link inline-flex min-h-11 items-center">
+            Eliminar virus del celular
           </Link>
           <Link
             href="/sucursales/caba/belgrano"
@@ -368,7 +377,10 @@ export default async function SucursalRecoletaPage() {
       />
     </section>
       <ClosingCta title="Traelo a Recoleta con el precio sabido" text="Mandanos marca, modelo y falla antes de venir. Te confirmamos precio y plazo.">
-        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="branch_recoleta_bottom_budget" ctaLocation="branch_recoleta_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary">
+        <TrackedCtaLink href={whatsappUrl} external target="_blank" directBranch ctaName="branch_recoleta_whatsapp" ctaLocation="branch_recoleta_bottom" ctaVariant="whatsapp" className="tc-btn tc-btn-primary">
+          WhatsApp de Recoleta
+        </TrackedCtaLink>
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="branch_recoleta_bottom_budget" ctaLocation="branch_recoleta_bottom" ctaVariant="primary" className="tc-link inline-flex min-h-11 items-center text-[17px]">
           Pedir presupuesto
         </TrackedCtaLink>
       </ClosingCta>

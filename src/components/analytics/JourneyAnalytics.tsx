@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { isPostHogPublicPage, measure } from "@/lib/analytics/posthog";
 import { branchFromHref } from "@/lib/branchPreference";
+import { merchantId } from "@/lib/merchantId";
 
 export default function JourneyAnalytics() {
   const pathname = usePathname();
@@ -63,7 +64,7 @@ export default function JourneyAnalytics() {
     const click = (event: MouseEvent) => {
       const element = event.target instanceof Element ? event.target : null;
       const product = element?.closest<HTMLAnchorElement>("a[data-product-slug]");
-      if (product) { measure("select_item", { item_id: product.dataset.productSlug, item_list_id: "catalog" }); return; }
+      if (product) { measure("select_item", { item_id: merchantId(product.dataset.productSlug || ""), item_list_id: "catalog" }); return; }
       const link = element?.closest<HTMLAnchorElement>("a[href]");
       if (!link || link.dataset.analyticsTracked === "true") return;
       const location = link.closest("[data-cta-location]")?.getAttribute("data-cta-location")

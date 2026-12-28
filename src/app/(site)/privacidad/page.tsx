@@ -68,7 +68,7 @@ export default function PrivacidadPage() {
           Política de privacidad
         </h1>
         <p className="text-tc-graphite dark:text-tc-ash">
-          Última actualización: 25 de noviembre de 2026.
+          Última actualización: 28 de diciembre de 2026.
         </p>
       </header>
 
@@ -121,6 +121,17 @@ export default function PrivacidadPage() {
           Enviamos el tipo de error y su ubicación en el código compilado, sin el
           mensaje original, variables, cabeceras, cookies ni contenido de solicitudes.
           Los errores del servidor usan un identificador aleatorio por error.
+        </p>
+        <p>
+          En las páginas del sitio también cargamos Microsoft Clarity, que graba
+          la sesión de navegación y arma mapas de calor: recorrido entre páginas,
+          clics, desplazamiento y lo que se muestra en pantalla. Se carga aunque
+          el navegador envíe la señal «No rastrear» y usa cookies propias.
+          Microsoft procesa esos datos según su{" "}
+          <a href="https://privacy.microsoft.com/es-ar/privacystatement" target="_blank" rel="noopener noreferrer">
+            declaración de privacidad
+          </a>
+          .
         </p>
 
         <h2>4. Redes sociales e integraciones (TikTok, Instagram, Facebook, YouTube)</h2>

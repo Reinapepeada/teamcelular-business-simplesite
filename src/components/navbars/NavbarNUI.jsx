@@ -7,6 +7,7 @@ import { track } from "@vercel/analytics";
 import Image from "next/image";
 import Link from "next/link";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
+import { BRANCHES } from "@/lib/businessProfile";
 
 const MAIN_LINKS = [
     { href: "/reparaciones", label: "Reparaciones" },
@@ -308,6 +309,17 @@ export default function NavbarNUI() {
                                 <BsWhatsapp className="text-lg" aria-hidden />
                                 Abrir WhatsApp
                             </BranchWhatsAppButton>
+                        </div>
+                        <div data-cta-location="navbar_mobile_drawer">
+                            {BRANCHES.map((branch) => (
+                                <a
+                                    key={branch.slug}
+                                    href={`tel:${branch.phone.replace(/[^+\d]/g, "")}`}
+                                    className="flex min-h-11 items-center text-[17px] text-tc-ash hover:text-tc-paper"
+                                >
+                                    Llamar a {branch.shortName}: {branch.phone}
+                                </a>
+                            ))}
                         </div>
                     </div>
                 </div>

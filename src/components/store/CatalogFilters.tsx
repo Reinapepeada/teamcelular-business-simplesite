@@ -70,7 +70,7 @@ export default function CatalogFilters({
                             name="search"
                             type="search"
                             defaultValue={filters.search}
-                            placeholder="Ej: cargador iPhone, módulo Samsung"
+                            placeholder="Ej: cargador iPhone, cable USB-C"
                             className="min-h-12 w-full min-w-0 rounded-2xl border border-tc-line dark:border-tc-graphite px-4 text-base text-tc-charcoal dark:text-tc-silk outline-none transition focus:border-tc-action focus:ring-2 focus:ring-tc-action/20"
                         />
                         <button type="submit" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-tc-action px-5 text-sm font-semibold text-tc-paper hover:bg-tc-action-hover">

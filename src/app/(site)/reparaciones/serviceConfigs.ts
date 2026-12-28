@@ -552,6 +552,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     ],
     intro: `Si tu celular no prende, se reinicia solo o quedó en corto, revisamos la placa en hasta 72 horas hábiles. La revisión sale de ${PLACA_REVISION} y se descuenta si se repara. Si el arreglo es de placa, te pasamos precio y plazo por escrito antes de empezar: son trabajos que llevan semanas.`,
     budgetCtaLabel: "Consultar revisión de placa",
+    offerRange: { name: "Revisión de placa", ...PLACA_REVISION_PRICE },
     quoteHint:
       "Contanos marca y modelo, qué falla y si el equipo ya tuvo una reparación. No envíes contraseñas.",
     prices: [

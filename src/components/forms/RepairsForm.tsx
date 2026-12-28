@@ -23,7 +23,7 @@ import {
     type BranchSelectionMethod,
     type BranchSlug,
 } from "@/lib/branchPreference";
-import { FaCheckCircle, FaExclamationCircle, FaWhatsapp } from "react-icons/fa";
+import { FaCheckCircle, FaWhatsapp } from "react-icons/fa";
 
 const repairOptions = [
     "Pantalla",
@@ -50,7 +50,6 @@ export default function RepairsForm() {
     const rememberedBranch = useBranchPreference();
     const [selectedBranch, setPreferredBranch] = useState<BranchSlug | "">("");
     const preferredBranch = selectedBranch || rememberedBranch;
-    const [errorMessage, setErrorMessage] = useState("");
     const leadAttemptId = useRef("");
 
     const repairTypeLabel = repairTypes.join(", ");
@@ -97,7 +96,6 @@ export default function RepairsForm() {
         setRepairTypes((current) =>
             current.includes(option) ? current.filter((item) => item !== option) : [...current, option],
         );
-        setErrorMessage("");
     }
 
     function selectBranch(slug: BranchSlug, method: BranchSelectionMethod) {
@@ -105,17 +103,11 @@ export default function RepairsForm() {
         markStarted();
         setPreferredBranch(slug);
         saveBranchPreference(slug, method);
-        setErrorMessage("");
     }
 
     // Sin sucursal elegida, cada boton de envio ya nombra una: elegir y enviar es
     // un solo toque. Antes el aviso "Elegí la sucursal" frenaba sobre todo en mobile.
     function handleSend(branch: BranchSlug) {
-        if (repairTypes.length === 0) {
-            measure("budget_validation_error", { field_name: "repair_type", form_name: "repair_budget_wizard" });
-            setErrorMessage("Tocá qué le pasa al celular.");
-            return;
-        }
         if (branch !== preferredBranch) selectBranch(branch, "manual");
 
         // ponytail: el backend de leads no esta operativo; el mensaje va armado
@@ -236,16 +228,6 @@ export default function RepairsForm() {
 
             {/* Sin sede guardada, los botones de envío por sede ya hacen de selector. */}
             {preferredBranch ? <BranchPreferencePicker value={preferredBranch} onChange={selectBranch} /> : null}
-
-            {errorMessage ? (
-                <p
-                    role="alert"
-                    className="inline-flex items-center gap-2 rounded-xl border border-tc-danger bg-tc-danger-soft px-4 py-2 text-sm font-medium text-tc-danger-ink dark:border-tc-danger-ink/60 dark:bg-tc-danger-ink/40 dark:text-tc-danger"
-                >
-                    <FaExclamationCircle aria-hidden />
-                    {errorMessage}
-                </p>
-            ) : null}
 
             {preferredBranch ? (
                 <button
