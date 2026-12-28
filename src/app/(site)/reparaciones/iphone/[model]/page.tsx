@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import AuthorByline from "@/components/seo/AuthorByline";
 import ClosingCta from "@/components/brand/ClosingCta";
+import HeroReviews from "@/components/banners/HeroReviews";
+import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
@@ -227,6 +229,31 @@ export default async function IphoneModelPage({
           Reparación de {model.name} en CABA
         </h1>
 
+        <div className="mt-6 flex flex-wrap gap-4">
+          <TrackedCtaLink
+            href={`https://wa.me/5491151034595?text=${encodeURIComponent(
+              `Hola Team Celular, quiero reparar mi ${model.name}. La falla es:`
+            )}`}
+            ctaName={`iphone_${model.slug}_whatsapp`}
+            ctaLocation="iphone_model_hero"
+            ctaVariant="whatsapp"
+            external
+            className="tc-btn tc-btn-primary"
+          >
+            Consultar por WhatsApp
+          </TrackedCtaLink>
+          <TrackedCtaLink
+            href="/presupuesto-reparacion#solicitar-presupuesto"
+            ctaName={`iphone_${model.slug}_budget`}
+            ctaLocation="iphone_model_hero"
+            ctaVariant="primary"
+            className="tc-btn tc-btn-ghost"
+          >
+            Pedir presupuesto
+          </TrackedCtaLink>
+        </div>
+        <HeroReviews />
+
         {modelNotes ? (
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-tc-graphite dark:text-tc-ash">
             {modelNotes.summary}
@@ -249,29 +276,6 @@ export default async function IphoneModelPage({
 
         <AuthorByline updatedLabel={IPHONE_CONTENT_REVIEWED} className="mt-6" />
 
-        <div className="mt-8 flex flex-wrap gap-4">
-          <TrackedCtaLink
-            href="/presupuesto-reparacion#solicitar-presupuesto"
-            ctaName={`iphone_${model.slug}_budget`}
-            ctaLocation="iphone_model_hero"
-            ctaVariant="primary"
-            className="tc-btn tc-btn-primary"
-          >
-            Pedir presupuesto
-          </TrackedCtaLink>
-          <TrackedCtaLink
-            href={`https://wa.me/5491151034595?text=${encodeURIComponent(
-              `Hola Team Celular, quiero reparar mi ${model.name}. La falla es:`
-            )}`}
-            ctaName={`iphone_${model.slug}_whatsapp`}
-            ctaLocation="iphone_model_hero"
-            ctaVariant="whatsapp"
-            external
-            className="tc-btn tc-btn-ghost"
-          >
-            Consultar por WhatsApp
-          </TrackedCtaLink>
-        </div>
       </header>
 
       <section className="mt-16">
@@ -406,8 +410,15 @@ export default async function IphoneModelPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
     </section>
+      <div id="opiniones" className="tc-section scroll-mt-24 !pt-0">
+        <GoogleReviewsAPI />
+      </div>
+
       <ClosingCta title={`Pedí el precio para tu ${model.name}`} text="Contanos qué le pasa y te confirmamos precio, repuesto y plazo antes de abrirlo.">
-        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="iphone_model_bottom_budget" ctaLocation="iphone_model_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary">
+        <TrackedCtaLink href={`https://wa.me/5491151034595?text=${encodeURIComponent(`Hola Team Celular, quiero reparar mi ${model.name}. La falla es:`)}`} ctaName={`iphone_${model.slug}_bottom_whatsapp`} ctaLocation="iphone_model_bottom" ctaVariant="whatsapp" external className="tc-btn tc-btn-primary">
+          Consultar por WhatsApp
+        </TrackedCtaLink>
+        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="iphone_model_bottom_budget" ctaLocation="iphone_model_bottom" ctaVariant="primary" className="tc-btn tc-btn-ghost">
           Pedir presupuesto
         </TrackedCtaLink>
       </ClosingCta>

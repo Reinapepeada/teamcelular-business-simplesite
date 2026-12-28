@@ -12,6 +12,8 @@ import {
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import PriceDateJsonLd from "@/components/seo/PriceDateJsonLd";
 import ClosingCta from "@/components/brand/ClosingCta";
+import HeroReviews from "@/components/banners/HeroReviews";
+import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { PRICES_UPDATED_LABEL } from "@/lib/repairPrices";
@@ -433,6 +435,7 @@ export default function ServiceLandingPage({
             {config.budgetCtaLabel ?? "Pedir presupuesto"}
           </TrackedCtaLink>
         </div>
+        <div className="flex justify-center"><HeroReviews /></div>
         {config.quoteHint && <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-6 text-tc-ash">{config.quoteHint}</p>}
         <p className="mt-4 text-[14px] text-tc-ash">
           Recoleta y Belgrano · Sin turno · Lun–Vie 10:30–18:00
@@ -588,6 +591,10 @@ export default function ServiceLandingPage({
           ))}
         </div>
       </section>
+
+      <div id="opiniones" className="tc-section scroll-mt-24 !pt-0">
+        <GoogleReviewsAPI />
+      </div>
 
       <ClosingCta title="¿Querés que lo revisemos?" text={config.closingDescription ?? "Mandanos marca, modelo y falla por WhatsApp y te pasamos precio y plazo."}>
           <TrackedCtaLink
