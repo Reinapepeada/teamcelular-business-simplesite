@@ -16,11 +16,8 @@ const config = SERVICE_CONFIGS["cambio-bateria-caba"];
 export const metadata = buildServiceMetadata(config);
 
 const PRICED = IPHONE_MODELS.filter((m): m is typeof m & { battery: number } => m.battery !== null);
-// Agrupa por generación ("11", "12"...) en el orden de la lista.
-const GENERATIONS = [...new Set(PRICED.map((m) => m.slug.split("-")[0]))].map((gen) => ({
-  gen,
-  from: Math.min(...PRICED.filter((m) => m.slug.split("-")[0] === gen).map((m) => m.battery)),
-}));
+// Solo el modelo común de cada generación: el mínimo de la familia le ponía al iPhone 14 el precio del 14 Pro.
+const BASE_MODELS = PRICED.filter((m) => !m.slug.includes("-"));
 const cheapest = PRICED.reduce((a, b) => (b.battery < a.battery ? b : a));
 const priciest = PRICED.reduce((a, b) => (b.battery > a.battery ? b : a));
 
@@ -47,10 +44,10 @@ export default function CambioBateriaCabaPage() {
           </div>
           <div className="rounded-[28px] bg-tc-charcoal px-5 sm:px-7">
             <dl className="divide-y divide-tc-smoke">
-              {GENERATIONS.map(({ gen, from }) => (
-                <div key={gen} className="flex items-baseline justify-between gap-4 py-4">
-                  <dt className="text-[17px] text-tc-ash">iPhone {gen}</dt>{" "}
-                  <dd className="text-[17px] font-semibold tabular-nums text-tc-silk">desde {formatArsPrice(from)}</dd>
+              {BASE_MODELS.map(({ slug, name, battery }) => (
+                <div key={slug} className="flex items-baseline justify-between gap-4 py-4">
+                  <dt className="text-[17px] text-tc-ash">{name}</dt>{" "}
+                  <dd className="text-[17px] font-semibold tabular-nums text-tc-silk">{formatArsPrice(battery)}</dd>
                 </div>
               ))}
             </dl>
