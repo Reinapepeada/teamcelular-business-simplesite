@@ -52,9 +52,9 @@ const batteryPriceRows: RepairPrice[] = [
 const SITE_URL = process.env.NEXT_PUBLIC_BASE_URL?.trim() || "https://teamcelular.com";
 
 export const metadata: Metadata = {
-  title: "Cambio de batería de celular en CABA: en 1 a 2 horas",
+  title: "Cambio de batería de celular en CABA: cuándo y cuánto sale",
   description:
-    `Cuándo conviene cambiar la batería del celular y cuánto sale: desde ${formatArsPrice(BATTERY_PRICE_FLOOR)}. En 1 a 2 horas con repuesto en stock, en Recoleta y Belgrano.`,
+    `Cuándo conviene cambiar la batería del celular y cuánto sale: desde ${formatArsPrice(BATTERY_PRICE_FLOOR)}. En 1 a 2 horas con seña, en Recoleta y Belgrano.`,
   keywords: [
     "cambio batería celular Buenos Aires",
     "batería iPhone original",
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Cambio de Batería Celular Buenos Aires | Service Certificado",
     description:
-      "Cambio de batería según modelo y repuesto disponible. En 1 a 2 horas con stock.",
+      "Cambio de batería según modelo y repuesto disponible. En 1 a 2 horas con seña y stock.",
     type: "article",
     locale: "es_AR",
     url: "https://teamcelular.com/guias/cambio-bateria-celular",
@@ -99,7 +99,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Cambio de Batería Celular Buenos Aires",
-    description: "Cambio de batería con repuesto y plazo confirmados antes de empezar. En 1 a 2 horas con stock.",
+    description: "Cambio de batería con repuesto y plazo confirmados antes de empezar. En 1 a 2 horas con seña y stock.",
     images: ["https://teamcelular.com/opengraph-image.png"],
   },
   alternates: {
@@ -204,9 +204,9 @@ export default function BatteryReplacementGuide() {
     <div className="w-full overflow-x-clip bg-tc-canvas text-tc-silk">
       <ArticleSchema
         title="Cambio de batería de celular: cuándo conviene y cuánto sale en CABA"
-        description="Cambio de batería en CABA con repuesto y precio confirmados antes de reparar. Plazo de 1 a 2 horas con stock."
+        description="Cambio de batería en CABA con repuesto y precio confirmados antes de reparar. Plazo de 1 a 2 horas con seña y stock."
         publishedTime="2024-11-30T00:00:00Z"
-        modifiedTime="2026-12-22T00:00:00Z"
+        modifiedTime="2026-12-28T00:00:00Z"
         image="https://teamcelular.com/opengraph-image.png"
         url="https://teamcelular.com/guias/cambio-bateria-celular"
       />
@@ -233,7 +233,7 @@ export default function BatteryReplacementGuide() {
                 Cambiar la batería del celular sale desde {formatArsPrice(ANDROID_BATTERY_FROM)} en Samsung, Motorola
                 y Xiaomi, y desde {formatArsPrice(IPHONE_BATTERY_FROM)} en iPhone. Conviene si dura mucho menos que
                 antes, se apaga con carga o la batería se hinchó. Primero revisamos el consumo y el puerto, porque
-                la falla puede ser otra. Con repuesto en stock lleva{" "}
+                la falla puede ser otra. Si reservás con una seña y hay repuesto en stock, lleva{" "}
                 <strong className="font-semibold text-tc-silk">1 a 2 horas</strong>, en Paraguay 2451 (Recoleta) o
                 Amenábar 2032 (Belgrano).
               </p>
@@ -249,7 +249,7 @@ export default function BatteryReplacementGuide() {
                   Consultar por WhatsApp
                 </BranchWhatsAppButton>
               </div>
-              <div className="mt-6"><GuideByline modifiedTime="2026-12-22T00:00:00Z" tone="light" /></div>
+              <div className="mt-6"><GuideByline modifiedTime="2026-12-28T00:00:00Z" tone="light" /></div>
             </div>
             <div>
               <p className="text-pretty text-[clamp(1.5rem,2.6vw,2rem)] font-semibold leading-[1.25]">
@@ -282,7 +282,7 @@ export default function BatteryReplacementGuide() {
           prices={batteryPriceRows}
           updatedLabel={PRICES_UPDATED_LABEL}
           title="¿Cuánto cuesta cambiar la batería del celular en CABA?"
-          timingText="Cambio de batería en 1 a 2 horas con repuesto en stock. Confirmamos el plazo según modelo y diagnóstico."
+          timingText="Cambio de batería en 1 a 2 horas si reservás con una seña y hay repuesto en stock. Confirmamos el plazo según modelo y diagnóstico."
         />
         <p className="text-sm text-tc-graphite dark:text-tc-ash">
           <Link href="/reparaciones/cambio-bateria-caba" className="underline underline-offset-4">Cómo trabajamos el cambio de batería</Link>.

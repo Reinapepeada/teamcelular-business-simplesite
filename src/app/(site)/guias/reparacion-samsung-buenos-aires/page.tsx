@@ -70,12 +70,12 @@ const screenFrom = (model: string) =>
   formatArsPrice(SAMSUNG_SCREEN_PRICES.find((row) => row.model === model)!.from);
 
 // Una sola fecha para metadata, schema y las dos firmas visibles.
-const MODIFIED_TIME = "2026-12-22T00:00:00Z";
+const MODIFIED_TIME = "2026-12-28T00:00:00Z";
 
 export const metadata: Metadata = {
-  title: "Reparación Samsung en CABA | Precios de Pantalla",
+  title: "Cambio de Pantalla Samsung en CABA | Precio por Modelo",
   description:
-    `¿Cuánto sale cambiar la pantalla de un Samsung? Galaxy A/M desde ${formatArsPrice(SCREEN_A.from)} y S/Ultra desde ${formatArsPrice(SCREEN_S.from)}. Recoleta y Belgrano, sin turno`,
+    `Cambiar la pantalla de un celular Samsung sale desde ${formatArsPrice(SCREEN_A.from)} en Galaxy A/M y ${formatArsPrice(SCREEN_S.from)} en S/Ultra. Mirá el precio de tu modelo. Recoleta y Belgrano.`,
   keywords: [
     "reparacion samsung buenos aires",
     "service samsung caba",
@@ -149,7 +149,7 @@ const workNotes = [
   {
     title: "Cambio de la pieza",
     description:
-      "Antes de instalar te decimos qué repuesto hay para tu modelo y qué funciones conserva. Con stock, pantalla en 2-4 h y batería en 1-2 h; para otros trabajos confirmamos el plazo antes de empezar.",
+      "Antes de instalar te decimos qué repuesto hay para tu modelo y qué funciones conserva. Con stock, pantalla en 2-4 h y batería en 1-2 h si la reservás con seña; para otros trabajos confirmamos el plazo antes de empezar.",
     duration: "según el trabajo",
   },
   {
@@ -177,7 +177,7 @@ const faults = [
     symptom: "Batería que dura poco, se apaga o se hincha",
     description:
       "Se apaga con el frío, pasa de 30% a 0% de golpe o pierde carga sin usarlo. Medimos el consumo antes de cambiarla.",
-    facts: [["Tiempo, con repuesto en stock", "1 a 2 h"], ["Precio Galaxy A / M", `desde ${formatArsPrice(BATTERY_A.from)}`]],
+    facts: [["Tiempo, con seña y repuesto en stock", "1 a 2 h"], ["Precio Galaxy A / M", `desde ${formatArsPrice(BATTERY_A.from)}`]],
     next: "Si la tapa se levantó, apagalo y no lo cargues: la batería está hinchada.",
     link: { href: "/reparaciones/cambio-bateria-caba", label: "Cambio de batería en CABA: precio y detalles" },
   },
@@ -227,8 +227,8 @@ const faults = [
 const rangeRows = [
   ["Pantalla Galaxy A / M", "2 a 4 h · A16, A26, A35, A36, A54, A55, A56", formatRange(SCREEN_A)],
   ["Pantalla Galaxy S / Ultra", "2 a 4 h · S20 FE a S25", formatRange(SCREEN_S)],
-  ["Batería Galaxy A / M", "1 a 2 h", formatRange(BATTERY_A)],
-  ["Batería Galaxy S / Ultra", "1 a 2 h", formatRange(BATTERY_S)],
+  ["Batería Galaxy A / M", "1 a 2 h con seña", formatRange(BATTERY_A)],
+  ["Batería Galaxy S / Ultra", "1 a 2 h con seña", formatRange(BATTERY_S)],
   ["Pin de carga, líneas S y A", "2 a 3 h", formatRange(CHARGING_PORT_PRICE)],
   ["Bisagra o flex de Z Fold y Z Flip", "24 a 72 h", "Consultar"],
   ["Revisión técnica, sin placa", "plazo a confirmar al ingreso", "$25.000"],
@@ -329,8 +329,8 @@ export default function SamsungRepairGuidePage() {
               Reparación de Samsung en CABA: precios y opciones
             </h1>
             <p className="max-w-[65ch] text-base leading-relaxed text-tc-ash sm:text-lg">
-              Servicio técnico independiente, no service oficial de Samsung. Pantalla Galaxy A / M desde {formatArsPrice(SCREEN_A.from)} y S / Ultra desde {formatArsPrice(SCREEN_S.from)},
-              en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).
+              Cambiar la pantalla de un celular Samsung sale desde {formatArsPrice(SCREEN_A.from)} en Galaxy A / M y desde {formatArsPrice(SCREEN_S.from)} en S / Ultra.
+              Somos un servicio técnico independiente, no el oficial, en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).
             </p>
             <TrackedCtaLink
               href="https://wa.me/5491151034595?text=Hola%20Team%20Celular%2C%20quiero%20consultar%20por%20la%20reparaci%C3%B3n%20de%20mi%20Samsung.%20Modelo%3A"

@@ -306,6 +306,12 @@ export default async function SucursalRecoletaPage() {
           >
             Ver servicios
           </Link>
+          <Link href="/reparaciones/cambio-pantalla-caba" className="tc-link inline-flex min-h-11 items-center">
+            Cambio de pantalla: precios
+          </Link>
+          <Link href="/reparaciones/reparacion-notebook-caba" className="tc-link inline-flex min-h-11 items-center">
+            Reparación de notebooks y MacBook
+          </Link>
           <Link href="/reparaciones/reparacion-tablets-caba" className="tc-link inline-flex min-h-11 items-center">
             Reparación de tablets
           </Link>

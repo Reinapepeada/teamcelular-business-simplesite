@@ -64,7 +64,7 @@ const PAGE_PATH = "/guias/reparacion-iphone-buenos-aires";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 // Una sola fecha para metadata, schema y las dos firmas visibles.
-const MODIFIED_TIME = "2026-12-22T00:00:00Z";
+const MODIFIED_TIME = "2026-12-28T00:00:00Z";
 
 export const metadata: Metadata = {
   title: "Reparación de iPhone en CABA | Precios por Modelo",
@@ -164,7 +164,7 @@ const faults: Fault[] = [
     symptom: "La batería dura poco, se apaga o calienta",
     description:
       "Para iPhone que se apagan con 20%, calientan o marcan salud por debajo del 80%. Medimos el consumo antes, por si el problema no es la batería.",
-    facts: [["Tiempo, con repuesto en stock", "1 a 2 h"], ["Precio", `desde ${IPHONE_BATTERY_FROM}`]],
+    facts: [["Tiempo, con seña y repuesto en stock", "1 a 2 h"], ["Precio", `desde ${IPHONE_BATTERY_FROM}`]],
     next: "Es más urgente si la carga baja de golpe o la batería se hincha. Fijate la salud en Ajustes > Batería y pasanos el número.",
     link: { href: "/reparaciones/cambio-bateria-iphone-caba", label: "Cambio de batería de iPhone: precio por modelo" },
   },
@@ -249,7 +249,7 @@ const workNotes = [
 
 const serviceFacts = [
   { value: "2 a 4 h", label: "cambio de pantalla, con repuesto en stock" },
-  { value: "1 a 2 h", label: "cambio de batería, con repuesto en stock" },
+  { value: "1 a 2 h", label: "cambio de batería, con seña y repuesto en stock" },
   { value: `${BUSINESS_PROFILE.warrantyDays} días`, label: "de garantía escrita en cambios de piezas" },
 ];
 

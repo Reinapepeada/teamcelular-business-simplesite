@@ -17,8 +17,8 @@ const IPHONE_BATTERIES = IPHONE_MODELS.map((m) => m.battery).filter((v): v is nu
 const IPHONE_BATTERY_FROM = Math.min(...IPHONE_BATTERIES);
 const IPHONE_BATTERY_TO = Math.max(...IPHONE_BATTERIES);
 
-// Flex, tapa, cámara y audio: el alcance de 90 días solo está confirmado para iPhone.
-const IPHONE_AND_OTHERS_WARRANTY = `${IPHONE_PARTS_WARRANTY_MESSAGE} Para otras marcas, el presupuesto detalla la cobertura legal aplicable.`;
+// Flex, tapa, cámara y audio: 90 días en iPhone y 30 en otras marcas, confirmado por el negocio el 28/12/2026.
+const IPHONE_AND_OTHERS_WARRANTY = `${IPHONE_PARTS_WARRANTY_MESSAGE} En otras marcas son 30 días. Se suma a la garantía que fija la ley.`;
 
 // Rangos cobrados en notebooks y PC de Team Celular (Fixbee, nov 2025 a nov 2026). Pocos casos por trabajo: revisar al actualizar.
 export const NOTEBOOK_PRICES = {
@@ -141,10 +141,10 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     slug: "reparacion-notebook-caba",
     h1: "Reparación de notebooks en CABA",
     metaTitle: "Reparación de Notebooks y MacBook en CABA | Team Celular",
-    metaDescription: `Reparación de notebooks y MacBook en Recoleta, CABA. Revisión ${formatArsPrice(NOTEBOOK_PRICES.revision)} y presupuesto antes de reparar. HP, Lenovo, Dell, Asus y Acer.`,
+    metaDescription: `Reparación de notebooks y MacBook en Recoleta y Belgrano, CABA. Revisión ${formatArsPrice(NOTEBOOK_PRICES.revision)} y presupuesto antes de reparar. HP, Lenovo, Dell, Asus y Acer.`,
     socialTitle: "Reparación de Notebooks en CABA | Team Celular",
     socialDescription:
-      "Team Celular, Paraguay 2451 Recoleta. Reparamos notebooks, MacBook y PC: limpieza, Windows, SSD, bisagras y placa.",
+      "Team Celular, Recoleta y Belgrano. Reparamos notebooks, MacBook y PC: limpieza, Windows, SSD, bisagras y placa.",
     keywords: [
       "reparacion notebook",
       "reparacion de notebook CABA",
@@ -154,7 +154,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       "notebook no prende",
       "notebook se calienta",
     ],
-    intro: `Sí, reparamos notebooks y MacBook en nuestro laboratorio de Recoleta, CABA: HP, Lenovo, Dell, Asus, Acer y Apple. La revisión cuesta ${formatArsPrice(NOTEBOOK_PRICES.revision)}, se descuenta si reparás, y te pasamos el presupuesto antes de tocar nada. Los arreglos más pedidos son limpieza con cambio de pasta térmica, reinstalación de Windows con respaldo de archivos, cambio a disco SSD, bisagras y reparación de placa.`,
+    intro: `Sí, reparamos notebooks y MacBook en CABA: HP, Lenovo, Dell, Asus, Acer y Apple. Podés dejarla en Recoleta o en Belgrano. La revisión cuesta ${formatArsPrice(NOTEBOOK_PRICES.revision)}, se descuenta si reparás, y te pasamos el presupuesto antes de tocar nada. Los arreglos más pedidos son limpieza con cambio de pasta térmica, reinstalación de Windows con respaldo de archivos, cambio a disco SSD, bisagras y reparación de placa.`,
     budgetCtaLabel: "Consultar por mi notebook",
     quoteHint: "Mandanos marca, modelo y qué hace: si no prende, si se calienta, si está lenta o si se rompió la bisagra.",
     priceNote: "Rangos de trabajos cobrados en 2026. El precio final depende del modelo y de lo que encontremos en la revisión, y lo confirmás antes de que reparemos.",
@@ -179,7 +179,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     serviceName: "Reparación de notebooks en CABA",
     serviceType: "Reparación de notebooks, MacBook y PC",
     serviceDescription:
-      "Revisión y reparación de notebooks, MacBook y PC de escritorio en Recoleta, CABA: limpieza y pasta térmica, software, discos SSD, bisagras y placa.",
+      "Revisión y reparación de notebooks, MacBook y PC de escritorio en CABA: limpieza y pasta térmica, software, discos SSD, bisagras y placa.",
     closingDescription: "Mandanos marca, modelo y falla de tu notebook por WhatsApp y te decimos si hace falta revisarla.",
     highlights: [
       {
@@ -220,7 +220,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿Dónde dejo la notebook?",
-        a: "En Paraguay 2451, Recoleta, de lunes a viernes de 10:30 a 18:00, sin turno. Ahí está el laboratorio donde la reparamos.",
+        a: "En Paraguay 2451, Recoleta, o en Amenábar 2032, Belgrano. Atendemos de lunes a viernes de 10:30 a 18:00, sin turno.",
       },
     ],
   },
@@ -230,7 +230,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     metaTitle:
       `Cambio de Batería de Celular en CABA desde ${formatArsPrice(BATTERY_PRICE_FLOOR)}`,
     metaDescription:
-      `Cambio de batería en CABA desde ${formatArsPrice(BATTERY_PRICE_FLOOR)} (Samsung A, Moto G y Redmi) y desde ${formatArsPrice(IPHONE_BATTERY_FROM)} en iPhone. En 1 a 2 horas con stock. Recoleta y Belgrano.`,
+      `Cambio de batería en CABA desde ${formatArsPrice(BATTERY_PRICE_FLOOR)} (Samsung A, Moto G y Redmi) y desde ${formatArsPrice(IPHONE_BATTERY_FROM)} en iPhone. En 1 a 2 horas con seña. Recoleta y Belgrano.`,
     socialTitle: "Cambio de Batería en CABA | Team Celular",
     socialDescription:
       "Team Celular, Paraguay 2451 Recoleta. Cambio de batería en CABA con diagnóstico previo.",
@@ -242,7 +242,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       "bateria celular se descarga rapido",
     ],
     intro:
-      `Cambiar la batería del celular sale desde ${formatArsPrice(BATTERY_PRICE_FLOOR)} en Samsung, Motorola y Xiaomi, y desde ${formatArsPrice(IPHONE_BATTERY_FROM)} en iPhone. Tarda 1 a 2 horas si el repuesto está en stock. Antes medimos el consumo: a veces la carga se la come una app o la placa.`,
+      `Cambiar la batería del celular sale desde ${formatArsPrice(BATTERY_PRICE_FLOOR)} en Samsung, Motorola y Xiaomi, y desde ${formatArsPrice(IPHONE_BATTERY_FROM)} en iPhone. Tarda 1 a 2 horas si la reservás con una seña y hay repuesto en stock. Antes medimos el consumo: a veces la carga se la come una app o la placa.`,
     prices: [
       { label: "iPhone 13", value: formatArsPrice(IPHONE_13_BATTERY) },
       { label: "Samsung Galaxy A", value: `desde ${formatArsPrice(BRAND_REPAIR_PRICES.samsung[2].from)}` },
@@ -309,7 +309,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     h1: "Cambio de batería de iPhone en CABA",
     metaTitle: "Cambio de Batería iPhone en CABA | Precio por Modelo",
     metaDescription:
-      `Cambio de batería de iPhone desde ${formatArsPrice(IPHONE_BATTERY_FROM)}: precio por modelo, del 11 al 16 Pro Max. En 1 a 2 horas con stock y 90 días de garantía. Recoleta y Belgrano.`,
+      `Cambio de batería de iPhone desde ${formatArsPrice(IPHONE_BATTERY_FROM)}: precio por modelo, del 11 al 16 Pro Max. En 1 a 2 horas con seña y 90 días de garantía. Recoleta y Belgrano.`,
     socialTitle: "Cambio de Batería de iPhone en CABA | Team Celular",
     socialDescription:
       "Precio de la batería de cada iPhone, del 11 al 16 Pro Max. Recoleta y Belgrano, sin turno.",
@@ -320,7 +320,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       "bateria iphone CABA",
     ],
     intro:
-      `Cambiamos la batería de tu iPhone desde ${formatArsPrice(IPHONE_BATTERY_FROM)}, en 1 a 2 horas si el repuesto está en stock y con 90 días de garantía escrita. Somos un servicio técnico independiente de Apple.`,
+      `Cambiamos la batería de tu iPhone desde ${formatArsPrice(IPHONE_BATTERY_FROM)}, en 1 a 2 horas si la reservás con una seña y hay repuesto en stock, con 90 días de garantía escrita. Somos un servicio técnico independiente de Apple.`,
     priceFrom: IPHONE_BATTERY_FROM,
     whatsappText: "Hola! Quiero cambiar la batería de mi iPhone. Modelo:",
     breadcrumbLabel: "Cambio de batería de iPhone (CABA)",
@@ -352,7 +352,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿Cuánto tarda el cambio de batería de un iPhone?",
-        a: `De 1 a 2 horas si el repuesto está en stock. Entregamos 19 de los 35 cambios de batería de iPhone el mismo día ${WORKSHOP_PERIOD}. Consultanos antes de venir y te confirmamos el plazo.`,
+        a: `De 1 a 2 horas si la reservás con una seña y hay repuesto en stock. Si no, unas 4 horas, siempre que lo traigas antes de las 13. Entregamos 19 de los 35 cambios de batería de iPhone el mismo día ${WORKSHOP_PERIOD}. Consultanos antes de venir y te confirmamos el plazo.`,
       },
       {
         q: "¿Qué pasa si el iPhone dice que la batería es una pieza desconocida?",

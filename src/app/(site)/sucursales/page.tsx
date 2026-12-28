@@ -61,7 +61,7 @@ const FAQS = [
   {
     question: "¿Dónde hay un servicio técnico de celulares cerca de mí en CABA?",
     answer:
-      "Team Celular tiene dos locales de reparación de celulares en CABA. Si estás en Recoleta, Balvanera, Once, Barrio Norte o Palermo Chico, te queda más cerca Paraguay 2451. Si estás en Belgrano, Núñez, Colegiales, Las Cañitas o Palermo Hollywood, andá a Amenábar 2032.",
+      "Team Celular tiene dos locales en CABA. Si estás en Recoleta, Balvanera, Once, Barrio Norte o Palermo Chico, te queda más cerca Paraguay 2451. Si estás en Belgrano, Núñez, Colegiales, Las Cañitas o Palermo Hollywood, andá a Amenábar 2032.",
   },
   SAME_DAY_FAQ,
   {
@@ -118,7 +118,7 @@ export default function SucursalesPage() {
             Sucursales Team Celular
           </p>
           <h1 className="tc-display mt-4">
-            Servicio técnico de celulares en Recoleta y Belgrano
+            Servicio técnico de celulares cerca tuyo: Recoleta y Belgrano
           </h1>
           <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-tc-ash">
             Elegí la sucursal de Team Celular que te quede más cerca: Paraguay 2451, en Recoleta, o
@@ -179,7 +179,7 @@ export default function SucursalesPage() {
             Amenábar 2032 · Lun–Vie 10:30–18:00
           </p>
           <p className="mt-3 text-tc-graphite dark:text-tc-ash">
-            Pantalla, batería, carga, placa y recuperación por agua. Consultá repuesto y plazo antes de acercarte.
+            Pantalla, batería, carga, placa y recuperación por agua. También tablets y notebooks. Consultá repuesto y plazo antes de acercarte.
           </p>
           <a href={`tel:${belgrano.phone.replace(/[^\d+]/g, "")}`} aria-label={`${belgrano.shortName}: ${belgrano.phone}`} className="tc-link mt-3 inline-flex min-h-11 items-center gap-2">
             <FaPhoneAlt aria-hidden className="shrink-0" /> {belgrano.phone}
@@ -217,6 +217,9 @@ export default function SucursalesPage() {
       <p className="flex flex-wrap items-center justify-center gap-x-5 text-sm">
         <Link href="/" className="tc-link inline-flex min-h-11 items-center underline underline-offset-4">
           Reparación de celulares en CABA
+        </Link>
+        <Link href="/reparaciones/cambio-pantalla-caba" className="tc-link inline-flex min-h-11 items-center underline underline-offset-4">
+          Cambio de pantalla o módulo
         </Link>
         <Link href="/en/phone-repair-buenos-aires" hrefLang="en" lang="en" className="tc-link inline-flex min-h-11 items-center underline underline-offset-4">
           Phone repair in English

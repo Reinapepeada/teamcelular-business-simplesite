@@ -119,7 +119,7 @@ export default async function IphoneModelPage({
       price: model.battery,
       lowPrice: null,
       priceText: `${batteryPrefix(model)}${priceLabel(model.battery)}`,
-      time: "1 a 2 horas",
+      time: "1 a 2 horas con seña",
       detail: "Antes medimos el consumo: si la batería está bien y el problema es otro, te lo decimos.",
     },
     {
@@ -156,7 +156,7 @@ export default async function IphoneModelPage({
       question: `¿Cuánto sale cambiar la batería del ${model.name}?`,
       answer:
         model.battery !== null
-          ? `${model.batteryFrom ? "Desde " : ""}${formatArs(model.battery)}, en 1 a 2 horas según stock y con garantía escrita de 90 días. Antes medimos el consumo: si la batería está bien y la falla es otra, te lo decimos.`
+          ? `${model.batteryFrom ? "Desde " : ""}${formatArs(model.battery)}, en 1 a 2 horas si la reservás con una seña y hay repuesto en stock. Tiene garantía escrita de 90 días. Antes medimos el consumo: si la batería está bien y la falla es otra, te lo decimos.`
           : `Se cotiza según el repuesto disponible. Antes medimos el consumo para confirmar que la falla es la batería.`,
     },
     {
@@ -268,7 +268,7 @@ export default async function IphoneModelPage({
           <strong>{screenPriceLabel(model)}</strong> y el de batería{" "}
           <strong>{batteryPrefix(model)}{priceLabel(model.battery)}</strong> en Team Celular, con sucursales en
           Paraguay 2451 (Recoleta) y Amenábar 2032 (Belgrano), CABA. La pantalla se
-          resuelve en 2 a 4 horas y la batería en 1 a 2, según stock. Si hace falta
+          resuelve en 2 a 4 horas y la batería en 1 a 2 si la reservás con una seña, según stock. Si hace falta
           revisión, confirmamos el diagnóstico inicial dentro de 24 horas hábiles. El presupuesto se confirma antes de intervenir el equipo y
           los cambios de piezas tienen garantía escrita de 90 días sobre el trabajo y el repuesto.
           Atendemos de lunes a viernes de 10:30 a 18:00, sin turno previo. Precios

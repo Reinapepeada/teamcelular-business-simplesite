@@ -270,6 +270,7 @@ const BRAND_GUIDE_SEEDS: BrandGuideSeed[] = [
     serviceHref: "/reparaciones/cambio-bateria-caba",
     siblingHref: "/guias/reparacion-xiaomi-buenos-aires",
     siblingLabel: "Guía hermana: Xiaomi",
+    extraRelatedLinks: [{ href: "/reparaciones/cambio-pantalla-caba", label: "Cambio de pantalla en CABA" }],
     keywords: ["reparacion honor", "service honor caba", "tecnico honor recoleta"],
   },
   {
@@ -411,6 +412,7 @@ const BRAND_GUIDE_SEEDS: BrandGuideSeed[] = [
     serviceHref: "/reparaciones/cambio-bateria-caba",
     siblingHref: "/guias/cambio-bateria-celular",
     siblingLabel: "Guía hermana: Batería",
+    extraRelatedLinks: [{ href: "/reparaciones/cambio-pantalla-caba", label: "Cambio de pantalla en CABA" }],
     keywords: ["reparacion infinix", "service infinix caba", "tecnico infinix"],
   },
   {

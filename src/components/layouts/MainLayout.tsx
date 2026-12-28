@@ -45,13 +45,18 @@ export default function MainLayout({
 }) {
     return (
         <>
-            <a href="#contenido-principal" className="sr-only z-[100] rounded-lg bg-tc-paper p-4 font-semibold text-tc-canvas focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Saltar al contenido</a>
-            <NavbarNUI />
+            {/* lang="es": la página en inglés comparte este menú y este pie. */}
+            <div lang="es" className="contents">
+                <a href="#contenido-principal" className="sr-only z-[100] rounded-lg bg-tc-paper p-4 font-semibold text-tc-canvas focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Saltar al contenido</a>
+                <NavbarNUI />
+            </div>
             <main id="contenido-principal" tabIndex={-1} className="flex min-h-screen flex-col items-center">
                 {children}
             </main>
-            <FooterNUI />
-            <StickyLocalCta whatsappUrl="https://wa.me/5491151034595?text=Hola%21%20Quiero%20pedir%20un%20presupuesto%20de%20reparacion%20en%20CABA." primaryLabel="Presupuesto" />
+            <div lang="es" className="contents">
+                <FooterNUI />
+                <StickyLocalCta whatsappUrl="https://wa.me/5491151034595?text=Hola%21%20Quiero%20pedir%20un%20presupuesto%20de%20reparacion%20en%20CABA." primaryLabel="Presupuesto" />
+            </div>
         </>
     );
 }

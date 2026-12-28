@@ -31,7 +31,7 @@ const REPAIR_SERVICES = [
   {
     title: "Batería de iPhone",
     description:
-      `Precio de cada modelo, del iPhone 11 al 16 Pro Max, ${priceFrom("cambio-bateria-iphone-caba")}. Tarda 1 a 2 horas si el repuesto está en stock.`,
+      `Precio de cada modelo, del iPhone 11 al 16 Pro Max, ${priceFrom("cambio-bateria-iphone-caba")}. Tarda 1 a 2 horas si la reservás con una seña y hay repuesto en stock.`,
     href: "/reparaciones/cambio-bateria-iphone-caba",
   },
   {
@@ -317,7 +317,7 @@ export default function ReparacionesPage() {
         }}
       />
     </section>
-      <ClosingCta title="¿Lo querés tener arreglado hoy?" text="Mandanos marca, modelo y qué le pasa. La pantalla suele salir en 2 a 4 horas y la batería en 1 a 2, si el repuesto está en stock.">
+      <ClosingCta title="¿Lo querés tener arreglado hoy?" text="Mandanos marca, modelo y qué le pasa. La pantalla suele salir en 2 a 4 horas y la batería en 1 a 2 si la reservás con una seña, con repuesto en stock.">
         <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="reparaciones_bottom_budget" ctaLocation="reparaciones_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary">
           Pedir presupuesto
         </TrackedCtaLink>

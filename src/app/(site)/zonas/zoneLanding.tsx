@@ -222,7 +222,6 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
     offers: {
       "@type": "Offer",
       url: `${SITE_URL}/presupuesto-reparacion`,
-      priceCurrency: "ARS",
       availability: "https://schema.org/InStock",
     },
   };
@@ -338,6 +337,7 @@ export default function ZoneLandingPage({ config }: { config: ZoneLandingConfig 
 
       {!isPalermo && <section className="tc-section !pt-0">
         <RepairPriceTable brand="celular" title={`¿Cuánto sale arreglar un celular cerca de ${displayZone}?`} prices={POPULAR_REPAIR_PRICES} updatedLabel={PRICES_UPDATED_LABEL} />
+        <Link href="/reparaciones/cambio-pantalla-caba" className="tc-link mt-4 inline-flex min-h-11 items-center text-[17px]">Cambio de pantalla en CABA ›</Link>
       </section>}
 
       {config.localScenarios.length > 0 && <section className="w-full bg-tc-silk text-tc-charcoal">

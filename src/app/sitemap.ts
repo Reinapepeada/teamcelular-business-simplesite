@@ -392,8 +392,13 @@ const KNOWN_MODIFIED: Record<string, string> = {
   "sucursales/caba/recoleta": PRICES_UPDATED,
   "sucursales/caba/belgrano": PRICES_UPDATED,
   "presupuesto-reparacion": PRICES_UPDATED,
-  // Plazos reales según la hora de ingreso.
-  "reparaciones/cambio-bateria-caba": "2026-12-22T00:00:00-03:00",
+  // Plazo con seña y garantía por marca.
+  "reparaciones/cambio-bateria-caba": "2026-12-28T00:00:00-03:00",
+  // Igual al MODIFIED_TIME de cada guía: lo comprueba sitemap-commerce-contract.test.mjs.
+  "guias/reparacion-iphone-buenos-aires": "2026-12-28T00:00:00Z",
+  "guias/reparacion-samsung-buenos-aires": "2026-12-28T00:00:00Z",
+  "guias/reparacion-motorola-buenos-aires": "2026-12-28T00:00:00Z",
+  "guias/reparacion-xiaomi-buenos-aires": "2026-12-28T00:00:00Z",
   // Batería de iPhone 13 a $95.000, confirmada por el negocio ese día.
   "reparaciones/iphone/13": "2026-12-20T00:00:00-03:00",
   [FPC_GUIDE.path.slice(1)]: FPC_GUIDE.modifiedTime,
