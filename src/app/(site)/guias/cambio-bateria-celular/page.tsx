@@ -15,7 +15,7 @@ import RepairPriceTable from "@/components/seo/RepairPriceTable";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, PLACA_REVISION_RANGE, PRICES_UPDATED_LABEL, formatArsPrice, type RepairPrice } from "@/lib/repairPrices";
-import { IPHONE_MODELS, IPHONE_MODELS_WITH_PAGE, priceLabel } from "@/app/(site)/reparaciones/iphone/iphoneModels";
+import { IPHONE_MODELS, IPHONE_MODELS_WITH_PAGE, batteryPrefix, priceLabel } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 
 // Precios citables: minimos reales de las mismas fuentes que las tablas.
 const ANDROID_BATTERY_FROM = Math.min(
@@ -261,7 +261,7 @@ export default function BatteryReplacementGuide() {
                   <Fragment key={model.slug}>
                     {i > 0 && " · "}
                     <Link href={`/reparaciones/iphone/${model.slug}`} className="tc-link whitespace-nowrap underline underline-offset-4">
-                      {model.name} {priceLabel(model.battery)}
+                      {model.name} {batteryPrefix(model)}{priceLabel(model.battery)}
                     </Link>
                   </Fragment>
                 ))}

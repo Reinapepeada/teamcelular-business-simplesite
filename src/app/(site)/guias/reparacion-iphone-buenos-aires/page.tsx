@@ -41,6 +41,7 @@ import {
   IPHONE_MODELS,
   IPHONE_MODELS_WITH_PAGE,
   IPHONE_PRICES_UPDATED,
+  batteryPrefix,
   screenPriceLabel,
 } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 
@@ -54,7 +55,7 @@ const IPHONE_BATTERY_FROM = formatArsPrice(
 const BOARD_REVIEW = PLACA_REVISION_RANGE;
 const modelPrices = (slug: string) => {
   const model = IPHONE_MODELS.find((m) => m.slug === slug)!;
-  return `En un ${model.name}, la pantalla sale ${screenPriceLabel(model)} y la batería, ${model.battery ? formatArsPrice(model.battery) : "a consultar"}.`;
+  return `En un ${model.name}, la pantalla sale ${screenPriceLabel(model)} y la batería, ${model.battery ? `${batteryPrefix(model)}${formatArsPrice(model.battery)}` : "a consultar"}.`;
 };
 
 const SITE_URL =
@@ -443,7 +444,7 @@ export default function IphoneRepairGuidePage() {
                         ) : null}
                       </td>
                       <td className="py-2.5 align-top tabular-nums">
-                        {model.battery ? formatArsPrice(model.battery) : "Consultar"}
+                        {model.battery ? `${batteryPrefix(model)}${formatArsPrice(model.battery)}` : "Consultar"}
                       </td>
                     </tr>
                   ))}

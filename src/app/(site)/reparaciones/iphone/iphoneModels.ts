@@ -26,6 +26,8 @@ export interface IphoneModelPrice {
   screen: number | null;
   /** Precio de cambio de batería en ARS. null = a consultar. */
   battery: number | null;
+  /** true si `battery` es un piso ("desde") y no un precio cerrado. */
+  batteryFrom?: boolean;
   /**
    * Calidad del repuesto a la que corresponde `screen`, cuando el negocio la
    * confirmó. Sin dato confirmado no se publica.
@@ -65,15 +67,21 @@ export function screenPriceLabel(model: IphoneModelPrice): string {
   return model.screenAlternative && lowest !== null ? `desde ${formatArs(lowest)}` : priceLabel(lowest);
 }
 
+/** "desde " si el precio de batería del modelo es un piso; si no, vacío. */
+export function batteryPrefix(model: IphoneModelPrice): string {
+  return model.batteryFrom ? "desde " : "";
+}
+
+// Batería de iPhone 11, 12 y 14: confirmadas por el negocio el 28/12/2026.
 // Opción Incell: precio referencial definido por el negocio el 16/11/2026.
 // Solo se publica donde queda claramente por debajo del precio principal.
 // El iPhone 13 conserva el valor que el negocio confirmó aparte.
 export const IPHONE_MODELS: IphoneModelPrice[] = [
-  { slug: "11", name: "iPhone 11", screen: 129900, battery: 99900 },
+  { slug: "11", name: "iPhone 11", screen: 129900, battery: 89000 },
   { slug: "11-pro", name: "iPhone 11 Pro", screen: 139900, battery: 114900 },
   { slug: "11-pro-max", name: "iPhone 11 Pro Max", screen: 199900, battery: 129900, screenAlternative: { quality: "Incell", price: 149900, referential: true } },
   { slug: "12-mini", name: "iPhone 12 Mini", screen: 149900, battery: 89000 },
-  { slug: "12", name: "iPhone 12", screen: 209900, battery: 115900, screenAlternative: { quality: "Incell", price: 144900, referential: true } },
+  { slug: "12", name: "iPhone 12", screen: 209900, battery: 93400, screenAlternative: { quality: "Incell", price: 144900, referential: true } },
   { slug: "12-pro", name: "iPhone 12 Pro", screen: 209900, battery: 129000, screenAlternative: { quality: "Incell", price: 144900, referential: true } },
   { slug: "12-pro-max", name: "iPhone 12 Pro Max", screen: 219900, battery: 149900 },
   { slug: "13-mini", name: "iPhone 13 Mini", screen: 149900, battery: 110000 },
@@ -93,7 +101,7 @@ export const IPHONE_MODELS: IphoneModelPrice[] = [
   },
   { slug: "13-pro", name: "iPhone 13 Pro", screen: 269900, battery: 129900, screenAlternative: { quality: "Incell", price: 169900, referential: true } },
   { slug: "13-pro-max", name: "iPhone 13 Pro Max", screen: 279900, battery: 189900, screenAlternative: { quality: "Incell", price: 176900, referential: true } },
-  { slug: "14", name: "iPhone 14", screen: 249900, battery: 169900, screenAlternative: { quality: "Incell", price: 149900, referential: true } },
+  { slug: "14", name: "iPhone 14", screen: 249900, battery: 115000, batteryFrom: true, screenAlternative: { quality: "Incell", price: 149900, referential: true } },
   { slug: "14-plus", name: "iPhone 14 Plus", screen: 259900, battery: 199900, screenAlternative: { quality: "Incell", price: 163900, referential: true } },
   { slug: "14-pro", name: "iPhone 14 Pro", screen: 279900, battery: 125000, screenAlternative: { quality: "Incell", price: 176900, referential: true } },
   { slug: "14-pro-max", name: "iPhone 14 Pro Max", screen: 299900, battery: 229900, screenAlternative: { quality: "Incell", price: 258900, referential: true } },
