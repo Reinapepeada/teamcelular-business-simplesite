@@ -18,6 +18,7 @@ import {
   lowestScreenPrice,
   screenOptionsText,
   screenPriceLabel,
+  batteryPrefix,
   IPHONE_CONTENT_REVIEWED,
   formatArs,
   getIphoneModel,
@@ -61,7 +62,7 @@ export async function generateMetadata({
   // La descripción conserva los precios de la misma fuente que la página.
   const priceHint =
     model.screen !== null
-      ? `Pantalla ${screenPriceLabel(model)}, batería ${priceLabel(model.battery)}.`
+      ? `Pantalla ${screenPriceLabel(model)}, batería ${batteryPrefix(model)}${priceLabel(model.battery)}.`
       : "Presupuesto el mismo día.";
 
   return buildWebsiteMetadata({
@@ -117,7 +118,7 @@ export default async function IphoneModelPage({
       name: "Cambio de batería",
       price: model.battery,
       lowPrice: null,
-      priceText: priceLabel(model.battery),
+      priceText: `${batteryPrefix(model)}${priceLabel(model.battery)}`,
       time: "1 a 2 horas",
       detail: "Antes medimos el consumo: si la batería está bien y el problema es otro, te lo decimos.",
     },
@@ -155,7 +156,7 @@ export default async function IphoneModelPage({
       question: `¿Cuánto sale cambiar la batería del ${model.name}?`,
       answer:
         model.battery !== null
-          ? `${formatArs(model.battery)}, en 1 a 2 horas según stock y con garantía escrita de 90 días. Antes medimos el consumo: si la batería está bien y la falla es otra, te lo decimos.`
+          ? `${model.batteryFrom ? "Desde " : ""}${formatArs(model.battery)}, en 1 a 2 horas según stock y con garantía escrita de 90 días. Antes medimos el consumo: si la batería está bien y la falla es otra, te lo decimos.`
           : `Se cotiza según el repuesto disponible. Antes medimos el consumo para confirmar que la falla es la batería.`,
     },
     {
@@ -265,7 +266,7 @@ export default async function IphoneModelPage({
         <p className="mt-5 max-w-3xl text-lg leading-relaxed text-tc-graphite dark:text-tc-ash">
           El cambio de pantalla de {model.name} cuesta{" "}
           <strong>{screenPriceLabel(model)}</strong> y el de batería{" "}
-          <strong>{priceLabel(model.battery)}</strong> en Team Celular, con sucursales en
+          <strong>{batteryPrefix(model)}{priceLabel(model.battery)}</strong> en Team Celular, con sucursales en
           Paraguay 2451 (Recoleta) y Amenábar 2032 (Belgrano), CABA. La pantalla se
           resuelve en 2 a 4 horas y la batería en 1 a 2, según stock. Si hace falta
           revisión, confirmamos el diagnóstico inicial dentro de 24 horas hábiles. El presupuesto se confirma antes de intervenir el equipo y

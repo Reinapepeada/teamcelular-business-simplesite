@@ -224,7 +224,7 @@ export default function PhoneRepairEnglishPage() {
                   Screen {model.screen ? `${model.screenAlternative ? "from " : ""}${ars(lowestScreenPrice(model) ?? model.screen)}` : "on request"}
                 </span>{" "}
                 <span className="text-tc-ash">
-                  Battery {model.battery ? ars(model.battery) : "on request"}
+                  Battery {model.battery ? `${model.batteryFrom ? "from " : ""}${ars(model.battery)}` : "on request"}
                 </span>
               </div>
             );

@@ -1,5 +1,5 @@
 import { ARTICLES } from "@/app/(site)/guias/articles";
-import { IPHONE_MODELS, IPHONE_MODELS_WITH_PAGE, IPHONE_PRICES_UPDATED, formatArs, getIphoneModel, type IphoneModelPrice } from "@/app/(site)/reparaciones/iphone/iphoneModels";
+import { IPHONE_MODELS, IPHONE_MODELS_WITH_PAGE, IPHONE_PRICES_UPDATED, batteryPrefix, formatArs, getIphoneModel, type IphoneModelPrice } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 import { NOTEBOOK_PRICES, SERVICE_CONFIGS, TABLET_PRICES } from "@/app/(site)/reparaciones/serviceConfigs";
 import { AI_DESCRIPTION, AI_DISAMBIGUATION, AI_FILES, AI_PAGES } from "@/lib/aiVisibility";
 import { BRANCHES, BUSINESS_PROFILE, absoluteUrl } from "@/lib/businessProfile";
@@ -23,7 +23,7 @@ function iphoneRow(model: IphoneModelPrice) {
     alt && `${formatArs(alt.price)} (${alt.quality}${alt.referential ? ", precio referencial" : ""})`,
     model.screen !== null && `${formatArs(model.screen)}${model.screenQuality ? ` (${model.screenQuality})` : alt ? " (otra opción)" : ""}`,
   ].filter(Boolean).join(" o ") || "a consultar";
-  const battery = model.battery === null ? "a consultar" : formatArs(model.battery);
+  const battery = model.battery === null ? "a consultar" : `${batteryPrefix(model)}${formatArs(model.battery)}`;
   return `- ${model.name}: cambio de pantalla ${screen}; cambio de batería ${battery}.`;
 }
 

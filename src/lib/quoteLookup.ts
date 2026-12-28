@@ -91,7 +91,7 @@ export function lookupQuote(
       const what = kind === "screen" ? "Cambio de pantalla" : "Cambio de batería";
       // Con dos opciones de pantalla se informa el rango: del piso al precio de lista.
       const from = kind === "screen" ? lowestScreenPrice(iphone) ?? price : price;
-      return { precision: from === price ? "exact" : "range", label: `${what} ${iphone.name}`, from, to: price };
+      return { precision: from === price ? "exact" : "range", label: `${what} ${iphone.name}${kind === "battery" && iphone.batteryFrom ? ", desde" : ""}`, from, to: price };
     }
   }
 

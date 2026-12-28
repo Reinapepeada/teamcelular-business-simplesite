@@ -7,6 +7,7 @@ import { SERVICE_CONFIGS } from "../serviceConfigs";
 import {
   IPHONE_MODELS,
   IPHONE_PRICES_UPDATED,
+  batteryPrefix,
 } from "../iphone/iphoneModels";
 import { formatArsPrice } from "@/lib/repairPrices";
 import DeliveryTimes from "@/components/seo/DeliveryTimes";
@@ -44,10 +45,10 @@ export default function CambioBateriaCabaPage() {
           </div>
           <div className="rounded-[28px] bg-tc-charcoal px-5 sm:px-7">
             <dl className="divide-y divide-tc-smoke">
-              {BASE_MODELS.map(({ slug, name, battery }) => (
-                <div key={slug} className="flex items-baseline justify-between gap-4 py-4">
-                  <dt className="text-[17px] text-tc-ash">{name}</dt>{" "}
-                  <dd className="text-[17px] font-semibold tabular-nums text-tc-silk">{formatArsPrice(battery)}</dd>
+              {BASE_MODELS.map((m) => (
+                <div key={m.slug} className="flex items-baseline justify-between gap-4 py-4">
+                  <dt className="text-[17px] text-tc-ash">{m.name}</dt>{" "}
+                  <dd className="text-[17px] font-semibold tabular-nums text-tc-silk">{batteryPrefix(m)}{formatArsPrice(m.battery)}</dd>
                 </div>
               ))}
             </dl>

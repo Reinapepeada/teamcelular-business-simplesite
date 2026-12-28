@@ -17,7 +17,7 @@ import { faqPageJsonLd, serializeJsonLd } from "@/lib/jsonLd";
 import { formatArsPrice } from "@/lib/repairPrices";
 import { getSiteUrl } from "@/lib/seoMetadata";
 import { WORKSHOP_PERIOD } from "@/lib/workshopStats";
-import { IPHONE_MODELS, IPHONE_MODELS_WITH_PAGE, IPHONE_PRICES_UPDATED } from "../iphone/iphoneModels";
+import { IPHONE_MODELS, IPHONE_MODELS_WITH_PAGE, IPHONE_PRICES_UPDATED, batteryPrefix } from "../iphone/iphoneModels";
 import { SERVICE_CONFIGS } from "../serviceConfigs";
 import { buildServiceMetadata, type ServiceFaq } from "../serviceLanding";
 
@@ -144,7 +144,7 @@ export default function CambioBateriaIphoneCabaPage() {
                           ? <Link href={`/reparaciones/iphone/${m.slug}`} className="inline-flex min-h-8 items-center text-tc-link-ink underline underline-offset-4">{m.name}</Link>
                           : <span className="inline-flex min-h-8 items-center">{m.name}</span>}
                       </dt>{" "}
-                      <dd className="whitespace-nowrap text-[19px] font-semibold tabular-nums">{formatArsPrice(m.battery)}</dd>
+                      <dd className="whitespace-nowrap text-[19px] font-semibold tabular-nums">{batteryPrefix(m)}{formatArsPrice(m.battery)}</dd>
                     </div>
                   ))}
                 </dl>

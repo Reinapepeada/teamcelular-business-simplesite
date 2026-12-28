@@ -1,6 +1,6 @@
 import { BATTERY_WARRANTY_MESSAGE, SCREEN_WARRANTY_MESSAGE, CHARGING_PORT_WARRANTY_MESSAGE } from "@/lib/copyStandards";
 import type { ServiceLandingConfig } from "./serviceLanding";
-import { screenPriceLabel } from "./iphone/iphoneModels";
+import { batteryPrefix, screenPriceLabel } from "./iphone/iphoneModels";
 import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_PRICE, PLACA_REVISION_PRICE, PLACA_REVISION_RANGE, SAMSUNG_CHARGING_PORT_PRICES, formatArsPrice } from "@/lib/repairPrices";
 import { IPHONE_MODELS } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 import { BUSINESS_PROFILE } from "@/lib/businessProfile";
@@ -348,7 +348,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     faqs: [
       {
         q: "¿Cuánto sale cambiar la batería de un iPhone?",
-        a: `Va de ${formatArsPrice(IPHONE_BATTERY_FROM)} a ${formatArsPrice(IPHONE_BATTERY_TO)}, según el modelo. Por ejemplo: ${["11", "12", "13", "14", "15", "16"].map((slug) => IPHONE_MODELS.find((m) => m.slug === slug)!).map((m) => `${m.name}, ${formatArsPrice(m.battery!)}`).join("; ")}.`,
+        a: `Va de ${formatArsPrice(IPHONE_BATTERY_FROM)} a ${formatArsPrice(IPHONE_BATTERY_TO)}, según el modelo. Por ejemplo: ${["11", "12", "13", "14", "15", "16"].map((slug) => IPHONE_MODELS.find((m) => m.slug === slug)!).map((m) => `${m.name}, ${batteryPrefix(m)}${formatArsPrice(m.battery!)}`).join("; ")}.`,
       },
       {
         q: "¿Cuánto tarda el cambio de batería de un iPhone?",

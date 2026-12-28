@@ -22,6 +22,9 @@ assert.equal(proMax?.from, 176900);
 // Sin acentos ni mayusculas tiene que resolver igual.
 assert.equal(lookupQuote("", "IPHONE 14 PRO", ["Batería"])?.from, 125000);
 
+// Batería con precio piso: la etiqueta lo avisa.
+assert.equal(lookupQuote("", "iPhone 14", ["Batería"])?.label, "Cambio de batería iPhone 14, desde");
+
 // Marca reconocida sin modelo cargado: rango de gama, no numero puntual.
 const galaxy = lookupQuote("Samsung", "Galaxy A54", ["Pantalla"]);
 assert.equal(galaxy?.precision, "range");
