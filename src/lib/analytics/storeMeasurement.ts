@@ -1,5 +1,6 @@
 import type { CartItem } from "@/store/cartStore";
-import type { StoreOrder, StoreOrderStatus } from "@/lib/storeApi";
+import type { StoreLine, StoreOrder, StoreOrderStatus } from "@/lib/storeApi";
+import { merchantId } from "@/lib/merchantId";
 import { vueltaMostrable } from "@/lib/vueltaDelPago";
 import { measure } from "./posthog";
 import { sanitizeMeasurementProperties } from "./measurement";
@@ -10,7 +11,7 @@ export function cartMeasurement(cart: CartItem[]) {
   return {
     currency: "ARS", value: cart.reduce((sum, item) => sum + item.product.retail_price * item.quantity, 0),
     item_count: cart.reduce((sum, item) => sum + item.quantity, 0),
-    items: cart.map(item => ({ item_id: item.storeSlug || `product-${item.product.id}`,
+    items: cart.map(item => ({ item_id: item.storeSlug ? merchantId(item.storeSlug) : `product-${item.product.id}`,
       item_name: item.product.name, price: item.product.retail_price, quantity: item.quantity })),
   };
 }
@@ -26,13 +27,24 @@ export function measureCartMutation(before: CartItem[], after: CartItem[]) {
   }
 }
 
-export function rememberAnalyticsOrder(order: StoreOrder, storage?: StorageLike) {
+/**
+ * El pedido público devuelve ids internos y sin nombre. Para que la compra use el
+ * mismo item_id que la vista y el carrito, los ítems salen de las líneas enviadas.
+ */
+export function rememberAnalyticsOrder(order: StoreOrder, storage?: StorageLike, lines?: StoreLine[]) {
   try {
     const target = storage || (typeof window === "undefined" ? undefined : window.localStorage);
     if (!target || !order.commerce_key) return;
-    const safe = sanitizeMeasurementProperties({ currency: order.currency, shipping: order.shipping_amount,
-      items: order.items?.map(item => ({ item_id: `product-${item.product_id}`, item_name: item.current_product_name,
-        price: item.unit_price, quantity: item.quantity })) });
+    let cart: CartItem[] = [];
+    try { cart = JSON.parse(target.getItem("cart-storage") || "{}").state?.cart ?? []; } catch { /* Sin nombres ni precios. */ }
+    const items = lines?.length
+      ? lines.map(line => {
+        const product = cart.find(item => item.storeSlug === line.slug)?.product;
+        return { item_id: merchantId(line.slug), item_name: product?.name, price: product?.retail_price, quantity: line.quantity };
+      })
+      : order.items?.map(item => ({ item_id: `product-${item.product_id}`, item_name: item.current_product_name,
+        price: item.unit_price, quantity: item.quantity }));
+    const safe = sanitizeMeasurementProperties({ currency: order.currency, shipping: order.shipping_amount, items });
     target.setItem(`tc.analytics.order.${order.commerce_key}`, JSON.stringify({ ...safe, saved_at: Date.now() }));
   } catch { /* El pedido no depende del almacenamiento analítico. */ }
 }

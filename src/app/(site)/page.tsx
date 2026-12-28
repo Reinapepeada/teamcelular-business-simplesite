@@ -214,6 +214,9 @@ export default function Home() {
                     <p className="mt-4 text-sm leading-6 text-tc-graphite">
                         Precios orientativos en pesos argentinos. iPhone: vigentes a {IPHONE_PRICES_UPDATED}; Samsung y Motorola: al {PRICES_UPDATED_LABEL}.
                     </p>
+                    <BranchWhatsAppButton ctaName="home_prices_whatsapp" ctaLocation="home_prices" message="Hola Team Celular, quiero el precio para mi equipo. Marca y modelo: " className="tc-btn tc-btn-primary mt-4 w-full sm:w-auto">
+                        Preguntar mi precio por WhatsApp
+                    </BranchWhatsAppButton>
                     </div>
                     <Answers section={["precios", "revision"]} light swipe className="lg:col-start-1 lg:row-start-2 lg:max-w-lg" />
                     {/* Logo y no palabra, como en el pie: el nombre completo queda en aria-label y title. */}
@@ -315,9 +318,14 @@ export default function Home() {
                 <GlassScreen>
                     <h2 id="final-cta-title" className="tc-display mx-auto max-w-2xl">¿Se rompió? Contanos y lo vemos</h2>
                     <p className="tc-body mx-auto mt-5 max-w-md text-balance !text-tc-silk">Mandanos marca, modelo y falla. Si tenés una foto, sumala. Respondemos en {BUSINESS_PROFILE.responseWindow}.</p>
-                    <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="home_bottom_budget" ctaLocation="home_bottom" ctaVariant="primary" className="tc-btn tc-btn-primary mt-9">
-                        Pedir presupuesto
-                    </TrackedCtaLink>
+                    <div className="mt-9 flex flex-col items-center gap-3">
+                        <BranchWhatsAppButton ctaName="home_bottom_whatsapp" ctaLocation="home_bottom" message="Hola Team Celular, necesito una reparación. Marca y modelo: " className="tc-btn tc-btn-primary">
+                            Consultar por WhatsApp
+                        </BranchWhatsAppButton>
+                        <TrackedCtaLink href="/presupuesto-reparacion#solicitar-presupuesto" ctaName="home_bottom_budget" ctaLocation="home_bottom" ctaVariant="primary" className="tc-link inline-flex min-h-11 items-center text-[17px]">
+                            Pedir presupuesto
+                        </TrackedCtaLink>
+                    </div>
                 </GlassScreen>
             </section>
         </div>

@@ -30,7 +30,9 @@ import { etiquetaCondicion } from '@/lib/fixbeeCatalog';
 import { slugify } from '@/lib/productSlug';
 import RecentlyViewed from '@/components/store/RecentlyViewed';
 import { buildProductFacts } from '@/lib/productSeo';
-import { BUSINESS_PROFILE } from '@/lib/businessProfile';
+import { BUSINESS_PROFILE, whatsappUrl } from '@/lib/businessProfile';
+import TrackedCtaLink from '@/components/cro/TrackedCtaLink';
+import { merchantId } from '@/lib/merchantId';
 import { STORE_SHIPPING_MESSAGE, STORE_SHIPPING_SUMMARY } from '@/lib/storeShipping';
 import {
     hayParaComprar,
@@ -192,7 +194,7 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
     return (
         <div className="mx-auto w-full max-w-screen-xl px-4 pb-28 pt-4 sm:px-6 sm:pt-8 lg:pb-12">
             <TrackView eventName="view_item" properties={{ currency: "ARS", value: product.retail_price,
-                items: [{ item_id: storeSlugProp || `product-${product.id}`, item_name: product.name, price: product.retail_price, quantity: 1 }] }} />
+                items: [{ item_id: storeSlugProp ? merchantId(storeSlugProp) : `product-${product.id}`, item_name: product.name, price: product.retail_price, quantity: 1 }] }} />
             {/* Breadcrumb */}
             <nav aria-label="Ruta de navegación" className="mb-5 flex items-center gap-2 text-sm text-tc-graphite sm:mb-8 dark:text-tc-ash">
                 <Link href="/tienda" className="shrink-0 underline-offset-4 hover:underline">
@@ -297,6 +299,19 @@ export default function ProductDetailClient({ productProp, storeSlugProp, childr
                         <p className="text-sm leading-relaxed text-tc-graphite dark:text-tc-ash">
                             Pagás con Mercado Pago: tarjeta, débito o dinero en cuenta. Las cuotas las ves al pagar.
                         </p>
+                        <TrackedCtaLink
+                            href={whatsappUrl(`Hola Team Celular, quiero saber si ${product.name} sirve para mi equipo. Modelo: `)}
+                            external
+                            directBranch
+                            target="_blank"
+                            eventName="whatsapp_click"
+                            ctaName="product_fit_whatsapp"
+                            ctaLocation="product_price"
+                            ctaVariant="whatsapp"
+                            className="tc-link inline-flex min-h-11 items-center underline underline-offset-4"
+                        >
+                            ¿Sirve para tu modelo? Preguntanos
+                        </TrackedCtaLink>
                     </div>
 
                     {/* Color Selection */}

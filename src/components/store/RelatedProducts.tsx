@@ -1,6 +1,6 @@
-import { getCatalogPage, normalizeCatalogFilters } from "@/lib/catalog";
+import { getCatalogFilters, getCatalogPage, normalizeCatalogFilters } from "@/lib/catalog";
 import type { VidrieraProduct } from "@/lib/fixbeeCatalog";
-import { elegirRelacionados } from "@/lib/storeSuggestions";
+import { categoriasHermanas, elegirRelacionados } from "@/lib/storeSuggestions";
 import { ProductCard } from "./CatalogResults";
 
 /**
@@ -13,11 +13,16 @@ export default async function RelatedProducts({ product, slug }: { product: Vidr
     try {
         const filters = normalizeCatalogFilters({});
         const category = product.category?.name;
-        const [same, all] = await Promise.all([
+        const hermanas = category ? categoriasHermanas(category, (await getCatalogFilters()).categories) : [];
+        const [same, all, ...siblings] = await Promise.all([
             category ? getCatalogPage(filters, category) : null,
             getCatalogPage(filters),
+            ...hermanas.map((name) => getCatalogPage(filters, name)),
         ]);
-        related = elegirRelacionados(slug, (same?.products ?? []) as VidrieraProduct[], all.products as VidrieraProduct[]);
+        const propios = (same?.products ?? []) as VidrieraProduct[];
+        const afines = siblings.flatMap((page) => page.products as VidrieraProduct[]);
+        // Dos de la categoría y después los afines, para que los afines tengan lugar.
+        related = elegirRelacionados(slug, [...propios.slice(0, 2), ...afines, ...propios.slice(2)], all.products as VidrieraProduct[]);
     } catch {
         // Las sugerencias son un extra: si el catálogo falla, la ficha se muestra igual.
         return null;

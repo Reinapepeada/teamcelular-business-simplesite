@@ -31,9 +31,13 @@ const NUMBERS = new Set([
   "inp_input_delay", "inp_processing_duration", "inp_presentation_delay",
 ]);
 
-export function safeLabel(value: unknown): string | undefined {
+const LABEL = /^[\p{L}\p{N}_.:/ -]+$/u;
+// Los nombres de producto llevan además coma, +, paréntesis y comillas.
+const ITEM_NAME = /^[\p{L}\p{N}_.:/ ,+()"-]+$/u;
+
+export function safeLabel(value: unknown, allowed = LABEL): string | undefined {
   return typeof value === "string" && value.length > 0 && value.length <= 120
-    && /^[\p{L}\p{N}_.:/ -]+$/u.test(value) && !/\d{7,}|https?:\/\//i.test(value) ? value : undefined;
+    && allowed.test(value) && !/\d{7,}|https?:\/\//i.test(value) ? value : undefined;
 }
 
 export function isPerformanceDependencyUrl(source: string): boolean {
@@ -48,7 +52,7 @@ export function sanitizeMeasurementProperties(input: Record<string, unknown>): R
   const result: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(input)) {
     if (LABELS.has(key)) {
-      const label = safeLabel(value);
+      const label = safeLabel(value, key === "item_name" ? ITEM_NAME : LABEL);
       if (label !== undefined) result[key] = label;
     } else if (NUMBERS.has(key) && typeof value === "number" && Number.isFinite(value) && value >= 0) {
       result[key] = value;

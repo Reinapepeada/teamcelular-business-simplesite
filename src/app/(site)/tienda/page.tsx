@@ -122,7 +122,7 @@ export default async function TiendaPage({
               </p>
             </div>
                 <TrackedCtaLink
-                  href="https://wa.me/5491151034595?text=Hola%20Team%20Celular,%20necesito%20ayuda%20para%20elegir%20un%20repuesto"
+                  href="https://wa.me/5491151034595?text=Hola%20Team%20Celular,%20necesito%20ayuda%20para%20elegir%20un%20accesorio"
                   ctaName="store_hero_whatsapp"
                   ctaLocation="store_hero_panel"
                   ctaVariant="whatsapp"
@@ -186,7 +186,7 @@ export default async function TiendaPage({
             </div>
             <div className="flex flex-wrap gap-3">
               <TrackedCtaLink
-                href="https://wa.me/5491151034595?text=Hola%20Team%20Celular,%20quiero%20validar%20compatibilidad%20de%20un%20repuesto"
+                href="https://wa.me/5491151034595?text=Hola%20Team%20Celular,%20quiero%20validar%20compatibilidad%20de%20un%20accesorio"
                 ctaName="store_strip_whatsapp"
                 ctaLocation="store_conversion_strip"
                 ctaVariant="whatsapp"

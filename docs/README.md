@@ -9,6 +9,6 @@ Análisis y planes del sitio. `DESIGN.md`, `PRODUCT.md` y `AGENTS.md` quedan en 
 - `GA4-IPHONE-MEASUREMENT.md`: exclusión de pruebas, sucursal en GA4 y conversión de la guía de iPhone.
 - `MATRIZ_INTENCION_URL_SEO_COPY.md`: intención de búsqueda por URL y copy.
 - `GUIAS_COMPLETAS.md`: guías de reparación por marca.
-- `ADS-PLAN.md` y `ads/`: plan de Google Ads, importables de palabras clave, anuncios y negativas.
+- `ADS-PLAN.md` y `ads/`: obsoletos desde el 28/12/2026; no importar (ver el aviso de `ADS-PLAN.md`).
 - `BUDGET_FUNNEL_EVENTS.md`: eventos de analítica del presupuestador.
 - `MEJORAS_SUGERIDAS.md`: backlog de mejoras.

@@ -18,6 +18,7 @@ export default function BranchMaps() {
                         <Link href={branch.url} className="tc-link inline-flex min-h-11 items-center text-[17px]">Cómo llegar</Link>
                     </div>
                     <p className="tc-body mt-1">{branch.street}, {branch.neighborhood}.</p>
+                    <a href={`tel:${branch.phone.replace(/[^+\d]/g, "")}`} data-cta-location="branch_maps" className="tc-link inline-flex min-h-11 items-center text-[17px]">{branch.phone}</a>
                 </li>
             ))}
         </ul>

@@ -2,8 +2,9 @@
 
 import { usePathname } from "next/navigation";
 import { BsWhatsapp } from "react-icons/bs";
-import { FaRegCalendarCheck } from "react-icons/fa";
+import { FaPhoneAlt, FaRegCalendarCheck } from "react-icons/fa";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
+import { BRANCHES, whatsappUrl as buildWhatsappUrl } from "@/lib/businessProfile";
 
 interface StickyLocalCtaProps {
   whatsappUrl: string;
@@ -17,7 +18,10 @@ export default function StickyLocalCta({
   primaryLabel = "Pedir presupuesto",
 }: StickyLocalCtaProps) {
   const pathname = usePathname();
-  if (pathname?.startsWith("/tienda") || pathname?.startsWith("/checkout")) return null;
+  // En el formulario la barra tapaba los botones de envío.
+  if (pathname?.startsWith("/tienda") || pathname?.startsWith("/checkout") || pathname === "/presupuesto-reparacion") return null;
+  // En la página de una sucursal, directo a esa sede: no hay nada que elegir.
+  const branch = BRANCHES.find((item) => item.url === pathname);
 
   return (
     <>
@@ -27,7 +31,9 @@ export default function StickyLocalCta({
       <div className="tc-sticky-cta fixed inset-x-0 bottom-0 z-40 md:hidden border-t border-tc-mist bg-tc-paper/95 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 dark:border-tc-paper/10 dark:bg-tc-canvas/95">
         <div className="mx-auto flex max-w-lg gap-2">
           <TrackedCtaLink
-            href={whatsappUrl}
+            href={branch ? buildWhatsappUrl(branch.whatsappText, branch.whatsapp) : whatsappUrl}
+            directBranch={Boolean(branch)}
+            eventName={branch ? "whatsapp_click" : undefined}
             ctaName="sticky_whatsapp_mobile"
             ctaLocation="sticky_local_cta_mobile"
             ctaVariant="whatsapp"
@@ -38,6 +44,20 @@ export default function StickyLocalCta({
             <BsWhatsapp className="text-base" />
             WhatsApp
           </TrackedCtaLink>
+          {branch ? (
+            <TrackedCtaLink
+              href={`tel:${branch.phone.replace(/[^+\d]/g, "")}`}
+              external
+              ctaName="sticky_phone_mobile"
+              ctaLocation="sticky_local_cta_mobile"
+              ctaVariant="phone"
+              eventName="phone_click"
+              ariaLabel={`Llamar a ${branch.shortName}`}
+              className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-full border border-tc-line text-tc-charcoal dark:border-tc-paper/20 dark:text-tc-silk"
+            >
+              <FaPhoneAlt aria-hidden />
+            </TrackedCtaLink>
+          ) : null}
           <TrackedCtaLink
             href={budgetHref}
             ctaName="sticky_budget_mobile"

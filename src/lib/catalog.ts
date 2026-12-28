@@ -8,6 +8,7 @@ import type {
 } from "@/app/tienda/product";
 
 export const ITEMS_PER_PAGE = 12;
+const MAX_PAGE_SIZE = 60;
 
 export interface CatalogSearchParams {
     [key: string]: string | string[] | undefined;
@@ -226,15 +227,23 @@ export async function getCatalogPage(
 ): Promise<ProductsPaginatedResponse & { error: boolean }> {
     // Una falla técnica debe llegar al límite de error de Next (5xx), no
     // convertirse en una página vacía con 200 o metadata noindex.
-    const pagina = await listarCatalogo(
-        parametrosDeCatalogo(filters, forcedCategory),
-    );
-    const size = pagina.size || ITEMS_PER_PAGE;
+    const params = parametrosDeCatalogo(filters, forcedCategory);
+    // Sin orden elegido, lo agotado va al final del catálogo y no de cada página.
+    // shortcut: el backend no ordena por stock y admite 60 por pedido; con más
+    // productos se vuelve a su orden y conviene agregar el orden en la API.
+    const todo = params.sort ? null : await listarCatalogo({ ...params, page: 1, size: MAX_PAGE_SIZE });
+    const porStock = todo && todo.items.length === todo.total && (filters.page - 1) * ITEMS_PER_PAGE < Math.max(todo.total, 1);
+    const pagina = porStock ? todo : await listarCatalogo(params);
+    const size = porStock ? ITEMS_PER_PAGE : pagina.size || ITEMS_PER_PAGE;
+    const items = porStock
+        ? [...pagina.items].sort((a, b) => Number(b.inStock) - Number(a.inStock))
+            .slice((filters.page - 1) * size, filters.page * size)
+        : pagina.items;
     return {
         error: false,
-        products: pagina.items.map(productoDeVidriera),
+        products: items.map(productoDeVidriera),
         total: pagina.total,
-        page: pagina.page || filters.page,
+        page: porStock ? filters.page : pagina.page || filters.page,
         size,
         pages: Math.max(1, Math.ceil(pagina.total / size)),
     };

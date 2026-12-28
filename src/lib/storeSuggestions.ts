@@ -2,6 +2,15 @@ import type { VidrieraProduct } from "./fixbeeCatalog";
 
 const tieneStock = (product: VidrieraProduct) => product.variants.some((variant) => variant.stock > 0);
 
+const ENERGIA = /power ?bank|cargador/i;
+
+/** Power banks y cargadores se sugieren entre sí; los portátiles primero. */
+export function categoriasHermanas(categoria: string, publicadas: string[]): string[] {
+    if (!ENERGIA.test(categoria)) return [];
+    const portatil = (name: string) => Number(/power ?bank|port[aá]til/i.test(name));
+    return publicadas.filter((name) => name !== categoria && ENERGIA.test(name)).sort((a, b) => portatil(b) - portatil(a));
+}
+
 /**
  * Qué sugerir al pie de una ficha: primero la misma categoría y después el
  * resto del catálogo, con lo que tiene stock antes que lo agotado. Nunca

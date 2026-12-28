@@ -1,5 +1,9 @@
 # Plan de Google Ads — Team Celular
 
+> **OBSOLETO (28/12/2026). No importar ni ejecutar.** Google Ads no permite anunciar reparación a consumidores
+> ([política de soporte de terceros](https://support.google.com/adspolicy/answer/13527027)) y la vía «solo empresas»
+> no aplica. Los datos de la tienda (noindex, sin carrito) también son viejos. Lo mismo vale para `ads/import/`.
+
 Presupuesto inicial: 50.000 ARS de crédito. Datos de Search Console, 1 jun – 30 ago 2026 (90 días).
 
 ---

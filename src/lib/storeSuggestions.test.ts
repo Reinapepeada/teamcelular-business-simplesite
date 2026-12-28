@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { VidrieraProduct } from "./fixbeeCatalog";
-import { elegirRelacionados, leerVistos, sumarVisto } from "./storeSuggestions.ts";
+import { categoriasHermanas, elegirRelacionados, leerVistos, sumarVisto } from "./storeSuggestions.ts";
 
 const producto = (storeSlug: string, stock: number) => ({ storeSlug, variants: [{ stock }] }) as unknown as VidrieraProduct;
 
@@ -23,4 +23,10 @@ test("lo visto se lee sin confiar en lo guardado y el actual pasa al frente con 
     const actual = { slug: "funda", name: "Funda", image: "https://cdn.ejemplo/funda.webp" };
     assert.deepEqual(sumarVisto([valido, actual], actual).map((v) => v.slug), ["funda", "cable-a"]);
     assert.equal(sumarVisto(Array.from({ length: 12 }, (_, i) => ({ ...valido, slug: `p-${i}` })), actual).length, 8);
+});
+
+test("power banks y cargadores son categorías hermanas", () => {
+    const publicadas = ["Cable", "Cargador", "Cargador portatil", "Power bank"];
+    assert.deepEqual(categoriasHermanas("Power bank", publicadas), ["Cargador portatil", "Cargador"]);
+    assert.deepEqual(categoriasHermanas("Cable", publicadas), []);
 });

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { WARRANTY_SUMMARY_MESSAGE } from "@/lib/copyStandards";
+import { BRANCHES, BUSINESS_PROFILE } from "@/lib/businessProfile";
 import { BsWhatsapp } from "react-icons/bs";
 import { FaRegCalendarCheck } from "react-icons/fa";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
@@ -29,6 +30,15 @@ export default function BannerHome() {
                             </TrackedCtaLink>
                         </div>
                         <HeroReviews />
+                        <p data-cta-location="home_hero" className="mt-4 max-w-[34rem] text-pretty text-[15px] leading-relaxed text-tc-ash">
+                            {BRANCHES.map((branch) => (
+                                <span key={branch.slug}>
+                                    <a href={branch.mapUrl} target="_blank" rel="noopener noreferrer" className="tc-link underline underline-offset-4">{branch.street}, {branch.neighborhood}</a>
+                                    {" · "}
+                                </span>
+                            ))}
+                            {BUSINESS_PROFILE.hours.text}.
+                        </p>
                         <p className="mt-6 max-w-[34rem] text-pretty text-[15px] leading-relaxed text-tc-ash">
                             <a href="#garantia" className="tc-link hover:underline">{WARRANTY_SUMMARY_MESSAGE}</a>.
                         </p>
