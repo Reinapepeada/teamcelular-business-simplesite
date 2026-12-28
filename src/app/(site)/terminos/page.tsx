@@ -69,7 +69,7 @@ export default function TerminosPage() {
           Términos y condiciones
         </h1>
         <p className="text-tc-graphite dark:text-tc-ash">
-          Última actualización: 25 de noviembre de 2026.
+          Última actualización: 28 de diciembre de 2026.
         </p>
         <p className="text-sm text-tc-graphite dark:text-tc-ash">
           Este texto es informativo y no constituye asesoramiento legal. Si
@@ -106,8 +106,8 @@ export default function TerminosPage() {
           {WARRANTY_SCOPE_MESSAGE}
         </p>
         <p>
-          Los 90 días de garantía comercial se suman a tus derechos legales.
-          La constancia indica qué trabajo cubren, desde cuándo rigen y quién responde.
+          La garantía escrita se suma a tus derechos legales, que rigen aunque su plazo sea mayor.
+          La constancia indica qué trabajo cubre, desde cuándo rige y quién responde.
         </p>
         <p>
           Si aparece una falla relacionada con la reparación, contactanos por

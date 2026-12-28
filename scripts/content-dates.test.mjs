@@ -33,7 +33,8 @@ test("ninguna página cambia su fecha sin cambiar el contenido", (t) => {
     // En CI se prueba el merge del PR y su primer padre es main; en local, la rama contra main.
     const base = process.env.GITHUB_ACTIONS ? "HEAD^1" : git("merge-base", "origin/main", "HEAD").trim();
     // Las listas de precios quedan afuera: su fecha dice cuándo se verificaron los valores.
-    diff = git("diff", "-U0", base, "--", "src", ":!src/lib/repairPrices.ts", ":!src/app/(site)/reparaciones/iphone/iphoneModels.ts");
+    // El sitemap también: copia las fechas de las páginas, que sí se comparan acá.
+    diff = git("diff", "-U0", base, "--", "src", ":!src/lib/repairPrices.ts", ":!src/app/sitemap.ts", ":!src/app/(site)/reparaciones/iphone/iphoneModels.ts");
   } catch {
     return t.skip("sin historial de git para comparar");
   }

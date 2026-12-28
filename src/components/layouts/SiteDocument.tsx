@@ -27,12 +27,13 @@ const IMAGE_FALLBACK_SCRIPT = `addEventListener("error", function (event) {
   img.src = original;
 }, true);`;
 
-export default function SiteDocument({ children, head }: {
+export default function SiteDocument({ children, head, lang = "es" }: {
     readonly children: ReactNode;
     readonly head?: ReactNode;
+    readonly lang?: "es" | "en";
 }) {
     return (
-        <html lang="es" className="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
+        <html lang={lang} className="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
             {/* eslint-disable-next-line @next/next/no-head-element -- Documento raíz compartido del App Router. */}
             <head>
                 <script id="clear-legacy-admin-session" dangerouslySetInnerHTML={{

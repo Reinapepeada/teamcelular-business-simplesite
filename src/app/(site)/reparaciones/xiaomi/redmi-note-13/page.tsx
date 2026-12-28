@@ -63,7 +63,7 @@ export default function RedmiNote13Page() {
     {
       name: "Cambio de batería",
       from: batteryFrom,
-      time: "1 a 2 horas",
+      time: "1 a 2 horas con seña",
       detail: `${batteries.map((p) => `${p.model} ${formatArsPrice(p.from)}`).join(" · ")}. Según la batería disponible puede llegar a ${formatArsPrice(120000)}; te lo confirmamos antes de abrir el equipo.`,
     },
     {
@@ -96,7 +96,7 @@ export default function RedmiNote13Page() {
   const faqs = [
     {
       question: "¿Cuánto sale cambiar la batería del Redmi Note 13?",
-      answer: `Desde ${formatArsPrice(batteryFrom)} en Team Celular, en 1 a 2 horas si hay repuesto. ${batteries.map((p) => `${p.model}: ${formatArsPrice(p.from)}`).join("; ")}. Antes medimos el consumo para confirmar que la falla es la batería.`,
+      answer: `Desde ${formatArsPrice(batteryFrom)} en Team Celular, en 1 a 2 horas si la reservás con una seña y hay repuesto en stock. ${batteries.map((p) => `${p.model}: ${formatArsPrice(p.from)}`).join("; ")}. Antes medimos el consumo para confirmar que la falla es la batería.`,
     },
     {
       question: "¿Por qué se levantó la tapa de mi Redmi Note 13?",
@@ -179,7 +179,7 @@ export default function RedmiNote13Page() {
           <strong>{formatArsPrice(batteryFrom)}</strong> y el de pantalla OLED desde{" "}
           <strong>{screen ? formatArsPrice(screen.from) : "consultar"}</strong> en Team Celular,
           con sucursales en Paraguay 2451 (Recoleta) y Amenábar 2032 (Belgrano), CABA.
-          Reparamos la versión 4G y la 5G. La batería se cambia en 1 a 2 horas y la pantalla
+          Reparamos la versión 4G y la 5G. La batería se cambia en 1 a 2 horas si la reservás con una seña y la pantalla
           en 2 a 4 horas, según stock. Son los precios más bajos
           que cobramos por este modelo
           {screen ? ` desde agosto de 2026 (pantalla: ${formatPriceMonth(screen.month)})` : ""}; el

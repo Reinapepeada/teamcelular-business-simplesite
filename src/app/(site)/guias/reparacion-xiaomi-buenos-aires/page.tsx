@@ -63,7 +63,7 @@ const SERVICES: [ModelPriceService, string, string][] = [
 ];
 
 // Una sola fecha para metadata, schema y las dos firmas visibles.
-const MODIFIED_TIME = "2026-12-22T00:00:00Z";
+const MODIFIED_TIME = "2026-12-28T00:00:00Z";
 
 export const metadata: Metadata = {
   title: "Servicio Técnico Xiaomi, Redmi y POCO en CABA | Precios",
@@ -142,7 +142,7 @@ const workNotes = [
   {
     title: "Reparación según familia Xiaomi",
     description:
-      "Reparamos según el modelo y el presupuesto aprobado. Pantalla en 2-4 h y batería en 1-2 h con repuesto en stock; para otros trabajos confirmamos el plazo por escrito.",
+      "Reparamos según el modelo y el presupuesto aprobado. Con stock, pantalla en 2-4 h y batería en 1-2 h si la reservás con seña; para otros trabajos confirmamos el plazo por escrito.",
     duration: "según el trabajo",
   },
   {
@@ -170,7 +170,7 @@ const faults = [
     symptom: "Batería que dura poco, se apaga o calienta",
     description:
       "Se descarga rápido, se apaga sola o rinde menos con uso intenso. Medimos el consumo antes de cambiarla.",
-    facts: [["Tiempo, con repuesto en stock", "1 a 2 h"], ["Precio Redmi y POCO", `desde ${formatArsPrice(BATTERY_REDMI.from)}`]],
+    facts: [["Tiempo, con seña y repuesto en stock", "1 a 2 h"], ["Precio Redmi y POCO", `desde ${formatArsPrice(BATTERY_REDMI.from)}`]],
     next: "Si se hinchó o levantó la tapa, apagalo y no lo cargues.",
     link: { href: "/reparaciones/cambio-bateria-caba", label: "Cambio de batería en CABA: precio y detalles" },
   },
@@ -220,8 +220,8 @@ const faults = [
 const rangeRows = [
   ["Pantalla Redmi, Redmi Note y POCO", "2 a 4 h", formatRange(SCREEN_REDMI)],
   ["Pantalla OLED Xiaomi 13, 14, 15 y POCO alta gama", "2 a 4 h", formatRange(SCREEN_OLED)],
-  ["Batería Redmi, Redmi Note y POCO", "1 a 2 h", formatRange(BATTERY_REDMI)],
-  ["Batería alta gama", "1 a 2 h", formatRange(BATTERY_HIGH)],
+  ["Batería Redmi, Redmi Note y POCO", "1 a 2 h con seña", formatRange(BATTERY_REDMI)],
+  ["Batería alta gama", "1 a 2 h con seña", formatRange(BATTERY_HIGH)],
   ["Pin de carga USB-C", "2 a 3 h", formatRange(CHARGING_PORT_PRICE)],
   ["Revisión técnica, sin placa", "plazo a confirmar al ingreso", "$25.000"],
   ["Revisión de placa", "informe en hasta 72 h hábiles", PLACA_REVISION_RANGE],

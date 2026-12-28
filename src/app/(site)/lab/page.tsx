@@ -138,7 +138,6 @@ export default function LabPage() {
     provider: { "@id": `${SITE_URL}#organization` },
     offers: {
       "@type": "Offer",
-      priceCurrency: "ARS",
       availability: "https://schema.org/InStock",
       url: `${LAB_URL}/presupuesto`,
     },

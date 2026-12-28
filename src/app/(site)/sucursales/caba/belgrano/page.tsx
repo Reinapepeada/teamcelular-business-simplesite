@@ -293,6 +293,7 @@ export default async function SucursalBelgranoPage() {
             "Reparación de pin de carga",
             "Microelectrónica y reparación de placa",
             "Recuperación por agua o humedad",
+            "Reparación de tablets y notebooks",
             "Revisión técnica arancelada y presupuesto detallado",
           ].map((service) => (
             <div
@@ -309,6 +310,12 @@ export default async function SucursalBelgranoPage() {
             className="tc-btn tc-btn-ghost"
           >
             Ver todos los servicios
+          </Link>
+          <Link href="/reparaciones/cambio-pantalla-caba" className="tc-link inline-flex min-h-11 items-center">
+            Cambio de pantalla: precios
+          </Link>
+          <Link href="/reparaciones/reparacion-notebook-caba" className="tc-link inline-flex min-h-11 items-center">
+            Reparación de notebooks y MacBook
           </Link>
           <Link href="/reparaciones/reparacion-tablets-caba" className="tc-link inline-flex min-h-11 items-center">
             Reparación de tablets

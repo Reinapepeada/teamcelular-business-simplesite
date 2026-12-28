@@ -63,7 +63,7 @@ const SERVICES: [ModelPriceService, string, string][] = [
 ];
 
 // Una sola fecha para metadata, schema y las dos firmas visibles.
-const MODIFIED_TIME = "2026-12-22T00:00:00Z";
+const MODIFIED_TIME = "2026-12-28T00:00:00Z";
 
 export const metadata: Metadata = {
   title: "Servicio Técnico Motorola en CABA | Precios",
@@ -142,7 +142,7 @@ const workNotes = [
   {
     title: "Reparación y calibración",
     description:
-      "Instalamos el repuesto aprobado y probamos táctil, batería y carga. Pantalla en 2-4 h y batería en 1-2 h con stock; para otras fallas confirmamos el plazo antes de empezar.",
+      "Instalamos el repuesto aprobado y probamos táctil, batería y carga. Con stock, pantalla en 2-4 h y batería en 1-2 h si la reservás con seña; para otras fallas confirmamos el plazo antes de empezar.",
     duration: "según el trabajo",
   },
   {
@@ -169,7 +169,7 @@ const faults = [
     symptom: "Batería que dura poco, se apaga o se hincha",
     description:
       "Dura menos de medio día, se apaga de golpe o calienta. Medimos el consumo antes de cambiarla y después probamos la autonomía.",
-    facts: [["Tiempo, con repuesto en stock", "1 a 2 h"], ["Precio Moto E / G", `desde ${formatArsPrice(BATTERY_G.from)}`]],
+    facts: [["Tiempo, con seña y repuesto en stock", "1 a 2 h"], ["Precio Moto E / G", `desde ${formatArsPrice(BATTERY_G.from)}`]],
     next: "Si la tapa se levantó, apagalo y no lo cargues: la batería está hinchada.",
     link: { href: "/reparaciones/cambio-bateria-caba", label: "Cambio de batería en CABA: precio y detalles" },
   },
@@ -220,7 +220,7 @@ const rangeRows = [
   ["Pantalla Moto E / G", "2 a 4 h", formatRange(SCREEN_G)],
   ["Pantalla Edge (pOLED)", "2 a 4 h", formatRange(SCREEN_EDGE)],
   ["Pantalla Razr (plegable)", "plazo a confirmar según repuesto", formatRange(SCREEN_RAZR)],
-  ["Batería Moto E / G", "1 a 2 h", formatRange(BATTERY_G)],
+  ["Batería Moto E / G", "1 a 2 h con seña", formatRange(BATTERY_G)],
   ["Batería Edge / Razr", "plazo según modelo", formatRange(BATTERY_EDGE)],
   ["Pin de carga USB-C", "1 a 3 h", formatRange(CHARGING_PORT_PRICE)],
   ["Revisión técnica, sin placa", "plazo a confirmar al ingreso", "$25.000"],

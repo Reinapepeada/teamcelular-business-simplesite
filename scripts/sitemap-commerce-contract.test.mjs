@@ -207,6 +207,11 @@ test("sitemap dates only pages with a real content date and matches the HTML lan
     const dateOf = (path) => entries.find((item) => item.url === `https://teamcelular.com/${path}`)?.lastModified;
     assert.equal(dateOf("sucursales/caba/belgrano"), PRICES_UPDATED);
     assert.equal(dateOf("guias/reparacion-tcl-buenos-aires"), getBrandGuideConfig("reparacion-tcl-buenos-aires").modifiedTime);
+    for (const brand of ["iphone", "samsung", "motorola", "xiaomi"]) {
+      const path = `guias/reparacion-${brand}-buenos-aires`;
+      const page = readFileSync(new URL(`../src/app/(site)/${path}/page.tsx`, import.meta.url), "utf8");
+      assert.equal(dateOf(path), page.match(/MODIFIED_TIME = "([^"]+)"/)[1], path);
+    }
     const expectedLanguages = {
       "es-AR": "https://teamcelular.com",
       en: "https://teamcelular.com/en/phone-repair-buenos-aires",

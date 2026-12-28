@@ -78,7 +78,7 @@ const FAQS = [
   },
   {
     question: "Do you repair laptops and MacBooks?",
-    answer: `Yes, at our Recoleta lab (Paraguay 2451). We repair HP, Lenovo, Dell, Asus, Acer and MacBook laptops: cleaning, Windows, SSD upgrades, hinges and board repair. The inspection costs ARS ${NOTEBOOK_PRICES.revision.toLocaleString("en-US")}, deducted if you go ahead with the repair, and we send you a quote before we repair anything.`,
+    answer: `Yes. Bring it to either shop: Recoleta (Paraguay 2451) or Belgrano (Amenábar 2032). We repair HP, Lenovo, Dell, Asus, Acer and MacBook laptops: cleaning, Windows, SSD upgrades, hinges and board repair. The inspection costs ARS ${NOTEBOOK_PRICES.revision.toLocaleString("en-US")}, deducted if you go ahead with the repair, and we send you a quote before we repair anything.`,
   },
   {
     question: "Do you fix tablets and iPads?",
@@ -109,11 +109,7 @@ export default function PhoneRepairEnglishPage() {
   };
 
   return (
-    // El <html> lo renderiza el root layout con lang="es" y no puede variar por
-    // ruta. Sin este lang="en" en el subarbol, la pagina se declara en español
-    // mientras su hreflang dice ingles: señales contradictorias justo en el eje
-    // que esta pagina existe para servir, y lectores de pantalla en voz errada.
-    <div lang="en" className="w-full overflow-x-clip bg-tc-canvas text-tc-silk">
+    <div className="w-full overflow-x-clip bg-tc-canvas text-tc-silk">
       <BreadcrumbJsonLd
         items={[
           { name: "Home", url: `${SITE_URL}/` },
@@ -163,8 +159,8 @@ export default function PhoneRepairEnglishPage() {
         <details className="mt-4 max-w-[65ch]">
           <summary className="tc-link min-h-11 cursor-pointer py-3">Repair times, parts and warranty</summary>
           <p className="mt-2 leading-relaxed text-tc-ash">
-            Screen replacements usually take 2–4 hours and batteries 1–2 hours when the part is in stock, subject to diagnosis.
-            We offer a 90-day written commercial warranty on iPhone part replacements and charging port replacements for all brands. Screen and battery replacements for other brands fall outside that commercial warranty. Your statutory rights still apply. We confirm coverage in writing before you approve the repair.
+            Screen replacements usually take 2–4 hours and batteries 1–2 hours if you reserve with a deposit. Both depend on stock and diagnosis.
+            We offer a 90-day written commercial warranty on iPhone part replacements and charging port replacements for all brands. Screen and battery replacements for other brands have a 30-day written warranty. Your statutory rights apply on top of both. We confirm coverage in writing before you approve the repair.
             Alejandro Biarrieta, the founding technician, speaks English. We work on iPhone, Samsung, Motorola,
             Xiaomi and other brands, including phones bought abroad. We also clean boards after water damage.
           </p>

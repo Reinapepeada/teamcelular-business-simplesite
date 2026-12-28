@@ -52,7 +52,7 @@ test("el kit responde con formatos reales, datos públicos consistentes y un sit
   assert.equal(new Set(AI_PAGES.map(([path]) => path)).size, AI_PAGES.length);
   for (const [path] of AI_PAGES) {
     assert.ok(xml.includes(`<loc>${absoluteUrl(path)}</loc>`));
-    assert.ok(existsSync(`src/app/(site)${path === "/" ? "" : path}/page.tsx`), path);
+    assert.ok(["(site)", "(english)"].some((group) => existsSync(`src/app/${group}${path === "/" ? "" : path}/page.tsx`)), path);
   }
 });
 

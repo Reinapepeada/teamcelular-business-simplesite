@@ -5,7 +5,7 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
   palermo: {
     slug: "palermo",
     zoneName: "Palermo",
-    metaTitle: "Reparación de Celulares cerca de Palermo, CABA | Sin Turno",
+    metaTitle: "Reparación de Celulares cerca de Palermo | Sin Turno",
     metaDescription:
       "Servicio técnico a minutos de Palermo: Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032). Pantalla, batería y carga sin turno.",
     socialDescription:
@@ -222,12 +222,12 @@ export const ZONE_CONFIGS: Record<string, ZoneLandingConfig> = {
     branchSlug: "recoleta",
     metaTitle: "Arreglo de Celulares en Once y Balvanera | Sin Turno",
     metaDescription:
-      "Desde Once, la línea H te deja a una cuadra de Team Celular (Paraguay 2451, Recoleta). Pantalla en 2 a 4 horas y batería en 1 a 2 con stock, sin turno.",
+      "Desde Once, la línea H te deja a una cuadra de Team Celular (Paraguay 2451, Recoleta). Pantalla en 2 a 4 horas y batería en 1 a 2 con seña, sin turno.",
     socialDescription:
       "Team Celular queda a dos estaciones de Once por la línea H. Pantalla, batería y carga, sin turno.",
     heroBadge: "Once, Abasto y Balvanera",
     heroIntro:
-      "Si buscás reparación de celulares en Once, nuestro taller más cercano es el de Recoleta. Tomás la línea H en Plaza Miserere, bajás dos estaciones después en Córdoba y caminás una cuadra hasta Paraguay 2451. Con repuesto en stock, la pantalla suele salir en 2 a 4 horas y la batería en 1 a 2, sin turno.",
+      "Si buscás reparación de celulares en Once, nuestro taller más cercano es el de Recoleta. Tomás la línea H en Plaza Miserere, bajás dos estaciones después en Córdoba y caminás una cuadra hasta Paraguay 2451. Con repuesto en stock, la pantalla suele salir en 2 a 4 horas y la batería en 1 a 2 si la reservás con una seña, sin turno.",
     heroImage: "/images/reparacion_placa.webp",
     heroGlowClass:
       "bg-[radial-gradient(circle_at_84%_18%,rgba(245,158,11,0.32),transparent_44%)]",

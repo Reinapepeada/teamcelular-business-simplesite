@@ -146,7 +146,7 @@ export const POPULAR_REPAIR_PRICES: RepairPrice[] = [
   {
     name: "Cambio de batería iPhone 11 a 16",
     ...rangeOf(IPHONE_MODELS.map((m) => m.battery)),
-    href: "/guias/reparacion-iphone-buenos-aires#costos-reparacion-iphone",
+    href: "/reparaciones/cambio-bateria-iphone-caba",
   },
   { ...BRAND_REPAIR_PRICES.samsung[0], name: "Cambio de pantalla Samsung Galaxy A / M", href: "/guias/reparacion-samsung-buenos-aires" },
   { ...BRAND_REPAIR_PRICES.motorola[0], name: "Cambio de pantalla Motorola Moto E / G", href: "/guias/reparacion-motorola-buenos-aires" },

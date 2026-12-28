@@ -8,6 +8,7 @@ import {
   FaMapMarkerAlt,
   FaShieldAlt,
   FaStopwatch,
+  FaUserCog,
 } from "react-icons/fa";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import PriceDateJsonLd from "@/components/seo/PriceDateJsonLd";
@@ -18,7 +19,7 @@ import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { PRICES_UPDATED_LABEL } from "@/lib/repairPrices";
 import { IPHONE_PRICES_UPDATED } from "./iphone/iphoneModels";
-import { BUSINESS_PROFILE } from "@/lib/businessProfile";
+import { BUSINESS_PROFILE, TECHNICAL_AUTHOR, TECHNICAL_AUTHOR_PATH } from "@/lib/businessProfile";
 import RepairBrandLinks from "@/components/repairs/RepairBrandLinks";
 import ScreenQuoteDetails from "@/components/repairs/ScreenQuoteDetails";
 
@@ -63,7 +64,7 @@ const WORKFLOW = [
   },
   {
     title: "El trabajo que aprobaste",
-    desc: "Con repuesto en stock, la pantalla suele llevar de 2 a 4 horas y la batería de 1 a 2. Si aparece otro daño al abrirlo, te avisamos antes de seguir.",
+    desc: "Con repuesto en stock, la pantalla suele llevar de 2 a 4 horas y la batería de 1 a 2 si la reservás con una seña. Si aparece otro daño al abrirlo, te avisamos antes de seguir.",
   },
   {
     title: "Prueba y comprobante",
@@ -76,6 +77,9 @@ type RelatedGuide = {
   title: string;
   description: string;
 };
+
+/** Servicios que nombran a quien lidera el equipo técnico. */
+const TECH_LEAD_PAGES = new Set(["reparacion-placa-caba", "cambio-pantalla-caba", "cambio-bateria-caba", "cambio-pin-carga-caba"]);
 
 const DEFAULT_RELATED_GUIDES: RelatedGuide[] = [
   {
@@ -392,7 +396,8 @@ export default function ServiceLandingPage({
     offers: {
       "@type": "Offer",
       url: `${SITE_URL}/presupuesto-reparacion`,
-      priceCurrency: "ARS",
+      // Sin precio publicado no se declara moneda.
+      ...(config.priceFrom || config.offerRange ? { priceCurrency: "ARS" } : {}),
       availability: "https://schema.org/InStock",
       ...(config.priceFrom
         ? { priceSpecification: { "@type": "PriceSpecification", priceCurrency: "ARS", minPrice: config.priceFrom } }
@@ -503,6 +508,16 @@ export default function ServiceLandingPage({
                 <FaStopwatch className="mt-1 shrink-0 text-tc-link" aria-hidden />
                 {timeNote}
               </li>
+              {TECH_LEAD_PAGES.has(config.slug) && (
+                <li className="flex items-start gap-3">
+                  <FaUserCog className="mt-1 shrink-0 text-tc-link" aria-hidden />
+                  <span>
+                    Nuestro equipo de técnicos está liderado por{" "}
+                    <a href={TECHNICAL_AUTHOR_PATH} rel="author" className="tc-link underline underline-offset-4">{TECHNICAL_AUTHOR.name}</a>
+                    , {TECHNICAL_AUTHOR.jobTitle.toLowerCase()}.
+                  </span>
+                </li>
+              )}
             </ul>
           </aside>
         </div>
