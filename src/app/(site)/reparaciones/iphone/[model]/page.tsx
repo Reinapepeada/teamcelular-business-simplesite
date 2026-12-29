@@ -14,6 +14,7 @@ import IphonePaymentOptions, { batteryPaymentOptions, screenPaymentOptions, type
 import { PLACA_REVISION_RANGE } from "@/lib/repairPrices";
 import {
   IPHONE_MODELS_WITH_PAGE,
+  IPHONE_NO_WARNING_MESSAGE,
   IPHONE_PAYMENT_MESSAGE,
   IPHONE_PRICES_UPDATED,
   lowestScreenPrice,
@@ -110,15 +111,15 @@ export default async function IphoneModelPage({
       priceText: screenPriceLabel(model),
       time: "2 a 4 horas",
       detail: modelNotes
-        ? `Pantalla de fábrica: ${modelNotes.panel}. Confirmamos la tecnología del repuesto disponible, la calibración y qué funciones conserva antes de instalar.`
-        : `Módulo completo del ${model.name}. Confirmamos repuesto, calibración y funciones antes de instalar.`,
+        ? `Pantalla de fábrica: ${modelNotes.panel}. Confirmamos la tecnología del repuesto disponible, la calibración y qué funciones conserva antes de instalar. No aparece el aviso de pieza desconocida.`
+        : `Módulo completo del ${model.name}. Confirmamos repuesto, calibración y funciones antes de instalar. No aparece el aviso de pieza desconocida.`,
     },
     {
       name: "Cambio de batería",
       options: batteryPaymentOptions(model),
       priceText: `${batteryPrefix(model)}${priceLabel(model.battery)}`,
       time: "1 a 2 horas con seña",
-      detail: "Antes medimos el consumo: si la batería está bien y el problema es otro, te lo decimos.",
+      detail: "Antes medimos el consumo: si la batería está bien y el problema es otro, te lo decimos. No aparece el aviso de pieza desconocida.",
     },
     {
       name: "Puerto de carga",
@@ -152,6 +153,10 @@ export default async function IphoneModelPage({
         model.battery !== null
           ? `${model.batteryAmpsentrix ? `${formatArs(model.battery)} con batería económica y ${formatArs(model.batteryAmpsentrix)} con Ampsentrix` : formatArs(model.battery)}, en efectivo. Tarda 1 a 2 horas si la reservás con una seña y hay repuesto en stock. Tiene garantía escrita de 90 días. Antes medimos el consumo: si la batería está bien y la falla es otra, te lo decimos.`
           : `Se cotiza según el repuesto disponible. Antes medimos el consumo para confirmar que la falla es la batería.`,
+    },
+    {
+      question: `¿Aparece el aviso de pieza desconocida en el ${model.name}?`,
+      answer: `No. ${IPHONE_NO_WARNING_MESSAGE} En el presupuesto aclaramos si el repuesto es original o compatible.`,
     },
     {
       question: "¿Se borran mis datos al cambiar la pantalla o la batería?",

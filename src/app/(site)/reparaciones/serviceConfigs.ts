@@ -1,6 +1,6 @@
 import { BATTERY_WARRANTY_MESSAGE, SCREEN_WARRANTY_MESSAGE, CHARGING_PORT_WARRANTY_MESSAGE } from "@/lib/copyStandards";
 import type { ServiceLandingConfig } from "./serviceLanding";
-import { IPHONE_PAYMENT_MESSAGE, batteryPrefix, batteryPrices, screenPriceLabel } from "./iphone/iphoneModels";
+import { IPHONE_NO_WARNING_MESSAGE, IPHONE_PAYMENT_MESSAGE, batteryPrefix, batteryPrices, screenPriceLabel } from "./iphone/iphoneModels";
 import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_PRICE, CHARGING_PORT_RANGE_TEXT, IPHONE_CHARGING_FLEX_PRICE, PLACA_REVISION_PRICE, PLACA_REVISION_RANGE, SAMSUNG_CHARGING_PORT_PRICES, formatArsPrice } from "@/lib/repairPrices";
 import { IPHONE_MODELS } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 import { BUSINESS_PROFILE } from "@/lib/businessProfile";
@@ -264,7 +264,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         title: "Te decimos qué batería lleva",
-        desc: "Según el modelo puede haber original o compatible. Te explicamos la diferencia de precio y de duración antes de elegir.",
+        desc: "Según el modelo puede haber original o compatible. Te explicamos la diferencia de precio y de duración antes de elegir. En iPhone no aparece el aviso de pieza desconocida.",
       },
       {
         title: "Cobertura del cambio de batería",
@@ -334,8 +334,8 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
         desc: "Si el que se come la carga es una app o la placa, cambiar la batería no lo arregla. Te lo decimos antes de cobrarte el repuesto.",
       },
       {
-        title: "Te avisamos qué mensaje va a mostrar",
-        desc: "Desde el iPhone XR y XS, el equipo informa si la batería es original. Antes de cambiarla te decimos qué repuesto hay para tu modelo y qué vas a ver en Configuración.",
+        title: "Sin aviso de pieza desconocida",
+        desc: "Ese aviso no aparece con las baterías que colocamos. Antes de cambiarla te decimos qué repuesto hay para tu modelo y si es original o compatible.",
       },
       {
         title: "90 días de garantía escrita",
@@ -356,7 +356,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿Qué pasa si el iPhone dice que la batería es una pieza desconocida?",
-        a: "Significa que no la reconoce como batería original de Apple. El equipo sigue funcionando, pero Apple aclara que la condición de la batería puede no ser precisa o no aparecer, y que puede bajar el valor de canje.",
+        a: `Significa que no la reconoce como batería original de Apple. El equipo sigue funcionando, pero Apple aclara que la condición de la batería puede no ser precisa o no aparecer, y que puede bajar el valor de canje. ${IPHONE_NO_WARNING_MESSAGE}`,
       },
       {
         q: "¿Se borran mis datos al cambiar la batería?",
@@ -413,7 +413,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         title: "Siempre módulo completo",
-        desc: "Cambiamos el módulo entero (vidrio, táctil y display). Separar solo el vidrio tiene riesgo y cuesta casi lo mismo. Te explicamos las calidades de módulo disponibles antes de elegir.",
+        desc: "Cambiamos el módulo entero (vidrio, táctil y display). Separar solo el vidrio tiene riesgo y cuesta casi lo mismo. Te explicamos las calidades de módulo disponibles antes de elegir. En iPhone no aparece el aviso de pieza desconocida.",
       },
       {
         title: "Costo claro antes de abrir",

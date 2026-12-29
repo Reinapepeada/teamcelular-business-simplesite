@@ -2,6 +2,7 @@ import Link from "next/link";
 import InfoGuidePage, { DataBand, GuideSection, ShopNote } from "@/components/seo/InfoGuidePage";
 import BandTable from "@/components/guides/BandTable";
 import ChoiceAdvisor, { type AdvisorOption } from "@/components/guides/ChoiceAdvisor";
+import { IPHONE_NO_WARNING_MESSAGE } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 import { BATTERY_WARRANTY_MESSAGE } from "@/lib/copyStandards";
 import { INFO_GUIDES, infoGuide, infoGuideMetadata } from "@/lib/infoGuides";
 import { BATTERY_PRICE_FLOOR, formatArsPrice } from "@/lib/repairPrices";
@@ -25,7 +26,7 @@ const METHODS: AdvisorOption[] = [
 const faq = [
   { question: "¿Con cuántos voltios se despega la batería de un iPhone 16 o 17?", answer: "Con 9 voltios. El manual de Apple indica conectar una pila de 9 V a la lengüeta del adhesivo y sostener la conexión un minuto y medio. También admite una fuente de hasta 30 voltios, que acorta el tiempo." },
   { question: "¿Qué iPhone tienen la batería sujeta con tornillos?", answer: "Los iPhone 17 Pro, 17 Pro Max, 18 Pro y 18 Pro Max. Según el modelo son entre 13 y 15 tornillos Torx Plus, y para llegar a ellos hay que sacar la pantalla." },
-  { question: "¿El iPhone avisa si la batería nueva no es original?", answer: "Sí. En el historial de piezas y servicio, la batería figura como «Original», «Usada» o «Desconocido». Con «Desconocido», Apple advierte que la información sobre la condición de la batería puede no ser precisa." },
+  { question: "¿El iPhone avisa si la batería nueva no es original?", answer: `Sí. En el historial de piezas y servicio, la batería figura como «Original», «Usada» o «Desconocido». Con «Desconocido», Apple advierte que la información sobre la condición de la batería puede no ser precisa. ${IPHONE_NO_WARNING_MESSAGE} En el presupuesto aclaramos si el repuesto es original o compatible.` },
   { question: "¿Hay celulares con batería que se saque sin pegamento?", answer: "Pocos. iFixit le dio 10 sobre 10 al Fairphone 6: la batería sale con cuatro tornillos y un conector, en menos de cinco minutos. Samsung Argentina lista el Galaxy XCover7 con batería removible, en su canal para empresas." },
   { question: "¿Cuánto sale cambiar la batería en Team Celular?", answer: `El cambio de batería arranca en ${BATTERY_FROM} y el precio final depende del modelo. ${BATTERY_WARRANTY_MESSAGE}` },
 ];

@@ -23,7 +23,7 @@ export interface IphoneModelPrice {
   /** Calidad del repuesto a la que corresponde `screen`. */
   screenQuality: string;
   /** Opción de pantalla más económica. */
-  screenAlternative?: { quality: string; price: number; note?: string };
+  screenAlternative?: { quality: string; price: number };
   /** Cambio de batería económica en efectivo, en ARS. null = a consultar. */
   battery: number | null;
   /** Cambio de batería Ampsentrix en efectivo, en ARS. */
@@ -35,6 +35,10 @@ export interface IphoneModelPrice {
 /** Aclaración obligatoria donde se muestre un precio de iPhone. */
 export const IPHONE_PAYMENT_MESSAGE =
   "Los precios de iPhone son en efectivo: por transferencia suman 10\u00a0% y en 3 cuotas con tarjeta, 16\u00a0%.";
+
+/** Confirmado por el taller el 29/12/2026 para todos los modelos que reparamos. */
+export const IPHONE_NO_WARNING_MESSAGE =
+  "En los cambios de pantalla y batería de iPhone que hacemos no aparece el aviso de pieza desconocida.";
 
 /** Lo que se paga según el medio, redondeado hacia arriba a $100. */
 export function paymentPrices(cash: number) {
@@ -50,7 +54,7 @@ export function screenOptionsText(model: IphoneModelPrice): string {
   const alt = model.screenAlternative;
   if (!alt) return `Ese precio corresponde a pantalla ${model.screenQuality}.`;
   // El precio que se muestra primero es el "desde": la frase nombra cada opción con su valor.
-  const cheapest = `La opción más económica es pantalla ${alt.quality} a ARS ${alt.price.toLocaleString("es-AR")}${alt.note ? `, que ${alt.note}` : ""}.`;
+  const cheapest = `La opción más económica es pantalla ${alt.quality} a ARS ${alt.price.toLocaleString("es-AR")}.`;
   if (model.screen === null) return cheapest;
   return `${cheapest} Con pantalla ${model.screenQuality} sale ARS ${model.screen.toLocaleString("es-AR")}.`;
 }
@@ -86,7 +90,7 @@ export const IPHONE_MODELS: IphoneModelPrice[] = [
   { slug: "12-pro", name: "iPhone 12 Pro", screen: 207000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 153000 }, battery: 99000, batteryAmpsentrix: 135000, chargingFlex: 110000 },
   { slug: "12-pro-max", name: "iPhone 12 Pro Max", screen: 252000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 162000 }, battery: 108000, batteryAmpsentrix: 135000, chargingFlex: 125000 },
   { slug: "13-mini", name: "iPhone 13 Mini", screen: 180000, screenQuality: "Incell", battery: 85000, batteryAmpsentrix: 117000, chargingFlex: 130000 },
-  { slug: "13", name: "iPhone 13", screen: 261000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell con trasplante de IC", price: 153000, note: "no muestra el aviso de pieza desconocida" }, battery: 99000, batteryAmpsentrix: 126000, chargingFlex: 125000 },
+  { slug: "13", name: "iPhone 13", screen: 261000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 153000 }, battery: 99000, batteryAmpsentrix: 126000, chargingFlex: 125000 },
   { slug: "13-pro", name: "iPhone 13 Pro", screen: 288000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 171000 }, battery: 99000, batteryAmpsentrix: 135000, chargingFlex: 135000 },
   { slug: "13-pro-max", name: "iPhone 13 Pro Max", screen: 288000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 171000 }, battery: 108000, batteryAmpsentrix: 144000, chargingFlex: 140000 },
   { slug: "14", name: "iPhone 14", screen: 279000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 153000 }, battery: 108000, batteryAmpsentrix: 135000, chargingFlex: 140000 },
