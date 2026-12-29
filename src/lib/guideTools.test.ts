@@ -19,8 +19,13 @@ test("ciclos: dos días al 50 % suman un ciclo", () => {
   assert.equal(estimatedCycles(2, 100), 730);
 });
 
-test("estado de soporte respecto de 2027", () => {
-  assert.equal(supportStatus(2026), "vencido");
-  assert.equal(supportStatus(2027), "ultimo-anio");
-  assert.equal(supportStatus(2031), "vigente");
+test("el estado del soporte mira el mes, no solo el año", () => {
+  // Galaxy S22: parches hasta febrero de 2027.
+  assert.equal(supportStatus("2027-02", "2026-12"), "ultimo-anio");
+  assert.equal(supportStatus("2027-02", "2027-02"), "ultimo-anio");
+  assert.equal(supportStatus("2027-02", "2027-03"), "vencido");
+  // Con solo el año, cuenta hasta diciembre.
+  assert.equal(supportStatus("2027", "2027-12"), "ultimo-anio");
+  assert.equal(supportStatus("2027", "2028-01"), "vencido");
+  assert.equal(supportStatus("2031-01", "2026-12"), "vigente");
 });

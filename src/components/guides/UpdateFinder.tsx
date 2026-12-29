@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import BandTable from "@/components/guides/BandTable";
+import { useHydrated } from "@/hooks/use-hydrated";
 import { supportStatus } from "@/lib/guideTools";
-import { SUPPORT_ROWS, supportEndLabel, type SupportRow } from "@/lib/supportData";
+import { SUPPORT_READ_MONTH, SUPPORT_ROWS, supportEndLabel, type SupportRow } from "@/lib/supportData";
 
 // Texto de color sobre la banda clara: sin fondo, como los estados de stock.
 const STATUS = {
@@ -12,14 +13,16 @@ const STATUS = {
   vigente: { text: "Hasta", color: "text-tc-success-ink" },
 };
 
-function Status({ row }: { row: SupportRow }) {
+function Status({ row, today }: { row: SupportRow; today: string }) {
   if (!row.end) return <span>{row.note}</span>;
-  const status = STATUS[supportStatus(Number(row.end.slice(0, 4)))];
+  const status = STATUS[supportStatus(row.end, today)];
   return <span className={`font-semibold ${status.color}`}>{status.text} {supportEndLabel(row.end)}</span>;
 }
 
 export default function UpdateFinder() {
   const [query, setQuery] = useState("");
+  // El HTML sale con el mes en que se leyeron las fechas; el navegador lo actualiza al de hoy.
+  const today = useHydrated() ? new Date().toISOString().slice(0, 7) : SUPPORT_READ_MONTH;
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const rows = SUPPORT_ROWS.filter((row) => words.every((word) => row.model.toLowerCase().includes(word)));
 
@@ -32,7 +35,7 @@ export default function UpdateFinder() {
       <p className="text-sm" aria-live="polite">{rows.length} {rows.length === 1 ? "resultado" : "resultados"}{rows.length > 6 ? ". Deslizá la lista para verlos todos." : "."}</p>
       <div className="max-h-[26rem] overflow-y-auto">
         {rows.length
-          ? <BandTable caption="Fin de los parches de seguridad por modelo" columns={["Modelo", "Parches de seguridad"]} rows={rows.map((row) => [row.model, <Status key="status" row={row} />])} />
+          ? <BandTable caption="Fin de los parches de seguridad por modelo" columns={["Modelo", "Parches de seguridad"]} rows={rows.map((row) => [row.model, <Status key="status" row={row} today={today} />])} />
           : <p>No tenemos una fecha publicada para ese modelo. Mirá más abajo cómo ver el último parche que recibió.</p>}
       </div>
     </div>

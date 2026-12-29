@@ -19,6 +19,9 @@ export type SupportRow = {
   note?: string;
 };
 
+/** Mes en que se leyeron las fechas de esta lista. */
+export const SUPPORT_READ_MONTH = "2026-12";
+
 const NOT_LISTED = "Ya no figura en la lista de parches de Samsung.";
 
 export const SUPPORT_ROWS: SupportRow[] = [

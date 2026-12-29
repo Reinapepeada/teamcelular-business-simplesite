@@ -374,11 +374,11 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
   },
   "cambio-pantalla-caba": {
     slug: "cambio-pantalla-caba",
-    h1: "Cambio de pantalla y módulo en CABA",
+    h1: "Cambio y arreglo de pantalla o módulo de celular en CABA",
     metaTitle:
       "Cambio de Módulo y Pantalla de Celular en CABA | Precios",
     metaDescription:
-      `Cambio de pantalla en CABA: 2-4 h con módulo en stock, según diagnóstico. iPhone 13 ${IPHONE_13_SCREEN}, Galaxy A desde $69.000.`,
+      `Arreglar la pantalla sale desde ${formatArsPrice(BRAND_REPAIR_PRICES.samsung[0].from)} en Galaxy A y ${IPHONE_13_SCREEN} en iPhone 13. En CABA, 2-4 h con módulo en stock, según diagnóstico.`,
     socialTitle: "Cambio de Pantalla en CABA | Team Celular",
     socialDescription:
       "Team Celular, Paraguay 2451 Recoleta. Cambio de pantalla en CABA con test completo.",
@@ -423,6 +423,10 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     brandsText:
       "Trabajamos iPhone (OLED y LCD), Samsung (AMOLED), Motorola, Xiaomi y otras marcas Android.",
     faqs: [
+      {
+        q: "¿Cuánto sale arreglar la pantalla o el módulo del celular?",
+        a: `Depende del modelo: desde ${formatArsPrice(BRAND_REPAIR_PRICES.samsung[0].from)} en Samsung Galaxy A, desde ${formatArsPrice(BRAND_REPAIR_PRICES.motorola[0].from)} en Motorola Moto G y ${IPHONE_13_SCREEN} en iPhone 13, en efectivo. El arreglo es siempre un cambio de módulo completo. Te pasamos el precio de tu modelo antes de abrirlo.`,
+      },
       {
         q: "¿Cambian solo el vidrio o el módulo completo?",
         a: "Siempre cambiamos el módulo completo. Separar solo el vidrio tiene riesgo de dañar el display o el táctil, y muchas veces cuesta casi lo mismo que el módulo entero, así que no lo hacemos.",
