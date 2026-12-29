@@ -73,9 +73,9 @@ const screenFrom = (model: string) =>
 const MODIFIED_TIME = "2026-12-28T00:00:00Z";
 
 export const metadata: Metadata = {
-  title: "Cambio de Pantalla Samsung en CABA | Precio por Modelo",
+  title: "Servicio Técnico Samsung en CABA | Reparación y Precios",
   description:
-    `Cambiar la pantalla de un celular Samsung sale desde ${formatArsPrice(SCREEN_A.from)} en Galaxy A/M y ${formatArsPrice(SCREEN_S.from)} en S/Ultra. Mirá el precio de tu modelo. Recoleta y Belgrano.`,
+    `Servicio técnico Samsung en Recoleta y Belgrano, sin ser service oficial. Pantalla desde ${formatArsPrice(SCREEN_A.from)} en Galaxy A/M y ${formatArsPrice(SCREEN_S.from)} en S/Ultra.`,
   keywords: [
     "reparacion samsung buenos aires",
     "service samsung caba",

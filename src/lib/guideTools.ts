@@ -30,8 +30,12 @@ export const estimatedCycles = (years: number, percentPerDay: number) =>
 
 export type SupportStatus = "vencido" | "ultimo-anio" | "vigente";
 
-/** Estado del soporte de software de un modelo durante `year`. */
-export function supportStatus(endYear: number, year = 2027): SupportStatus {
-  if (endYear < year) return "vencido";
-  return endYear === year ? "ultimo-anio" : "vigente";
+/** Meses desde el año 0. Con solo el año ("2027"), el soporte llega hasta diciembre. */
+const monthIndex = (date: string) => Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7) || 12);
+
+/** Estado del soporte de software en el mes `today` ("AAAA-MM"); `end` es "AAAA-MM" o "AAAA". */
+export function supportStatus(end: string, today: string): SupportStatus {
+  const monthsLeft = monthIndex(end) - monthIndex(today);
+  if (monthsLeft < 0) return "vencido";
+  return monthsLeft <= 12 ? "ultimo-anio" : "vigente";
 }

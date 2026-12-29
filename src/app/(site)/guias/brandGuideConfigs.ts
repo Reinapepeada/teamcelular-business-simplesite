@@ -928,7 +928,8 @@ function buildBrandGuide(seed: BrandGuideSeed): BrandGuideConfig {
     heroPoints: seed.heroPointsOverride ?? REVISED_DIAGNOSIS.heroPointsOverride,
     symptomsTitle: `¿Cuáles son las fallas más frecuentes en ${seed.brand}?`,
     symptomsDescription:
-      `Estas son las señales que más vemos en ${seed.brand}. Conviene resolverlas antes de que lleguen a la placa.`,
+      // «Que más vemos» solo donde hay órdenes contadas que lo respaldan.
+      `Estas son las señales que ${seed.workshop ? "más vemos" : "revisamos"} en ${seed.brand}. Conviene resolverlas antes de que lleguen a la placa.`,
     symptoms,
     diagnosisTitle: `¿Cómo diagnosticamos un ${seed.brand}?`,
     diagnosisDescription:

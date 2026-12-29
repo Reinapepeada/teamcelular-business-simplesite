@@ -14,6 +14,7 @@ import { BUSINESS_PROFILE, getBranch, whatsappUrl as buildWhatsappUrl } from "@/
 import BranchMap from "@/components/cards/BranchMap";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
 import ClosingCta from "@/components/brand/ClosingCta";
+import ReplyNotice from "@/components/cro/ReplyNotice";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import { getGoogleReviews } from "@/lib/googleReviews";
@@ -212,6 +213,7 @@ export default async function SucursalRecoletaPage() {
                 Pedir presupuesto
               </Link>
             </div>
+            <ReplyNotice />
             <p className="flex flex-wrap items-center gap-x-3 text-[15px] text-tc-silk">
               <span>{branch.street}, {branch.neighborhood} · {BUSINESS_PROFILE.hours.text}</span>
               <a href={branch.mapUrl} target="_blank" rel="noopener noreferrer" className="tc-link inline-flex min-h-11 items-center gap-2"><FaMapMarkerAlt aria-hidden /> Cómo llegar en Maps</a>

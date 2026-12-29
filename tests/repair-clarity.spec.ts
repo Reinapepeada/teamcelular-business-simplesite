@@ -61,6 +61,19 @@ for (const [slug, phone, cid] of [['recoleta', '+541151034595', '130114813587449
     });
 }
 
+test('Sucursal: con el local cerrado invita a escribir igual', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    // Lunes 28/12/2026 en Buenos Aires: 12:00 abierto, 21:00 cerrado.
+    for (const [now, text] of [['2026-12-28T15:00:00Z', 'Respondemos por WhatsApp en hasta 2 horas hábiles.'], ['2026-12-29T00:00:00Z', 'Escribinos igual aunque esté cerrado']]) {
+        await page.clock.setFixedTime(new Date(now));
+        await page.goto('/sucursales/caba/belgrano');
+        const notice = page.locator('header [data-nosnippet]');
+        await expect(notice).toContainText(text);
+        expect((await notice.boundingBox())!.height).toBe(48);
+        await page.screenshot({ path: test.info().outputPath(`aviso-${now.slice(8, 10)}.png`) });
+    }
+});
+
 test('La información de presupuesto y las FAQ funcionan sin JavaScript', async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
