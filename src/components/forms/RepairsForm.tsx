@@ -303,9 +303,12 @@ function QuoteEstimate({ model, repairTypes }: { model: string; repairTypes: str
             <p className="mt-1 text-sm text-tc-graphite dark:text-tc-ash">{quote.label}</p>
             <p className="mt-1 text-2xl font-semibold tabular-nums text-tc-charcoal dark:text-tc-silk">{price}</p>
             <p className="mt-2 text-xs leading-5 text-tc-graphite dark:text-tc-ash">
+                {quote.note && `${quote.note} `}
                 {quote.precision === "exact"
                     ? `${SCREEN_BATTERY_TIMING_MESSAGE} Cobertura informada en el presupuesto.`
-                    : "Es un rango por gama, no un valor cerrado."}
+                    : quote.note
+                        ? "El valor depende del repuesto que elijas."
+                        : "Es un rango por gama, no un valor cerrado."}
             </p>
         </div>
     );

@@ -6,8 +6,10 @@ import ServiceLandingPage, {
 import { SERVICE_CONFIGS } from "../serviceConfigs";
 import {
   IPHONE_MODELS,
+  IPHONE_PAYMENT_MESSAGE,
   IPHONE_PRICES_UPDATED,
   batteryPrefix,
+  batteryPrices,
 } from "../iphone/iphoneModels";
 import { formatArsPrice } from "@/lib/repairPrices";
 import DeliveryTimes from "@/components/seo/DeliveryTimes";
@@ -20,7 +22,8 @@ const PRICED = IPHONE_MODELS.filter((m): m is typeof m & { battery: number } => 
 // Solo el modelo común de cada generación: el mínimo de la familia le ponía al iPhone 14 el precio del 14 Pro.
 const BASE_MODELS = PRICED.filter((m) => !m.slug.includes("-"));
 const cheapest = PRICED.reduce((a, b) => (b.battery < a.battery ? b : a));
-const priciest = PRICED.reduce((a, b) => (b.battery > a.battery ? b : a));
+const highest = (m: (typeof PRICED)[number]) => Math.max(...batteryPrices(m));
+const priciest = PRICED.reduce((a, b) => (highest(b) > highest(a) ? b : a));
 
 export default function CambioBateriaCabaPage() {
   return (
@@ -36,11 +39,11 @@ export default function CambioBateriaCabaPage() {
               ¿Desde cuánto sale la batería de iPhone?
             </h2>
             <p className="tc-body mt-5">
-              Desde {formatArsPrice(cheapest.battery)} en un {cheapest.name} hasta {formatArsPrice(priciest.battery)} en un{" "}
+              Desde {formatArsPrice(cheapest.battery)} en un {cheapest.name} hasta {formatArsPrice(highest(priciest))} en un{" "}
               {priciest.name}. El cambio tarda 1 a 2 horas si lo reservás con una seña y hay repuesto en stock, e incluye 90 días de garantía escrita.
             </p>
             <p className="mt-4 text-[15px] leading-6 text-tc-ash">
-              Precios publicados de {IPHONE_PRICES_UPDATED}. Antes de cambiarla medimos la salud y el consumo: si el problema es una app o la placa, te lo decimos.
+              Precios publicados de {IPHONE_PRICES_UPDATED}. {IPHONE_PAYMENT_MESSAGE} Antes de cambiarla medimos la salud y el consumo: si el problema es una app o la placa, te lo decimos.
             </p>
           </div>
           <div className="rounded-[28px] bg-tc-charcoal px-5 sm:px-7">

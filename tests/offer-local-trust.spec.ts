@@ -7,7 +7,8 @@ test.beforeEach(async ({ page }) => {
 test('La consulta de precio conserva el modelo y pide el alcance sin añadir pasos', async ({ page }) => {
     await page.goto('/guias/reparacion-iphone-buenos-aires');
     await page.getByLabel('Elegí tu modelo de iPhone').selectOption('13');
-    await expect(page.locator('#costos-reparacion-iphone')).toContainText('249.900');
+    await expect(page.locator('#costos-reparacion-iphone')).toContainText('261.000');
+    await expect(page.locator('#costos-reparacion-iphone')).toContainText('302.800');
     await page.getByRole('button', { name: 'Consultar precio y stock de mi iPhone 13', exact: true }).click();
     const dialog = page.getByRole('dialog');
     const link = dialog.getByRole('link', { name: /Belgrano.*Amenábar/ });

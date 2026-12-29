@@ -10,7 +10,8 @@ import Link from "next/link";
 import { INFO_GUIDES } from "@/lib/infoGuides";
 import RepairPriceInquiry from "@/components/repairs/RepairPriceInquiry";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
-import { CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_PRICE, PLACA_REVISION_RANGE, PRICES_UPDATED_LABEL, formatArsPrice } from "@/lib/repairPrices";
+import { CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_PRICE, CHARGING_PORT_RANGE_TEXT, IPHONE_CHARGING_FLEX_PRICE, PLACA_REVISION_RANGE, PRICES_UPDATED_LABEL, formatArsPrice } from "@/lib/repairPrices";
+import { IPHONE_PAYMENT_MESSAGE, IPHONE_PRICES_UPDATED } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 
 // SXO 2026-09: "cuanto sale cambiar el pin de carga" llegaba aca sin precio visible.
 const PORT_FROM = formatArsPrice(CHARGING_PORT_PRICE.from);
@@ -24,7 +25,7 @@ export const metadata: Metadata = buildWebsiteMetadata({
   path: PAGE_PATH,
   title: "Pin de Carga Dañado: Cómo Saberlo y Cuánto Sale en CABA",
   description:
-    `Cómo saber si el pin de carga está dañado en 4 pruebas simples. Cambio de ${PORT_FROM} a ${PORT_TO}, según modelo, en Recoleta o Belgrano, CABA.`,
+    `Cómo saber si el pin de carga está dañado en 4 pruebas simples. Cambio desde ${PORT_FROM}, según modelo, en Recoleta o Belgrano, CABA.`,
   keywords: [
     "pin de carga dañado",
     "pin de carga suelto",
@@ -35,7 +36,7 @@ export const metadata: Metadata = buildWebsiteMetadata({
   ],
   openGraphTitle: "Pin de Carga Dañado: Cómo Saberlo y Cuánto Sale en CABA",
   openGraphDescription:
-    `Pin de carga: de ${PORT_FROM} a ${PORT_TO}, según modelo. Consultá precio y disponibilidad en Recoleta o Belgrano.`,
+    `Pin de carga: desde ${PORT_FROM}, según modelo. Consultá precio y disponibilidad en Recoleta o Belgrano.`,
   openGraphImagePath: "/images/reparacion_placa.webp",
   openGraphImageAlt: "Diagnóstico de pin de carga en Team Celular",
   twitterTitle: "Pin de Carga Dañado: Cómo Saberlo | Team Celular",
@@ -128,7 +129,7 @@ const faq: GuideFaqItem[] = [
   },
   {
     question: "¿Cuánto sale cambiar el pin de carga?",
-    answer: `El cambio de pin de carga va de ${PORT_FROM} a ${PORT_TO}, según el modelo y la pieza que haya que cambiar. Si alcanza con una limpieza técnica, cuesta de ${formatArsPrice(CHARGING_PORT_CLEANING_PRICE.from)} a ${formatArsPrice(CHARGING_PORT_CLEANING_PRICE.to)}. Las fallas de placa se cotizan aparte. Pasanos marca, modelo y qué falla para confirmar el precio antes de reparar.`,
+    answer: `El cambio de pin de carga va de ${CHARGING_PORT_RANGE_TEXT}, según el modelo y la pieza que haya que cambiar. Si alcanza con una limpieza técnica, cuesta de ${formatArsPrice(CHARGING_PORT_CLEANING_PRICE.from)} a ${formatArsPrice(CHARGING_PORT_CLEANING_PRICE.to)}. Las fallas de placa se cotizan aparte. Pasanos marca, modelo y qué falla para confirmar el precio antes de reparar.`,
   },
   {
     question: "¿Cómo cargar un celular con el pin de carga dañado?",
@@ -181,7 +182,7 @@ export default function ChargingPortGuidePage() {
       pagePath={PAGE_PATH}
       pageLabel="Pin de carga dañado"
       title="Pin de carga dañado: cómo saberlo y cuánto sale cambiarlo"
-      heroDescription={`Si solo carga al mover el cable, el conector queda flojo o se desconecta, puede haber un problema de cable, suciedad o puerto: abajo tenés 4 comprobaciones para orientarte antes de la revisión. El cambio de pin o flex va de ${PORT_FROM} a ${PORT_TO}, según modelo; revisamos si necesita limpieza, cambio de pieza o diagnóstico de placa. Te atendemos sin turno en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).`}
+      heroDescription={`Si solo carga al mover el cable, el conector queda flojo o se desconecta, puede haber un problema de cable, suciedad o puerto: abajo tenés 4 comprobaciones para orientarte antes de la revisión. El cambio de pin o flex va de ${CHARGING_PORT_RANGE_TEXT}, según modelo; revisamos si necesita limpieza, cambio de pieza o diagnóstico de placa. Te atendemos sin turno en Recoleta (Paraguay 2451) y Belgrano (Amenábar 2032).`}
       badge="Falla frecuente"
       readingTime="5 min"
       publishedTime="2026-04-16T00:00:00Z"
@@ -211,9 +212,10 @@ export default function ChargingPortGuidePage() {
       priceTable={
         <section id="precios-pin-carga" className="scroll-mt-24 space-y-5 rounded-[28px] bg-tc-charcoal p-6 sm:p-8">
           <h2 className="text-2xl font-semibold text-tc-paper">Precio del cambio de pin de carga en CABA</h2>
-          <p className="text-3xl font-semibold text-tc-paper tabular-nums">{PORT_FROM} a {PORT_TO}</p>
-          <p className="max-w-3xl leading-7 text-tc-ash">El rango corresponde al cambio de pin o flex, según dispositivo. Si alcanza con limpiar el conector, cuesta de {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.from)} a {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.to)}. La revisión técnica cuesta $25.000. Si requiere revisión de placa, cuesta de {PLACA_REVISION}, con informe en hasta 72 horas hábiles. Informamos el costo antes de abrir el equipo y se descuenta si aceptás la reparación. El arreglo de placa lleva semanas y se presupuesta por separado.</p>
-          <p className="text-sm text-tc-ash">Precios vigentes al {PRICES_UPDATED_LABEL}. Confirmamos pieza, stock y plazo para tu modelo.</p>
+          <p className="text-3xl font-semibold text-tc-paper tabular-nums">{PORT_FROM} a {PORT_TO} <span className="text-lg font-normal text-tc-ash">en Android</span></p>
+          <p className="text-3xl font-semibold text-tc-paper tabular-nums">{formatArsPrice(IPHONE_CHARGING_FLEX_PRICE.from)} a {formatArsPrice(IPHONE_CHARGING_FLEX_PRICE.to)} <span className="text-lg font-normal text-tc-ash">en iPhone 11 a 17</span></p>
+          <p className="max-w-3xl leading-7 text-tc-ash">El rango corresponde al cambio de pin o flex, según dispositivo. {IPHONE_PAYMENT_MESSAGE} Si alcanza con limpiar el conector, cuesta de {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.from)} a {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.to)}. La revisión técnica cuesta $25.000. Si requiere revisión de placa, cuesta de {PLACA_REVISION}, con informe en hasta 72 horas hábiles. Informamos el costo antes de abrir el equipo y se descuenta si aceptás la reparación. El arreglo de placa lleva semanas y se presupuesta por separado.</p>
+          <p className="text-sm text-tc-ash">Precios vigentes al {PRICES_UPDATED_LABEL}; iPhone, a {IPHONE_PRICES_UPDATED}. Confirmamos pieza, stock y plazo para tu modelo.</p>
           <div className="flex flex-wrap gap-4">
             <BranchWhatsAppButton ctaName="pin_guide_prices_whatsapp" ctaLocation="pin_guide_prices" message="Hola Team Celular, vi el rango de cambio de pin de carga y quiero confirmar el precio para mi equipo." className="tc-btn tc-btn-primary">Confirmar precio de mi pin de carga</BranchWhatsAppButton>
             <Link href="/reparaciones/cambio-pin-carga-caba" className="tc-link inline-flex min-h-11 items-center">Ver el servicio de cambio de pin de carga</Link>

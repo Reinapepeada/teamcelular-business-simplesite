@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { iphoneModelPageForProductSlug } from "@/app/(site)/reparaciones/iphone/iphoneModels";
+import { IPHONE_MODELS, iphoneModelPageForProductSlug, paymentPrices } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 
 const modelo = (slug: string) => iphoneModelPageForProductSlug(slug)?.slug;
 
@@ -21,4 +21,17 @@ test("un modelo más largo sin página no cae en el más corto que sí la tiene"
 test("los productos que no son cambio de batería de iPhone no enlazan", () => {
   assert.equal(modelo("pantalla-iphone-13"), undefined);
   assert.equal(modelo("cambio-de-bateria-samsung-a52-ck-1"), undefined);
+});
+
+test("transferencia suma 10 % y 3 cuotas 16 % sobre el efectivo, hacia arriba a $100", () => {
+  assert.deepEqual(paymentPrices(261000), { cash: 261000, transfer: 287100, installments: 302800 });
+  assert.deepEqual(paymentPrices(255000), { cash: 255000, transfer: 280500, installments: 295800 });
+  assert.deepEqual(paymentPrices(153000), { cash: 153000, transfer: 168300, installments: 177500 });
+});
+
+test("en cada modelo la opción económica sale menos que la otra", () => {
+  for (const { name, screen, screenAlternative, battery, batteryAmpsentrix } of IPHONE_MODELS) {
+    if (screen && screenAlternative) assert.ok(screenAlternative.price < screen, `pantalla ${name}`);
+    if (battery && batteryAmpsentrix) assert.ok(battery < batteryAmpsentrix, `batería ${name}`);
+  }
 });

@@ -10,10 +10,11 @@ import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { BUSINESS_PROFILE, businessId } from "@/lib/businessProfile";
-import { INSTALLMENTS_MESSAGE } from "@/lib/copyStandards";
+import IphonePaymentOptions, { batteryPaymentOptions, screenPaymentOptions, type PaymentOption } from "@/components/repairs/IphonePaymentOptions";
 import { PLACA_REVISION_RANGE } from "@/lib/repairPrices";
 import {
   IPHONE_MODELS_WITH_PAGE,
+  IPHONE_PAYMENT_MESSAGE,
   IPHONE_PRICES_UPDATED,
   lowestScreenPrice,
   screenOptionsText,
@@ -62,7 +63,7 @@ export async function generateMetadata({
   // La descripción conserva los precios de la misma fuente que la página.
   const priceHint =
     model.screen !== null
-      ? `Pantalla ${screenPriceLabel(model)}, batería ${batteryPrefix(model)}${priceLabel(model.battery)}.`
+      ? `Pantalla ${screenPriceLabel(model)}, batería ${batteryPrefix(model)}${priceLabel(model.battery)}, en efectivo.`
       : "Presupuesto el mismo día.";
 
   return buildWebsiteMetadata({
@@ -102,12 +103,10 @@ export default async function IphoneModelPage({
   const pageUrl = `${SITE_URL}/reparaciones/iphone/${model.slug}`;
   const modelNotes = getIphoneModelNotes(model.slug);
 
-  const repairs = [
+  const repairs: { name: string; options: PaymentOption[]; priceText: string; time: string; detail: string }[] = [
     {
       name: "Cambio de pantalla",
-      price: model.screen,
-      // Con dos opciones de pantalla se publica el piso: va a la tabla y al schema.
-      lowPrice: lowestScreenPrice(model),
+      options: screenPaymentOptions(model),
       priceText: screenPriceLabel(model),
       time: "2 a 4 horas",
       detail: modelNotes
@@ -116,26 +115,21 @@ export default async function IphoneModelPage({
     },
     {
       name: "Cambio de batería",
-      price: model.battery,
-      lowPrice: null,
+      options: batteryPaymentOptions(model),
       priceText: `${batteryPrefix(model)}${priceLabel(model.battery)}`,
       time: "1 a 2 horas con seña",
       detail: "Antes medimos el consumo: si la batería está bien y el problema es otro, te lo decimos.",
     },
     {
       name: "Puerto de carga",
-      price: null,
-      lowPrice: null,
-      priceText: priceLabel(null),
+      options: [{ name: "Flex de carga", cash: model.chargingFlex }],
+      priceText: formatArs(model.chargingFlex),
       time: "2 a 3 horas",
-      detail: modelNotes
-        ? `Conector ${modelNotes.port}. Se presupuesta tras el diagnóstico: puede ser limpieza técnica, cambio de módulo o trabajo en placa.`
-        : "Se presupuesta tras el diagnóstico: puede ser limpieza técnica, cambio de módulo o trabajo en placa.",
+      detail: `${modelNotes ? `Conector ${modelNotes.port}. ` : ""}Es el precio de cambiar el flex. Antes lo diagnosticamos: puede alcanzar con una limpieza técnica o necesitar trabajo en placa, que se presupuestan aparte.`,
     },
     {
       name: "Reparación de placa",
-      price: null,
-      lowPrice: null,
+      options: [],
       priceText: priceLabel(null),
       time: "Revisión en hasta 72 h hábiles",
       detail: `Revisión de placa ${PLACA_REVISION_RANGE}, que se descuenta si se repara. Precio y plazo del arreglo por escrito.`,
@@ -149,14 +143,14 @@ export default async function IphoneModelPage({
       question: `¿Cuánto sale cambiar la pantalla del ${model.name}?`,
       answer:
         model.screen !== null
-          ? `${model.screenAlternative ? `Desde ${formatArs(lowestScreenPrice(model) ?? model.screen)}` : formatArs(model.screen)} en Team Celular, con módulo completo y garantía escrita de 90 días. Se cambia en 2 a 4 horas si hay repuesto en stock; antes te confirmamos la calidad del repuesto y qué funciones conserva.${screenNote ? ` ${screenNote}` : ""}`
+          ? `${model.screenAlternative ? `Desde ${formatArs(lowestScreenPrice(model) ?? model.screen)}` : formatArs(model.screen)} en efectivo en Team Celular, con módulo completo y garantía escrita de 90 días. Se cambia en 2 a 4 horas si hay repuesto en stock; antes te confirmamos la calidad del repuesto y qué funciones conserva.${screenNote ? ` ${screenNote}` : ""} ${IPHONE_PAYMENT_MESSAGE}`
           : `Se cotiza según el repuesto disponible. Te confirmamos precio, calidad del repuesto y plazo antes de reparar, con garantía escrita de 90 días.`,
     },
     {
       question: `¿Cuánto sale cambiar la batería del ${model.name}?`,
       answer:
         model.battery !== null
-          ? `${model.batteryFrom ? "Desde " : ""}${formatArs(model.battery)}, en 1 a 2 horas si la reservás con una seña y hay repuesto en stock. Tiene garantía escrita de 90 días. Antes medimos el consumo: si la batería está bien y la falla es otra, te lo decimos.`
+          ? `${model.batteryAmpsentrix ? `${formatArs(model.battery)} con batería económica y ${formatArs(model.batteryAmpsentrix)} con Ampsentrix` : formatArs(model.battery)}, en efectivo. Tarda 1 a 2 horas si la reservás con una seña y hay repuesto en stock. Tiene garantía escrita de 90 días. Antes medimos el consumo: si la batería está bien y la falla es otra, te lo decimos.`
           : `Se cotiza según el repuesto disponible. Antes medimos el consumo para confirmar que la falla es la batería.`,
     },
     {
@@ -196,11 +190,12 @@ export default async function IphoneModelPage({
       "@type": "OfferCatalog",
       name: `Reparaciones para ${model.name}`,
       itemListElement: repairs
-        .filter((repair) => repair.price !== null)
+        .filter((repair) => repair.options.length > 0)
         .map((repair) => ({
-          ...(repair.lowPrice !== null && repair.lowPrice !== repair.price
-            ? { "@type": "AggregateOffer", lowPrice: String(repair.lowPrice), highPrice: String(repair.price), offerCount: 2 }
-            : { "@type": "Offer", price: String(repair.price) }),
+          // Con dos opciones de repuesto va el rango, en efectivo.
+          ...(repair.options.length > 1
+            ? { "@type": "AggregateOffer", lowPrice: String(repair.options[0].cash), highPrice: String(repair.options[1].cash), offerCount: 2 }
+            : { "@type": "Offer", price: String(repair.options[0].cash) }),
           priceCurrency: "ARS",
           itemOffered: {
             "@type": "Service",
@@ -266,7 +261,7 @@ export default async function IphoneModelPage({
         <p className="mt-5 max-w-3xl text-lg leading-relaxed text-tc-graphite dark:text-tc-ash">
           El cambio de pantalla de {model.name} cuesta{" "}
           <strong>{screenPriceLabel(model)}</strong> y el de batería{" "}
-          <strong>{batteryPrefix(model)}{priceLabel(model.battery)}</strong> en Team Celular, con sucursales en
+          <strong>{batteryPrefix(model)}{priceLabel(model.battery)}</strong>, en efectivo, en Team Celular, con sucursales en
           Paraguay 2451 (Recoleta) y Amenábar 2032 (Belgrano), CABA. La pantalla se
           resuelve en 2 a 4 horas y la batería en 1 a 2 si la reservás con una seña, según stock. Si hace falta
           revisión, confirmamos el diagnóstico inicial dentro de 24 horas hábiles. El presupuesto se confirma antes de intervenir el equipo y
@@ -285,19 +280,26 @@ export default async function IphoneModelPage({
         </h2>
         <div className="mt-8 divide-y divide-tc-line rounded-[28px] bg-tc-silk text-tc-charcoal">
           {repairs.map((repair) => (
-            <div key={repair.name} className="grid gap-2 px-6 py-5 md:grid-cols-[1.1fr_0.6fr_0.6fr]">
-              <div>
-                <p className="font-semibold">{repair.name}</p>
-                <p className="mt-1 text-sm text-tc-graphite">{repair.detail}</p>
+            <div key={repair.name} className="px-6 py-5">
+              <div className="grid gap-2 md:grid-cols-[1.1fr_0.6fr_0.6fr]">
+                <div>
+                  <p className="font-semibold">{repair.name}</p>
+                  <p className="mt-1 text-sm text-tc-graphite">{repair.detail}</p>
+                </div>
+                <p className="text-sm text-tc-graphite">{repair.time}</p>
+                <p className="text-lg font-semibold">{repair.priceText}</p>
               </div>
-              <p className="text-sm text-tc-graphite">{repair.time}</p>
-              <p className="text-lg font-semibold">{repair.priceText}</p>
+              {repair.options.length > 0 && (
+                <div className="mt-4 max-w-xl">
+                  <IphonePaymentOptions options={repair.options} mutedClassName="text-tc-graphite" />
+                </div>
+              )}
             </div>
           ))}
         </div>
         <p className="mt-4 text-sm text-tc-graphite dark:text-tc-ash">
           {BUSINESS_PROFILE.name} confirma el número exacto después del diagnóstico. Si el
-          equipo tiene más de una falla, te lo decimos antes de avanzar. {INSTALLMENTS_MESSAGE}
+          equipo tiene más de una falla, te lo decimos antes de avanzar. {IPHONE_PAYMENT_MESSAGE}
         </p>
       </section>
 

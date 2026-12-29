@@ -14,7 +14,7 @@ for (const width of [320, 390, 1280]) {
         const table = page.locator('#precios table');
         await expect(table).toBeVisible();
         await expect(table.locator('thead th')).toHaveCount(2);
-        await expect(table.locator('tbody tr')).toHaveCount(6);
+        await expect(table.locator('tbody tr')).toHaveCount(7);
         const tableBox = await table.boundingBox();
         const conditionsBox = await page.getByRole('region', { name: 'Datos del taller' }).boundingBox();
         expect(tableBox!.y + tableBox!.height).toBeLessThan(conditionsBox!.y);
@@ -32,7 +32,7 @@ for (const width of [320, 390, 1280]) {
         await page.goto('/reparaciones/cambio-pin-carga-caba');
         const prices = page.locator('main dl').first();
         await expect(prices).toBeVisible();
-        await expect(prices.locator('dt')).toHaveCount(2);
+        await expect(prices.locator('dt')).toHaveCount(3);
         const pricesBox = await prices.boundingBox();
         const imageBox = await page.locator('main figure img').first().boundingBox();
         if (width < 1024) expect(pricesBox!.y + pricesBox!.height).toBeLessThan(imageBox!.y);

@@ -1,5 +1,5 @@
 import { ARTICLES } from "@/app/(site)/guias/articles";
-import { IPHONE_MODELS, IPHONE_MODELS_WITH_PAGE, IPHONE_PRICES_UPDATED, batteryPrefix, formatArs, getIphoneModel, type IphoneModelPrice } from "@/app/(site)/reparaciones/iphone/iphoneModels";
+import { IPHONE_MODELS, IPHONE_MODELS_WITH_PAGE, IPHONE_PAYMENT_MESSAGE, IPHONE_PRICES_UPDATED, formatArs, getIphoneModel, type IphoneModelPrice } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 import { NOTEBOOK_PRICES, SERVICE_CONFIGS, TABLET_PRICES } from "@/app/(site)/reparaciones/serviceConfigs";
 import { AI_DESCRIPTION, AI_DISAMBIGUATION, AI_FILES, AI_PAGES } from "@/lib/aiVisibility";
 import { BRANCHES, BUSINESS_PROFILE, absoluteUrl } from "@/lib/businessProfile";
@@ -10,7 +10,7 @@ import {
   SAMSUNG_BATTERY_PRICES, SAMSUNG_CHARGING_PORT_PRICES, SAMSUNG_SCREEN_PRICES,
   XIAOMI_BATTERY_PRICES, XIAOMI_SCREEN_PRICES, type ModelScreenPrice,
 } from "@/lib/modelScreenPrices";
-import { BATTERY_PRICE_FLOOR, CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_PRICE, PLACA_REVISION_RANGE } from "@/lib/repairPrices";
+import { BATTERY_PRICE_FLOOR, CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_RANGE_TEXT, PLACA_REVISION_RANGE } from "@/lib/repairPrices";
 import { VIRUS_CLEANING_PLANS } from "@/lib/virusCleaning";
 import { SAME_DAY_FAQ, deliveryTimesText } from "@/lib/workshopStats";
 
@@ -20,11 +20,11 @@ const list = (prices: ModelScreenPrice[]) => `${prices.map(({ model, from }) => 
 function iphoneRow(model: IphoneModelPrice) {
   const alt = model.screenAlternative;
   const screen = [
-    alt && `${formatArs(alt.price)} (${alt.quality}${alt.referential ? ", precio referencial" : ""})`,
-    model.screen !== null && `${formatArs(model.screen)}${model.screenQuality ? ` (${model.screenQuality})` : alt ? " (otra opción)" : ""}`,
+    alt && `${formatArs(alt.price)} (${alt.quality})`,
+    model.screen !== null && `${formatArs(model.screen)} (${model.screenQuality})`,
   ].filter(Boolean).join(" o ") || "a consultar";
-  const battery = model.battery === null ? "a consultar" : `${batteryPrefix(model)}${formatArs(model.battery)}`;
-  return `- ${model.name}: cambio de pantalla ${screen}; cambio de batería ${battery}.`;
+  const battery = model.battery === null ? "a consultar" : `${formatArs(model.battery)}${model.batteryAmpsentrix ? ` (económica) o ${formatArs(model.batteryAmpsentrix)} (Ampsentrix)` : ""}`;
+  return `- ${model.name}: cambio de pantalla ${screen}; cambio de batería ${battery}; cambio de flex de carga ${formatArs(model.chargingFlex)}.`;
 }
 
 // "Hot 10i" o "12R" no dicen la marca por sí solos.
@@ -37,6 +37,7 @@ export function aiPricesText() {
     "## Precios por modelo (pesos argentinos, ARS)", "",
     "Precio del trabajo terminado, con repuesto y colocación. El valor final se confirma con el modelo exacto y el repuesto disponible, antes de reparar.", "",
     `### iPhone (vigentes a ${IPHONE_PRICES_UPDATED})`, "",
+    `- ${IPHONE_PAYMENT_MESSAGE}`,
     ...IPHONE_MODELS.map(iphoneRow), `- Fuente: ${guide("iphone")}#costos-reparacion-iphone`, "",
     `### Samsung, Motorola y Xiaomi (valor "desde": último precio cobrado, ${MODEL_SCREEN_PRICES_PERIOD}; confirmados el ${MODEL_PRICES_CONFIRMED_ON})`, "",
     `- Pantalla Samsung: ${list(SAMSUNG_SCREEN_PRICES)}`,
@@ -54,7 +55,7 @@ export function aiPricesText() {
       `- ${BRAND_NAMES[brand] ? `${BRAND_NAMES[brand]} ` : ""}${model}, cambio de ${service}: desde ${formatArs(from)}.`)), "",
     "### Otros trabajos", "",
     `- Cambio de batería de cualquier marca: desde ${formatArs(BATTERY_PRICE_FLOOR)}.`,
-    `- Cambio de pin de carga: de ${formatArs(CHARGING_PORT_PRICE.from)} a ${formatArs(CHARGING_PORT_PRICE.to)} según el equipo. Limpieza técnica del pin: de ${formatArs(CHARGING_PORT_CLEANING_PRICE.from)} a ${formatArs(CHARGING_PORT_CLEANING_PRICE.to)}.`,
+    `- Cambio de pin de carga: de ${CHARGING_PORT_RANGE_TEXT}, según el equipo. Limpieza técnica del pin: de ${formatArs(CHARGING_PORT_CLEANING_PRICE.from)} a ${formatArs(CHARGING_PORT_CLEANING_PRICE.to)}.`,
     `- Revisión de placa de celular o notebook: de ${PLACA_REVISION_RANGE}. Se cobra aunque el equipo no se repare y se descuenta si se repara.`,
     `- Tablets e iPad: pin de carga desde ${formatArs(TABLET_PRICES.chargingPortFrom)}, pantalla desde ${formatArs(TABLET_PRICES.screenFrom)}.`,
     `- Notebooks y MacBook: mantenimiento de ${formatArs(NOTEBOOK_PRICES.maintenance.from)} a ${formatArs(NOTEBOOK_PRICES.maintenance.to)}, software de ${formatArs(NOTEBOOK_PRICES.software.from)} a ${formatArs(NOTEBOOK_PRICES.software.to)}, reparación de placa desde ${formatArs(NOTEBOOK_PRICES.boardFrom)}.`,
@@ -78,7 +79,8 @@ export function llmsText() {
     `- Presupuesto: ${BUDGET_RESPONSE_MESSAGE}`,
     `- Revisión: ${REVIEW_COST_MESSAGE} La revisión de placa cuesta de ${PLACA_REVISION_RANGE}, con informe en hasta 72 horas hábiles, y se descuenta si se repara. Los arreglos de placa llevan semanas; precio y plazo por escrito antes de empezar.`,
     `- Garantía: ${WARRANTY_SCOPE_MESSAGE}`,
-    `- Pago: ${INSTALLMENTS_MESSAGE}`,
+    `- Pago en iPhone: ${IPHONE_PAYMENT_MESSAGE}`,
+    `- Pago en otras marcas: ${INSTALLMENTS_MESSAGE}`,
     "- Pantalla: siempre se reemplaza el módulo completo (vidrio, táctil y display); no se separa solo el vidrio.",
     "- Trayectoria: más de 15 años reparando celulares. Taller independiente, no es service oficial de ninguna marca.",
     "- Se atiende en español y en inglés.", "",

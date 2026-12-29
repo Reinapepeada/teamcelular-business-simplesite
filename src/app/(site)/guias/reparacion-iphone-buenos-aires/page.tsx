@@ -19,7 +19,6 @@ import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import GuideInterlinkSection from "@/components/seo/GuideInterlinkSection";
 import {
-  INSTALLMENTS_MESSAGE,
   IPHONE_PARTS_WARRANTY_MESSAGE,
   SCREEN_BATTERY_TIMING_MESSAGE,
 } from "@/lib/copyStandards";
@@ -35,11 +34,12 @@ import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import IphonePriceQuote from "@/components/repairs/IphonePriceQuote";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
-import { CHARGING_PORT_PRICE, PLACA_REVISION_RANGE, formatArsPrice } from "@/lib/repairPrices";
+import { IPHONE_CHARGING_FLEX_PRICE, PLACA_REVISION_RANGE, formatArsPrice } from "@/lib/repairPrices";
 import { BRANCHES, BUSINESS_PROFILE } from "@/lib/businessProfile";
 import {
   IPHONE_MODELS,
   IPHONE_MODELS_WITH_PAGE,
+  IPHONE_PAYMENT_MESSAGE,
   IPHONE_PRICES_UPDATED,
   batteryPrefix,
   screenPriceLabel,
@@ -64,7 +64,7 @@ const PAGE_PATH = "/guias/reparacion-iphone-buenos-aires";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 // Una sola fecha para metadata, schema y las dos firmas visibles.
-const MODIFIED_TIME = "2026-12-28T00:00:00Z";
+const MODIFIED_TIME = "2026-12-29T00:00:00Z";
 
 export const metadata: Metadata = {
   title: "Reparación de iPhone en CABA | Precios por Modelo",
@@ -177,7 +177,7 @@ const faults: Fault[] = [
       "Carga solo si movés el cable, no lo detecta o no te escuchan en las llamadas. Cambiamos el flex inferior Lightning o USB-C.",
     facts: [
       ["Tiempo, si es el flex de carga", "2 a 3 h"],
-      ["Precio, según modelo", `${formatArsPrice(CHARGING_PORT_PRICE.from)} a ${formatArsPrice(CHARGING_PORT_PRICE.to)}`],
+      ["Precio, según modelo", `${formatArsPrice(IPHONE_CHARGING_FLEX_PRICE.from)} a ${formatArsPrice(IPHONE_CHARGING_FLEX_PRICE.to)}`],
     ],
     next: "Probá con otro cable y no lo limpies con aguja. Es urgente si no enciende o solo carga en una posición.",
     link: { href: "/reparaciones/cambio-pin-carga-caba", label: "Cambio de pin de carga en CABA: precio y detalles" },
@@ -256,7 +256,7 @@ const serviceFacts = [
 const faq = [
   {
     question: "¿Cuánto sale arreglar un iPhone 11, 13 o 14?",
-    answer: `${["11", "13", "14"].map(modelPrices).join(" ")} Confirmamos el repuesto, el stock y el valor exacto antes de reparar.`,
+    answer: `${["11", "13", "14"].map(modelPrices).join(" ")} ${IPHONE_PAYMENT_MESSAGE} Confirmamos el repuesto, el stock y el valor exacto antes de reparar.`,
   },
   {
     question: "¿El precio corresponde a una pantalla original o compatible?",
@@ -385,7 +385,7 @@ export default function IphoneRepairGuidePage() {
                 Consultar precio y stock por WhatsApp
               </TrackedCtaLink>
               <p className="text-sm leading-6 text-tc-ash">
-                Confirmamos calidad del repuesto, stock y precio antes de trabajar. {INSTALLMENTS_MESSAGE}
+                Confirmamos calidad del repuesto, stock y precio antes de trabajar. {IPHONE_PAYMENT_MESSAGE}
               </p>
             </div>
           </div>
@@ -429,22 +429,19 @@ export default function IphoneRepairGuidePage() {
                       <td className="py-2.5 pr-3 align-top tabular-nums">
                         {model.screen ? screenPriceLabel(model) : "Consultar"}
                         {" "}
-                        {model.screenQuality || model.screenAlternative ? (
-                          <span className="block text-xs text-tc-graphite">
-                            {[
-                              model.screenAlternative
-                                ? `${model.screenAlternative.quality}${model.screenAlternative.referential ? " (referencial)" : ""}: ${formatArsPrice(model.screenAlternative.price)}`
-                                : null,
-                              // Con dos opciones, la de mayor valor lleva su precio al lado.
-                              model.screenAlternative && model.screen
-                                ? `${model.screenQuality ?? "Otra opción"}: ${formatArsPrice(model.screen)}`
-                                : model.screenQuality,
-                            ].filter(Boolean).join(" · ")}
-                          </span>
-                        ) : null}
+                        <span className="block text-xs text-tc-graphite">
+                          {/* Con dos opciones, cada una lleva su precio al lado. */}
+                          {model.screenAlternative && model.screen
+                            ? `${model.screenAlternative.quality}: ${formatArsPrice(model.screenAlternative.price)} · ${model.screenQuality}: ${formatArsPrice(model.screen)}`
+                            : model.screenQuality}
+                        </span>
                       </td>
                       <td className="py-2.5 align-top tabular-nums">
                         {model.battery ? `${batteryPrefix(model)}${formatArsPrice(model.battery)}` : "Consultar"}
+                        {" "}
+                        {model.batteryAmpsentrix ? (
+                          <span className="block text-xs text-tc-graphite">Ampsentrix: {formatArsPrice(model.batteryAmpsentrix)}</span>
+                        ) : null}
                       </td>
                     </tr>
                   ))}
@@ -452,7 +449,7 @@ export default function IphoneRepairGuidePage() {
               </table>
             </div>
             <p className="text-sm">
-              En iPhone 17, la batería queda a consultar.
+              {IPHONE_PAYMENT_MESSAGE} En iPhone 17, la batería queda a consultar.
               {IPHONE_MODELS.map((model) => model.screenAlternative?.note
                 ? ` En ${model.name}, la pantalla ${model.screenAlternative.quality} ${model.screenAlternative.note}.`
                 : null)}
