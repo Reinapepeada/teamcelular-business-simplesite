@@ -6,7 +6,7 @@ import ChoiceAdvisor, { type AdvisorOption } from "@/components/guides/ChoiceAdv
 import { IconSteps } from "@/components/guides/GuideVisuals";
 import { REVIEW_COST_MESSAGE } from "@/lib/copyStandards";
 import { INFO_GUIDES, infoGuide, infoGuideMetadata } from "@/lib/infoGuides";
-import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, PLACA_REVISION_RANGE, formatArsPrice } from "@/lib/repairPrices";
+import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_RANGE_TEXT, PLACA_REVISION_RANGE, formatArsPrice } from "@/lib/repairPrices";
 
 const guide = infoGuide("codigos");
 const SCREEN_FLOOR = BRAND_REPAIR_PRICES.samsung[0].from;
@@ -113,7 +113,7 @@ export default function DiagnosticCodesGuide() {
         <IconSteps numbered={false} steps={[
           { icon: <BsHandIndex />, title: "Táctil con zonas muertas o colores con manchas", text: <p>Casi siempre es la pantalla. En un Galaxy A el <Link href="/reparaciones/cambio-pantalla-caba">cambio de pantalla</Link> arranca en {formatArsPrice(SCREEN_FLOOR)}.</p> },
           { icon: <BsEarbuds />, title: "Parlante o micrófono sin sonido", text: <p>Puede ser suciedad en la rejilla, el parlante o el flex que lo conecta. Lo vemos en <Link href="/reparaciones/reparacion-audio-celular-caba">reparación de audio</Link>.</p> },
-          { icon: <BsPlug />, title: "Carga que falla en la prueba", text: <p>Probá antes con otro cable. Si sigue, el <Link href="/reparaciones/cambio-pin-carga-caba">pin de carga</Link> cuesta de {formatArsPrice(CHARGING_PORT_PRICE.from)} a {formatArsPrice(CHARGING_PORT_PRICE.to)} según el modelo.</p> },
+          { icon: <BsPlug />, title: "Carga que falla en la prueba", text: <p>Probá antes con otro cable. Si sigue, el <Link href="/reparaciones/cambio-pin-carga-caba">pin de carga</Link> cuesta de {CHARGING_PORT_RANGE_TEXT}, según el modelo.</p> },
           { icon: <BsBatteryHalf />, title: "Batería con estado malo", text: <p>El <Link href="/reparaciones/cambio-bateria-caba">cambio de batería</Link> arranca en {formatArsPrice(BATTERY_PRICE_FLOOR)}.</p> },
         ]} />
         <ShopNote title="Traé la captura de la prueba">

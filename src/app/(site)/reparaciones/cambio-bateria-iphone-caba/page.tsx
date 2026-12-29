@@ -18,6 +18,7 @@ import { formatArsPrice } from "@/lib/repairPrices";
 import { getSiteUrl } from "@/lib/seoMetadata";
 import { WORKSHOP_PERIOD } from "@/lib/workshopStats";
 import { IPHONE_MODELS, IPHONE_MODELS_WITH_PAGE, IPHONE_PRICES_UPDATED, batteryPrefix } from "../iphone/iphoneModels";
+import { batteryPaymentOptions } from "@/components/repairs/IphonePaymentOptions";
 import { SERVICE_CONFIGS } from "../serviceConfigs";
 import { buildServiceMetadata, type ServiceFaq } from "../serviceLanding";
 
@@ -84,13 +85,13 @@ export default function CambioBateriaIphoneCabaPage() {
             areaServed: { "@type": "AdministrativeArea", name: "Ciudad Autónoma de Buenos Aires (CABA)" },
             provider: { "@id": `${SITE_URL}#organization` },
             // Los mismos precios que se ven en la tabla.
-            offers: PRICED.map((m) => ({
+            offers: PRICED.flatMap((m) => batteryPaymentOptions(m).map(({ name, cash }) => ({
               "@type": "Offer",
-              name: `Cambio de batería de ${m.name}`,
-              price: m.battery,
+              name: `${name} para ${m.name}, colocada`,
+              price: cash,
               priceCurrency: "ARS",
               url: `${PAGE_URL}#precios`,
-            })),
+            }))),
           }),
         }}
       />
@@ -144,7 +145,10 @@ export default function CambioBateriaIphoneCabaPage() {
                           ? <Link href={`/reparaciones/iphone/${m.slug}`} className="inline-flex min-h-8 items-center text-tc-link-ink underline underline-offset-4">{m.name}</Link>
                           : <span className="inline-flex min-h-8 items-center">{m.name}</span>}
                       </dt>{" "}
-                      <dd className="whitespace-nowrap text-[19px] font-semibold tabular-nums">{batteryPrefix(m)}{formatArsPrice(m.battery)}</dd>
+                      <dd className="whitespace-nowrap text-right text-[19px] font-semibold tabular-nums">
+                        {batteryPrefix(m)}{formatArsPrice(m.battery)}{" "}
+                        {m.batteryAmpsentrix && <span className="block text-sm font-normal text-tc-graphite">Ampsentrix: {formatArsPrice(m.batteryAmpsentrix)}</span>}
+                      </dd>
                     </div>
                   ))}
                 </dl>

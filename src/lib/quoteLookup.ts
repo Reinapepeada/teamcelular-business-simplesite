@@ -1,4 +1,4 @@
-import { IPHONE_MODELS, lowestScreenPrice } from "@/app/(site)/reparaciones/iphone/iphoneModels";
+import { IPHONE_MODELS, IPHONE_PAYMENT_MESSAGE, batteryPrices, lowestScreenPrice } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 import { BRAND_REPAIR_PRICES, type RepairPrice } from "@/lib/repairPrices";
 
 /**
@@ -13,9 +13,7 @@ import { BRAND_REPAIR_PRICES, type RepairPrice } from "@/lib/repairPrices";
 
 export type QuoteKind = "screen" | "battery";
 
-export type Quote =
-  | { precision: "exact"; label: string; from: number; to: number }
-  | { precision: "range"; label: string; from: number; to: number };
+export type Quote = { precision: "exact" | "range"; label: string; from: number; to: number; note?: string };
 
 /** Solo pantalla y bateria tienen precio de lista; el resto se cotiza al diagnosticar. */
 const REPAIR_TO_KIND: Record<string, QuoteKind> = {
@@ -86,12 +84,14 @@ export function lookupQuote(
 
   const iphone = findIphone(haystack);
   if (iphone) {
-    const price = kind === "screen" ? iphone.screen : iphone.battery;
-    if (price !== null) {
+    const prices = kind === "screen"
+      ? [lowestScreenPrice(iphone), iphone.screen].filter((v): v is number => v !== null)
+      : batteryPrices(iphone);
+    if (prices.length) {
       const what = kind === "screen" ? "Cambio de pantalla" : "Cambio de batería";
-      // Con dos opciones de pantalla se informa el rango: del piso al precio de lista.
-      const from = kind === "screen" ? lowestScreenPrice(iphone) ?? price : price;
-      return { precision: from === price ? "exact" : "range", label: `${what} ${iphone.name}${kind === "battery" && iphone.batteryFrom ? ", desde" : ""}`, from, to: price };
+      // Con dos opciones de repuesto se informa el rango.
+      const [from, to] = [Math.min(...prices), Math.max(...prices)];
+      return { precision: from === to ? "exact" : "range", label: `${what} ${iphone.name}`, from, to, note: IPHONE_PAYMENT_MESSAGE };
     }
   }
 

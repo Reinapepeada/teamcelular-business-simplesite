@@ -5,54 +5,54 @@
  * Solo precio de venta. Los costos de repuesto son datos internos y no se
  * publican ni se guardan acá.
  *
- * Lista de agosto de 2026, verificada como vigente por el negocio el 22/12/2026.
- * Batería de 12 Mini, 12, 12 Pro, 13 Mini, 13, 13 Pro, 14 Pro y 15: menor
- * precio cobrado en órdenes cerradas de Fixbee desde el 1/8/2026 (ajuste del
- * 18/11/2026; "14P" en la orden es 14 Pro). Se excluyeron solo mano de obra,
- * trabajos combinados y modelos ambiguos; el iPhone 11 y el 16 conservan la lista.
- * El 13 Pro lo subió el negocio a $129.900 para quedar sobre el 13.
+ * Lista aprobada por el negocio el 29/12/2026. Todos los valores son en efectivo;
+ * transferencia y 3 cuotas se calculan con `paymentPrices`.
  */
 
 export const IPHONE_PRICES_UPDATED = "diciembre de 2026";
 export const IPHONE_PRICES_UPDATED_EN = "December 2026";
-export const IPHONE_CONTENT_REVIEWED = "15 de octubre de 2026";
+export const IPHONE_CONTENT_REVIEWED = "29 de diciembre de 2026";
 
 export interface IphoneModelPrice {
   /** Slug de URL, ej. "14-pro-max" */
   slug: string;
   /** Nombre comercial, ej. "iPhone 14 Pro Max" */
   name: string;
-  /** Precio de cambio de pantalla en ARS. null = a consultar. */
+  /** Cambio de pantalla en efectivo, en ARS. null = a consultar. */
   screen: number | null;
-  /** Precio de cambio de batería en ARS. null = a consultar. */
+  /** Calidad del repuesto a la que corresponde `screen`. */
+  screenQuality: string;
+  /** Opción de pantalla más económica. */
+  screenAlternative?: { quality: string; price: number; note?: string };
+  /** Cambio de batería económica en efectivo, en ARS. null = a consultar. */
   battery: number | null;
-  /** true si `battery` es un piso ("desde") y no un precio cerrado. */
-  batteryFrom?: boolean;
-  /**
-   * Calidad del repuesto a la que corresponde `screen`, cuando el negocio la
-   * confirmó. Sin dato confirmado no se publica.
-   */
-  screenQuality?: string;
-  /** Otra opción de pantalla confirmada por el negocio, con su precio. */
-  screenAlternative?: { quality: string; price: number; note?: string; referential?: boolean };
+  /** Cambio de batería Ampsentrix en efectivo, en ARS. */
+  batteryAmpsentrix?: number;
+  /** Cambio del flex de carga en efectivo, en ARS. */
+  chargingFlex: number;
+}
+
+/** Aclaración obligatoria donde se muestre un precio de iPhone. */
+export const IPHONE_PAYMENT_MESSAGE =
+  "Los precios de iPhone son en efectivo: por transferencia suman 10\u00a0% y en 3 cuotas con tarjeta, 16\u00a0%.";
+
+/** Lo que se paga según el medio, redondeado hacia arriba a $100. */
+export function paymentPrices(cash: number) {
+  const plus = (percent: number) => Math.ceil((cash * (100 + percent)) / 10_000) * 100;
+  return { cash, transfer: plus(10), installments: plus(16) };
 }
 
 /**
  * Frase que aclara a qué calidad corresponde el precio de pantalla y, si hay,
- * la otra opción. Vacía cuando el negocio no confirmó la calidad del modelo.
+ * la otra opción.
  */
 export function screenOptionsText(model: IphoneModelPrice): string {
   const alt = model.screenAlternative;
-  if (!alt) {
-    return model.screenQuality ? `Ese precio corresponde a pantalla ${model.screenQuality}.` : "";
-  }
+  if (!alt) return `Ese precio corresponde a pantalla ${model.screenQuality}.`;
   // El precio que se muestra primero es el "desde": la frase nombra cada opción con su valor.
-  const altPrice = alt.price.toLocaleString("es-AR");
-  const priceText = alt.referential ? `con precio referencial de ARS ${altPrice}` : `a ARS ${altPrice}`;
-  const cheapest = `La opción más económica es pantalla ${alt.quality} ${priceText}${alt.note ? `, que ${alt.note}` : ""}.`;
+  const cheapest = `La opción más económica es pantalla ${alt.quality} a ARS ${alt.price.toLocaleString("es-AR")}${alt.note ? `, que ${alt.note}` : ""}.`;
   if (model.screen === null) return cheapest;
-  const other = model.screenQuality ? `Con pantalla ${model.screenQuality}` : "La otra opción de pantalla";
-  return `${cheapest} ${other} sale ARS ${model.screen.toLocaleString("es-AR")}.`;
+  return `${cheapest} Con pantalla ${model.screenQuality} sale ARS ${model.screen.toLocaleString("es-AR")}.`;
 }
 
 /** Menor precio de pantalla publicado del modelo, contando la opción más económica. */
@@ -67,55 +67,43 @@ export function screenPriceLabel(model: IphoneModelPrice): string {
   return model.screenAlternative && lowest !== null ? `desde ${formatArs(lowest)}` : priceLabel(lowest);
 }
 
-/** "desde " si el precio de batería del modelo es un piso; si no, vacío. */
+/** "desde " si el modelo tiene más de una opción de batería; si no, vacío. */
 export function batteryPrefix(model: IphoneModelPrice): string {
-  return model.batteryFrom ? "desde " : "";
+  return model.batteryAmpsentrix ? "desde " : "";
 }
 
-// Batería de iPhone 11, 12 y 14: confirmadas por el negocio el 28/12/2026.
-// Opción Incell: precio referencial definido por el negocio el 16/11/2026.
-// Solo se publica donde queda claramente por debajo del precio principal.
-// El iPhone 13 conserva el valor que el negocio confirmó aparte.
+/** Precios de batería publicados del modelo, de menor a mayor. */
+export function batteryPrices(model: IphoneModelPrice): number[] {
+  return [model.battery, model.batteryAmpsentrix].filter((v): v is number => typeof v === "number");
+}
+
 export const IPHONE_MODELS: IphoneModelPrice[] = [
-  { slug: "11", name: "iPhone 11", screen: 129900, battery: 89000 },
-  { slug: "11-pro", name: "iPhone 11 Pro", screen: 139900, battery: 114900 },
-  { slug: "11-pro-max", name: "iPhone 11 Pro Max", screen: 199900, battery: 129900, screenAlternative: { quality: "Incell", price: 149900, referential: true } },
-  { slug: "12-mini", name: "iPhone 12 Mini", screen: 149900, battery: 89000 },
-  { slug: "12", name: "iPhone 12", screen: 209900, battery: 93400, screenAlternative: { quality: "Incell", price: 144900, referential: true } },
-  { slug: "12-pro", name: "iPhone 12 Pro", screen: 209900, battery: 129000, screenAlternative: { quality: "Incell", price: 144900, referential: true } },
-  { slug: "12-pro-max", name: "iPhone 12 Pro Max", screen: 219900, battery: 149900 },
-  { slug: "13-mini", name: "iPhone 13 Mini", screen: 149900, battery: 110000 },
-  {
-    slug: "13",
-    name: "iPhone 13",
-    screen: 249900,
-    // Batería: $95.000, confirmada por el negocio el 20/12/2026.
-    battery: 95000,
-    // Pantalla: confirmada por el negocio el 15/11/2026.
-    screenQuality: "Soft OLED",
-    screenAlternative: {
-      quality: "Incell con trasplante de IC",
-      price: 139900,
-      note: "no muestra el aviso de pieza desconocida",
-    },
-  },
-  { slug: "13-pro", name: "iPhone 13 Pro", screen: 269900, battery: 129900, screenAlternative: { quality: "Incell", price: 169900, referential: true } },
-  { slug: "13-pro-max", name: "iPhone 13 Pro Max", screen: 279900, battery: 189900, screenAlternative: { quality: "Incell", price: 176900, referential: true } },
-  { slug: "14", name: "iPhone 14", screen: 249900, battery: 115000, batteryFrom: true, screenAlternative: { quality: "Incell", price: 149900, referential: true } },
-  { slug: "14-plus", name: "iPhone 14 Plus", screen: 259900, battery: 199900, screenAlternative: { quality: "Incell", price: 163900, referential: true } },
-  { slug: "14-pro", name: "iPhone 14 Pro", screen: 279900, battery: 125000, screenAlternative: { quality: "Incell", price: 176900, referential: true } },
-  { slug: "14-pro-max", name: "iPhone 14 Pro Max", screen: 299900, battery: 229900, screenAlternative: { quality: "Incell", price: 258900, referential: true } },
-  { slug: "15", name: "iPhone 15", screen: 319900, battery: 143900, screenAlternative: { quality: "Incell", price: 172900, referential: true } },
-  { slug: "15-plus", name: "iPhone 15 Plus", screen: 349900, battery: 219900, screenAlternative: { quality: "Incell", price: 217900, referential: true } },
-  { slug: "15-pro", name: "iPhone 15 Pro", screen: 389900, battery: 229900, screenAlternative: { quality: "Incell", price: 176900, referential: true } },
-  { slug: "15-pro-max", name: "iPhone 15 Pro Max", screen: 389900, battery: 229900, screenAlternative: { quality: "Incell", price: 299900, referential: true } },
-  { slug: "16", name: "iPhone 16", screen: 409900, battery: 194900, screenAlternative: { quality: "Incell", price: 217900, referential: true } },
-  { slug: "16-plus", name: "iPhone 16 Plus", screen: 419900, battery: 249900, screenAlternative: { quality: "Incell", price: 213900, referential: true } },
-  { slug: "16-pro", name: "iPhone 16 Pro", screen: 449900, battery: 209900, screenAlternative: { quality: "Incell", price: 267900, referential: true } },
-  { slug: "16-pro-max", name: "iPhone 16 Pro Max", screen: 589900, battery: 269900, screenAlternative: { quality: "Incell", price: 354900, referential: true } },
-  { slug: "17", name: "iPhone 17", screen: 504900, battery: null },
-  { slug: "17-pro", name: "iPhone 17 Pro", screen: 579900, battery: null },
-  { slug: "17-pro-max", name: "iPhone 17 Pro Max", screen: 649900, battery: null },
+  { slug: "11", name: "iPhone 11", screen: 126000, screenQuality: "Incell", battery: 76000, batteryAmpsentrix: 99000, chargingFlex: 85000 },
+  { slug: "11-pro", name: "iPhone 11 Pro", screen: 135000, screenQuality: "Incell", battery: 90000, batteryAmpsentrix: 117000, chargingFlex: 144000 },
+  { slug: "11-pro-max", name: "iPhone 11 Pro Max", screen: 180000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 135000 }, battery: 90000, batteryAmpsentrix: 135000, chargingFlex: 145000 },
+  { slug: "12-mini", name: "iPhone 12 Mini", screen: 162000, screenQuality: "Incell", battery: 85000, batteryAmpsentrix: 108000, chargingFlex: 110000 },
+  { slug: "12", name: "iPhone 12", screen: 207000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 153000 }, battery: 99000, batteryAmpsentrix: 117000, chargingFlex: 110000 },
+  { slug: "12-pro", name: "iPhone 12 Pro", screen: 207000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 153000 }, battery: 99000, batteryAmpsentrix: 135000, chargingFlex: 110000 },
+  { slug: "12-pro-max", name: "iPhone 12 Pro Max", screen: 252000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 162000 }, battery: 108000, batteryAmpsentrix: 135000, chargingFlex: 125000 },
+  { slug: "13-mini", name: "iPhone 13 Mini", screen: 180000, screenQuality: "Incell", battery: 85000, batteryAmpsentrix: 117000, chargingFlex: 130000 },
+  { slug: "13", name: "iPhone 13", screen: 261000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell con trasplante de IC", price: 153000, note: "no muestra el aviso de pieza desconocida" }, battery: 99000, batteryAmpsentrix: 126000, chargingFlex: 125000 },
+  { slug: "13-pro", name: "iPhone 13 Pro", screen: 288000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 171000 }, battery: 99000, batteryAmpsentrix: 135000, chargingFlex: 135000 },
+  { slug: "13-pro-max", name: "iPhone 13 Pro Max", screen: 288000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 171000 }, battery: 108000, batteryAmpsentrix: 144000, chargingFlex: 140000 },
+  { slug: "14", name: "iPhone 14", screen: 279000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 153000 }, battery: 108000, batteryAmpsentrix: 135000, chargingFlex: 140000 },
+  { slug: "14-plus", name: "iPhone 14 Plus", screen: 297000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 171000 }, battery: 108000, batteryAmpsentrix: 144000, chargingFlex: 140000 },
+  { slug: "14-pro", name: "iPhone 14 Pro", screen: 288000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 180000 }, battery: 108000, batteryAmpsentrix: 144000, chargingFlex: 150000 },
+  { slug: "14-pro-max", name: "iPhone 14 Pro Max", screen: 288000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 189000 }, battery: 117000, batteryAmpsentrix: 171000, chargingFlex: 160000 },
+  { slug: "15", name: "iPhone 15", screen: 297000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 171000 }, battery: 108000, batteryAmpsentrix: 144000, chargingFlex: 160000 },
+  { slug: "15-plus", name: "iPhone 15 Plus", screen: 324000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 207000 }, battery: 117000, batteryAmpsentrix: 153000, chargingFlex: 175000 },
+  { slug: "15-pro", name: "iPhone 15 Pro", screen: 324000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 180000 }, battery: 117000, batteryAmpsentrix: 162000, chargingFlex: 165000 },
+  { slug: "15-pro-max", name: "iPhone 15 Pro Max", screen: 342000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 189000 }, battery: 126000, batteryAmpsentrix: 171000, chargingFlex: 175000 },
+  { slug: "16", name: "iPhone 16", screen: 351000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 234000 }, battery: 117000, batteryAmpsentrix: 171000, chargingFlex: 195000 },
+  { slug: "16-plus", name: "iPhone 16 Plus", screen: 360000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 234000 }, battery: 135000, batteryAmpsentrix: 189000, chargingFlex: 200000 },
+  { slug: "16-pro", name: "iPhone 16 Pro", screen: 450000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 252000 }, battery: 117000, batteryAmpsentrix: 189000, chargingFlex: 190000 },
+  { slug: "16-pro-max", name: "iPhone 16 Pro Max", screen: 495000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 261000 }, battery: 126000, batteryAmpsentrix: 216000, chargingFlex: 190000 },
+  { slug: "17", name: "iPhone 17", screen: 432000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 252000 }, battery: null, chargingFlex: 255000 },
+  { slug: "17-pro", name: "iPhone 17 Pro", screen: 450000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 252000 }, battery: null, chargingFlex: 300000 },
+  { slug: "17-pro-max", name: "iPhone 17 Pro Max", screen: 540000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 261000 }, battery: null, chargingFlex: 300000 },
 ];
 
 /**

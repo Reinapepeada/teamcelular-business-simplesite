@@ -98,7 +98,7 @@ test('Presupuesto: conserva precio, revisión y sucursal', async ({ page }) => {
     await page.getByRole('button', { name: 'Pantalla', exact: true }).click();
     await page.getByPlaceholder('Ej: iPhone 13, Galaxy A54, Moto G54').fill('iPhone 13');
     await expect(page.getByText('Precio de referencia', { exact: true })).toBeVisible();
-    await expect(page.locator('main')).toContainText('249.900');
+    await expect(page.locator('main')).toContainText('261.000');
     await page.getByRole('button', { name: 'Placa', exact: true }).click();
     await expect(page.getByText('Revisión de placa', { exact: true })).toBeVisible();
     await expect(page.locator('main')).toContainText('45.000');

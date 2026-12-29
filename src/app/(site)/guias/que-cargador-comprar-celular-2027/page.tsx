@@ -4,7 +4,7 @@ import BandTable from "@/components/guides/BandTable";
 import ChargerPicker from "@/components/guides/ChargerPicker";
 import { CHARGER_ROWS } from "@/lib/chargerData";
 import { INFO_GUIDES, infoGuide, infoGuideMetadata } from "@/lib/infoGuides";
-import { CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_PRICE, formatArsPrice } from "@/lib/repairPrices";
+import { CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_RANGE_TEXT, formatArsPrice } from "@/lib/repairPrices";
 
 const guide = infoGuide("cargador");
 
@@ -91,7 +91,7 @@ export default function ChargerGuide() {
 
       <GuideSection id="carga-lento" title="¿Y si carga lento con el cargador correcto?">
         <p>Probá otro cable y otro enchufe. Si sigue igual, mirá el pin de carga con una linterna. Cuando el cable entra flojo o no hace tope, muchas veces hay pelusa compactada al fondo.</p>
-        <p>No la saques con una aguja ni con un clip: los contactos se doblan. En Team Celular la limpieza con microscopio cuesta de {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.from)} a {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.to)}. Si el pin está gastado, el <Link href="/reparaciones/cambio-pin-carga-caba">cambio de pin de carga</Link> va de {formatArsPrice(CHARGING_PORT_PRICE.from)} a {formatArsPrice(CHARGING_PORT_PRICE.to)} según el modelo.</p>
+        <p>No la saques con una aguja ni con un clip: los contactos se doblan. En Team Celular la limpieza con microscopio cuesta de {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.from)} a {formatArsPrice(CHARGING_PORT_CLEANING_PRICE.to)}. Si el pin está gastado, el <Link href="/reparaciones/cambio-pin-carga-caba">cambio de pin de carga</Link> va de {CHARGING_PORT_RANGE_TEXT}, según el modelo.</p>
         <p>La <Link href="/guias/pin-de-carga-suelto-solucion">guía del pin de carga</Link> explica cómo distinguir un conector sucio de uno dañado. Si el celular carga rápido pero se descarga en pocas horas, el problema es otro: leé <Link href={INFO_GUIDES.bateria.path}>la guía de baterías para 2027</Link>.</p>
       </GuideSection>
     </InfoGuidePage>

@@ -12,7 +12,7 @@ test("los archivos para IA publican el precio vigente de cada modelo", () => {
   const text = aiPricesText();
   for (const model of IPHONE_MODELS) {
     const row = text.split("\n").find((line) => line.startsWith(`- ${model.name}:`));
-    for (const price of [model.screen, model.battery, model.screenAlternative?.price]) {
+    for (const price of [model.screen, model.battery, model.screenAlternative?.price, model.batteryAmpsentrix, model.chargingFlex]) {
       if (price) assert.ok(row?.includes(formatArs(price)), `${model.name} ${price}`);
     }
   }

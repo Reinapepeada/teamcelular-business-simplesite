@@ -8,7 +8,7 @@
  * Lista de agosto de 2026, verificada como vigente el 15/11/2026. Galaxy A / M ajustado en noviembre de 2026 a
  * lo cobrado en órdenes cerradas de Fixbee (piso: Galaxy A04 a $69.000).
  */
-import { IPHONE_MODELS, lowestScreenPrice } from "@/app/(site)/reparaciones/iphone/iphoneModels";
+import { IPHONE_MODELS, batteryPrices, lowestScreenPrice } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 import { SAMSUNG_CHARGING_PORT_PRICES as SAMSUNG_PIN_CHARGED_BY_MODEL } from "@/lib/modelScreenPrices";
 
 // Fecha de la última verificación de la lista: los valores de agosto siguen
@@ -18,8 +18,11 @@ export const PRICES_UPDATED = "2026-11-15T00:00:00Z";
 /** `href`: la fila enlaza a la pagina que profundiza esa reparacion. */
 export type RepairPrice = { name: string; from: number; to: number; href?: string };
 
-/** Cambio de pin de carga, todas las marcas: el precio depende del dispositivo. */
+/** Cambio de pin de carga en todas las marcas menos iPhone, que tiene precio por modelo. */
 export const CHARGING_PORT_PRICE = { from: 35000, to: 150000 };
+
+/** Cambio del flex de carga en iPhone 11 a 17, en efectivo. */
+export const IPHONE_CHARGING_FLEX_PRICE = rangeOf(IPHONE_MODELS.map((m) => m.chargingFlex));
 
 /**
  * Cambio de pin de carga en Samsung por línea: rango intercuartil de órdenes
@@ -91,6 +94,9 @@ export function formatArsPrice(value: number): string {
 
 export const PLACA_REVISION_RANGE = `${formatArsPrice(PLACA_REVISION_PRICE.from)} a ${formatArsPrice(PLACA_REVISION_PRICE.to)}`;
 
+/** Rango del pin de carga para textos que no son de una marca en particular. */
+export const CHARGING_PORT_RANGE_TEXT = `${formatArsPrice(CHARGING_PORT_PRICE.from)} a ${formatArsPrice(CHARGING_PORT_PRICE.to)} en Android y de ${formatArsPrice(IPHONE_CHARGING_FLEX_PRICE.from)} a ${formatArsPrice(IPHONE_CHARGING_FLEX_PRICE.to)} en iPhone 11 a 17`;
+
 export function priceRangeOf(prices: RepairPrice[]): { low: number; high: number } {
   const all = prices.flatMap((p) => [p.from, p.to]);
   return { low: Math.min(...all), high: Math.max(...all) };
@@ -145,13 +151,14 @@ export const POPULAR_REPAIR_PRICES: RepairPrice[] = [
   },
   {
     name: "Cambio de batería iPhone 11 a 16",
-    ...rangeOf(IPHONE_MODELS.map((m) => m.battery)),
+    ...rangeOf(IPHONE_MODELS.flatMap(batteryPrices)),
     href: "/reparaciones/cambio-bateria-iphone-caba",
   },
+  { name: "Cambio de flex de carga iPhone 11 a 17", ...IPHONE_CHARGING_FLEX_PRICE, href: "/reparaciones/cambio-pin-carga-caba" },
   { ...BRAND_REPAIR_PRICES.samsung[0], name: "Cambio de pantalla Samsung Galaxy A / M", href: "/guias/reparacion-samsung-buenos-aires" },
   { ...BRAND_REPAIR_PRICES.motorola[0], name: "Cambio de pantalla Motorola Moto E / G", href: "/guias/reparacion-motorola-buenos-aires" },
   { ...BRAND_REPAIR_PRICES.xiaomi[0], name: "Cambio de pantalla Xiaomi Redmi / Note / Poco", href: "/guias/reparacion-xiaomi-buenos-aires" },
-  { name: "Cambio de pin de carga (todas las marcas)", ...CHARGING_PORT_PRICE, href: "/reparaciones/cambio-pin-carga-caba" },
+  { name: "Cambio de pin de carga en otras marcas", ...CHARGING_PORT_PRICE, href: "/reparaciones/cambio-pin-carga-caba" },
 ];
 
 export const PRICES_UPDATED_LABEL = new Date(PRICES_UPDATED).toLocaleDateString("es-AR", {

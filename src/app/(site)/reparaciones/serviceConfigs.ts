@@ -1,7 +1,7 @@
 import { BATTERY_WARRANTY_MESSAGE, SCREEN_WARRANTY_MESSAGE, CHARGING_PORT_WARRANTY_MESSAGE } from "@/lib/copyStandards";
 import type { ServiceLandingConfig } from "./serviceLanding";
-import { batteryPrefix, screenPriceLabel } from "./iphone/iphoneModels";
-import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_PRICE, PLACA_REVISION_PRICE, PLACA_REVISION_RANGE, SAMSUNG_CHARGING_PORT_PRICES, formatArsPrice } from "@/lib/repairPrices";
+import { IPHONE_PAYMENT_MESSAGE, batteryPrefix, batteryPrices, screenPriceLabel } from "./iphone/iphoneModels";
+import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, CHARGING_PORT_CLEANING_PRICE, CHARGING_PORT_PRICE, CHARGING_PORT_RANGE_TEXT, IPHONE_CHARGING_FLEX_PRICE, PLACA_REVISION_PRICE, PLACA_REVISION_RANGE, SAMSUNG_CHARGING_PORT_PRICES, formatArsPrice } from "@/lib/repairPrices";
 import { IPHONE_MODELS } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 import { BUSINESS_PROFILE } from "@/lib/businessProfile";
 import { INSTALLMENTS_MESSAGE, IPHONE_PARTS_WARRANTY_MESSAGE, SCREEN_BATTERY_TIMING_MESSAGE } from "@/lib/copyStandards";
@@ -11,9 +11,9 @@ import { CHARGING_PORT_SAME_DAY, WORKSHOP_PERIOD, deliveryTimesText } from "@/li
 // "desde" el piso del modelo: el iPhone 13 tiene una opción de pantalla más económica.
 const IPHONE_13 = IPHONE_MODELS.find((m) => m.slug === "13");
 const IPHONE_13_SCREEN = IPHONE_13 ? screenPriceLabel(IPHONE_13) : "A consultar";
-const IPHONE_13_BATTERY = IPHONE_MODELS.find((m) => m.slug === "13")?.battery ?? 95000;
+const IPHONE_13_BATTERY = IPHONE_13?.battery ? `${batteryPrefix(IPHONE_13)}${formatArsPrice(IPHONE_13.battery)}` : "A consultar";
 const PLACA_REVISION = PLACA_REVISION_RANGE;
-const IPHONE_BATTERIES = IPHONE_MODELS.map((m) => m.battery).filter((v): v is number => v !== null);
+const IPHONE_BATTERIES = IPHONE_MODELS.flatMap(batteryPrices);
 const IPHONE_BATTERY_FROM = Math.min(...IPHONE_BATTERIES);
 const IPHONE_BATTERY_TO = Math.max(...IPHONE_BATTERIES);
 
@@ -244,7 +244,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     intro:
       `Cambiar la batería del celular sale desde ${formatArsPrice(BATTERY_PRICE_FLOOR)} en Samsung, Motorola y Xiaomi, y desde ${formatArsPrice(IPHONE_BATTERY_FROM)} en iPhone. Tarda 1 a 2 horas si la reservás con una seña y hay repuesto en stock. Antes medimos el consumo: a veces la carga se la come una app o la placa.`,
     prices: [
-      { label: "iPhone 13", value: formatArsPrice(IPHONE_13_BATTERY) },
+      { label: "iPhone 13", value: IPHONE_13_BATTERY },
       { label: "Samsung Galaxy A", value: `desde ${formatArsPrice(BRAND_REPAIR_PRICES.samsung[2].from)}` },
       { label: "Motorola Moto G", value: `desde ${formatArsPrice(BRAND_REPAIR_PRICES.motorola[3].from)}` },
       { label: "Xiaomi Redmi y Poco", value: `desde ${formatArsPrice(BRAND_REPAIR_PRICES.xiaomi[2].from)}` },
@@ -288,7 +288,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿Cuánto sale cambiar la batería de un iPhone?",
-        a: `Depende del modelo: ${["11", "13", "14-pro", "16"].map((slug) => IPHONE_MODELS.find((m) => m.slug === slug)).filter((m) => m?.battery).map((m) => `${m!.name} ${formatArsPrice(m!.battery!)}`).join(", ")}. La página de cambio de batería de iPhone tiene el precio de cada modelo, del iPhone 11 al 16 Pro Max.`,
+        a: `Depende del modelo: ${["11", "13", "14-pro", "16"].map((slug) => IPHONE_MODELS.find((m) => m.slug === slug)).filter((m) => m?.battery).map((m) => `${m!.name} ${batteryPrefix(m!)}${formatArsPrice(m!.battery!)}`).join(", ")}. La página de cambio de batería de iPhone tiene el precio de cada modelo, del iPhone 11 al 16 Pro Max. ${IPHONE_PAYMENT_MESSAGE}`,
       },
       {
         q: "¿Trabajan con todas las marcas?",
@@ -348,7 +348,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
     faqs: [
       {
         q: "¿Cuánto sale cambiar la batería de un iPhone?",
-        a: `Va de ${formatArsPrice(IPHONE_BATTERY_FROM)} a ${formatArsPrice(IPHONE_BATTERY_TO)}, según el modelo. Por ejemplo: ${["11", "12", "13", "14", "15", "16"].map((slug) => IPHONE_MODELS.find((m) => m.slug === slug)!).map((m) => `${m.name}, ${batteryPrefix(m)}${formatArsPrice(m.battery!)}`).join("; ")}.`,
+        a: `Va de ${formatArsPrice(IPHONE_BATTERY_FROM)} a ${formatArsPrice(IPHONE_BATTERY_TO)}, según el modelo. Por ejemplo: ${["11", "12", "13", "14", "15", "16"].map((slug) => IPHONE_MODELS.find((m) => m.slug === slug)!).map((m) => `${m.name}, ${batteryPrefix(m)}${formatArsPrice(m.battery!)}`).join("; ")}. Hay dos opciones, económica y Ampsentrix, con su precio en la lista.`,
       },
       {
         q: "¿Cuánto tarda el cambio de batería de un iPhone?",
@@ -368,7 +368,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿Cómo puedo pagar?",
-        a: INSTALLMENTS_MESSAGE,
+        a: IPHONE_PAYMENT_MESSAGE,
       },
     ],
   },
@@ -462,7 +462,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       "Si tu celular no carga, traelo sin turno a Paraguay 2451 (Recoleta, zona de Barrio Norte) o a Amenábar 2032 (Belgrano). A veces alcanza con una limpieza técnica. Si hay que cambiar el pin, tiene garantía escrita de 90 días.",
     budgetCtaLabel: "Consultar precio para mi modelo",
     quoteHint: "Mandanos marca, modelo y qué pasa al cargar: si no reconoce el cable, hace falso contacto o carga lento. Si requiere revisión física, te lo indicamos.",
-    priceNote: "El valor depende del dispositivo. Te confirmamos el costo de revisión antes de abrir el equipo y el presupuesto de reparación antes de avanzar. Si alcanza con una limpieza, te lo informamos antes de indicar un cambio.",
+    priceNote: `El valor depende del dispositivo. ${IPHONE_PAYMENT_MESSAGE} Te confirmamos el costo de revisión antes de abrir el equipo y el presupuesto de reparación antes de avanzar. Si alcanza con una limpieza, te lo informamos antes de indicar un cambio.`,
     asideNotes: [
       CHARGING_PORT_WARRANTY_MESSAGE,
       "Si el repuesto está disponible, la reparación de carga suele resolverse en el día. Te confirmamos el plazo al cotizar, según el diagnóstico y la disponibilidad del repuesto.",
@@ -474,7 +474,8 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       { title: "Lo probás y te lo llevás", desc: "Lo revisás con nosotros antes de irte y te llevás la garantía de 90 días por escrito. Cualquier cosa, nos escribís al mismo WhatsApp." },
     ],
     prices: [
-      { label: "Cambio de pin de carga", value: `${formatArsPrice(CHARGING_PORT_PRICE.from)} a ${formatArsPrice(CHARGING_PORT_PRICE.to)}` },
+      { label: "Pin de carga en Android", value: `${formatArsPrice(CHARGING_PORT_PRICE.from)} a ${formatArsPrice(CHARGING_PORT_PRICE.to)}` },
+      { label: "Flex de carga en iPhone 11 a 17", value: `${formatArsPrice(IPHONE_CHARGING_FLEX_PRICE.from)} a ${formatArsPrice(IPHONE_CHARGING_FLEX_PRICE.to)}` },
       { label: "Diagnóstico", value: "$ 25.000" },
     ],
     priceFrom: CHARGING_PORT_PRICE.from,
@@ -516,7 +517,7 @@ export const SERVICE_CONFIGS: Record<string, ServiceLandingConfig> = {
       },
       {
         q: "¿Cuánto sale cambiar el pin de carga?",
-        a: `Entre ${formatArsPrice(CHARGING_PORT_PRICE.from)} y ${formatArsPrice(CHARGING_PORT_PRICE.to)}, según el dispositivo. El diagnóstico cuesta ARS 25.000, te lo informamos antes de abrir el equipo y se descuenta si reparás.`,
+        a: `De ${CHARGING_PORT_RANGE_TEXT}, según el modelo. ${IPHONE_PAYMENT_MESSAGE} El diagnóstico cuesta ARS 25.000, te lo informamos antes de abrir el equipo y se descuenta si reparás.`,
       },
       {
         q: "¿Cuánto sale cambiar el pin de carga de un Samsung?",

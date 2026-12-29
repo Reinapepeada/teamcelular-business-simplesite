@@ -40,7 +40,7 @@ for (const width of [320, 390, 1280]) {
             expect(organization.address).toBeUndefined();
             expect(organization.telephone).toBeUndefined();
             const table = page.locator('main table');
-            await expect(table.locator('tbody tr')).toHaveCount(6);
+            await expect(table.locator('tbody tr')).toHaveCount(7);
             const geometry = await table.evaluate(element => {
                 const container = element.parentElement!;
                 const bounds = container.getBoundingClientRect();

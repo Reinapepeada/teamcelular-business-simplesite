@@ -5,7 +5,7 @@ import Rows from "@/components/brand/Rows";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { faqPageJsonLd, serializeJsonLd } from "@/lib/jsonLd";
-import { BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, POPULAR_REPAIR_PRICES } from "@/lib/repairPrices";
+import { BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, IPHONE_CHARGING_FLEX_PRICE, POPULAR_REPAIR_PRICES } from "@/lib/repairPrices";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { BRANCHES, businessId } from "@/lib/businessProfile";
 import {
@@ -49,6 +49,7 @@ export const metadata: Metadata = buildWebsiteMetadata({
   openGraphDescription: DESCRIPTION,
 });
 
+const IPHONE_PAYMENT_EN = "iPhone prices are for cash: a bank transfer adds 10% and three card instalments add 16%.";
 const priced = ["11", "12", "13", "14", "14-pro-max", "15", "16"] as const;
 
 const androidPriced = [
@@ -62,7 +63,7 @@ const iphone13 = getIphoneModel("13");
 const FAQS = [
   ...(iphone13?.battery ? [{
     question: "How much does it cost to replace an iPhone screen or battery in Buenos Aires?",
-    answer: `It depends on the model. For an iPhone 13, Team Celular charges from ${ars(lowestScreenPrice(iphone13)!)} for the screen and ${ars(iphone13.battery)} for the battery, with a 90-day written warranty.`,
+    answer: `It depends on the model. For an iPhone 13, Team Celular charges from ${ars(lowestScreenPrice(iphone13)!)} for the screen and from ${ars(iphone13.battery)} for the battery, with a 90-day written warranty. ${IPHONE_PAYMENT_EN}`,
   }] : []),
   {
     question: "Do I need an appointment?",
@@ -86,7 +87,7 @@ const FAQS = [
   },
   {
     question: "Can I pay by card?",
-    answer: "Yes, including three interest-free instalments. Cash is also accepted.",
+    answer: `Yes, in three instalments. We also take cash and bank transfer. ${IPHONE_PAYMENT_EN}`,
   },
 ];
 
@@ -204,8 +205,7 @@ export default function PhoneRepairEnglishPage() {
           How much does a repair cost?
         </h2>
         <p className="mt-3 text-tc-ash">
-          Prices in Argentine pesos, current as of {IPHONE_PRICES_UPDATED_EN}. Payment in
-          cash, card, or three interest-free instalments.
+          Prices in Argentine pesos, current as of {IPHONE_PRICES_UPDATED_EN}. {IPHONE_PAYMENT_EN}
         </p>
         <div className="mt-8 divide-y divide-tc-smoke border-y border-tc-smoke">
           {priced.map((slug) => {
@@ -220,7 +220,7 @@ export default function PhoneRepairEnglishPage() {
                   Screen {model.screen ? `${model.screenAlternative ? "from " : ""}${ars(lowestScreenPrice(model) ?? model.screen)}` : "on request"}
                 </span>{" "}
                 <span className="text-tc-ash">
-                  Battery {model.battery ? `${model.batteryFrom ? "from " : ""}${ars(model.battery)}` : "on request"}
+                  Battery {model.battery ? `${model.batteryAmpsentrix ? "from " : ""}${ars(model.battery)}` : "on request"}
                 </span>
               </div>
             );
@@ -234,7 +234,7 @@ export default function PhoneRepairEnglishPage() {
           ))}
         </div>
         <p className="mt-4 text-sm text-tc-ash">
-          Charging port replacement, any brand: {ars(CHARGING_PORT_PRICE.from)} to {ars(CHARGING_PORT_PRICE.to)}. For other brands and models, we confirm the inspection fee before accepting the phone. Send us the model and
+          Charging port replacement: {ars(CHARGING_PORT_PRICE.from)} to {ars(CHARGING_PORT_PRICE.to)} on Android and {ars(IPHONE_CHARGING_FLEX_PRICE.from)} to {ars(IPHONE_CHARGING_FLEX_PRICE.to)} on iPhone 11 to 17. For other brands and models, we confirm the inspection fee before accepting the phone. Send us the model and
           the fault on WhatsApp and we will give you a figure before you come.
         </p>
       </section>
