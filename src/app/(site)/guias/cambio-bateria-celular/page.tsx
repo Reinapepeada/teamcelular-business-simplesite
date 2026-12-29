@@ -15,7 +15,7 @@ import RepairPriceTable from "@/components/seo/RepairPriceTable";
 import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { BATTERY_PRICE_FLOOR, BRAND_REPAIR_PRICES, PLACA_REVISION_RANGE, PRICES_UPDATED_LABEL, formatArsPrice, type RepairPrice } from "@/lib/repairPrices";
-import { IPHONE_MODELS, IPHONE_MODELS_WITH_PAGE, batteryPrefix, batteryPrices, priceLabel } from "@/app/(site)/reparaciones/iphone/iphoneModels";
+import { IPHONE_MODELS, IPHONE_MODELS_WITH_PAGE, IPHONE_NO_WARNING_MESSAGE, batteryPrefix, batteryPrices, priceLabel } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 
 // Precios citables: minimos reales de las mismas fuentes que las tablas.
 const ANDROID_BATTERY_FROM = Math.min(
@@ -167,7 +167,7 @@ const replacementProcess = [
   },
   {
     step: "4. Calibración y pruebas",
-    detail: "Probamos carga, temperatura y funcionamiento. Te informamos qué datos de salud y mensajes de pieza muestra ese equipo tras el cambio.",
+    detail: "Probamos carga, temperatura y funcionamiento. Te informamos qué datos de salud muestra ese equipo tras el cambio.",
   },
 ];
 
@@ -187,7 +187,7 @@ const faqBattery = [
   },
   {
     question: "¿Qué diferencia hay entre una batería original y una compatible?",
-    answer: `Una pieza original debe tener un origen verificable; que un proveedor también fabrique para una marca no basta para identificarla como original. Una compatible es una alternativa fabricada para un modelo concreto: confirmamos procedencia, compatibilidad y condiciones antes de instalarla. En iPhone, los mensajes de pieza y la información de salud dependen del modelo, del repuesto y de su verificación o vinculación; te explicamos qué se puede conservar en tu caso.`,
+    answer: `Una pieza original debe tener un origen verificable; que un proveedor también fabrique para una marca no basta para identificarla como original. Una compatible es una alternativa fabricada para un modelo concreto: confirmamos procedencia, compatibilidad y condiciones antes de instalarla. ${IPHONE_NO_WARNING_MESSAGE} La información de salud depende del modelo y del repuesto; te explicamos qué se puede conservar en tu caso.`,
   },
   {
     question: "¿Cuánto tiempo tarda el cambio de batería?",

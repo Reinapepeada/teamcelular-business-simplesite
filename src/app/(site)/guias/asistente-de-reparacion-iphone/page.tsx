@@ -121,7 +121,7 @@ export default function IphoneRepairAssistantGuide() {
         ]} />
         <p>En todos los casos, Apple agrega que una pieza desconocida puede afectar el valor de canje. La diferencia entre un módulo original y uno alternativo la mostramos en <Link href="/guias/reparacion-pantalla-celular#comparar-pantallas">pantalla original, OLED o InCell</Link>.</p>
         <ShopNote title="Pantalla y batería de iPhone en Team Celular">
-          <p>Antes de reparar te explicamos qué mensaje va a mostrar el equipo con el repuesto que elijas. El cambio de pantalla de iPhone 11 a 17 va de {formatArsPrice(iphoneScreen.from)} a {formatArsPrice(iphoneScreen.to)}; el de batería de iPhone 11 a 16, de {formatArsPrice(iphoneBattery.from)} a {formatArsPrice(iphoneBattery.to)}, en efectivo.</p>
+          <p>Antes de reparar te decimos si el repuesto es original o compatible, y el aviso de pieza desconocida no aparece. El cambio de pantalla de iPhone 11 a 17 va de {formatArsPrice(iphoneScreen.from)} a {formatArsPrice(iphoneScreen.to)}; el de batería de iPhone 11 a 16, de {formatArsPrice(iphoneBattery.from)} a {formatArsPrice(iphoneBattery.to)}, en efectivo.</p>
           <p>{BRAND_WORKSHOPS.iphone.notes[0].description} {IPHONE_PARTS_WARRANTY_MESSAGE} Más datos en <Link href="/guias/reparacion-iphone-buenos-aires">reparación de iPhone en Buenos Aires</Link>.</p>
         </ShopNote>
       </GuideSection>
