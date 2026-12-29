@@ -3,6 +3,7 @@ import { BsArrowRepeat, BsBatteryHalf, BsCamera, BsCheck2Circle, BsCloudArrowDow
 import InfoGuidePage, { DataBand, GuideSection, ShopNote } from "@/components/seo/InfoGuidePage";
 import BandTable from "@/components/guides/BandTable";
 import { FlowDiagram, IconSteps } from "@/components/guides/GuideVisuals";
+import { IPHONE_NO_WARNING_MESSAGE } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 import { IPHONE_PARTS_WARRANTY_MESSAGE } from "@/lib/copyStandards";
 import { infoGuide, infoGuideMetadata } from "@/lib/infoGuides";
 import { POPULAR_REPAIR_PRICES, formatArsPrice } from "@/lib/repairPrices";
@@ -17,7 +18,7 @@ export const metadata = infoGuideMetadata(guide);
 
 const faq = [
   { question: "¿Por qué mi iPhone dice «Finalizar reparación»?", answer: "Porque se cambió una pieza y todavía no se corrió el Asistente de reparación, que instala sus datos de calibración. El aviso aparece en el historial de piezas y servicio y se va al completar ese paso, si la pieza es original." },
-  { question: "¿Qué significa «Desconocida» en una pieza del iPhone?", answer: "Que la pieza no es original, no está verificada ni vinculada, no funciona como se espera o fue modificada. El Asistente de reparación no la convierte en original: la etiqueta queda. Apple avisa que puede afectar el valor de canje." },
+  { question: "¿Qué significa «Desconocida» en una pieza del iPhone?", answer: `Que la pieza no es original, no está verificada ni vinculada, no funciona como se espera o fue modificada. El Asistente de reparación no la convierte en original: la etiqueta queda. Apple avisa que puede afectar el valor de canje. ${IPHONE_NO_WARNING_MESSAGE} En el presupuesto aclaramos si el repuesto es original o compatible.` },
   { question: "¿Sirve una pantalla o una batería sacada de otro iPhone?", answer: "Sí, si es original y del mismo modelo. Desde iOS 18 los iPhone 15 y posteriores la configuran y la muestran como «Usada». Si el iPhone de origen quedó con el bloqueo de activación, la pieza no se puede terminar de configurar." },
   { question: "¿En qué iPhone funciona el Asistente de reparación?", answer: "En iPhone 12 y posteriores, con la última versión de iOS, wifi y más de 20 % de batería. Los modelos anteriores muestran menos piezas en el historial: el iPhone 11, batería y pantalla; los XR, XS y SE, solo la batería." },
   { question: "¿Cuánto sale cambiar la pantalla o la batería de un iPhone en Team Celular?", answer: `El cambio de pantalla de iPhone 11 a 17 va de ${formatArsPrice(iphoneScreen.from)} a ${formatArsPrice(iphoneScreen.to)}, y el de batería de iPhone 11 a 16, de ${formatArsPrice(iphoneBattery.from)} a ${formatArsPrice(iphoneBattery.to)}, en efectivo. ${IPHONE_PARTS_WARRANTY_MESSAGE}` },
@@ -30,7 +31,7 @@ export default function IphoneRepairAssistantGuide() {
       eyebrow="iPhone · Después de cambiar una pieza"
       lead={<>
         <p>Después de cambiar la pantalla, la batería o una cámara, un iPhone 12 o posterior muestra el aviso «Finalizar reparación». El Asistente de reparación instala los datos de calibración de la pieza nueva desde el mismo teléfono.</p>
-        <p>Con una pieza original el aviso se va. Con una que no lo es, queda la etiqueta «Desconocida».</p>
+        <p>Con una pieza original el aviso se va. Con una que no lo es, queda la etiqueta «Desconocida». {IPHONE_NO_WARNING_MESSAGE}</p>
       </>}
       keyPoints={[
         "Funciona en iPhone 12 y posteriores, con wifi y más de 20 % de batería.",

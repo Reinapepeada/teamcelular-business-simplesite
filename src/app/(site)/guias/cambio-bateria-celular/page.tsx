@@ -147,7 +147,7 @@ const batteryTypes = [
   },
   {
     type: "Información de salud en iPhone",
-    description: "La información de salud y los mensajes del historial de piezas dependen del modelo, del repuesto y de su verificación o vinculación. Te explicamos qué esperar antes de reparar.",
+    description: "No aparece el aviso de pieza desconocida con las baterías que colocamos. La información de salud depende del modelo y del repuesto. Te explicamos qué esperar antes de reparar.",
     pros: ["Funciones y límites informados", "Pruebas de carga y funcionamiento"],
   },
 ];

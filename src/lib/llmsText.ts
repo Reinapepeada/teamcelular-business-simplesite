@@ -1,5 +1,5 @@
 import { ARTICLES } from "@/app/(site)/guias/articles";
-import { IPHONE_MODELS, IPHONE_MODELS_WITH_PAGE, IPHONE_PAYMENT_MESSAGE, IPHONE_PRICES_UPDATED, formatArs, getIphoneModel, type IphoneModelPrice } from "@/app/(site)/reparaciones/iphone/iphoneModels";
+import { IPHONE_MODELS, IPHONE_MODELS_WITH_PAGE, IPHONE_NO_WARNING_MESSAGE, IPHONE_PAYMENT_MESSAGE, IPHONE_PRICES_UPDATED, formatArs, getIphoneModel, type IphoneModelPrice } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 import { NOTEBOOK_PRICES, SERVICE_CONFIGS, TABLET_PRICES } from "@/app/(site)/reparaciones/serviceConfigs";
 import { AI_DESCRIPTION, AI_DISAMBIGUATION, AI_FILES, AI_PAGES } from "@/lib/aiVisibility";
 import { BRANCHES, BUSINESS_PROFILE, absoluteUrl } from "@/lib/businessProfile";
@@ -38,6 +38,7 @@ export function aiPricesText() {
     "Precio del trabajo terminado, con repuesto y colocación. El valor final se confirma con el modelo exacto y el repuesto disponible, antes de reparar.", "",
     `### iPhone (vigentes a ${IPHONE_PRICES_UPDATED})`, "",
     `- ${IPHONE_PAYMENT_MESSAGE}`,
+    `- ${IPHONE_NO_WARNING_MESSAGE}`,
     ...IPHONE_MODELS.map(iphoneRow), `- Fuente: ${guide("iphone")}#costos-reparacion-iphone`, "",
     `### Samsung, Motorola y Xiaomi (valor "desde": último precio cobrado, ${MODEL_SCREEN_PRICES_PERIOD}; confirmados el ${MODEL_PRICES_CONFIRMED_ON})`, "",
     `- Pantalla Samsung: ${list(SAMSUNG_SCREEN_PRICES)}`,

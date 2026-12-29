@@ -39,6 +39,7 @@ import { BRANCHES, BUSINESS_PROFILE } from "@/lib/businessProfile";
 import {
   IPHONE_MODELS,
   IPHONE_MODELS_WITH_PAGE,
+  IPHONE_NO_WARNING_MESSAGE,
   IPHONE_PAYMENT_MESSAGE,
   IPHONE_PRICES_UPDATED,
   batteryPrefix,
@@ -152,7 +153,7 @@ const faults: Fault[] = [
     title: "Cambio de pantalla para iPhone",
     symptom: "Pantalla con líneas, manchas o touch que falla",
     description:
-      "Cambiamos el módulo completo. Te explicamos las opciones de repuesto, la calibración disponible y si puede aparecer un aviso de pieza. True Tone y ProMotion dependen del modelo y del módulo elegido.",
+      "Cambiamos el módulo completo. Te explicamos las opciones de repuesto y la calibración disponible. No aparece el aviso de pieza desconocida. True Tone y ProMotion dependen del modelo y del módulo elegido.",
     facts: [["Tiempo, con repuesto en stock", "2 a 4 h"], ["Precio", `desde ${IPHONE_SCREEN_FROM}`]],
     next: "Es urgente si el touch no responde o aparecen zonas negras. Mandanos el modelo exacto y una foto del daño.",
     link: { href: "/reparaciones/cambio-pantalla-caba", label: "Cambio de pantalla en CABA: precio y detalles" },
@@ -261,7 +262,7 @@ const faq = [
   {
     question: "¿El precio corresponde a una pantalla original o compatible?",
     answer:
-      "No hay una sola calidad de repuesto para todos los modelos. Donde ofrecemos dos opciones, la tabla muestra el precio de cada una. Antes de instalar aclaramos qué repuesto hay y qué funciones conserva: True Tone, brillo, ProMotion y el historial de piezas. True Tone depende del modelo, del estado de la pantalla original y del repuesto elegido.",
+      `No hay una sola calidad de repuesto para todos los modelos. Donde ofrecemos dos opciones, la tabla muestra el precio de cada una. Antes de instalar aclaramos qué repuesto hay y qué funciones conserva: True Tone, brillo y ProMotion. True Tone depende del modelo, del estado de la pantalla original y del repuesto elegido. ${IPHONE_NO_WARNING_MESSAGE}`,
   },
   {
     question: "¿Cuánto tarda el cambio de pantalla o de batería de un iPhone?",
@@ -288,7 +289,7 @@ const faq = [
   {
     question: "¿Team Celular es service oficial de Apple?",
     answer:
-      "No. Somos un servicio técnico independiente de Apple, con dos locales en Capital Federal. En cada presupuesto aclaramos si el repuesto es original o compatible, y qué funciones pueden verse afectadas, como True Tone o el aviso de pieza desconocida.",
+      "No. Somos un servicio técnico independiente de Apple, con dos locales en Capital Federal. En cada presupuesto aclaramos si el repuesto es original o compatible, y qué funciones pueden verse afectadas, como True Tone.",
   },
   {
     question: "¿Trabajan iPhone X, XR, XS y generaciones anteriores?",
@@ -449,10 +450,7 @@ export default function IphoneRepairGuidePage() {
               </table>
             </div>
             <p className="text-sm">
-              {IPHONE_PAYMENT_MESSAGE} En iPhone 17, la batería queda a consultar.
-              {IPHONE_MODELS.map((model) => model.screenAlternative?.note
-                ? ` En ${model.name}, la pantalla ${model.screenAlternative.quality} ${model.screenAlternative.note}.`
-                : null)}
+              {IPHONE_PAYMENT_MESSAGE} En iPhone 17, la batería queda a consultar. {IPHONE_NO_WARNING_MESSAGE}
             </p>
           </DataBand>
 
@@ -564,7 +562,7 @@ export default function IphoneRepairGuidePage() {
             pantallas de iPhone, True Tone e historial de piezas
           </a>.
           Las opciones disponibles para tu equipo se aclaran en el presupuesto.
-          Si después de un cambio aparece «Finalizar reparación» o «Desconocida», mirá{" "}
+          Si después de un cambio hecho en otro lugar aparece «Finalizar reparación» o «Desconocida», mirá{" "}
           <Link href="/guias/asistente-de-reparacion-iphone" className="tc-link">
             cómo usar el Asistente de reparación del iPhone
           </Link>.
