@@ -5,7 +5,7 @@ import {
   formatPriceMonth,
   type BrandChargedPrice,
 } from "@/lib/modelScreenPrices";
-import { formatArsPrice, installmentsLabel } from "@/lib/repairPrices";
+import { formatArsPrice, otherPaymentsLabel } from "@/lib/repairPrices";
 
 /**
  * Marcas con pocas órdenes: una sola tabla con la reparación en cada fila.
@@ -35,7 +35,7 @@ export default function BrandChargedPriceTable({ brand, prices }: { brand: strin
             <tr className="border-y border-tc-smoke">
               <th scope="col" className="py-3 pr-4 font-semibold text-tc-silk">Modelo</th>
               <th scope="col" className="py-3 pr-4 font-semibold text-tc-silk">Reparación</th>
-              <th scope="col" className="py-3 pr-4 font-semibold text-tc-silk">Desde, en efectivo</th>
+              <th scope="col" className="py-3 pr-4 font-semibold text-tc-silk">Desde</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-tc-smoke">
@@ -43,7 +43,7 @@ export default function BrandChargedPriceTable({ brand, prices }: { brand: strin
               <tr key={`${row.model}-${row.service}`}>
                 <th scope="row" className="py-3 pr-4 font-semibold text-tc-silk">{row.model}</th>
                 <td className="py-3 pr-4 text-tc-ash">Cambio de {row.service}</td>
-                <td className="py-3 pr-4 font-semibold tabular-nums text-tc-link">{formatArsPrice(row.from)}<span className="block text-xs font-normal text-tc-ash">{installmentsLabel(row.from, row.from, "3 cuotas sin interés")}</span><span className="block text-xs font-normal text-tc-ash">{formatPriceMonth(row.month)}</span></td>
+                <td className="py-3 pr-4 font-semibold tabular-nums text-tc-link">{formatArsPrice(row.from)}<span className="block whitespace-pre-line text-xs font-normal text-tc-ash">{otherPaymentsLabel(row.from, row.from, "3 cuotas sin interés")}</span><span className="block text-xs font-normal text-tc-ash">{formatPriceMonth(row.month)}</span></td>
               </tr>
             ))}
           </tbody>

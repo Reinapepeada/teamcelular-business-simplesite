@@ -18,7 +18,7 @@ import { BUSINESS_PROFILE } from "@/lib/businessProfile";
 import { PRICE_REFERENCE_MESSAGE, WARRANTY_SUMMARY_MESSAGE } from "@/lib/copyStandards";
 import { HOME_FAQS as faqs, type HomeFaq } from "@/lib/homeFaqs";
 import { buildWebsiteMetadata } from "@/lib/seoMetadata";
-import { BRAND_REPAIR_PRICES, PRICES_UPDATED_LABEL, formatArsPrice, installmentsLabel } from "@/lib/repairPrices";
+import { BRAND_REPAIR_PRICES, PRICES_UPDATED_LABEL, formatArsPrice, otherPaymentsLabel } from "@/lib/repairPrices";
 import { IPHONE_MODELS, IPHONE_PRICES_UPDATED, lowestScreenPrice, screenPriceLabel } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 
 // Precios citables de la home: salen de las mismas fuentes que las tablas.
@@ -207,13 +207,13 @@ export default function Home() {
                                 {/* "desde" más chico: deja lugar al rubro para que entre en una línea en el celular. */}
                                 <dd className="whitespace-nowrap text-[19px] font-semibold tabular-nums sm:text-[21px]">
                                     {value.startsWith("desde ") ? <><span className="text-[15px] font-normal text-tc-graphite">desde</span> {value.slice(6)}</> : value}
-                                    {cash !== null && <span className="block text-right text-[13px] font-normal text-tc-graphite">{installmentsLabel(cash, cash, "3 cuotas sin interés")}</span>}
+                                    {cash !== null && <span className="block whitespace-pre text-right text-[13px] font-normal text-tc-graphite">{otherPaymentsLabel(cash, cash, "3 cuotas sin interés")}</span>}
                                 </dd>
                             </div>
                         ))}
                     </dl>
                     <p className="mt-4 text-sm leading-6 text-tc-graphite">
-                        {PRICE_REFERENCE_MESSAGE} iPhone: actualizados el {IPHONE_PRICES_UPDATED}; Samsung y Motorola: al {PRICES_UPDATED_LABEL}. El precio grande es en efectivo.
+                        {PRICE_REFERENCE_MESSAGE} iPhone: actualizados el {IPHONE_PRICES_UPDATED}; Samsung y Motorola: al {PRICES_UPDATED_LABEL}.
                     </p>
                     <BranchWhatsAppButton ctaName="home_prices_whatsapp" ctaLocation="home_prices" message="Hola Team Celular, quiero el precio para mi equipo. Marca y modelo: " className="tc-btn tc-btn-primary mt-4 w-full sm:w-auto">
                         Preguntar mi precio por WhatsApp

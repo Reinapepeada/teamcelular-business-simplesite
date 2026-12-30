@@ -8,8 +8,7 @@ import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { BUSINESS_PROFILE, businessId } from "@/lib/businessProfile";
-import { INSTALLMENTS_MESSAGE } from "@/lib/copyStandards";
-import { PLACA_REVISION_PRICE, formatArsPrice, installmentsLabel } from "@/lib/repairPrices";
+import { PLACA_REVISION_PRICE, formatArsPrice, otherPaymentsLabel } from "@/lib/repairPrices";
 import {
   XIAOMI_BATTERY_PRICES,
   XIAOMI_SCREEN_PRICES,
@@ -233,15 +232,14 @@ export default function RedmiNote13Page() {
                 {repair.from === null
                   ? "A consultar"
                   : "to" in repair && repair.to ? `${formatArsPrice(repair.from)} a ${formatArsPrice(repair.to)}` : `desde ${formatArsPrice(repair.from)}`}
-                {repair.from !== null && <span className="block text-sm font-normal text-tc-graphite">{installmentsLabel(repair.from, "to" in repair && repair.to ? repair.to : repair.from)}</span>}
+                {repair.from !== null && <span className="block whitespace-pre-line text-sm font-normal text-tc-graphite">{otherPaymentsLabel(repair.from, "to" in repair && repair.to ? repair.to : repair.from)}</span>}
               </p>
             </div>
           ))}
         </div>
         <p className="mt-4 text-sm text-tc-graphite dark:text-tc-ash">
           La revisión técnica cuesta {BUSINESS_PROFILE.reviewCost} y te la informamos antes de
-          hacerla. Si el equipo tiene más de una falla, te lo decimos antes de avanzar.{" "}
-          {INSTALLMENTS_MESSAGE}
+          hacerla. Si el equipo tiene más de una falla, te lo decimos antes de avanzar.
         </p>
       </section>
 

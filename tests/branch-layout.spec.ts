@@ -55,7 +55,7 @@ for (const width of [320, 390, 1280]) {
             expect(geometry.overflow).toBe(false);
             expect(geometry.cellsWithinContainer).toBe(true);
             for (const row of await table.locator('tbody tr').all()) {
-                await expect(row.locator('td').last()).toHaveText(/^\$\s?[\d.]+ a \$\s?[\d.]+3 cuotas sin interés: \$\s?[\d.]+ a \$\s?[\d.]+$/);
+                await expect(row.locator('td').last()).toHaveText(/^\$\s?[\d.]+ a \$\s?[\d.]+en efectivo\s+Transferencia: \$\s?[\d.]+ a \$\s?[\d.]+\s+3 cuotas sin interés: \$\s?[\d.]+ a \$\s?[\d.]+$/);
             }
         }
     });

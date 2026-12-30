@@ -9,7 +9,7 @@ import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import GuideInterlinkSection from "@/components/seo/GuideInterlinkSection";
-import { INSTALLMENTS_MESSAGE, MULTIBRAND_WARRANTY_MESSAGE } from "@/lib/copyStandards";
+import { MULTIBRAND_WARRANTY_MESSAGE } from "@/lib/copyStandards";
 import {
   FaBatteryFull,
   FaBolt,
@@ -39,7 +39,7 @@ import {
 import BrandWorkshopNotes from "@/components/seo/BrandWorkshopNotes";
 import { BRAND_WORKSHOPS } from "@/lib/workshopStats";
 import { BRANCHES } from "@/lib/businessProfile";
-import { BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, PLACA_REVISION_RANGE, PRICES_UPDATED_LABEL, buildPriceOffers, formatArsPrice, installmentsLabel, priceRangeOf } from "@/lib/repairPrices";
+import { BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, PLACA_REVISION_RANGE, PRICES_UPDATED_LABEL, buildPriceOffers, formatArsPrice, otherPaymentsLabel, priceRangeOf } from "@/lib/repairPrices";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_BASE_URL?.trim() || "https://teamcelular.com";
@@ -359,7 +359,7 @@ export default function MotorolaRepairGuidePage() {
                   return {
                     label,
                     value: price ? `desde ${formatArsPrice(price.from)}` : null,
-                    note: price ? `${installmentsLabel(price.from)} · dato de ${formatPriceMonth(price.month)}` : undefined,
+                    note: price ? `${otherPaymentsLabel(price.from)} · dato de ${formatPriceMonth(price.month)}` : undefined,
                   };
                 }),
               }))}
@@ -380,7 +380,7 @@ export default function MotorolaRepairGuidePage() {
                 Consultar precio de mi Motorola
               </TrackedCtaLink>
               <p className="text-sm leading-6 text-tc-ash">
-                Confirmamos repuesto, precio y plazo antes de reparar. Pantalla en 2 a 4 horas si hay stock. {INSTALLMENTS_MESSAGE}
+                Confirmamos repuesto, precio y plazo antes de reparar. Pantalla en 2 a 4 horas si hay stock.
               </p>
               <ScreenQuoteDetails />
             </div>
@@ -425,7 +425,7 @@ export default function MotorolaRepairGuidePage() {
                             {price ? (
                               <>
                                 {formatArsPrice(price.from)}
-                                <span className="block text-xs">{installmentsLabel(price.from, price.from, "3 cuotas")}</span>
+                                <span className="block whitespace-pre-line text-xs">{otherPaymentsLabel(price.from, price.from, "3 cuotas")}</span>
                                 <span className="block text-xs text-tc-graphite">{price.month.split("-").reverse().join("/")}</span>
                               </>
                             ) : (

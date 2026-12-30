@@ -169,8 +169,11 @@ export const PRICES_UPDATED_LABEL = new Date(PRICES_UPDATED).toLocaleDateString(
   timeZone: "UTC",
 });
 
-/** Segunda línea de un precio publicado (que es en efectivo): el total en 3 cuotas. */
-export function installmentsLabel(from: number, to = from, prefix = "3 cuotas sin interés"): string {
-  const total = (cash: number) => formatArsPrice(paymentPrices(cash).installments);
-  return `${prefix}: ${from === to ? total(from) : `${total(from)} a ${total(to)}`}`;
+/** Va bajo el número publicado: aclara que es efectivo y suma los otros dos precios, uno por línea (`whitespace-pre-line`). */
+export function otherPaymentsLabel(from: number, to = from, prefix = "3 cuotas sin interés"): string {
+  const line = (label: string, method: "transfer" | "installments") => {
+    const total = (cash: number) => formatArsPrice(paymentPrices(cash)[method]);
+    return `${label}: ${from === to ? total(from) : `${total(from)} a ${total(to)}`}`;
+  };
+  return `en efectivo\n${line("Transferencia", "transfer")}\n${line(prefix, "installments")}`;
 }

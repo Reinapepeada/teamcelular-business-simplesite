@@ -15,7 +15,7 @@ import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { BUSINESS_PROFILE } from "@/lib/businessProfile";
 import { PRICE_REFERENCE_MESSAGE } from "@/lib/copyStandards";
 import { faqPageJsonLd, serializeJsonLd } from "@/lib/jsonLd";
-import { formatArsPrice, installmentsLabel } from "@/lib/repairPrices";
+import { formatArsPrice, otherPaymentsLabel } from "@/lib/repairPrices";
 import { getSiteUrl } from "@/lib/seoMetadata";
 import { WORKSHOP_PERIOD } from "@/lib/workshopStats";
 import { IPHONE_MODELS, IPHONE_MODELS_WITH_PAGE, IPHONE_PRICES_UPDATED, batteryPrefix } from "../iphone/iphoneModels";
@@ -151,7 +151,7 @@ export default function CambioBateriaIphoneCabaPage() {
                       </dt>{" "}
                       <dd className="whitespace-nowrap text-right text-[19px] font-semibold tabular-nums">
                         {batteryPrefix(m)}{formatArsPrice(m.battery)}{" "}
-                        {m.battery ? <span className="block text-sm font-normal text-tc-graphite">{installmentsLabel(m.battery, m.battery, "3 cuotas sin interés")}</span> : null}
+                        {m.battery ? <span className="block whitespace-pre-line text-sm font-normal text-tc-graphite">{otherPaymentsLabel(m.battery, m.battery, "3 cuotas sin interés")}</span> : null}
                         {m.batteryAmpsentrix && <span className="block text-sm font-normal text-tc-graphite">Ampsentrix: {formatArsPrice(m.batteryAmpsentrix)}</span>}
                       </dd>
                     </div>
