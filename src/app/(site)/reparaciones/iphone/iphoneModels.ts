@@ -104,7 +104,7 @@ export const IPHONE_MODELS: IphoneModelPrice[] = [
   { slug: "15", name: "iPhone 15", screen: 297000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 171000 }, battery: 108000, batteryAmpsentrix: 144000, chargingFlex: 160000 },
   { slug: "15-plus", name: "iPhone 15 Plus", screen: 324000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 207000 }, battery: 117000, batteryAmpsentrix: 153000, chargingFlex: 175000 },
   { slug: "15-pro", name: "iPhone 15 Pro", screen: 324000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 180000 }, battery: 117000, batteryAmpsentrix: 162000, chargingFlex: 165000 },
-  { slug: "15-pro-max", name: "iPhone 15 Pro Max", screen: 342000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 189000 }, battery: 126000, batteryAmpsentrix: 171000, chargingFlex: 175000 },
+  { slug: "15-pro-max", name: "iPhone 15 Pro Max", screen: 342000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 193000 }, battery: 126000, batteryAmpsentrix: 171000, chargingFlex: 175000 },
   { slug: "16", name: "iPhone 16", screen: 351000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 234000 }, battery: 117000, batteryAmpsentrix: 171000, chargingFlex: 195000 },
   { slug: "16-plus", name: "iPhone 16 Plus", screen: 360000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 234000 }, battery: 135000, batteryAmpsentrix: 189000, chargingFlex: 200000 },
   { slug: "16-pro", name: "iPhone 16 Pro", screen: 450000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 252000 }, battery: 117000, batteryAmpsentrix: 189000, chargingFlex: 190000 },
