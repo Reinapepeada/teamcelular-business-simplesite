@@ -9,8 +9,12 @@
  * transferencia y 3 cuotas se calculan con `paymentPrices`.
  */
 
-export const IPHONE_PRICES_UPDATED = "diciembre de 2026";
-export const IPHONE_PRICES_UPDATED_EN = "December 2026";
+/** Día del último cambio de precios. Cambiar solo cuando cambia algún número. */
+export const IPHONE_PRICES_UPDATED_ISO = "2026-12-29";
+const longDate = (locale: string) =>
+  new Date(`${IPHONE_PRICES_UPDATED_ISO}T12:00:00Z`).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+export const IPHONE_PRICES_UPDATED = longDate("es-AR");
+export const IPHONE_PRICES_UPDATED_EN = longDate("en-US");
 export const IPHONE_CONTENT_REVIEWED = "29 de diciembre de 2026";
 
 export interface IphoneModelPrice {

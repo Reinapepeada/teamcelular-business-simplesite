@@ -19,6 +19,7 @@ import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { PRICES_UPDATED_LABEL } from "@/lib/repairPrices";
 import { IPHONE_PAYMENT_MESSAGE, IPHONE_PRICES_UPDATED } from "./iphone/iphoneModels";
+import { PRICE_REFERENCE_MESSAGE } from "@/lib/copyStandards";
 import { BUSINESS_PROFILE, TECHNICAL_AUTHOR, TECHNICAL_AUTHOR_PATH } from "@/lib/businessProfile";
 import RepairBrandLinks from "@/components/repairs/RepairBrandLinks";
 import ScreenQuoteDetails from "@/components/repairs/ScreenQuoteDetails";
@@ -488,7 +489,8 @@ export default function ServiceLandingPage({
               ))}
               </dl>
               {config.priceNote && <p className="pb-3 text-[15px] leading-6 text-tc-graphite">{config.priceNote}</p>}
-              {config.slug === "cambio-pantalla-caba" && <div className="pb-4"><p className="text-sm leading-6 text-tc-graphite">Precios orientativos. iPhone: {IPHONE_PRICES_UPDATED}; Samsung y Motorola: {PRICES_UPDATED_LABEL}. {IPHONE_PAYMENT_MESSAGE}</p><p className="mt-3 text-sm leading-6 text-tc-graphite">Revisión técnica arancelada: {BUSINESS_PROFILE.reviewCost}. Confirmamos el valor antes de ingresar el equipo.</p><ScreenQuoteDetails light /></div>}
+              {config.slug === "cambio-bateria-caba" && <p className="pb-4 text-sm leading-6 text-tc-graphite">{PRICE_REFERENCE_MESSAGE}</p>}
+              {config.slug === "cambio-pantalla-caba" && <div className="pb-4"><p className="text-sm leading-6 text-tc-graphite">{PRICE_REFERENCE_MESSAGE} iPhone: {IPHONE_PRICES_UPDATED}; Samsung y Motorola: {PRICES_UPDATED_LABEL}. {IPHONE_PAYMENT_MESSAGE}</p><p className="mt-3 text-sm leading-6 text-tc-graphite">Revisión técnica arancelada: {BUSINESS_PROFILE.reviewCost}. Confirmamos el valor antes de ingresar el equipo.</p><ScreenQuoteDetails light /></div>}
             </div>
           ) : null}
           <aside className="tc-card flex-1">

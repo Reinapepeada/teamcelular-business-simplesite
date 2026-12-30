@@ -20,6 +20,7 @@ import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import GuideInterlinkSection from "@/components/seo/GuideInterlinkSection";
 import {
   IPHONE_PARTS_WARRANTY_MESSAGE,
+  PRICE_REFERENCE_MESSAGE,
   SCREEN_BATTERY_TIMING_MESSAGE,
 } from "@/lib/copyStandards";
 import GuideByline, { formatGuideDate } from "@/components/seo/GuideByline";
@@ -386,7 +387,7 @@ export default function IphoneRepairGuidePage() {
                 Consultar precio y stock por WhatsApp
               </TrackedCtaLink>
               <p className="text-sm leading-6 text-tc-ash">
-                Confirmamos calidad del repuesto, stock y precio antes de trabajar. {IPHONE_PAYMENT_MESSAGE}
+                {PRICE_REFERENCE_MESSAGE} {IPHONE_PAYMENT_MESSAGE}
               </p>
             </div>
           </div>
@@ -394,7 +395,7 @@ export default function IphoneRepairGuidePage() {
           <GuideByline modifiedTime={MODIFIED_TIME} />
 
           <DataBand
-            label={`Precios vigentes a ${IPHONE_PRICES_UPDATED} · Pesos argentinos`}
+            label={`Precios de referencia, actualizados el ${IPHONE_PRICES_UPDATED} · Pesos argentinos`}
             title="Pantalla y batería de iPhone, modelo por modelo"
           >
             <p className="text-sm">{IPHONE_MODELS.length} modelos. Deslizá la lista para verlos todos.</p>
@@ -406,7 +407,7 @@ export default function IphoneRepairGuidePage() {
             >
               <table className="w-full border-collapse text-left text-[15px]">
                 <caption className="sr-only">
-                  Precios de cambio de pantalla y batería de iPhone en Team Celular, CABA, vigentes a {IPHONE_PRICES_UPDATED}
+                  Precios de cambio de pantalla y batería de iPhone en Team Celular, CABA, actualizados el {IPHONE_PRICES_UPDATED}
                 </caption>
                 <thead className="sticky top-0 bg-tc-silk">
                   <tr>

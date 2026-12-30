@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { formatArsPrice, type RepairPrice } from "@/lib/repairPrices";
-import { SCREEN_BATTERY_TIMING_MESSAGE } from "@/lib/copyStandards";
+import { PRICE_REFERENCE_MESSAGE, SCREEN_BATTERY_TIMING_MESSAGE } from "@/lib/copyStandards";
 import { IPHONE_PAYMENT_MESSAGE, IPHONE_PRICES_UPDATED } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 
 export default function RepairPriceTable({
@@ -69,8 +69,8 @@ export default function RepairPriceTable({
       </div>
 
       <p className="mt-3 text-[13px] text-tc-graphite dark:text-tc-ash">
-        Precios actualizados: {updatedLabel}. {timingText}
-        {prices.some((price) => price.name.includes("iPhone")) && ` ${IPHONE_PAYMENT_MESSAGE} Vigentes a ${IPHONE_PRICES_UPDATED}.`}
+        {PRICE_REFERENCE_MESSAGE} Precios actualizados: {updatedLabel}. {timingText}
+        {prices.some((price) => price.name.includes("iPhone")) && ` ${IPHONE_PAYMENT_MESSAGE} iPhone actualizados el ${IPHONE_PRICES_UPDATED}.`}
       </p>
     </section>
   );

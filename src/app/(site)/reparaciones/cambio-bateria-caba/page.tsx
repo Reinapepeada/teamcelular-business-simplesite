@@ -43,7 +43,7 @@ export default function CambioBateriaCabaPage() {
               {priciest.name}. El cambio tarda 1 a 2 horas si lo reservás con una seña y hay repuesto en stock, e incluye 90 días de garantía escrita.
             </p>
             <p className="mt-4 text-[15px] leading-6 text-tc-ash">
-              Precios publicados de {IPHONE_PRICES_UPDATED}. {IPHONE_PAYMENT_MESSAGE} Antes de cambiarla medimos la salud y el consumo: si el problema es una app o la placa, te lo decimos.
+              Precios de referencia actualizados el {IPHONE_PRICES_UPDATED}. {IPHONE_PAYMENT_MESSAGE} Antes de cambiarla medimos la salud y el consumo: si el problema es una app o la placa, te lo decimos.
             </p>
           </div>
           <div className="rounded-[28px] bg-tc-charcoal px-5 sm:px-7">

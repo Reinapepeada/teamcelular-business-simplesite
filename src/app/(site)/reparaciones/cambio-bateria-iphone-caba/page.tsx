@@ -13,6 +13,7 @@ import { InspectIcon, BatteryIcon, WarrantyIcon } from "@/components/icons/Repai
 import RepairBrandLinks from "@/components/repairs/RepairBrandLinks";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { BUSINESS_PROFILE } from "@/lib/businessProfile";
+import { PRICE_REFERENCE_MESSAGE } from "@/lib/copyStandards";
 import { faqPageJsonLd, serializeJsonLd } from "@/lib/jsonLd";
 import { formatArsPrice } from "@/lib/repairPrices";
 import { getSiteUrl } from "@/lib/seoMetadata";
@@ -134,8 +135,11 @@ export default function CambioBateriaIphoneCabaPage() {
             <Answers items={[paymentFaq, officialFaq]} light className="mt-8 space-y-5" />
           </div>
           <div className="self-start rounded-[28px] bg-tc-paper p-4 sm:p-8">
+            <p className="border-b border-tc-line pb-4 text-sm leading-6 text-tc-graphite">
+              {PRICE_REFERENCE_MESSAGE} Actualizados el {IPHONE_PRICES_UPDATED}, en pesos argentinos. Si tu modelo no está, también te lo cotizamos.
+            </p>
             {GENERATIONS.map(({ gen, models }) => (
-              <div key={gen} className="border-b border-tc-line py-4 first:pt-0 sm:grid sm:grid-cols-[7rem_1fr] sm:gap-6">
+              <div key={gen} className="border-b border-tc-line py-4 last:border-0 last:pb-0 sm:grid sm:grid-cols-[7rem_1fr] sm:gap-6">
                 <h3 className="text-[19px] font-semibold">iPhone {gen}</h3>
                 <dl className="mt-2 sm:mt-0">
                   {models.map((m) => (
@@ -154,9 +158,6 @@ export default function CambioBateriaIphoneCabaPage() {
                 </dl>
               </div>
             ))}
-            <p className="mt-4 text-sm leading-6 text-tc-graphite">
-              Precios orientativos en pesos argentinos, vigentes a {IPHONE_PRICES_UPDATED}. ¿Tu modelo no está? Escribinos y te lo cotizamos.
-            </p>
           </div>
         </div>
       </section>

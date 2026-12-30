@@ -15,7 +15,7 @@ import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import BranchMaps from "@/components/cards/BranchMaps";
 import { REPAIR_BRANDS } from "@/components/repairs/RepairBrandLinks";
 import { BUSINESS_PROFILE } from "@/lib/businessProfile";
-import { WARRANTY_SUMMARY_MESSAGE } from "@/lib/copyStandards";
+import { PRICE_REFERENCE_MESSAGE, WARRANTY_SUMMARY_MESSAGE } from "@/lib/copyStandards";
 import { HOME_FAQS as faqs, type HomeFaq } from "@/lib/homeFaqs";
 import { buildWebsiteMetadata } from "@/lib/seoMetadata";
 import { BRAND_REPAIR_PRICES, PRICES_UPDATED_LABEL, formatArsPrice } from "@/lib/repairPrices";
@@ -212,7 +212,7 @@ export default function Home() {
                         ))}
                     </dl>
                     <p className="mt-4 text-sm leading-6 text-tc-graphite">
-                        Precios orientativos en pesos argentinos. iPhone: vigentes a {IPHONE_PRICES_UPDATED}; Samsung y Motorola: al {PRICES_UPDATED_LABEL}. {IPHONE_PAYMENT_MESSAGE}
+                        {PRICE_REFERENCE_MESSAGE} iPhone: actualizados el {IPHONE_PRICES_UPDATED}; Samsung y Motorola: al {PRICES_UPDATED_LABEL}. {IPHONE_PAYMENT_MESSAGE}
                     </p>
                     <BranchWhatsAppButton ctaName="home_prices_whatsapp" ctaLocation="home_prices" message="Hola Team Celular, quiero el precio para mi equipo. Marca y modelo: " className="tc-btn tc-btn-primary mt-4 w-full sm:w-auto">
                         Preguntar mi precio por WhatsApp

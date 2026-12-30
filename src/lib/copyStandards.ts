@@ -1,6 +1,10 @@
 export const REVIEW_COST_MESSAGE =
   "La revisión técnica es arancelada y cuesta ARS 25.000. Se descuenta si reparás el equipo.";
 
+/** Va junto a toda lista de precios de reparación. */
+export const PRICE_REFERENCE_MESSAGE =
+  "Son precios de referencia y pueden variar según el repuesto y el stock. Escribinos y te confirmamos el valor exacto antes de reparar.";
+
 export const WARRANTY_SUMMARY_MESSAGE =
   "Garantía escrita de hasta 90 días según la reparación";
 
