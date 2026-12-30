@@ -8,6 +8,7 @@
  * Lista de agosto de 2026, verificada como vigente el 15/11/2026. Galaxy A / M ajustado en noviembre de 2026 a
  * lo cobrado en órdenes cerradas de Fixbee (piso: Galaxy A04 a $69.000).
  */
+import { paymentPrices } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 import { IPHONE_MODELS, batteryPrices, lowestScreenPrice } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 import { SAMSUNG_CHARGING_PORT_PRICES as SAMSUNG_PIN_CHARGED_BY_MODEL } from "@/lib/modelScreenPrices";
 
@@ -167,3 +168,9 @@ export const PRICES_UPDATED_LABEL = new Date(PRICES_UPDATED).toLocaleDateString(
   year: "numeric",
   timeZone: "UTC",
 });
+
+/** Segunda línea de un precio publicado (que es en efectivo): el total en 3 cuotas. */
+export function installmentsLabel(from: number, to = from, prefix = "3 cuotas sin interés"): string {
+  const total = (cash: number) => formatArsPrice(paymentPrices(cash).installments);
+  return `${prefix}: ${from === to ? total(from) : `${total(from)} a ${total(to)}`}`;
+}

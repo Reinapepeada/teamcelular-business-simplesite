@@ -25,7 +25,7 @@ function jobs(model: IphoneModelPrice) {
   );
 }
 
-/** Lista que se publica en /precios/iphone.json y que lee Fido. Solo precios de venta. */
+/** Lista que Fido lee en /api/precios/iphone (con clave). Solo precios de venta. */
 export function iphonePriceList() {
   return {
     version: 1,

@@ -26,7 +26,7 @@ export default function IphonePaymentOptions({ options, mutedClassName }: { opti
           <li key={name}>
             <p className="text-[15px] font-semibold">{name}</p>
             <dl className="mt-1 grid grid-cols-3 gap-3">
-              {([["Efectivo", prices.cash], ["Transferencia", prices.transfer], ["En 3 cuotas", prices.installments]] as const).map(([label, value]) => (
+              {([["Efectivo", prices.cash], ["Transferencia", prices.transfer], ["3 cuotas sin interés", prices.installments]] as const).map(([label, value]) => (
                 <div key={label}>
                   <dt className={`text-[13px] leading-5 ${mutedClassName}`}>{label}</dt>{" "}
                   <dd className="text-[15px] font-semibold tabular-nums">{formatArs(value)}</dd>

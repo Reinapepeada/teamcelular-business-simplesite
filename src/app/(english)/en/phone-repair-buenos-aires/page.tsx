@@ -1,3 +1,4 @@
+import { paymentPrices } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ClosingCta from "@/components/brand/ClosingCta";
@@ -49,7 +50,7 @@ export const metadata: Metadata = buildWebsiteMetadata({
   openGraphDescription: DESCRIPTION,
 });
 
-const IPHONE_PAYMENT_EN = "iPhone prices are for cash: a bank transfer adds 10% and three card instalments add 16%.";
+const IPHONE_PAYMENT_EN = "Prices are for cash. You can also pay by bank transfer or in three interest-free instalments.";
 const priced = ["11", "12", "13", "14", "14-pro-max", "15", "16"] as const;
 
 const androidPriced = [
@@ -87,7 +88,7 @@ const FAQS = [
   },
   {
     question: "Can I pay by card?",
-    answer: `Yes, in three instalments. We also take cash and bank transfer. ${IPHONE_PAYMENT_EN}`,
+    answer: `Yes, in three interest-free instalments. We also take cash and bank transfer. ${IPHONE_PAYMENT_EN}`,
   },
 ];
 
@@ -228,8 +229,8 @@ export default function PhoneRepairEnglishPage() {
           {androidPriced.map((row) => (
             <div key={row.name} className="grid gap-x-4 gap-y-1 py-4 text-[17px] sm:grid-cols-3">
               <span className="font-semibold text-tc-silk">{row.name}</span>{" "}
-              <span className="text-tc-ash">Screen from {ars(row.screen)}</span>{" "}
-              <span className="text-tc-ash">Battery from {ars(row.battery)}</span>
+              <span className="text-tc-ash">Screen from {ars(row.screen)}<span className="block text-sm">3 instalments: {ars(paymentPrices(row.screen).installments)}</span></span>{" "}
+              <span className="text-tc-ash">Battery from {ars(row.battery)}<span className="block text-sm">3 instalments: {ars(paymentPrices(row.battery).installments)}</span></span>
             </div>
           ))}
         </div>

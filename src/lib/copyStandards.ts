@@ -31,7 +31,7 @@ export const CHARGING_PORT_WARRANTY_MESSAGE =
  * publican y Team Celular no la mencionaba en ninguna página, pese a ofrecerla.
  */
 export const INSTALLMENTS_MESSAGE =
-  "Se puede abonar en 3 cuotas sin interés.";
+  "El precio publicado es en efectivo. También se puede abonar en 3 cuotas sin interés.";
 
 export const BUDGET_RESPONSE_MESSAGE =
   "Respondemos por WhatsApp en hasta 2 horas hábiles. Si el caso requiere revisión técnica, confirmamos diagnóstico inicial dentro de 24 horas hábiles.";
