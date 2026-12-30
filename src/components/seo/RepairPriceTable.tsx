@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatArsPrice, installmentsLabel, type RepairPrice } from "@/lib/repairPrices";
+import { formatArsPrice, otherPaymentsLabel, type RepairPrice } from "@/lib/repairPrices";
 import { PRICE_REFERENCE_MESSAGE, SCREEN_BATTERY_TIMING_MESSAGE } from "@/lib/copyStandards";
 import { IPHONE_PAYMENT_MESSAGE, IPHONE_PRICES_UPDATED } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 
@@ -61,7 +61,7 @@ export default function RepairPriceTable({
                   {price.from !== price.to ? (
                     <><span className="whitespace-nowrap">{formatArsPrice(price.from)}</span> a <span className="whitespace-nowrap">{formatArsPrice(price.to)}</span></>
                   ) : formatArsPrice(price.from)}
-                  <span className="block text-[13px] font-normal text-tc-graphite dark:text-tc-ash">{installmentsLabel(price.from, price.to)}</span>
+                  <span className="block whitespace-pre-line text-[13px] font-normal text-tc-graphite dark:text-tc-ash">{otherPaymentsLabel(price.from, price.to)}</span>
                 </td>
               </tr>
             ))}

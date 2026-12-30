@@ -35,7 +35,7 @@ import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import IphonePriceQuote from "@/components/repairs/IphonePriceQuote";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
-import { IPHONE_CHARGING_FLEX_PRICE, PLACA_REVISION_RANGE, formatArsPrice, installmentsLabel } from "@/lib/repairPrices";
+import { IPHONE_CHARGING_FLEX_PRICE, PLACA_REVISION_RANGE, formatArsPrice, otherPaymentsLabel } from "@/lib/repairPrices";
 import { BRANCHES, BUSINESS_PROFILE } from "@/lib/businessProfile";
 import {
   IPHONE_MODELS,
@@ -431,7 +431,7 @@ export default function IphoneRepairGuidePage() {
                       </th>
                       <td className="py-2.5 pr-3 align-top tabular-nums">
                         {model.screen ? screenPriceLabel(model) : "Consultar"}
-                        {model.screen ? <span className="block text-xs">{installmentsLabel(lowestScreenPrice(model)!, lowestScreenPrice(model)!, "3 cuotas")}</span> : null}
+                        {model.screen ? <span className="block whitespace-pre-line text-xs">{otherPaymentsLabel(lowestScreenPrice(model)!, lowestScreenPrice(model)!, "3 cuotas")}</span> : null}
                         {" "}
                         <span className="block text-xs text-tc-graphite">
                           {/* Con dos opciones, cada una lleva su precio al lado. */}
@@ -442,7 +442,7 @@ export default function IphoneRepairGuidePage() {
                       </td>
                       <td className="py-2.5 align-top tabular-nums">
                         {model.battery ? `${batteryPrefix(model)}${formatArsPrice(model.battery)}` : "Consultar"}
-                        {model.battery ? <span className="block text-xs">{installmentsLabel(model.battery, model.battery, "3 cuotas")}</span> : null}
+                        {model.battery ? <span className="block whitespace-pre-line text-xs">{otherPaymentsLabel(model.battery, model.battery, "3 cuotas")}</span> : null}
                         {" "}
                         {model.batteryAmpsentrix ? (
                           <span className="block text-xs text-tc-graphite">Ampsentrix: {formatArsPrice(model.batteryAmpsentrix)}</span>

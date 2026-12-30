@@ -43,7 +43,7 @@ export default function ModelPriceQuote({ brand, hint, models, ctaPrefix, ctaLoc
                 <dt className="text-[15px] text-tc-ash">{price.label}</dt>
                 <dd className="text-right text-lg font-semibold text-tc-paper tabular-nums">
                   {price.value ?? "Consultar"}
-                  {price.note && <span className="block text-xs font-normal text-tc-ash">{price.note}</span>}
+                  {price.note && <span className="block whitespace-pre-line text-xs font-normal text-tc-ash">{price.note}</span>}
                 </dd>
               </div>
             ))}

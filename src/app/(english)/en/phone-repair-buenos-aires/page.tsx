@@ -229,8 +229,8 @@ export default function PhoneRepairEnglishPage() {
           {androidPriced.map((row) => (
             <div key={row.name} className="grid gap-x-4 gap-y-1 py-4 text-[17px] sm:grid-cols-3">
               <span className="font-semibold text-tc-silk">{row.name}</span>{" "}
-              <span className="text-tc-ash">Screen from {ars(row.screen)}<span className="block text-sm">3 instalments: {ars(paymentPrices(row.screen).installments)}</span></span>{" "}
-              <span className="text-tc-ash">Battery from {ars(row.battery)}<span className="block text-sm">3 instalments: {ars(paymentPrices(row.battery).installments)}</span></span>
+              <span className="text-tc-ash">Screen from {ars(row.screen)}<span className="block text-sm">Bank transfer: {ars(paymentPrices(row.screen).transfer)}</span><span className="block text-sm">3 instalments: {ars(paymentPrices(row.screen).installments)}</span></span>{" "}
+              <span className="text-tc-ash">Battery from {ars(row.battery)}<span className="block text-sm">Bank transfer: {ars(paymentPrices(row.battery).transfer)}</span><span className="block text-sm">3 instalments: {ars(paymentPrices(row.battery).installments)}</span></span>
             </div>
           ))}
         </div>

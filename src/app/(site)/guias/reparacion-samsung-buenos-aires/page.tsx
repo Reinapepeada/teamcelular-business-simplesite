@@ -40,7 +40,7 @@ import {
 } from "@/lib/modelScreenPrices";
 import BrandWorkshopNotes from "@/components/seo/BrandWorkshopNotes";
 import { BRAND_WORKSHOPS } from "@/lib/workshopStats";
-import { BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, PLACA_REVISION_RANGE, PRICES_UPDATED_LABEL, buildPriceOffers, formatArsPrice, installmentsLabel, priceRangeOf } from "@/lib/repairPrices";
+import { BRAND_REPAIR_PRICES, CHARGING_PORT_PRICE, PLACA_REVISION_RANGE, PRICES_UPDATED_LABEL, buildPriceOffers, formatArsPrice, otherPaymentsLabel, priceRangeOf } from "@/lib/repairPrices";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_BASE_URL?.trim() || "https://teamcelular.com";
@@ -364,7 +364,7 @@ export default function SamsungRepairGuidePage() {
                   return {
                     label,
                     value: price ? `desde ${formatArsPrice(price.from)}` : null,
-                    note: price ? `${installmentsLabel(price.from)} · dato de ${formatPriceMonth(price.month)}` : undefined,
+                    note: price ? `${otherPaymentsLabel(price.from)} · dato de ${formatPriceMonth(price.month)}` : undefined,
                   };
                 }),
               }))}
@@ -428,7 +428,7 @@ export default function SamsungRepairGuidePage() {
                             {price ? (
                               <>
                                 {formatArsPrice(price.from)}
-                                <span className="block text-xs">{installmentsLabel(price.from, price.from, "3 cuotas")}</span>
+                                <span className="block whitespace-pre-line text-xs">{otherPaymentsLabel(price.from, price.from, "3 cuotas")}</span>
                                 <span className="block text-xs text-tc-graphite">{price.month.split("-").reverse().join("/")}</span>
                               </>
                             ) : (
