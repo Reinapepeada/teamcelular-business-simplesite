@@ -15,11 +15,11 @@ import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import BranchMaps from "@/components/cards/BranchMaps";
 import { REPAIR_BRANDS } from "@/components/repairs/RepairBrandLinks";
 import { BUSINESS_PROFILE } from "@/lib/businessProfile";
-import { WARRANTY_SUMMARY_MESSAGE } from "@/lib/copyStandards";
+import { PRICE_REFERENCE_MESSAGE, WARRANTY_SUMMARY_MESSAGE } from "@/lib/copyStandards";
 import { HOME_FAQS as faqs, type HomeFaq } from "@/lib/homeFaqs";
 import { buildWebsiteMetadata } from "@/lib/seoMetadata";
-import { BRAND_REPAIR_PRICES, PRICES_UPDATED_LABEL, formatArsPrice } from "@/lib/repairPrices";
-import { IPHONE_MODELS, IPHONE_PAYMENT_MESSAGE, IPHONE_PRICES_UPDATED, screenPriceLabel } from "@/app/(site)/reparaciones/iphone/iphoneModels";
+import { BRAND_REPAIR_PRICES, PRICES_UPDATED_LABEL, formatArsPrice, installmentsLabel } from "@/lib/repairPrices";
+import { IPHONE_MODELS, IPHONE_PRICES_UPDATED, lowestScreenPrice, screenPriceLabel } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 
 // Precios citables de la home: salen de las mismas fuentes que las tablas.
 const iphone13 = IPHONE_MODELS.find((m) => m.slug === "13");
@@ -111,11 +111,11 @@ function Answers({ section, light = false, swipe = false, className = "" }: {
 
 export default function Home() {
     const prices = [
-        ["Pantalla iPhone 13", iphone13?.screen ? screenPriceLabel(iphone13) : "Consultar"],
-        ["Batería iPhone 13", iphone13?.battery ? `desde ${formatArsPrice(iphone13.battery)}` : "Consultar"],
-        ["Pantalla Samsung Galaxy A", `desde ${formatArsPrice(samsungA.from)}`],
-        ["Pantalla Motorola Moto G", `desde ${formatArsPrice(motoG.from)}`],
-    ];
+        ["Pantalla iPhone 13", iphone13?.screen ? screenPriceLabel(iphone13) : "Consultar", iphone13 ? lowestScreenPrice(iphone13) : null],
+        ["Batería iPhone 13", iphone13?.battery ? `desde ${formatArsPrice(iphone13.battery)}` : "Consultar", iphone13?.battery ?? null],
+        ["Pantalla Samsung Galaxy A", `desde ${formatArsPrice(samsungA.from)}`, samsungA.from],
+        ["Pantalla Motorola Moto G", `desde ${formatArsPrice(motoG.from)}`, motoG.from],
+    ] as const;
 
     return (
         <div className="w-full overflow-x-clip bg-tc-canvas text-tc-silk">
@@ -197,7 +197,7 @@ export default function Home() {
                     </div>
                     <div className="rounded-[28px] bg-tc-paper p-4 sm:p-8 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-center">
                     <dl>
-                        {prices.map(([label, value]) => (
+                        {prices.map(([label, value, cash]) => (
                             <div key={label} className="grid grid-cols-[1fr_auto] items-baseline gap-4 border-b border-tc-line py-3 first:pt-0 last:border-0 sm:py-4">
                                 <dt className="text-balance text-[16px] text-tc-graphite sm:text-[17px]">
                                     {label === "Batería iPhone 13"
@@ -207,12 +207,13 @@ export default function Home() {
                                 {/* "desde" más chico: deja lugar al rubro para que entre en una línea en el celular. */}
                                 <dd className="whitespace-nowrap text-[19px] font-semibold tabular-nums sm:text-[21px]">
                                     {value.startsWith("desde ") ? <><span className="text-[15px] font-normal text-tc-graphite">desde</span> {value.slice(6)}</> : value}
+                                    {cash !== null && <span className="block text-right text-[13px] font-normal text-tc-graphite">{installmentsLabel(cash, cash, "3 cuotas sin interés")}</span>}
                                 </dd>
                             </div>
                         ))}
                     </dl>
                     <p className="mt-4 text-sm leading-6 text-tc-graphite">
-                        Precios orientativos en pesos argentinos. iPhone: vigentes a {IPHONE_PRICES_UPDATED}; Samsung y Motorola: al {PRICES_UPDATED_LABEL}. {IPHONE_PAYMENT_MESSAGE}
+                        {PRICE_REFERENCE_MESSAGE} iPhone: actualizados el {IPHONE_PRICES_UPDATED}; Samsung y Motorola: al {PRICES_UPDATED_LABEL}. El precio grande es en efectivo.
                     </p>
                     <BranchWhatsAppButton ctaName="home_prices_whatsapp" ctaLocation="home_prices" message="Hola Team Celular, quiero el precio para mi equipo. Marca y modelo: " className="tc-btn tc-btn-primary mt-4 w-full sm:w-auto">
                         Preguntar mi precio por WhatsApp

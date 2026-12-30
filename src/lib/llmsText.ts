@@ -36,7 +36,7 @@ export function aiPricesText() {
   return [
     "## Precios por modelo (pesos argentinos, ARS)", "",
     "Precio del trabajo terminado, con repuesto y colocación. El valor final se confirma con el modelo exacto y el repuesto disponible, antes de reparar.", "",
-    `### iPhone (vigentes a ${IPHONE_PRICES_UPDATED})`, "",
+    `### iPhone (actualizados el ${IPHONE_PRICES_UPDATED})`, "",
     `- ${IPHONE_PAYMENT_MESSAGE}`,
     `- ${IPHONE_NO_WARNING_MESSAGE}`,
     ...IPHONE_MODELS.map(iphoneRow), `- Fuente: ${guide("iphone")}#costos-reparacion-iphone`, "",

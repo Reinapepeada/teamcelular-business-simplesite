@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { formatArsPrice, type RepairPrice } from "@/lib/repairPrices";
-import { SCREEN_BATTERY_TIMING_MESSAGE } from "@/lib/copyStandards";
+import { formatArsPrice, installmentsLabel, type RepairPrice } from "@/lib/repairPrices";
+import { PRICE_REFERENCE_MESSAGE, SCREEN_BATTERY_TIMING_MESSAGE } from "@/lib/copyStandards";
 import { IPHONE_PAYMENT_MESSAGE, IPHONE_PRICES_UPDATED } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 
 export default function RepairPriceTable({
@@ -41,7 +41,7 @@ export default function RepairPriceTable({
                 Reparación
               </th>
               <th scope="col" className="py-3 pr-4 font-semibold text-tc-charcoal dark:text-tc-paper">
-                Precio publicado
+                Precio en efectivo
               </th>
             </tr>
           </thead>
@@ -61,6 +61,7 @@ export default function RepairPriceTable({
                   {price.from !== price.to ? (
                     <><span className="whitespace-nowrap">{formatArsPrice(price.from)}</span> a <span className="whitespace-nowrap">{formatArsPrice(price.to)}</span></>
                   ) : formatArsPrice(price.from)}
+                  <span className="block text-[13px] font-normal text-tc-graphite dark:text-tc-ash">{installmentsLabel(price.from, price.to)}</span>
                 </td>
               </tr>
             ))}
@@ -69,8 +70,8 @@ export default function RepairPriceTable({
       </div>
 
       <p className="mt-3 text-[13px] text-tc-graphite dark:text-tc-ash">
-        Precios actualizados: {updatedLabel}. {timingText}
-        {prices.some((price) => price.name.includes("iPhone")) && ` ${IPHONE_PAYMENT_MESSAGE} Vigentes a ${IPHONE_PRICES_UPDATED}.`}
+        {PRICE_REFERENCE_MESSAGE} Precios actualizados: {updatedLabel}. {timingText}
+        {prices.some((price) => price.name.includes("iPhone")) && ` ${IPHONE_PAYMENT_MESSAGE} iPhone actualizados el ${IPHONE_PRICES_UPDATED}.`}
       </p>
     </section>
   );

@@ -10,6 +10,7 @@ import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 import { BUSINESS_PROFILE, businessId } from "@/lib/businessProfile";
+import { PRICE_REFERENCE_MESSAGE } from "@/lib/copyStandards";
 import IphonePaymentOptions, { batteryPaymentOptions, screenPaymentOptions, type PaymentOption } from "@/components/repairs/IphonePaymentOptions";
 import { PLACA_REVISION_RANGE } from "@/lib/repairPrices";
 import {
@@ -272,7 +273,7 @@ export default async function IphoneModelPage({
           revisión, confirmamos el diagnóstico inicial dentro de 24 horas hábiles. El presupuesto se confirma antes de intervenir el equipo y
           los cambios de piezas tienen garantía escrita de 90 días sobre el trabajo y el repuesto.
           Atendemos de lunes a viernes de 10:30 a 18:00, sin turno previo. Precios
-          vigentes a {IPHONE_PRICES_UPDATED}.{screenNote ? ` ${screenNote}` : ""}
+          actualizados el {IPHONE_PRICES_UPDATED}.{screenNote ? ` ${screenNote}` : ""}
         </p>
 
         <AuthorByline updatedLabel={IPHONE_CONTENT_REVIEWED} className="mt-6" />
@@ -303,7 +304,7 @@ export default async function IphoneModelPage({
           ))}
         </div>
         <p className="mt-4 text-sm text-tc-graphite dark:text-tc-ash">
-          {BUSINESS_PROFILE.name} confirma el número exacto después del diagnóstico. Si el
+          {PRICE_REFERENCE_MESSAGE} Si el
           equipo tiene más de una falla, te lo decimos antes de avanzar. {IPHONE_PAYMENT_MESSAGE}
         </p>
       </section>

@@ -1,5 +1,6 @@
 "use client";
 
+import { INSTALLMENTS_MESSAGE } from "@/lib/copyStandards";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useBranchPreference } from "@/hooks/use-branch-preference";
@@ -303,7 +304,7 @@ function QuoteEstimate({ model, repairTypes }: { model: string; repairTypes: str
             <p className="mt-1 text-sm text-tc-graphite dark:text-tc-ash">{quote.label}</p>
             <p className="mt-1 text-2xl font-semibold tabular-nums text-tc-charcoal dark:text-tc-silk">{price}</p>
             <p className="mt-2 text-xs leading-5 text-tc-graphite dark:text-tc-ash">
-                {quote.note && `${quote.note} `}
+                {`${quote.note ?? INSTALLMENTS_MESSAGE} `}
                 {quote.precision === "exact"
                     ? `${SCREEN_BATTERY_TIMING_MESSAGE} Cobertura informada en el presupuesto.`
                     : quote.note

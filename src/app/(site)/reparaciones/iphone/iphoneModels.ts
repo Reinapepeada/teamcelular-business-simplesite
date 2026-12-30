@@ -9,8 +9,12 @@
  * transferencia y 3 cuotas se calculan con `paymentPrices`.
  */
 
-export const IPHONE_PRICES_UPDATED = "diciembre de 2026";
-export const IPHONE_PRICES_UPDATED_EN = "December 2026";
+/** Día del último cambio de precios. Cambiar solo cuando cambia algún número. */
+export const IPHONE_PRICES_UPDATED_ISO = "2026-12-29";
+const longDate = (locale: string) =>
+  new Date(`${IPHONE_PRICES_UPDATED_ISO}T12:00:00Z`).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+export const IPHONE_PRICES_UPDATED = longDate("es-AR");
+export const IPHONE_PRICES_UPDATED_EN = longDate("en-US");
 export const IPHONE_CONTENT_REVIEWED = "29 de diciembre de 2026";
 
 export interface IphoneModelPrice {
@@ -34,7 +38,7 @@ export interface IphoneModelPrice {
 
 /** Aclaración obligatoria donde se muestre un precio de iPhone. */
 export const IPHONE_PAYMENT_MESSAGE =
-  "Los precios de iPhone son en efectivo: por transferencia suman 10\u00a0% y en 3 cuotas con tarjeta, 16\u00a0%.";
+  "Los precios de iPhone son en efectivo; también podés pagar por transferencia o en 3 cuotas sin interés.";
 
 /** Confirmado por el taller el 29/12/2026 para todos los modelos que reparamos. */
 export const IPHONE_NO_WARNING_MESSAGE =
@@ -104,7 +108,7 @@ export const IPHONE_MODELS: IphoneModelPrice[] = [
   { slug: "16", name: "iPhone 16", screen: 351000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 234000 }, battery: 117000, batteryAmpsentrix: 171000, chargingFlex: 195000 },
   { slug: "16-plus", name: "iPhone 16 Plus", screen: 360000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 234000 }, battery: 135000, batteryAmpsentrix: 189000, chargingFlex: 200000 },
   { slug: "16-pro", name: "iPhone 16 Pro", screen: 450000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 252000 }, battery: 117000, batteryAmpsentrix: 189000, chargingFlex: 190000 },
-  { slug: "16-pro-max", name: "iPhone 16 Pro Max", screen: 495000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 261000 }, battery: 126000, batteryAmpsentrix: 216000, chargingFlex: 190000 },
+  { slug: "16-pro-max", name: "iPhone 16 Pro Max", screen: 550000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 261000 }, battery: 126000, batteryAmpsentrix: 216000, chargingFlex: 190000 },
   { slug: "17", name: "iPhone 17", screen: 432000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 252000 }, battery: null, chargingFlex: 255000 },
   { slug: "17-pro", name: "iPhone 17 Pro", screen: 450000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 252000 }, battery: null, chargingFlex: 300000 },
   { slug: "17-pro-max", name: "iPhone 17 Pro Max", screen: 540000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 261000 }, battery: null, chargingFlex: 300000 },

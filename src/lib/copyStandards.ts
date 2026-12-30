@@ -1,6 +1,10 @@
 export const REVIEW_COST_MESSAGE =
   "La revisión técnica es arancelada y cuesta ARS 25.000. Se descuenta si reparás el equipo.";
 
+/** Va junto a toda lista de precios de reparación. */
+export const PRICE_REFERENCE_MESSAGE =
+  "Son precios de referencia y pueden variar según el repuesto y el stock. Escribinos y te confirmamos el valor exacto antes de reparar.";
+
 export const WARRANTY_SUMMARY_MESSAGE =
   "Garantía escrita de hasta 90 días según la reparación";
 
@@ -27,7 +31,7 @@ export const CHARGING_PORT_WARRANTY_MESSAGE =
  * publican y Team Celular no la mencionaba en ninguna página, pese a ofrecerla.
  */
 export const INSTALLMENTS_MESSAGE =
-  "Se puede abonar en 3 cuotas sin interés.";
+  "El precio publicado es en efectivo. También se puede abonar en 3 cuotas sin interés.";
 
 export const BUDGET_RESPONSE_MESSAGE =
   "Respondemos por WhatsApp en hasta 2 horas hábiles. Si el caso requiere revisión técnica, confirmamos diagnóstico inicial dentro de 24 horas hábiles.";

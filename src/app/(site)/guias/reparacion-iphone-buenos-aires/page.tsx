@@ -20,6 +20,7 @@ import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import GuideInterlinkSection from "@/components/seo/GuideInterlinkSection";
 import {
   IPHONE_PARTS_WARRANTY_MESSAGE,
+  PRICE_REFERENCE_MESSAGE,
   SCREEN_BATTERY_TIMING_MESSAGE,
 } from "@/lib/copyStandards";
 import GuideByline, { formatGuideDate } from "@/components/seo/GuideByline";
@@ -34,7 +35,7 @@ import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import IphonePriceQuote from "@/components/repairs/IphonePriceQuote";
 import RepairFaqList from "@/components/repairs/RepairFaqList";
-import { IPHONE_CHARGING_FLEX_PRICE, PLACA_REVISION_RANGE, formatArsPrice } from "@/lib/repairPrices";
+import { IPHONE_CHARGING_FLEX_PRICE, PLACA_REVISION_RANGE, formatArsPrice, installmentsLabel } from "@/lib/repairPrices";
 import { BRANCHES, BUSINESS_PROFILE } from "@/lib/businessProfile";
 import {
   IPHONE_MODELS,
@@ -44,6 +45,7 @@ import {
   IPHONE_PRICES_UPDATED,
   batteryPrefix,
   screenPriceLabel,
+  lowestScreenPrice,
 } from "@/app/(site)/reparaciones/iphone/iphoneModels";
 
 // Precio minimo publicado: sale de la misma tabla que la pagina, no se hardcodea.
@@ -386,7 +388,7 @@ export default function IphoneRepairGuidePage() {
                 Consultar precio y stock por WhatsApp
               </TrackedCtaLink>
               <p className="text-sm leading-6 text-tc-ash">
-                Confirmamos calidad del repuesto, stock y precio antes de trabajar. {IPHONE_PAYMENT_MESSAGE}
+                {PRICE_REFERENCE_MESSAGE} {IPHONE_PAYMENT_MESSAGE}
               </p>
             </div>
           </div>
@@ -394,7 +396,7 @@ export default function IphoneRepairGuidePage() {
           <GuideByline modifiedTime={MODIFIED_TIME} />
 
           <DataBand
-            label={`Precios vigentes a ${IPHONE_PRICES_UPDATED} · Pesos argentinos`}
+            label={`Precios de referencia, actualizados el ${IPHONE_PRICES_UPDATED} · Pesos argentinos`}
             title="Pantalla y batería de iPhone, modelo por modelo"
           >
             <p className="text-sm">{IPHONE_MODELS.length} modelos. Deslizá la lista para verlos todos.</p>
@@ -406,7 +408,7 @@ export default function IphoneRepairGuidePage() {
             >
               <table className="w-full border-collapse text-left text-[15px]">
                 <caption className="sr-only">
-                  Precios de cambio de pantalla y batería de iPhone en Team Celular, CABA, vigentes a {IPHONE_PRICES_UPDATED}
+                  Precios de cambio de pantalla y batería de iPhone en Team Celular, CABA, actualizados el {IPHONE_PRICES_UPDATED}
                 </caption>
                 <thead className="sticky top-0 bg-tc-silk">
                   <tr>
@@ -429,6 +431,7 @@ export default function IphoneRepairGuidePage() {
                       </th>
                       <td className="py-2.5 pr-3 align-top tabular-nums">
                         {model.screen ? screenPriceLabel(model) : "Consultar"}
+                        {model.screen ? <span className="block text-xs">{installmentsLabel(lowestScreenPrice(model)!, lowestScreenPrice(model)!, "3 cuotas")}</span> : null}
                         {" "}
                         <span className="block text-xs text-tc-graphite">
                           {/* Con dos opciones, cada una lleva su precio al lado. */}
@@ -439,6 +442,7 @@ export default function IphoneRepairGuidePage() {
                       </td>
                       <td className="py-2.5 align-top tabular-nums">
                         {model.battery ? `${batteryPrefix(model)}${formatArsPrice(model.battery)}` : "Consultar"}
+                        {model.battery ? <span className="block text-xs">{installmentsLabel(model.battery, model.battery, "3 cuotas")}</span> : null}
                         {" "}
                         {model.batteryAmpsentrix ? (
                           <span className="block text-xs text-tc-graphite">Ampsentrix: {formatArsPrice(model.batteryAmpsentrix)}</span>
