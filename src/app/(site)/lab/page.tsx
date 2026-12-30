@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import ClosingCta from "@/components/brand/ClosingCta";
 import Rows from "@/components/brand/Rows";
+import { WARRANTY_SCOPE_MESSAGE } from "@/lib/copyStandards";
+import { PLACA_REVISION_RANGE } from "@/lib/repairPrices";
 import { buildWebsiteMetadata, getSiteUrl } from "@/lib/seoMetadata";
 
 const SITE_URL = getSiteUrl();
@@ -102,6 +104,10 @@ const faqs = [
   {
     q: "¿Cuánto tarda un lote de prototipos?",
     a: "Depende de cantidad y complejidad. Un prototipo simple de 1 a 3 placas: 3 a 5 días hábiles. Lotes de 10 a 50 unidades: 1 a 2 semanas. Confirmamos plazo real al recibir el diseño.",
+  },
+  {
+    q: "¿También reparan la placa de un celular o una notebook?",
+    a: `Sí, en Team Celular. La revisión de placa cuesta de ${PLACA_REVISION_RANGE}, se cobra aunque no se repare y se descuenta si se repara. El informe está en hasta 72 horas hábiles. El arreglo lleva semanas, con precio y plazo por escrito antes de empezar. ${WARRANTY_SCOPE_MESSAGE}`,
   },
 ];
 
