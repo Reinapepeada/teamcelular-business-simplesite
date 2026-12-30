@@ -395,7 +395,7 @@ const KNOWN_MODIFIED: Record<string, string> = {
   // Plazo con seña y garantía por marca.
   "reparaciones/cambio-bateria-caba": "2026-12-28T00:00:00-03:00",
   // Igual al MODIFIED_TIME de cada guía: lo comprueba sitemap-commerce-contract.test.mjs.
-  "guias/reparacion-iphone-buenos-aires": "2026-12-30T00:00:00Z",
+  "guias/reparacion-iphone-buenos-aires": "2026-12-29T00:00:00Z",
   "guias/reparacion-samsung-buenos-aires": "2026-12-28T00:00:00Z",
   "guias/reparacion-motorola-buenos-aires": "2026-12-28T00:00:00Z",
   "guias/reparacion-xiaomi-buenos-aires": "2026-12-28T00:00:00Z",
