@@ -18,15 +18,8 @@ test("la lista de iPhone mantiene el formato que lee Fido", () => {
     }
 });
 
-test("la lista solo responde con la clave correcta", async () => {
-  const ask = (authorization?: string) =>
-    GET(new Request("https://teamcelular.com/api/precios/iphone", { headers: authorization ? { authorization } : {} }));
-  delete process.env.PRICE_LIST_TOKEN;
-  assert.equal(ask("Bearer undefined").status, 404);
-  process.env.PRICE_LIST_TOKEN = "clave-de-prueba";
-  assert.equal(ask().status, 404);
-  assert.equal(ask("Bearer otra").status, 404);
-  const ok = ask("Bearer clave-de-prueba");
-  assert.equal(ok.status, 200);
-  assert.deepEqual(await ok.json(), iphonePriceList());
+test("la ruta que lee Fido entrega la lista", async () => {
+  const response = GET();
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), iphonePriceList());
 });
