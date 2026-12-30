@@ -10,7 +10,7 @@
  */
 
 /** Día del último cambio de precios. Cambiar solo cuando cambia algún número. */
-export const IPHONE_PRICES_UPDATED_ISO = "2026-12-29";
+export const IPHONE_PRICES_UPDATED_ISO = "2026-12-30";
 const longDate = (locale: string) =>
   new Date(`${IPHONE_PRICES_UPDATED_ISO}T12:00:00Z`).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 export const IPHONE_PRICES_UPDATED = longDate("es-AR");
@@ -108,7 +108,7 @@ export const IPHONE_MODELS: IphoneModelPrice[] = [
   { slug: "16", name: "iPhone 16", screen: 351000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 234000 }, battery: 117000, batteryAmpsentrix: 171000, chargingFlex: 195000 },
   { slug: "16-plus", name: "iPhone 16 Plus", screen: 360000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 234000 }, battery: 135000, batteryAmpsentrix: 189000, chargingFlex: 200000 },
   { slug: "16-pro", name: "iPhone 16 Pro", screen: 450000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 252000 }, battery: 117000, batteryAmpsentrix: 189000, chargingFlex: 190000 },
-  { slug: "16-pro-max", name: "iPhone 16 Pro Max", screen: 550000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 261000 }, battery: 126000, batteryAmpsentrix: 216000, chargingFlex: 190000 },
+  { slug: "16-pro-max", name: "iPhone 16 Pro Max", screen: 469000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 261000 }, battery: 126000, batteryAmpsentrix: 216000, chargingFlex: 190000 },
   { slug: "17", name: "iPhone 17", screen: 432000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 252000 }, battery: null, chargingFlex: 255000 },
   { slug: "17-pro", name: "iPhone 17 Pro", screen: 450000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 252000 }, battery: null, chargingFlex: 300000 },
   { slug: "17-pro-max", name: "iPhone 17 Pro Max", screen: 540000, screenQuality: "Soft OLED", screenAlternative: { quality: "Incell", price: 261000 }, battery: null, chargingFlex: 300000 },
