@@ -388,7 +388,7 @@ export default function IphoneRepairGuidePage() {
                 Consultar precio y stock por WhatsApp
               </TrackedCtaLink>
               <p className="text-sm leading-6 text-tc-ash">
-                {PRICE_REFERENCE_MESSAGE} {IPHONE_PAYMENT_MESSAGE}
+                {PRICE_REFERENCE_MESSAGE}
               </p>
             </div>
           </div>
@@ -454,7 +454,7 @@ export default function IphoneRepairGuidePage() {
               </table>
             </div>
             <p className="text-sm">
-              {IPHONE_PAYMENT_MESSAGE} En iPhone 17, la batería queda a consultar. {IPHONE_NO_WARNING_MESSAGE}
+              En iPhone 17, la batería queda a consultar. {IPHONE_NO_WARNING_MESSAGE}
             </p>
           </DataBand>
 

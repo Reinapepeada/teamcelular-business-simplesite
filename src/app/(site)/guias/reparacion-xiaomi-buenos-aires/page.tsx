@@ -9,7 +9,7 @@ import BranchWhatsAppButton from "@/components/cro/BranchSelector";
 import TrackedCtaLink from "@/components/cro/TrackedCtaLink";
 import GoogleReviewsAPI from "@/components/cards/GoogleReviewsAPI";
 import GuideInterlinkSection from "@/components/seo/GuideInterlinkSection";
-import { INSTALLMENTS_MESSAGE, MULTIBRAND_WARRANTY_MESSAGE } from "@/lib/copyStandards";
+import { MULTIBRAND_WARRANTY_MESSAGE } from "@/lib/copyStandards";
 import {
   FaBatteryFull,
   FaBolt,
@@ -375,7 +375,7 @@ export default function XiaomiRepairGuidePage() {
                 Consultar precio de mi Xiaomi
               </TrackedCtaLink>
               <p className="text-sm leading-6 text-tc-ash">
-                Confirmamos repuesto, precio y plazo antes de reparar. Pantalla en 2 a 4 horas si hay stock. {INSTALLMENTS_MESSAGE}
+                Confirmamos repuesto, precio y plazo antes de reparar. Pantalla en 2 a 4 horas si hay stock.
               </p>
               <ScreenQuoteDetails />
             </div>

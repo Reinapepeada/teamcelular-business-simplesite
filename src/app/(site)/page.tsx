@@ -213,7 +213,7 @@ export default function Home() {
                         ))}
                     </dl>
                     <p className="mt-4 text-sm leading-6 text-tc-graphite">
-                        {PRICE_REFERENCE_MESSAGE} iPhone: actualizados el {IPHONE_PRICES_UPDATED}; Samsung y Motorola: al {PRICES_UPDATED_LABEL}. El precio grande es en efectivo.
+                        {PRICE_REFERENCE_MESSAGE} iPhone: actualizados el {IPHONE_PRICES_UPDATED}; Samsung y Motorola: al {PRICES_UPDATED_LABEL}.
                     </p>
                     <BranchWhatsAppButton ctaName="home_prices_whatsapp" ctaLocation="home_prices" message="Hola Team Celular, quiero el precio para mi equipo. Marca y modelo: " className="tc-btn tc-btn-primary mt-4 w-full sm:w-auto">
                         Preguntar mi precio por WhatsApp

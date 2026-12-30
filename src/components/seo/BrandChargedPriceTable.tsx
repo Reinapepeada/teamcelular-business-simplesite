@@ -35,7 +35,7 @@ export default function BrandChargedPriceTable({ brand, prices }: { brand: strin
             <tr className="border-y border-tc-smoke">
               <th scope="col" className="py-3 pr-4 font-semibold text-tc-silk">Modelo</th>
               <th scope="col" className="py-3 pr-4 font-semibold text-tc-silk">Reparación</th>
-              <th scope="col" className="py-3 pr-4 font-semibold text-tc-silk">Desde, en efectivo</th>
+              <th scope="col" className="py-3 pr-4 font-semibold text-tc-silk">Desde</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-tc-smoke">
